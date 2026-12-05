@@ -678,8 +678,8 @@
     </svg>
   `;
 
-  const STORAGE_KEY = "jmmt_erp_cloud_v3";
-  const SESSION_KEY = "jmmt_active_session_v3";
+  const STORAGE_KEY = "jmmt_erp_cloud_v4";
+  const SESSION_KEY = "jmmt_active_session_v4";
 
   const defaultState = {
     lang: "both",
@@ -793,7 +793,7 @@
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("jmmt_erp_v2_auth") || localStorage.getItem("jmmt_erp_v1");
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("jmmt_erp_cloud_v3") || localStorage.getItem("jmmt_erp_v2_auth") || localStorage.getItem("jmmt_erp_v1");
       if (!raw) return JSON.parse(JSON.stringify(defaultState));
       const parsed = JSON.parse(raw);
       return {
@@ -827,7 +827,7 @@
 
   function loadSession() {
     try {
-      const raw = sessionStorage.getItem(SESSION_KEY);
+      const raw = sessionStorage.getItem(SESSION_KEY) || sessionStorage.getItem("jmmt_active_session_v3");
       return raw ? JSON.parse(raw) : null;
     } catch (e) {
       return null;
@@ -2368,7 +2368,7 @@
 
       if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
         const swCode = `
-          const CACHE_NAME = "jmmt-cloud-v3";
+          const CACHE_NAME = "jmmt-cloud-v4";
           self.addEventListener("install", event => {
             event.waitUntil(
               caches.open(CACHE_NAME).then(cache => cache.addAll(["./", "./index.html"]).catch(() => {}))
