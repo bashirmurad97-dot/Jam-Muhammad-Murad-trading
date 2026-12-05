@@ -1,0 +1,27 @@
+{
+  "name": "Jam Muhammad Murad Trading",
+  "short_name": "JMM Trading",
+  "description": "Jam Muhammad Murad trading accounting and staff management app",
+  "id": "jam-muhammad-murad-trading-app",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "dir": "ltr",
+  "background_color": "#eef5f1",
+  "theme_color": "#043927",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
