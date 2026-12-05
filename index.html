@@ -282,14 +282,14 @@
       <select id="branchFilter" class="branch-select" aria-label="Filter by branch"></select>
     </div>
 
-    <!-- Action Buttons -->
+    <!-- Action Buttons (All entry & staff add options visible to branch admin too; delete stays blocked) -->
     <div class="action-bar" id="actionBar">
       <button type="button" class="abtn bg-blue" data-action="open-entry" data-type="capital">+ Capital / Received</button>
       <button type="button" class="abtn bg-green" data-action="open-entry" data-type="sale">+ New Sale</button>
       <button type="button" class="abtn bg-sky" data-action="open-entry" data-type="purchase">+ Purchase (Company)</button>
       <button type="button" class="abtn bg-amber" data-action="open-entry" data-type="expense">+ Expense (Who / Where)</button>
-      <button type="button" class="abtn bg-slate admin-only" data-action="open-staff-modal">+ Add Staff</button>
-      <button type="button" class="abtn bg-purple admin-only" data-action="open-taken-modal">+ Staff Taken</button>
+      <button type="button" class="abtn bg-slate" data-action="open-staff-modal">+ Add Staff</button>
+      <button type="button" class="abtn bg-purple" data-action="open-taken-modal">+ Staff Taken</button>
     </div>
 
     <div class="grid-2">
@@ -432,7 +432,7 @@
     <div class="panel">
       <div class="panel-head">
         <h3>Staff Salaries &amp; Advances (اسٹاف تنخواہ اور ایڈوانس)</h3>
-        <div style="display:flex; gap:6px;" class="admin-only">
+        <div style="display:flex; gap:6px;">
           <button type="button" class="abtn bg-slate" data-action="open-staff-modal">+ Add Staff</button>
           <button type="button" class="abtn bg-purple" data-action="open-taken-modal">+ Staff Taken</button>
         </div>
@@ -586,7 +586,7 @@
             isApplyingRemote = false;
             if (!session) initAuthUI();
             else renderAll();
-          } else if (state.entries.length || state.users.length) {
+          } else if (state.entries.length || state.users.length || state.staff.length) {
             dbRef.set(state);
           }
         });
@@ -655,6 +655,10 @@
 
   function allowedBranch() {
     return isOwner() ? null : (session ? session.branch : null);
+  }
+
+  function canDeleteAny() {
+    return isOwner();
   }
 
   function showToast(msg) {
@@ -749,7 +753,7 @@
     } else {
       const u = state.users.find(x => x.id === userVal);
       if (u && pinVal === u.pin) {
-        saveSession({ role: "branch", userId: u.id, name: u.name, branch: u.branch, canDelete: !!u.canDelete });
+        saveSession({ role: "branch", userId: u.id, name: u.name, branch: u.branch, canDelete: false });
         document.getElementById("loginPinInput").value = "";
         document.getElementById("loginScreen").classList.add("hidden");
         applyPermissions();
@@ -884,7 +888,7 @@
 
   function renderEntryRows(list, targetId) {
     const tbody = document.getElementById(targetId);
-    const allowDel = isOwner() || (session && session.canDelete);
+    const allowDel = canDeleteAny();
     if (!list.length) {
       tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#94a3b8; padding:18px;">No entries yet — click a button above to add.</td></tr>`;
       return;
@@ -902,7 +906,7 @@
         <td>${esc(e.party || "-")}</td>
         <td>${esc(e.desc || "-")}</td>
         <td><strong>${fmt(e.amount)}</strong></td>
-        <td>${allowDel ? `<button type="button" class="del-btn" data-action="delete-entry" data-id="${esc(e.id)}">Delete</button>` : `<span style="color:#94a3b8; font-size:11px;">Locked</span>`}</td>
+        <td>${allowDel ? `<button type="button" class="del-btn" data-action="delete-entry" data-id="${esc(e.id)}">Delete</button>` : `<span style="color:#94a3b8; font-size:11px;">No Delete</span>`}</td>
       </tr>`;
     }).join("");
   }
@@ -937,7 +941,7 @@
         <td>${fmt(s.salary)}</td>
         <td style="color:#6d28d9; font-weight:700;">${fmt(s.taken)}</td>
         <td style="color:${rem >= 0 ? '#047857' : '#dc2626'}; font-weight:800;">${fmt(rem)}</td>
-        <td>${isOwner() ? `<button type="button" class="del-btn" data-action="delete-staff" data-id="${esc(s.id)}">Delete</button>` : `<span style="color:#94a3b8; font-size:11px;">View Only</span>`}</td>
+        <td>${isOwner() ? `<button type="button" class="del-btn" data-action="delete-staff" data-id="${esc(s.id)}">Delete</button>` : `<span style="color:#94a3b8; font-size:11px;">No Delete</span>`}</td>
       </tr>`;
     }).join("");
   }
@@ -1066,7 +1070,7 @@
                 <span class="badge b-sale">${esc(u.branch)}</span>
               </div>
               <div style="font-size:11px; color:#475569; margin:4px 0 7px;">
-                PIN: <strong>${esc(u.pin)}</strong> • Delete Allowed: <strong>${u.canDelete ? "Yes" : "No"}</strong>
+                PIN: <strong>${esc(u.pin)}</strong> • Delete Allowed: <strong>No (Owner Only)</strong>
               </div>
               <div style="display:flex; gap:6px;">
                 <button type="button" class="copy-btn" data-action="copy-user-link" data-uid="${esc(u.id)}">🔗 Copy Locked Link</button>
@@ -1095,13 +1099,6 @@
             <label>Set Branch PIN (4-Digit PIN)</label>
             <input type="text" name="pin" inputmode="numeric" placeholder="e.g. 1122" required>
           </div>
-          <div class="field">
-            <label>Allow Deleting Entries? (انٹری ڈیلیٹ کرنے کی اجازت؟)</label>
-            <select name="canDelete">
-              <option value="no">No — Only Add &amp; View (محفوظ آپشن)</option>
-              <option value="yes">Yes — Can Add &amp; Delete</option>
-            </select>
-          </div>
           <button type="submit" class="submit-btn">+ Create Branch Admin</button>
         </form>
         <hr style="border:none; border-top:1px solid #e2e8f0; margin:14px 0;">
@@ -1128,7 +1125,7 @@
       saveState();
       closeModal();
       showToast("Branch admin removed");
-    } else if (action === "open-staff-modal" && isOwner()) {
+    } else if (action === "open-staff-modal") {
       openModal("Add New Staff (نیا اسٹاف شامل کریں)", `
         <form id="staffForm">
           <div class="field">
@@ -1150,12 +1147,14 @@
           <button type="submit" class="submit-btn">Save Staff</button>
         </form>
       `);
-    } else if (action === "open-taken-modal" && isOwner()) {
-      if (!state.staff.length) {
+    } else if (action === "open-taken-modal") {
+      const locked = allowedBranch();
+      const visibleStaff = locked ? state.staff.filter(s => s.branch === locked) : state.staff;
+      if (!visibleStaff.length) {
         showToast("Please add a staff member first!");
         return;
       }
-      const staffOpts = state.staff.map(s => `<option value="${esc(s.id)}">${esc(s.name)} (${esc(s.branch)})</option>`).join("");
+      const staffOpts = visibleStaff.map(s => `<option value="${esc(s.id)}">${esc(s.name)} (${esc(s.branch)})</option>`).join("");
       openModal("Staff Taken / Advance (اسٹاف ایڈوانس)", `
         <form id="takenForm">
           <div class="field">
@@ -1223,7 +1222,7 @@
         </form>
       `);
     } else if (action === "delete-entry") {
-      if (!isOwner() && !(session && session.canDelete)) return;
+      if (!canDeleteAny()) return;
       const id = btn.dataset.id;
       state.entries = state.entries.filter(e => e.id !== id);
       saveState();
@@ -1292,7 +1291,7 @@
         name: String(fd.get("name") || "").trim(),
         branch: fd.get("branch"),
         pin: String(fd.get("pin") || "").trim(),
-        canDelete: fd.get("canDelete") === "yes"
+        canDelete: false
       });
       saveState();
       closeModal();
@@ -1305,11 +1304,12 @@
         closeModal();
         showToast("Owner PIN updated!");
       }
-    } else if (form.id === "staffForm" && isOwner()) {
+    } else if (form.id === "staffForm") {
+      const chosenBranch = allowedBranch() || fd.get("branch");
       state.staff.push({
         id: "s_" + Date.now(),
         name: fd.get("name"),
-        branch: fd.get("branch"),
+        branch: chosenBranch,
         role: fd.get("role"),
         salary: parseFloat(fd.get("salary")) || 0,
         taken: 0
@@ -1318,11 +1318,12 @@
       renderAll();
       closeModal();
       showToast("Staff added!");
-    } else if (form.id === "takenForm" && isOwner()) {
+    } else if (form.id === "takenForm") {
       const sId = fd.get("staffId");
       const amt = parseFloat(fd.get("amount")) || 0;
       const person = state.staff.find(s => s.id === sId);
-      if (person) {
+      const locked = allowedBranch();
+      if (person && (!locked || person.branch === locked)) {
         person.taken = (Number(person.taken) || 0) + amt;
         state.entries.push({
           id: "e_" + Date.now(),
@@ -1333,11 +1334,11 @@
           desc: "Staff Taken: " + (fd.get("note") || "Advance"),
           amount: amt
         });
+        saveState();
+        renderAll();
+        closeModal();
+        showToast("Staff advance recorded!");
       }
-      saveState();
-      renderAll();
-      closeModal();
-      showToast("Staff advance recorded!");
     } else if (form.id === "addBranchForm" && isOwner()) {
       const name = String(fd.get("newBranch") || "").trim();
       if (name && !state.branches.includes(name)) {
