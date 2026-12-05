@@ -79,39 +79,11 @@
   }
   .sync-pill.online { display: inline-block; background: #10b981; color: #fff; }
 
-  .top-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .tbtn {
-    border: none; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 700;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: transform 0.1s, opacity 0.15s;
-  }
-  .tbtn:active { transform: scale(0.96); }
-  .tbtn-green { background: #0f5132; color: #fff; border: 1px solid rgba(255,255,255,0.2); }
-  .tbtn-cyan { background: #0891b2; color: #fff; }
-  .tbtn-gold { background: #f59e0b; color: #111827; }
-  .tbtn-purple { background: #7c3aed; color: #fff; }
-  .tbtn-light { background: rgba(255,255,255,0.16); color: #fff; }
-
-  /* Top Section Switcher Bar */
-  .top-nav-bar {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-    background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
-    padding: 8px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(15,23,42,0.04);
-  }
-  .top-nav-btn {
-    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
-    padding: 8px 6px; display: flex; flex-direction: column; align-items: center;
-    gap: 3px; font-size: 11px; font-weight: 700; color: #334155; cursor: pointer;
-  }
-  .top-nav-btn.active {
-    background: var(--dark-green); color: #fff; border-color: var(--dark-green); font-weight: 800;
-  }
-  .top-nav-ico { font-size: 20px; line-height: 1; }
-
-  /* Action Bar Positioned Together at Top Below Nav */
+  /* Unified Action & Utility Bar (Matching Large Button Size) */
   .action-bar {
     display: flex; flex-wrap: wrap; gap: 8px;
     background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
-    padding: 10px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    padding: 10px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(15,23,42,0.04);
   }
   .abtn {
     border: none; border-radius: 10px; padding: 9px 12px; font-size: 12px; font-weight: 700;
@@ -126,6 +98,25 @@
   .bg-amber { background: linear-gradient(135deg, #d97706, #b45309); }
   .bg-slate { background: linear-gradient(135deg, #334155, #1e293b); }
   .bg-purple { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+  .bg-teal { background: linear-gradient(135deg, #0d9488, #0f766e); }
+  .bg-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #111827; }
+  .bg-dark { background: linear-gradient(135deg, #0f172a, #334155); }
+
+  /* Bottom-Placed Section Switcher Bar (Below Actions) */
+  .bottom-nav-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
+    padding: 8px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+  }
+  .top-nav-btn {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+    padding: 8px 6px; display: flex; flex-direction: column; align-items: center;
+    gap: 3px; font-size: 11px; font-weight: 700; color: #334155; cursor: pointer;
+  }
+  .top-nav-btn.active {
+    background: var(--dark-green); color: #fff; border-color: var(--dark-green); font-weight: 800;
+  }
+  .top-nav-ico { font-size: 20px; line-height: 1; }
 
   .container { max-width: 960px; margin: 0 auto; padding: 14px; }
 
@@ -234,6 +225,10 @@
   }
   .stmt-header h4 { font-size: 15px; font-weight: 800; }
   .stmt-header p { font-size: 11px; color: #a7f3d0; }
+  .tenure-banner {
+    background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
+    border-radius: 10px; padding: 9px 12px; margin-bottom: 10px; font-size: 12px; font-weight: 700;
+  }
   .stmt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
   .stmt-box { border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: #f8fafc; }
   .stmt-box small { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
@@ -302,7 +297,7 @@
   }
 
   @media print {
-    .topbar, .top-nav-bar, .action-bar, .del-btn, .link-btn, .branch-select, .login-screen { display: none !important; }
+    .topbar, .bottom-nav-bar, .action-bar, .del-btn, .link-btn, .branch-select, .login-screen { display: none !important; }
     body { background: #fff; padding-bottom: 0; }
     .panel, .kpi { box-shadow: none; border: 1px solid #ccc; }
   }
@@ -312,7 +307,7 @@
 
 <div id="toast" class="toast">Saved!</div>
 
-<!-- Login / PIN Screen -->
+<!-- Login / Password Screen -->
 <div id="loginScreen" class="login-screen">
   <div class="login-card">
     <div class="login-logo">🌴</div>
@@ -324,15 +319,15 @@
         <select id="loginUserSelect" required></select>
       </div>
       <div class="field">
-        <label>🔑 Enter PIN (پاس ورڈ / پن درج کریں)</label>
-        <input type="password" id="loginPinInput" inputmode="numeric" placeholder="Default Owner PIN: 1234" required>
+        <label>🔑 Enter Password (پاس ورڈ درج کریں — حروف اور نمبر)</label>
+        <input type="password" id="loginPinInput" placeholder="e.g. Admin@2026 or 1234" required>
       </div>
       <button type="submit" class="submit-btn">🔓 Unlock Dashboard (لاگ اِن کریں)</button>
     </form>
   </div>
 </div>
 
-<!-- Top Header with Large Brand Name -->
+<!-- Top Header with Large Brand Title -->
 <header class="topbar">
   <div class="topbar-row">
     <div class="brand">
@@ -346,21 +341,29 @@
         <p id="subBrand">جام محمد مراد ٹریڈنگ</p>
       </div>
     </div>
-    <div class="top-actions">
-      <button type="button" class="tbtn tbtn-purple admin-only" data-action="open-access-modal">🔐 Branch Admins</button>
-      <button type="button" class="tbtn tbtn-green admin-only" data-action="open-branch-modal">🏬 + Branches</button>
-      <button type="button" class="tbtn tbtn-cyan admin-only" data-action="open-custom-modal">⚡ + Custom Option</button>
-      <button type="button" class="tbtn tbtn-gold" data-action="toggle-lang" id="langBtn">🌐 EN / اردو</button>
-      <button type="button" class="tbtn tbtn-light" data-action="print-page">🖨️ Print</button>
-      <button type="button" class="tbtn tbtn-light" data-action="logout">🔒 Lock</button>
-    </div>
   </div>
 </header>
 
 <main class="container">
 
-  <!-- Top Navigation Switcher -->
-  <nav class="top-nav-bar" aria-label="Section Navigation">
+  <!-- Combined Large Action & Admin Controls Bar Together -->
+  <div class="action-bar" id="actionBar">
+    <button type="button" class="abtn bg-blue" data-action="open-entry" data-type="capital"><span class="abtn-ico">💰</span> + Capital / Received</button>
+    <button type="button" class="abtn bg-green" data-action="open-entry" data-type="sale"><span class="abtn-ico">📈</span> + New Sale</button>
+    <button type="button" class="abtn bg-sky" data-action="open-entry" data-type="purchase"><span class="abtn-ico">🛒</span> + Purchase (Company)</button>
+    <button type="button" class="abtn bg-amber" data-action="open-entry" data-type="expense"><span class="abtn-ico">🧾</span> + Expense (Who / Where)</button>
+    <button type="button" class="abtn bg-slate" data-action="open-staff-modal"><span class="abtn-ico">👷‍♂️</span> + Add Staff</button>
+    <button type="button" class="abtn bg-purple" data-action="open-taken-modal"><span class="abtn-ico">💸</span> + Staff Taken</button>
+    <button type="button" class="abtn bg-purple admin-only" data-action="open-access-modal"><span class="abtn-ico">🔐</span> Branch Admins</button>
+    <button type="button" class="abtn bg-green admin-only" data-action="open-branch-modal"><span class="abtn-ico">🏬</span> + Branches</button>
+    <button type="button" class="abtn bg-teal admin-only" data-action="open-custom-modal"><span class="abtn-ico">⚡</span> + Custom Option</button>
+    <button type="button" class="abtn bg-gold" data-action="toggle-lang" id="langBtn"><span class="abtn-ico">🌐</span> EN / اردو</button>
+    <button type="button" class="abtn bg-slate" data-action="print-page"><span class="abtn-ico">🖨️</span> Print</button>
+    <button type="button" class="abtn bg-dark" data-action="logout"><span class="abtn-ico">🔒</span> Lock</button>
+  </div>
+
+  <!-- Section Switcher Bar Placed Below Actions -->
+  <nav class="bottom-nav-bar" aria-label="Section Navigation">
     <button type="button" class="top-nav-btn active" data-action="switch-view" data-view="overview">
       <span class="top-nav-ico">🏠</span><span>Overview</span>
     </button>
@@ -374,16 +377,6 @@
       <span class="top-nav-ico">☁️</span><span>Export</span>
     </button>
   </nav>
-
-  <!-- All Action Options Together at Top Below Overview Bar -->
-  <div class="action-bar" id="actionBar">
-    <button type="button" class="abtn bg-blue" data-action="open-entry" data-type="capital"><span class="abtn-ico">💰</span> + Capital / Received</button>
-    <button type="button" class="abtn bg-green" data-action="open-entry" data-type="sale"><span class="abtn-ico">📈</span> + New Sale</button>
-    <button type="button" class="abtn bg-sky" data-action="open-entry" data-type="purchase"><span class="abtn-ico">🛒</span> + Purchase (Company)</button>
-    <button type="button" class="abtn bg-amber" data-action="open-entry" data-type="expense"><span class="abtn-ico">🧾</span> + Expense (Who / Where)</button>
-    <button type="button" class="abtn bg-slate" data-action="open-staff-modal"><span class="abtn-ico">👷‍♂️</span> + Add Staff</button>
-    <button type="button" class="abtn bg-purple" data-action="open-taken-modal"><span class="abtn-ico">💸</span> + Staff Taken</button>
-  </div>
 
   <!-- VIEW 1: OVERVIEW (Everything Opens Below Overview) -->
   <section id="view-overview" class="view active">
@@ -465,7 +458,7 @@
       </div>
       <div class="grid-4">
         <div class="sbox"><small>👷‍♂️ Staff Count</small><strong id="stCount">0</strong></div>
-        <div class="sbox"><small>💼 Total Salary</small><strong id="stSalary">SAR 0.00</strong></div>
+        <div class="sbox"><small>💼 Total Earned Salary</small><strong id="stSalary">SAR 0.00</strong></div>
         <div class="sbox purple"><small>💸 Total Taken</small><strong id="stTaken" style="color:#6d28d9;">SAR 0.00</strong></div>
         <div class="sbox green"><small>💵 Total Remaining</small><strong id="stRemain" style="color:#047857;">SAR 0.00</strong></div>
       </div>
@@ -534,7 +527,7 @@
     <div class="staff-page-banner">
       <div>
         <h3 id="staffPageTitle">👷‍♂️ Staff Directory by Branch (برانچ کے مطابق اسٹاف لسٹ)</h3>
-        <p id="staffPageSub">Tap any person's name to open their statement (تنخواہ، چھٹیاں، کٹوتی، لیا ہوا پیسہ اور باقی رقم)</p>
+        <p id="staffPageSub">Tap any person's name to open their full tenure statement (شروع سے اینڈ ڈیٹ تک مدت، تنخواہ، چھٹیاں، کٹوتی اور باقی رقم)</p>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
         <button type="button" class="abtn bg-slate" data-action="open-staff-modal"><span class="abtn-ico">👷‍♂️</span> + Add Staff</button>
@@ -754,7 +747,58 @@
       .replace(/"/g, "&quot;");
   }
 
-  /* Leave Calculation Helpers: 30-day month basis */
+  /* Tenure & Full Period Salary Calculation (Start Date -> End Date or Today) */
+  function getStaffTenureInfo(person) {
+    const monthlySalary = Number(person.salary) || 0;
+    const dailyRate = monthlySalary / 30;
+    const startStr = person.startDate || "";
+    const endStr = person.endDate || todayStr();
+
+    if (!startStr) {
+      return {
+        hasRange: false,
+        daysWorked: 30,
+        earnedSalary: monthlySalary,
+        summaryText: "1 مہینہ (30 دِن) — Start Date منتخب کریں"
+      };
+    }
+
+    const sDate = new Date(startStr + "T00:00:00");
+    const eDate = new Date(endStr + "T00:00:00");
+    if (isNaN(sDate.getTime()) || isNaN(eDate.getTime())) {
+      return {
+        hasRange: false,
+        daysWorked: 30,
+        earnedSalary: monthlySalary,
+        summaryText: "1 مہینہ (30 دِن)"
+      };
+    }
+
+    const diffMs = eDate.getTime() - sDate.getTime();
+    const rawDays = Math.floor(diffMs / (1000 * 60 * 60 * 24)) + 1;
+    const daysWorked = rawDays > 0 ? rawDays : 1;
+    const earnedSalary = dailyRate * daysWorked;
+
+    const years = Math.floor(daysWorked / 365);
+    const remAfterYears = daysWorked % 365;
+    const months = Math.floor(remAfterYears / 30);
+    const days = remAfterYears % 30;
+
+    const parts = [];
+    if (years > 0) parts.push(`${years} سال`);
+    if (months > 0) parts.push(`${months} مہینے`);
+    if (days > 0 || parts.length === 0) parts.push(`${days} دِن`);
+
+    const rangeLabel = person.endDate ? `${startStr} سے ${person.endDate} تک` : `${startStr} سے آج (${todayStr()}) تک`;
+    return {
+      hasRange: true,
+      daysWorked: daysWorked,
+      earnedSalary: earnedSalary,
+      summaryText: `${rangeLabel} • کل مدت: ${parts.join(" ")} (${daysWorked} دِن)`
+    };
+  }
+
+  /* Leave Calculation Helpers: 30-day month daily rate */
   function getStaffLeaveDays(person) {
     const logs = Array.isArray(person.leaveLogs) ? person.leaveLogs : [];
     const fromLogs = logs.reduce((acc, item) => acc + (Number(item.days) || 0), 0);
@@ -762,16 +806,20 @@
   }
 
   function getStaffLeaveDeduction(person) {
-    const salary = Number(person.salary) || 0;
+    const monthlySalary = Number(person.salary) || 0;
     const days = getStaffLeaveDays(person);
-    return (salary / 30) * days;
+    return (monthlySalary / 30) * days;
+  }
+
+  function getStaffEarnedSalary(person) {
+    return getStaffTenureInfo(person).earnedSalary;
   }
 
   function getStaffRemaining(person) {
-    const salary = Number(person.salary) || 0;
+    const earned = getStaffEarnedSalary(person);
     const taken = Number(person.taken) || 0;
     const deduction = getStaffLeaveDeduction(person);
-    return salary - taken - deduction;
+    return earned - taken - deduction;
   }
 
   /* Reliable In-App Delete Confirmation Modal */
@@ -851,7 +899,7 @@
         renderAll();
         showToast("Welcome Owner!");
       } else {
-        showToast("Wrong Owner PIN!");
+        showToast("Wrong Owner Password!");
       }
     } else {
       const u = state.users.find(x => x.id === userVal);
@@ -863,7 +911,7 @@
         renderAll();
         showToast(`Opened: ${u.branch}`);
       } else {
-        showToast("Wrong PIN for this branch!");
+        showToast("Wrong Password for this branch!");
       }
     }
   });
@@ -986,14 +1034,14 @@
     }).join("");
 
     const visibleStaff = branchVal === "ALL" ? state.staff : state.staff.filter(s => s.branch === branchVal);
-    let totalSal = 0, totalTak = 0, totalRem = 0;
+    let totalEarned = 0, totalTak = 0, totalRem = 0;
     visibleStaff.forEach(s => {
-      totalSal += Number(s.salary) || 0;
+      totalEarned += getStaffEarnedSalary(s);
       totalTak += Number(s.taken) || 0;
       totalRem += getStaffRemaining(s);
     });
     document.getElementById("stCount").textContent = visibleStaff.length;
-    document.getElementById("stSalary").textContent = fmt(totalSal);
+    document.getElementById("stSalary").textContent = fmt(totalEarned);
     document.getElementById("stTaken").textContent = fmt(totalTak);
     document.getElementById("stRemain").textContent = fmt(totalRem);
 
@@ -1073,6 +1121,7 @@
 
       const rowsHtml = branchPeople.length
         ? branchPeople.map((s, pIdx) => {
+            const earned = getStaffEarnedSalary(s);
             const rem = getStaffRemaining(s);
             const lDays = getStaffLeaveDays(s);
             return `<tr>
@@ -1083,7 +1132,7 @@
                 </button>
               </td>
               <td>🛠️ ${esc(s.role || "Worker")}</td>
-              <td>${fmt(s.salary)}</td>
+              <td>${fmt(earned)} <span style="color:#64748b; font-size:10px;">(${fmt(s.salary)}/mo)</span></td>
               <td style="color:#b45309; font-weight:700;">${lDays} دِن</td>
               <td style="color:#6d28d9; font-weight:700;">${fmt(s.taken)}</td>
               <td style="color:${rem >= 0 ? '#047857' : '#dc2626'}; font-weight:800;">${fmt(rem)}</td>
@@ -1105,7 +1154,7 @@
                   <th>#</th>
                   <th>👷‍♂️ NAME</th>
                   <th>🛠️ ROLE</th>
-                  <th>💼 SALARY</th>
+                  <th>💼 TOTAL SALARY</th>
                   <th>🏖️ LEAVES</th>
                   <th>💸 TAKEN</th>
                   <th>💵 REMAINING</th>
@@ -1120,16 +1169,18 @@
     }).join("");
   }
 
-  /* Strictly Single-Person Statement: Salary, Leaves & Deduction, Taken, Remaining, Start/End Date */
+  /* Full Tenure Statement: Start Date to End Date Calculation + Leaves + Taken + Remaining */
   function buildStaffStatementHtml(staffId) {
     const person = state.staff.find(s => s.id === staffId);
     if (!person) return `<p style="font-size:13px; color:#dc2626;">Staff record not found.</p>`;
 
-    const salary = Number(person.salary) || 0;
+    const monthlySalary = Number(person.salary) || 0;
+    const tenure = getStaffTenureInfo(person);
+    const earnedSalary = tenure.earnedSalary;
     const taken = Number(person.taken) || 0;
     const leaveDays = getStaffLeaveDays(person);
     const leaveCut = getStaffLeaveDeduction(person);
-    const remaining = salary - taken - leaveCut;
+    const remaining = earnedSalary - taken - leaveCut;
     const startDateVal = person.startDate || "";
     const endDateVal = person.endDate || "";
     const leaveLogs = Array.isArray(person.leaveLogs) ? person.leaveLogs : [];
@@ -1141,7 +1192,7 @@
 
     const leaveRowsHtml = leaveLogs.length
       ? leaveLogs.slice().reverse().map((l, idx) => {
-          const cutAmt = (salary / 30) * (Number(l.days) || 0);
+          const cutAmt = (monthlySalary / 30) * (Number(l.days) || 0);
           return `
             <tr>
               <td>${esc(l.date || "-")}</td>
@@ -1168,14 +1219,18 @@
       <div class="stmt-header">
         <div>
           <h4>👷‍♂️ ${esc(person.name)}</h4>
-          <p>🏬 Branch: ${esc(person.branch)} • 🛠️ Role: ${esc(person.role || "Worker")}</p>
+          <p>🏬 Branch: ${esc(person.branch)} • 🛠️ Role: ${esc(person.role || "Worker")} • 💼 ماہانہ: ${fmt(monthlySalary)}</p>
         </div>
+      </div>
+
+      <div class="tenure-banner">
+        📅 ${esc(tenure.summaryText)}
       </div>
 
       <div class="stmt-grid">
         <div class="stmt-box">
-          <small>💼 تنخواہ کتنی تھی (Salary)</small>
-          <strong style="color:#0f172a;">${fmt(salary)}</strong>
+          <small>💼 کل بنی تنخواہ (Total Earned)</small>
+          <strong style="color:#0f172a;">${fmt(earnedSalary)}</strong>
         </div>
         <div class="stmt-box">
           <small>💸 کتنے لیے (Taken / Advance)</small>
@@ -1194,6 +1249,21 @@
       <div class="stmt-box" style="margin-bottom:10px; background:${remaining >= 0 ? '#ecfdf5' : '#fef2f2'}; border-color:${remaining >= 0 ? '#a7f3d0' : '#fecaca'};">
         <small>💵 باقی کتنے ہیں (Remaining)</small>
         <strong style="font-size:17px; color:${remaining >= 0 ? '#047857' : '#dc2626'};">${fmt(remaining)}</strong>
+      </div>
+
+      <!-- Work Start & End Dates -->
+      <div class="dates-card">
+        <div class="dates-grid">
+          <div class="field" style="margin-bottom:0;">
+            <label>🟢 کب کام شروع کیا (Start Date)</label>
+            <input type="date" id="stmtStartDate" value="${esc(startDateVal)}">
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>🔴 کب کام ختم کیا (End Date)</label>
+            <input type="date" id="stmtEndDate" value="${esc(endDateVal)}">
+          </div>
+        </div>
+        <button type="button" class="save-dates-btn" data-action="save-staff-dates" data-sid="${esc(person.id)}">💾 تاریخ محفوظ کریں اور کل حساب نکالیں (Save &amp; Calculate)</button>
       </div>
 
       <!-- Add Leave & Auto Deduct Amount -->
@@ -1231,21 +1301,6 @@
         </div>
       </div>
 
-      <!-- Work Start & End Dates -->
-      <div class="dates-card">
-        <div class="dates-grid">
-          <div class="field" style="margin-bottom:0;">
-            <label>🟢 کب کام شروع کیا (Start Date)</label>
-            <input type="date" id="stmtStartDate" value="${esc(startDateVal)}">
-          </div>
-          <div class="field" style="margin-bottom:0;">
-            <label>🔴 کب کام ختم کیا (End Date)</label>
-            <input type="date" id="stmtEndDate" value="${esc(endDateVal)}">
-          </div>
-        </div>
-        <button type="button" class="save-dates-btn" data-action="save-staff-dates" data-sid="${esc(person.id)}">💾 تاریخ محفوظ کریں (Save Start / End Date)</button>
-      </div>
-
       <!-- Only This Person's Taken History -->
       <div class="field" style="margin-bottom:0;">
         <label>📋 ${esc(person.name)} — لی گئی رقوم کی تفصیل (Taken History)</label>
@@ -1269,7 +1324,7 @@
     const mode = state.lang;
     const btn = document.getElementById("langBtn");
     if (mode === "en") {
-      btn.textContent = "🌐 English";
+      btn.innerHTML = `<span class="abtn-ico">🌐</span> English`;
       document.getElementById("lblDailySale").textContent = "🗓️ DAILY SALE";
       document.getElementById("lblTotalSale").textContent = "📈 TOTAL SALE";
       document.getElementById("lblTotalPurchase").textContent = "🛒 TOTAL PURCHASE";
@@ -1277,7 +1332,7 @@
       document.getElementById("lblCapital").textContent = "💰 CAPITAL / RECEIVED";
       document.getElementById("lblExpenses").textContent = "🧾 TOTAL EXPENSES";
     } else if (mode === "ur") {
-      btn.textContent = "🌐 اردو";
+      btn.innerHTML = `<span class="abtn-ico">🌐</span> اردو`;
       document.getElementById("lblDailySale").textContent = "🗓️ آج کی سیل";
       document.getElementById("lblTotalSale").textContent = "📈 کل سیل";
       document.getElementById("lblTotalPurchase").textContent = "🛒 کل خریداری";
@@ -1285,7 +1340,7 @@
       document.getElementById("lblCapital").textContent = "💰 لگایا / آیا ہوا پیسہ";
       document.getElementById("lblExpenses").textContent = "🧾 کل خرچہ";
     } else {
-      btn.textContent = "🌐 EN / اردو";
+      btn.innerHTML = `<span class="abtn-ico">🌐</span> EN / اردو`;
       document.getElementById("lblDailySale").textContent = "🗓️ DAILY SALE (آج کی سیل)";
       document.getElementById("lblTotalSale").textContent = "📈 TOTAL SALE (کل سیل)";
       document.getElementById("lblTotalPurchase").textContent = "🛒 TOTAL PURCHASE (کل خریداری)";
@@ -1368,7 +1423,9 @@
         person.startDate = sInp ? sInp.value : "";
         person.endDate = eInp ? eInp.value : "";
         saveState();
-        showToast("Start / End date saved!");
+        renderAll();
+        document.getElementById("modalBody").innerHTML = buildStaffStatementHtml(sid);
+        showToast("مدت محفوظ اور کل حساب اپڈیٹ ہو گیا!");
       }
     } else if (action === "logout") {
       saveSession(null);
@@ -1437,7 +1494,7 @@
                 <span class="badge b-sale">🏬 ${esc(u.branch)}</span>
               </div>
               <div style="font-size:11px; color:#475569; margin:4px 0 7px;">
-                🔑 PIN: <strong>${esc(u.pin)}</strong> • 🔒 Delete: <strong>No</strong> • 🏬 Branch Add/Switch: <strong>No</strong>
+                🔑 Password: <strong>${esc(u.pin)}</strong> • 🔒 Delete: <strong>No</strong> • 🏬 Branch Add/Switch: <strong>No</strong>
               </div>
               <div style="display:flex; gap:6px;">
                 <button type="button" class="copy-btn" data-action="copy-user-link" data-uid="${esc(u.id)}">🔗 Copy Locked Link</button>
@@ -1463,18 +1520,18 @@
             <select name="branch" required>${state.branches.map(b => `<option value="${esc(b)}">🏬 ${esc(b)}</option>`).join("")}</select>
           </div>
           <div class="field">
-            <label>🔑 Set Branch PIN (4-Digit PIN)</label>
-            <input type="text" name="pin" inputmode="numeric" placeholder="e.g. 1122" required>
+            <label>🔑 Set Branch Password (حروف اور نمبر ملا کر لکھیں)</label>
+            <input type="text" name="pin" placeholder="e.g. Branch@1122" required>
           </div>
           <button type="submit" class="submit-btn">➕ Create Branch Admin</button>
         </form>
         <hr style="border:none; border-top:1px solid #e2e8f0; margin:14px 0;">
         <form id="changeAdminPinForm">
           <div class="field">
-            <label>🔑 Change Owner PIN (Current: ${esc(state.adminPin)})</label>
-            <input type="text" name="newPin" inputmode="numeric" placeholder="New Owner PIN" required>
+            <label>🔑 Change Owner Password (Current: ${esc(state.adminPin)})</label>
+            <input type="text" name="newPin" placeholder="New Password (Words + Numbers)" required>
           </div>
-          <button type="submit" class="submit-btn" style="background:#1e293b;">🔄 Update Owner PIN</button>
+          <button type="submit" class="submit-btn" style="background:#1e293b;">🔄 Update Owner Password</button>
         </form>
       `);
     } else if (action === "copy-user-link") {
@@ -1698,7 +1755,7 @@
         state.adminPin = np;
         saveState();
         closeModal();
-        showToast("Owner PIN updated!");
+        showToast("Owner Password updated!");
       }
     } else if (form.id === "staffForm") {
       const chosenBranch = allowedBranch() || fd.get("branch");
