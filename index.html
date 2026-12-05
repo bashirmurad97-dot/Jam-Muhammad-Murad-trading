@@ -249,6 +249,7 @@
 
   .del-btn { background: #fee2e2; color: #b91c1c; border: none; border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
   .copy-btn { background: #e0f2fe; color: #0369a1; border: none; border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .upd-pin-btn { background: #043927; color: #fff; border: none; border-radius: 7px; padding: 7px 11px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 
   .sbox { padding: 10px; border-radius: 10px; background: #f8fafc; border: 1px solid var(--border); }
   .sbox.purple { background: #faf5ff; border-color: #e9d5ff; }
@@ -978,6 +979,73 @@
         </div>
       </div>
     `);
+  }
+
+  function buildBranchAdminsModalHtml() {
+    const userRows = state.users.length
+      ? state.users.map(u => `
+          <div style="border:1px solid #e2e8f0; border-radius:9px; padding:10px; margin-bottom:9px; background:#f8fafc;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>👤 ${esc(u.name)}</strong>
+              <span class="badge b-sale">🏬 ${esc(u.branch)}</span>
+            </div>
+            <div style="font-size:11px; color:#475569; margin:4px 0 8px;">
+              🔑 Current Password: <strong>${esc(u.pin)}</strong> • 🔒 Delete: <strong>No</strong> • 🏬 Branch Add/Switch: <strong>No</strong>
+            </div>
+            <div style="display:flex; gap:6px; margin-bottom:8px;">
+              <input type="text" id="branchPinInput_${esc(u.id)}" placeholder="نیا پاسورڈ لکھیں (New Branch Password)" style="flex:1; padding:7px 9px; border:1px solid #cbd5e1; border-radius:7px; font-size:12px;">
+              <button type="button" class="upd-pin-btn" data-action="update-branch-user-pin" data-uid="${esc(u.id)}">🔑 Update Password</button>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="copy-btn" data-action="copy-user-link" data-uid="${esc(u.id)}">🔗 Copy Locked Link</button>
+              <button type="button" class="del-btn" data-action="ask-delete-user" data-uid="${esc(u.id)}">🗑️ Remove</button>
+            </div>
+          </div>
+        `).join("")
+      : `<p style="font-size:12px; color:#64748b; margin-bottom:10px;">No branch admins created yet.</p>`;
+
+    return `
+      <div class="field">
+        <label>👥 Active Branch Admins &amp; Password Change (برانچ ایڈمنز اور پاسورڈ تبدیلی)</label>
+        ${userRows}
+      </div>
+      <hr style="border:none; border-top:1px solid #e2e8f0; margin:12px 0;">
+      <form id="createUserForm">
+        <div class="field">
+          <label>👤 Branch Admin Name (نام)</label>
+          <input type="text" name="name" placeholder="e.g. Nadir Hussain" required>
+        </div>
+        <div class="field">
+          <label>🏬 Assign Single Branch (صرف ایک برانچ چنیں)</label>
+          <select name="branch" required>${state.branches.map(b => `<option value="${esc(b)}">🏬 ${esc(b)}</option>`).join("")}</select>
+        </div>
+        <div class="field">
+          <label>🔑 Set Branch Password</label>
+          <input type="text" name="pin" placeholder="e.g. Branch@1122" required>
+        </div>
+        <button type="submit" class="submit-btn">➕ Create Branch Admin</button>
+      </form>
+      <hr style="border:none; border-top:1px solid #e2e8f0; margin:14px 0;">
+      <form id="saveRecoveryContactForm">
+        <div class="field">
+          <label>📧 Attach / Update Gmail for Password Reset</label>
+          <input type="email" name="recoveryEmail" value="${esc(state.recoveryEmail)}" placeholder="example@gmail.com">
+        </div>
+        <div class="field">
+          <label>📱 Attach / Update Mobile Number for Password Reset</label>
+          <input type="text" name="recoveryPhone" value="${esc(state.recoveryPhone)}" placeholder="+9665XXXXXXXX">
+        </div>
+        <button type="submit" class="submit-btn" style="background:#0284c7;">💾 Save Gmail &amp; Mobile</button>
+      </form>
+      <hr style="border:none; border-top:1px solid #e2e8f0; margin:14px 0;">
+      <form id="changeAdminPinForm">
+        <div class="field">
+          <label>🔑 Change Owner Password (Current: ${esc(state.adminPin)})</label>
+          <input type="text" name="newPin" placeholder="New Password" required>
+        </div>
+        <button type="submit" class="submit-btn" style="background:#1e293b;">🔄 Update Owner Password</button>
+      </form>
+    `;
   }
 
   function openForgotPasswordModal() {
@@ -1743,6 +1811,21 @@
 
     if (action === "open-forgot-password") {
       openForgotPasswordModal();
+    } else if (action === "update-branch-user-pin" && isOwner()) {
+      const uid = btn.dataset.uid;
+      const inp = document.getElementById("branchPinInput_" + uid);
+      const nextPin = inp ? String(inp.value || "").trim() : "";
+      if (!nextPin) {
+        showToast("نیا پاسورڈ درج کریں!");
+        return;
+      }
+      const targetUser = state.users.find(u => u.id === uid);
+      if (targetUser) {
+        targetUser.pin = nextPin;
+        saveState();
+        document.getElementById("modalBody").innerHTML = buildBranchAdminsModalHtml();
+        showToast(`${targetUser.branch} ایڈمن کا پاسورڈ اپڈیٹ ہو گیا!`);
+      }
     } else if (action === "close-modal") {
       closeModal();
     } else if (action === "print-staff-statement") {
@@ -1867,66 +1950,7 @@
         </form>
       `);
     } else if (action === "open-access-modal" && isOwner()) {
-      const userRows = state.users.length
-        ? state.users.map(u => `
-            <div style="border:1px solid #e2e8f0; border-radius:9px; padding:9px; margin-bottom:8px; background:#f8fafc;">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <strong>👤 ${esc(u.name)}</strong>
-                <span class="badge b-sale">🏬 ${esc(u.branch)}</span>
-              </div>
-              <div style="font-size:11px; color:#475569; margin:4px 0 7px;">
-                🔑 Password: <strong>${esc(u.pin)}</strong> • 🔒 Delete: <strong>No</strong> • 🏬 Branch Add/Switch: <strong>No</strong>
-              </div>
-              <div style="display:flex; gap:6px;">
-                <button type="button" class="copy-btn" data-action="copy-user-link" data-uid="${esc(u.id)}">🔗 Copy Locked Link</button>
-                <button type="button" class="del-btn" data-action="ask-delete-user" data-uid="${esc(u.id)}">🗑️ Remove</button>
-              </div>
-            </div>
-          `).join("")
-        : `<p style="font-size:12px; color:#64748b; margin-bottom:10px;">No branch admins created yet.</p>`;
-
-      openModal("🔐 Branch Admins & Recovery Contact", `
-        <div class="field">
-          <label>👥 Active Branch Admins (برانچ ایڈمنز)</label>
-          ${userRows}
-        </div>
-        <hr style="border:none; border-top:1px solid #e2e8f0; margin:12px 0;">
-        <form id="createUserForm">
-          <div class="field">
-            <label>👤 Branch Admin Name (نام)</label>
-            <input type="text" name="name" placeholder="e.g. Nadir Hussain" required>
-          </div>
-          <div class="field">
-            <label>🏬 Assign Single Branch (صرف ایک برانچ چنیں)</label>
-            <select name="branch" required>${state.branches.map(b => `<option value="${esc(b)}">🏬 ${esc(b)}</option>`).join("")}</select>
-          </div>
-          <div class="field">
-            <label>🔑 Set Branch Password</label>
-            <input type="text" name="pin" placeholder="e.g. Branch@1122" required>
-          </div>
-          <button type="submit" class="submit-btn">➕ Create Branch Admin</button>
-        </form>
-        <hr style="border:none; border-top:1px solid #e2e8f0; margin:14px 0;">
-        <form id="saveRecoveryContactForm">
-          <div class="field">
-            <label>📧 Attach / Update Gmail for Password Reset</label>
-            <input type="email" name="recoveryEmail" value="${esc(state.recoveryEmail)}" placeholder="example@gmail.com">
-          </div>
-          <div class="field">
-            <label>📱 Attach / Update Mobile Number for Password Reset</label>
-            <input type="text" name="recoveryPhone" value="${esc(state.recoveryPhone)}" placeholder="+9665XXXXXXXX">
-          </div>
-          <button type="submit" class="submit-btn" style="background:#0284c7;">💾 Save Gmail &amp; Mobile</button>
-        </form>
-        <hr style="border:none; border-top:1px solid #e2e8f0; margin:14px 0;">
-        <form id="changeAdminPinForm">
-          <div class="field">
-            <label>🔑 Change Owner Password (Current: ${esc(state.adminPin)})</label>
-            <input type="text" name="newPin" placeholder="New Password" required>
-          </div>
-          <button type="submit" class="submit-btn" style="background:#1e293b;">🔄 Update Owner Password</button>
-        </form>
-      `);
+      openModal("🔐 Branch Admins & Recovery Contact", buildBranchAdminsModalHtml());
     } else if (action === "copy-user-link") {
       const uid = btn.dataset.uid;
       const base = window.location.origin + window.location.pathname;
@@ -2188,7 +2212,7 @@
         canDelete: false
       });
       saveState();
-      closeModal();
+      document.getElementById("modalBody").innerHTML = buildBranchAdminsModalHtml();
       showToast("Branch admin created!");
     } else if (form.id === "changeAdminPinForm" && isOwner()) {
       const np = String(fd.get("newPin") || "").trim();
