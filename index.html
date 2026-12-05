@@ -1,349 +1,1106 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#064e3b" />
-  <title>Jam Muhammad Murad Trading | جام محمد مراد ٹریڈنگ</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <style>
-    body {
-      font-family: 'Inter', 'Tajawal', sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
-      -webkit-tap-highlight-color: transparent;
-    }
-    html[dir="rtl"] body {
-      font-family: 'Tajawal', 'Noto Nastaliq Urdu', sans-serif;
-    }
-    .urdu-font {
-      font-family: 'Noto Nastaliq Urdu', 'Tajawal', serif;
-      line-height: 1.9;
-    }
-    @media print {
-      .no-print { display: none !important; }
-      body { background: #ffffff !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#043927">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Jam Muhammad Murad Trading | جام محمد مراد ٹریڈنگ</title>
+<style>
+  :root {
+    --bg: #f3f6f4;
+    --card: #ffffff;
+    --dark-green: #043927;
+    --mid-green: #0b5e42;
+    --light-green: #e7f5ef;
+    --gold: #d97706;
+    --blue: #2563eb;
+    --purple: #7c3aed;
+    --slate: #1e293b;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --danger: #dc2626;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 84px; line-height: 1.4; }
+
+  /* Top Header */
+  .topbar {
+    background: var(--dark-green);
+    color: #fff;
+    padding: 12px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .topbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-icon {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .brand h1 { font-size: 15px; font-weight: 700; letter-spacing: 0.2px; }
+  .brand p { font-size: 11px; color: #a7f3d0; }
+  .top-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tbtn {
+    border: none; border-radius: 7px; padding: 6px 10px; font-size: 11px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: transform 0.1s, opacity 0.15s;
+  }
+  .tbtn:active { transform: scale(0.96); }
+  .tbtn-green { background: #0f5132; color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+  .tbtn-cyan { background: #0891b2; color: #fff; }
+  .tbtn-gold { background: #f59e0b; color: #111827; }
+  .tbtn-light { background: rgba(255,255,255,0.15); color: #fff; }
+
+  /* Container */
+  .container { max-width: 960px; margin: 0 auto; padding: 14px; }
+
+  /* Branch Filter & Title */
+  .dash-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .dash-title h2 { font-size: 18px; font-weight: 800; color: var(--text); }
+  .dash-title p { font-size: 12px; color: var(--muted); }
+  .branch-select {
+    padding: 8px 12px; border-radius: 8px; border: 1px solid #cbd5e1;
+    background: #fff; font-size: 13px; font-weight: 600; color: var(--dark-green);
+  }
+
+  /* Quick Action Pills */
+  .action-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .abtn {
+    border: none; border-radius: 8px; padding: 9px 12px; font-size: 12px; font-weight: 700;
+    color: #fff; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+  }
+  .abtn:active { transform: scale(0.97); }
+  .bg-blue { background: var(--blue); }
+  .bg-green { background: #059669; }
+  .bg-sky { background: #0284c7; }
+  .bg-amber { background: var(--gold); }
+  .bg-slate { background: var(--slate); }
+  .bg-purple { background: var(--purple); }
+
+  /* KPI Grids */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  @media (max-width: 600px) {
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  .kpi.highlight-green { border: 1.5px solid #10b981; }
+  .kpi.dark-card { background: var(--dark-green); color: #fff; border: none; }
+  .kpi-tag {
+    display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase;
+    padding: 2px 7px; border-radius: 5px; margin-bottom: 6px;
+    background: #f1f5f9; color: #334155;
+  }
+  .kpi.highlight-green .kpi-tag { background: #d1fae5; color: #065f46; }
+  .kpi.dark-card .kpi-tag { background: rgba(255,255,255,0.15); color: #a7f3d0; }
+  .kpi-val { font-size: 19px; font-weight: 800; margin-bottom: 2px; }
+  .kpi.dark-card .kpi-val { color: #fde047; }
+  .kpi-sub { font-size: 11px; color: var(--muted); }
+  .kpi.dark-card .kpi-sub { color: #cbd5e1; }
+
+  /* Sections & Tables */
+  .panel {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 13px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .panel-head h3 { font-size: 14px; font-weight: 800; color: var(--text); }
+  .link-btn { background: none; border: none; color: #059669; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 520px; }
+  th { text-align: left; font-size: 10px; color: var(--muted); text-transform: uppercase; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  td { padding: 9px 6px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+  .badge { padding: 3px 7px; border-radius: 5px; font-size: 10px; font-weight: 700; display: inline-block; }
+  .b-sale { background: #d1fae5; color: #065f46; }
+  .b-purchase { background: #e0f2fe; color: #075985; }
+  .b-expense { background: #fef3c7; color: #92400e; }
+  .b-capital { background: #dbeafe; color: #1e40af; }
+  .b-staff { background: #ede9fe; color: #5b21b6; }
+  .b-custom { background: #f1f5f9; color: #334155; }
+
+  .del-btn { background: #fee2e2; color: #b91c1c; border: none; border-radius: 5px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+
+  /* Staff Mini Cards */
+  .sbox { padding: 10px; border-radius: 9px; background: #f8fafc; border: 1px solid var(--border); }
+  .sbox.purple { background: #faf5ff; border-color: #e9d5ff; }
+  .sbox.green { background: #ecfdf5; border-color: #a7f3d0; }
+  .sbox small { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+  .sbox strong { font-size: 15px; font-weight: 800; }
+
+  /* Tabs / Views */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff;
+    border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
+    padding: 6px 0 8px; z-index: 60; box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+  }
+  .nav-item {
+    background: none; border: none; display: flex; flex-direction: column; align-items: center;
+    gap: 3px; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; padding: 4px;
+  }
+  .nav-item.active { color: var(--dark-green); font-weight: 800; }
+  .nav-icon { font-size: 18px; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+    display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff; width: 100%; max-width: 440px; border-radius: 14px;
+    padding: 18px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto;
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .modal-head h3 { font-size: 16px; font-weight: 800; }
+  .close-modal { background: #f1f5f9; border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .field { margin-bottom: 11px; }
+  .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #334155; }
+  .field input, .field select {
+    width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px;
+  }
+  .submit-btn {
+    width: 100%; padding: 11px; border: none; border-radius: 9px; background: var(--dark-green);
+    color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 6px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed; top: 70px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 99px;
+    font-size: 12px; font-weight: 600; z-index: 200; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  /* Print Styles */
+  @media print {
+    .topbar, .action-bar, .bottom-nav, .del-btn, .link-btn, .branch-select { display: none !important; }
+    body { background: #fff; padding-bottom: 0; }
+    .panel, .kpi { box-shadow: none; border: 1px solid #ccc; }
+  }
+</style>
 </head>
-<body class="min-h-screen pb-24">
-  <!-- Header -->
-  <header class="bg-emerald-950 text-white shadow-md sticky top-0 z-30 no-print">
-    <div class="max-w-7xl mx-auto px-4 py-3.5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 text-lg">
-            <i class="fa-solid fa-tree"></i>
-          </div>
-          <div>
-            <h1 class="text-base sm:text-xl font-bold">Jam Muhammad Murad Trading</h1>
-            <p class="text-xs text-emerald-200 urdu-font">جام محمد مراد ٹریڈنگ • <span id="activeBranchBadge">Main App (All Branches)</span></p>
-          </div>
-        </div>
+<body>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="openBranchesManagerModal()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-800 hover:bg-emerald-700 text-white cursor-pointer">
-            <i class="fa-solid fa-code-branch mr-1"></i> + Add / Rename Branches
-          </button>
-          <button onclick="openCustomOptionModal()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-600 hover:bg-cyan-500 text-white cursor-pointer">
-            <i class="fa-solid fa-sliders mr-1"></i> + New Custom Option
-          </button>
-          <button onclick="toggleLanguage()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 cursor-pointer">
-            <i class="fa-solid fa-language mr-1"></i> اردو / EN
-          </button>
-          <button onclick="window.print()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-white cursor-pointer">
-            <i class="fa-solid fa-print mr-1"></i> Print
-          </button>
-        </div>
-      </div>
+<div id="toast" class="toast">Saved!</div>
 
-      <!-- Branch Switcher Bar -->
-      <div id="branchSwitcherBar" class="mt-3 pt-3 border-t border-emerald-800/80 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-1.5" id="branchButtonsContainer"></div>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-7xl mx-auto px-4 pt-5">
-    <!-- Quick Action Buttons -->
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-5 no-print">
+<!-- Top Header -->
+<header class="topbar">
+  <div class="topbar-row">
+    <div class="brand">
+      <div class="brand-icon">🌴</div>
       <div>
-        <h2 id="viewHeading" class="text-xl font-bold text-slate-900">Main Dashboard (All Branches)</h2>
-        <p id="viewSubheading" class="text-sm text-slate-500">Dynamic branches, custom options (daily wages, market deals), profit/loss & 50+ staff</p>
+        <h1>Jam Muhammad Murad Trading</h1>
+        <p id="subBrand">جام محمد مراد ٹریڈنگ • Madinah (SAR)</p>
       </div>
-      <div class="flex flex-wrap gap-2" id="quickActionButtons">
-        <button onclick="openEntryModal('capital')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-700 hover:bg-indigo-800 text-white cursor-pointer">
-          <i class="fa-solid fa-money-bill-transfer mr-1"></i> + Capital / Received
-        </button>
-        <button onclick="openEntryModal('sale')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white cursor-pointer">
-          <i class="fa-solid fa-plus mr-1"></i> + New Sale
-        </button>
-        <button onclick="openEntryModal('purchase')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer">
-          <i class="fa-solid fa-building mr-1"></i> + Purchase (Company)
-        </button>
-        <button onclick="openEntryModal('expense')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 hover:bg-amber-600 text-slate-950 cursor-pointer">
-          <i class="fa-solid fa-receipt mr-1"></i> + Expense (Who / Where)
-        </button>
-        <button onclick="openStaffModal()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white cursor-pointer">
-          <i class="fa-solid fa-user-plus mr-1"></i> + Add Staff
-        </button>
-        <button onclick="openAdvanceModal()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-purple-700 hover:bg-purple-800 text-white cursor-pointer">
-          <i class="fa-solid fa-hand-holding-dollar mr-1"></i> + Staff Taken
-        </button>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="tbtn tbtn-green" data-action="open-branch-modal">+ Add / Rename Branches</button>
+      <button type="button" class="tbtn tbtn-cyan" data-action="open-custom-modal">+ New Custom Option</button>
+      <button type="button" class="tbtn tbtn-gold" data-action="toggle-lang" id="langBtn">EN / اردو</button>
+      <button type="button" class="tbtn tbtn-light" data-action="print-page">🖨️ Print</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- VIEW 1: OVERVIEW -->
+  <section id="view-overview" class="view active">
+    <div class="dash-head">
+      <div class="dash-title">
+        <h2 id="dashHeading">Main Dashboard (All Branches)</h2>
+        <p id="dashSub">Dynamic branches, custom options (daily wages, market deals), profit/loss &amp; staff</p>
+      </div>
+      <select id="branchFilter" class="branch-select" aria-label="Filter by branch"></select>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-bar" id="actionBar">
+      <button type="button" class="abtn bg-blue" data-action="open-entry" data-type="capital">+ Capital / Received</button>
+      <button type="button" class="abtn bg-green" data-action="open-entry" data-type="sale">+ New Sale</button>
+      <button type="button" class="abtn bg-sky" data-action="open-entry" data-type="purchase">+ Purchase (Company)</button>
+      <button type="button" class="abtn bg-amber" data-action="open-entry" data-type="expense">+ Expense (Who / Where)</button>
+      <button type="button" class="abtn bg-slate" data-action="open-staff-modal">+ Add Staff</button>
+      <button type="button" class="abtn bg-purple" data-action="open-taken-modal">+ Staff Taken</button>
+    </div>
+
+    <!-- Top KPI Row -->
+    <div class="grid-2">
+      <div class="kpi highlight-green">
+        <span class="kpi-tag" id="lblDailySale">DAILY SALE (آج کی سیل)</span>
+        <div class="kpi-val" id="valDailySale">SAR 0.00</div>
+        <div class="kpi-sub" id="subDailySale">Today</div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-tag" id="lblTotalSale">TOTAL SALE (کل سیل)</span>
+        <div class="kpi-val" id="valTotalSale">SAR 0.00</div>
+        <div class="kpi-sub" id="subTotalSale">0 entries</div>
       </div>
     </div>
 
-    <!-- Tab 1: Overview -->
-    <section id="tab-home" class="space-y-5">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-2xl p-4 border-2 border-emerald-200 shadow-xs">
-          <div class="text-xs font-bold uppercase text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-md inline-block mb-2">Daily Sale (آج کی سیل)</div>
-          <div id="sumDailySale" class="text-2xl font-extrabold text-emerald-800">SAR 0.00</div>
-          <p id="sumDailySaleDate" class="text-xs text-slate-500 mt-1">Today</p>
-        </div>
-
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
-          <div class="text-xs font-bold uppercase text-teal-800 bg-teal-50 px-2.5 py-1 rounded-md inline-block mb-2">Total Sale (کل سیل)</div>
-          <div id="sumTotalSale" class="text-2xl font-extrabold text-slate-900">SAR 0.00</div>
-          <p id="sumSaleCount" class="text-xs text-slate-500 mt-1">0 entries</p>
-        </div>
-
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
-          <div class="text-xs font-bold uppercase text-blue-800 bg-blue-50 px-2.5 py-1 rounded-md inline-block mb-2">Total Purchase (کل خریداری)</div>
-          <div id="sumTotalPurchase" class="text-2xl font-extrabold text-slate-900">SAR 0.00</div>
-          <p id="sumPurchaseCount" class="text-xs text-slate-500 mt-1">0 entries</p>
-        </div>
-
-        <div class="bg-emerald-950 text-white rounded-2xl p-4 shadow-sm">
-          <div id="profitLabel" class="text-xs font-bold uppercase text-amber-300 bg-emerald-900 px-2.5 py-1 rounded-md inline-block mb-2">Profit / Loss (منافع / نقصان)</div>
-          <div id="sumProfitLoss" class="text-2xl font-extrabold text-amber-300">SAR 0.00</div>
-          <p class="text-xs text-emerald-200 mt-1">Sales − (Purchases + Expenses + Custom Out)</p>
-        </div>
+    <!-- Second KPI Row -->
+    <div class="grid-2">
+      <div class="kpi">
+        <span class="kpi-tag" id="lblTotalPurchase">TOTAL PURCHASE (کل خریداری)</span>
+        <div class="kpi-val" id="valTotalPurchase">SAR 0.00</div>
+        <div class="kpi-sub" id="subTotalPurchase">0 entries</div>
       </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-white rounded-2xl p-4 border border-indigo-200 shadow-xs">
-          <div class="text-xs font-bold uppercase text-indigo-800 mb-1">Capital / Received (لگایا / آیا ہوا پیسہ)</div>
-          <div id="sumCapital" class="text-xl font-extrabold text-indigo-900">SAR 0.00</div>
-        </div>
-        <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-xs">
-          <div class="text-xs font-bold uppercase text-amber-800 mb-1">Total Expenses (کل خرچہ)</div>
-          <div id="sumTotalExpense" class="text-xl font-extrabold text-amber-900">SAR 0.00</div>
-        </div>
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
-          <div class="text-xs font-bold uppercase text-slate-700 mb-1">Net Cash Position</div>
-          <div id="sumCashPosition" class="text-xl font-extrabold text-slate-900">SAR 0.00</div>
-        </div>
+      <div class="kpi dark-card">
+        <span class="kpi-tag" id="lblProfit">PROFIT / LOSS (منافع / نقصان)</span>
+        <div class="kpi-val" id="valProfit">SAR 0.00</div>
+        <div class="kpi-sub">Sales - (Purchases + Expenses + Custom Out)</div>
       </div>
-
-      <!-- Custom Options Summary Cards -->
-      <div id="customOptionsSummaryCard" class="bg-white rounded-2xl p-5 border border-cyan-200 shadow-xs hidden">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="text-base font-bold text-slate-900">Custom Options Summary (آپ کے بنائے گئے نئے آپشنز)</h3>
-          <button onclick="openCustomOptionModal()" class="text-xs font-semibold text-cyan-700 hover:underline cursor-pointer">+ Add Another Option</button>
-        </div>
-        <div id="customOptionsCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-      </div>
-
-      <!-- Branch-by-Branch Comparison Table -->
-      <div id="allBranchesComparisonCard" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
-        <h3 class="text-base font-bold text-slate-900 mb-3">All Branches Summary (تمام برانچوں کا الگ الگ حساب)</h3>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase">
-                <th class="py-2 px-3">Branch</th>
-                <th class="py-2 px-3 text-right">Daily Sale</th>
-                <th class="py-2 px-3 text-right">Total Sale</th>
-                <th class="py-2 px-3 text-right">Purchases</th>
-                <th class="py-2 px-3 text-right">Expenses</th>
-                <th class="py-2 px-3 text-right">Profit / Loss</th>
-              </tr>
-            </thead>
-            <tbody id="branchComparisonBody" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Staff Combined Totals -->
-      <div class="bg-white rounded-2xl p-5 border border-purple-200 shadow-xs">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="text-base font-bold text-slate-900">Staff Totals (اسٹاف کا مجموعی حساب)</h3>
-          <button onclick="switchTab('staff')" class="text-xs font-semibold text-purple-700 hover:underline cursor-pointer">View Individual Staff &rarr;</button>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
-            <div class="text-xs text-slate-500 font-semibold">Staff Count</div>
-            <div id="staffCountBox" class="text-lg font-extrabold text-slate-900">0</div>
-          </div>
-          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
-            <div class="text-xs text-slate-500 font-semibold">Total Salary</div>
-            <div id="staffSalaryBox" class="text-lg font-extrabold text-slate-900">SAR 0.00</div>
-          </div>
-          <div class="bg-purple-50 rounded-xl p-3 border border-purple-200">
-            <div class="text-xs text-purple-800 font-semibold">Total Taken</div>
-            <div id="staffTakenBox" class="text-lg font-extrabold text-purple-900">SAR 0.00</div>
-          </div>
-          <div class="bg-emerald-50 rounded-xl p-3 border border-emerald-200">
-            <div class="text-xs text-emerald-800 font-semibold">Total Remaining</div>
-            <div id="staffRemainingBox" class="text-lg font-extrabold text-emerald-900">SAR 0.00</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Recent Entries -->
-      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="text-base font-bold text-slate-900">Recent Entries</h3>
-          <button onclick="switchTab('ledger')" class="text-xs font-semibold text-emerald-700 hover:underline cursor-pointer">All Entries</button>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase">
-                <th class="py-2 px-3">Date</th>
-                <th class="py-2 px-3">Branch</th>
-                <th class="py-2 px-3">Type / Option</th>
-                <th class="py-2 px-3">Who / Company / Source</th>
-                <th class="py-2 px-3">Description / Where</th>
-                <th class="py-2 px-3 text-right">Amount (SAR)</th>
-                <th class="py-2 px-3 text-right no-print">Action</th>
-              </tr>
-            </thead>
-            <tbody id="recentBody" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tab 2: Ledger -->
-    <section id="tab-ledger" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h3 class="text-base font-bold text-slate-900">All Entries</h3>
-          <select id="filterType" onchange="renderAll()" class="border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-semibold"></select>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase">
-                <th class="py-2 px-3">Date</th>
-                <th class="py-2 px-3">Branch</th>
-                <th class="py-2 px-3">Type / Option</th>
-                <th class="py-2 px-3">Who / Company / Source</th>
-                <th class="py-2 px-3">Description / Where</th>
-                <th class="py-2 px-3 text-right">Amount (SAR)</th>
-                <th class="py-2 px-3 text-right no-print">Delete</th>
-              </tr>
-            </thead>
-            <tbody id="ledgerBody" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tab 3: Staff -->
-    <section id="tab-staff" class="hidden space-y-5">
-      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div>
-            <h3 class="text-base font-bold text-slate-900">Individual & Total Staff Ledger (50+ Supported)</h3>
-            <p class="text-xs text-slate-500">Each person's salary, taken amount, and remaining balance</p>
-          </div>
-          <div class="flex gap-2 no-print">
-            <button onclick="openStaffModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-white cursor-pointer">+ Add Staff</button>
-            <button onclick="openAdvanceModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-purple-700 text-white cursor-pointer">+ Add Taken</button>
-          </div>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase">
-                <th class="py-2.5 px-3">#</th>
-                <th class="py-2.5 px-3">Name</th>
-                <th class="py-2.5 px-3">Branch</th>
-                <th class="py-2.5 px-3 text-right">Salary</th>
-                <th class="py-2.5 px-3 text-right">Taken</th>
-                <th class="py-2.5 px-3 text-right">Remaining</th>
-                <th class="py-2.5 px-3 text-right no-print">Actions</th>
-              </tr>
-            </thead>
-            <tbody id="staffTableBody" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
-        <h3 class="text-base font-bold text-slate-900 mb-3">Staff Taken History</h3>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase">
-                <th class="py-2 px-3">Date</th>
-                <th class="py-2 px-3">Staff Name</th>
-                <th class="py-2 px-3">Note</th>
-                <th class="py-2 px-3 text-right">Taken (SAR)</th>
-                <th class="py-2 px-3 text-right no-print">Delete</th>
-              </tr>
-            </thead>
-            <tbody id="advancesBody" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tab 4: Export -->
-    <section id="tab-export" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
-        <h3 class="text-base font-bold text-slate-900">Export CSV, Backup & Reset</h3>
-        <div class="flex flex-wrap gap-3 no-print">
-          <button onclick="exportCSV()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-700 text-white cursor-pointer">Export CSV</button>
-          <button onclick="downloadBackup()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-white cursor-pointer">Download JSON Backup</button>
-          <button onclick="resetAllData()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 text-white cursor-pointer">Reset All Data</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Bottom Nav -->
-  <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-lg z-30 no-print">
-    <div class="max-w-7xl mx-auto grid grid-cols-4 text-center py-2 text-xs font-medium">
-      <button onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center gap-1 text-emerald-700 font-bold cursor-pointer">
-        <i class="fa-solid fa-house text-base"></i><span>Overview</span>
-      </button>
-      <button onclick="switchTab('ledger')" id="nav-ledger" class="flex flex-col items-center gap-1 text-slate-500 cursor-pointer">
-        <i class="fa-solid fa-list-check text-base"></i><span>Entries</span>
-      </button>
-      <button onclick="switchTab('staff')" id="nav-staff" class="flex flex-col items-center gap-1 text-slate-500 cursor-pointer">
-        <i class="fa-solid fa-users text-base"></i><span>Staff</span>
-      </button>
-      <button onclick="switchTab('export')" id="nav-export" class="flex flex-col items-center gap-1 text-slate-500 cursor-pointer">
-        <i class="fa-solid fa-cloud-arrow-down text-base"></i><span>Export</span>
-      </button>
     </div>
-  </nav>
 
-  <!-- Modal: Entry -->
-  <div id="entryModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 id="entryModalTitle" class="text-lg font-bold text-slate-900">New Entry</h3>
-        <button onclick="closeModal('entryModal')" class="text-slate-400 text-xl cursor-pointer">&times;</button>
+    <!-- Third KPI Row -->
+    <div class="grid-3">
+      <div class="kpi">
+        <span class="kpi-tag" id="lblCapital">CAPITAL / RECEIVED (لگایا / آیا ہوا پیسہ)</span>
+        <div class="kpi-val" id="valCapital">SAR 0.00</div>
       </div>
-      <form onsubmit="saveEntry(event)" class="space-y-3">
-        <input type="hidden" id="entryType" value="sale" />
-        <div id="entryBranchSelectBox">
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Branch</label>
-          <select id="entryBranch" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"></select>
+      <div class="kpi">
+        <span class="kpi-tag" id="lblExpenses">TOTAL EXPENSES (کل خرچہ)</span>
+        <div class="kpi-val" id="valExpenses">SAR 0.00</div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-tag" id="lblNetCash">NET CASH POSITION</span>
+        <div class="kpi-val" id="valNetCash">SAR 0.00</div>
+      </div>
+    </div>
+
+    <!-- All Branches Summary -->
+    <div class="panel">
+      <div class="panel-head">
+        <h3 id="lblBranchSummary">All Branches Summary (تمام برانچوں کا الگ الگ حساب)</h3>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>BRANCH</th>
+              <th>DAILY SALE</th>
+              <th>TOTAL SALE</th>
+              <th>PURCHASES</th>
+              <th>EXPENSES</th>
+              <th>PROFIT / LOSS</th>
+            </tr>
+          </thead>
+          <tbody id="branchSummaryBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Staff Totals -->
+    <div class="panel">
+      <div class="panel-head">
+        <h3 id="lblStaffTotals">Staff Totals (اسٹاف کا مجموعی حساب)</h3>
+        <button type="button" class="link-btn" data-action="switch-view" data-view="staff">View Individual Staff →</button>
+      </div>
+      <div class="grid-4">
+        <div class="sbox"><small>Staff Count</small><strong id="stCount">0</strong></div>
+        <div class="sbox"><small>Total Salary</small><strong id="stSalary">SAR 0.00</strong></div>
+        <div class="sbox purple"><small>Total Taken</small><strong id="stTaken" style="color:#6d28d9;">SAR 0.00</strong></div>
+        <div class="sbox green"><small>Total Remaining</small><strong id="stRemain" style="color:#047857;">SAR 0.00</strong></div>
+      </div>
+    </div>
+
+    <!-- Recent Entries -->
+    <div class="panel">
+      <div class="panel-head">
+        <h3 id="lblRecentEntries">Recent Entries</h3>
+        <button type="button" class="link-btn" data-action="switch-view" data-view="entries">All Entries →</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>DATE</th>
+              <th>BRANCH</th>
+              <th>TYPE / OPTION</th>
+              <th>WHO / COMPANY / SOURCE</th>
+              <th>DESCRIPTION / WHERE</th>
+              <th>AMOUNT (SAR)</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+          <tbody id="recentEntriesBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: ALL ENTRIES -->
+  <section id="view-entries" class="view">
+    <div class="panel">
+      <div class="panel-head">
+        <h3>All Ledger Entries (مکمل کھاتہ)</h3>
+        <select id="typeFilter" class="branch-select">
+          <option value="ALL">All Types</option>
+          <option value="sale">Sales</option>
+          <option value="purchase">Purchases</option>
+          <option value="expense">Expenses</option>
+          <option value="capital">Capital / Received</option>
+          <option value="custom">Custom Options</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>DATE</th>
+              <th>BRANCH</th>
+              <th>TYPE / OPTION</th>
+              <th>WHO / COMPANY</th>
+              <th>DESCRIPTION</th>
+              <th>AMOUNT (SAR)</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+          <tbody id="allEntriesBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: STAFF -->
+  <section id="view-staff" class="view">
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Staff Salaries &amp; Advances (اسٹاف تنخواہ اور ایڈوانس)</h3>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="abtn bg-slate" data-action="open-staff-modal">+ Add Staff</button>
+          <button type="button" class="abtn bg-purple" data-action="open-taken-modal">+ Staff Taken</button>
         </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Date</label>
-          <input type="date" id="entryDate" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>STAFF NAME</th>
+              <th>BRANCH</th>
+              <th>ROLE</th>
+              <th>MONTHLY SALARY</th>
+              <th>TAKEN / ADVANCE</th>
+              <th>REMAINING</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+          <tbody id="staffListBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: EXPORT & BACKUP -->
+  <section id="view-export" class="view">
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Reports, CSV Export &amp; Data Backup</h3>
+      </div>
+      <p style="font-size:13px; color:#475569; margin-bottom:14px;">
+        Export your accounts to Excel (CSV), print a PDF statement, or download a full backup file to transfer to another phone.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+        <button type="button" class="abtn bg-green" data-action="export-csv">📊 Download CSV (Excel)</button>
+        <button type="button" class="abtn bg-blue" data-action="export-json">💾 Download Backup (.JSON)</button>
+        <button type="button" class="abtn bg-slate" data-action="print-page">🖨️ Print / Save PDF</button>
+        <button type="button" class="abtn" style="background:#dc2626;" data-action="reset-data">🗑️ Reset Demo / Clear Data</button>
+      </div>
+      <div class="field">
+        <label>Restore Backup from JSON File</label>
+        <input type="file" id="importFile" accept=".json">
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <button type="button" class="nav-item active" data-action="switch-view" data-view="overview">
+    <span class="nav-icon">🏠</span><span>Overview</span>
+  </button>
+  <button type="button" class="nav-item" data-action="switch-view" data-view="entries">
+    <span class="nav-icon">📋</span><span>Entries</span>
+  </button>
+  <button type="button" class="nav-item" data-action="switch-view" data-view="staff">
+    <span class="nav-icon">👥</span><span>Staff</span>
+  </button>
+  <button type="button" class="nav-item" data-action="switch-view" data-view="export">
+    <span class="nav-icon">☁️</span><span>Export</span>
+  </button>
+</nav>
+
+<!-- Universal Modal -->
+<div id="modalBackdrop" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Add Entry</h3>
+      <button type="button" class="close-modal" data-action="close-modal">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  const STORAGE_KEY = "jmmt_erp_v1";
+
+  const defaultState = {
+    lang: "both",
+    branches: ["Madinah Wholesale Market", "Malal Jafar Date Orchard"],
+    customOptions: [],
+    entries: [],
+    staff: []
+  };
+
+  let state = loadState();
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return JSON.parse(JSON.stringify(defaultState));
+      const parsed = JSON.parse(raw);
+      return {
+        lang: parsed.lang || "both",
+        branches: Array.isArray(parsed.branches) && parsed.branches.length ? parsed.branches : [...defaultState.branches],
+        customOptions: Array.isArray(parsed.customOptions) ? parsed.customOptions : [],
+        entries: Array.isArray(parsed.entries) ? parsed.entries : [],
+        staff: Array.isArray(parsed.staff) ? parsed.staff : []
+      };
+    } catch (e) {
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      showToast("Storage full or blocked");
+    }
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => { t.style.display = "none"; }, 2200);
+  }
+
+  function fmt(num) {
+    const n = Number(num) || 0;
+    return "SAR " + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function todayStr() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /* Render Everything */
+  function renderAll() {
+    renderBranchFilter();
+    renderCustomButtons();
+    renderKPIsAndTables();
+    renderStaffTable();
+    applyLanguageLabels();
+  }
+
+  function renderBranchFilter() {
+    const sel = document.getElementById("branchFilter");
+    const current = sel.value || "ALL";
+    sel.innerHTML = `<option value="ALL">All Branches (تمام برانچز)</option>` +
+      state.branches.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
+    sel.value = state.branches.includes(current) || current === "ALL" ? current : "ALL";
+  }
+
+  function renderCustomButtons() {
+    const bar = document.getElementById("actionBar");
+    bar.querySelectorAll(".custom-pill").forEach(el => el.remove());
+    state.customOptions.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "abtn custom-pill";
+      btn.style.background = opt.flow === "in" ? "#0d9488" : "#be123c";
+      btn.dataset.action = "open-entry";
+      btn.dataset.type = "custom";
+      btn.dataset.customName = opt.name;
+      btn.dataset.customFlow = opt.flow;
+      btn.textContent = "+ " + opt.name;
+      bar.appendChild(btn);
+    });
+  }
+
+  function renderKPIsAndTables() {
+    const branchVal = document.getElementById("branchFilter").value || "ALL";
+    const today = todayStr();
+
+    document.getElementById("dashHeading").textContent =
+      branchVal === "ALL" ? "Main Dashboard (All Branches)" : `Dashboard — ${branchVal}`;
+
+    const filtered = branchVal === "ALL"
+      ? state.entries
+      : state.entries.filter(e => e.branch === branchVal);
+
+    let dailySale = 0, totalSale = 0, saleCount = 0;
+    let totalPurchase = 0, purchaseCount = 0;
+    let totalExpense = 0, totalCapital = 0;
+    let customIn = 0, customOut = 0;
+
+    filtered.forEach(e => {
+      const amt = Number(e.amount) || 0;
+      if (e.type === "sale") {
+        totalSale += amt;
+        saleCount++;
+        if (e.date === today) dailySale += amt;
+      } else if (e.type === "purchase") {
+        totalPurchase += amt;
+        purchaseCount++;
+      } else if (e.type === "expense") {
+        totalExpense += amt;
+      } else if (e.type === "capital") {
+        totalCapital += amt;
+      } else if (e.type === "custom") {
+        if (e.flow === "in") customIn += amt;
+        else customOut += amt;
+      }
+    });
+
+    const profit = (totalSale + customIn) - (totalPurchase + totalExpense + customOut);
+    const netCash = (totalCapital + totalSale + customIn) - (totalPurchase + totalExpense + customOut);
+
+    document.getElementById("valDailySale").textContent = fmt(dailySale);
+    document.getElementById("valTotalSale").textContent = fmt(totalSale);
+    document.getElementById("subTotalSale").textContent = `${saleCount} entries`;
+    document.getElementById("valTotalPurchase").textContent = fmt(totalPurchase);
+    document.getElementById("subTotalPurchase").textContent = `${purchaseCount} entries`;
+    document.getElementById("valProfit").textContent = fmt(profit);
+    document.getElementById("valCapital").textContent = fmt(totalCapital);
+    document.getElementById("valExpenses").textContent = fmt(totalExpense + customOut);
+    document.getElementById("valNetCash").textContent = fmt(netCash);
+
+    /* Branch Summary Table */
+    const bBody = document.getElementById("branchSummaryBody");
+    bBody.innerHTML = state.branches.map(bName => {
+      const bEntries = state.entries.filter(e => e.branch === bName);
+      let bDaily = 0, bSale = 0, bPur = 0, bExp = 0, bCIn = 0, bCOut = 0;
+      bEntries.forEach(e => {
+        const a = Number(e.amount) || 0;
+        if (e.type === "sale") { bSale += a; if (e.date === today) bDaily += a; }
+        else if (e.type === "purchase") bPur += a;
+        else if (e.type === "expense") bExp += a;
+        else if (e.type === "custom") { if (e.flow === "in") bCIn += a; else bCOut += a; }
+      });
+      const bProf = (bSale + bCIn) - (bPur + bExp + bCOut);
+      return `<tr>
+        <td><strong>${esc(bName)}</strong></td>
+        <td>${fmt(bDaily)}</td>
+        <td>${fmt(bSale)}</td>
+        <td>${fmt(bPur)}</td>
+        <td>${fmt(bExp + bCOut)}</td>
+        <td style="font-weight:700; color:${bProf >= 0 ? '#047857' : '#dc2626'};">${fmt(bProf)}</td>
+      </tr>`;
+    }).join("");
+
+    /* Recent Entries (Top 8) */
+    renderEntryRows(filtered.slice().reverse().slice(0, 8), "recentEntriesBody");
+
+    /* All Entries View */
+    const typeVal = document.getElementById("typeFilter").value || "ALL";
+    const allList = typeVal === "ALL" ? filtered : filtered.filter(e => e.type === typeVal);
+    renderEntryRows(allList.slice().reverse(), "allEntriesBody");
+  }
+
+  function renderEntryRows(list, targetId) {
+    const tbody = document.getElementById(targetId);
+    if (!list.length) {
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#94a3b8; padding:18px;">No entries yet — click a button above to add.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = list.map(e => {
+      const badgeClass = e.type === "sale" ? "b-sale"
+        : e.type === "purchase" ? "b-purchase"
+        : e.type === "expense" ? "b-expense"
+        : e.type === "capital" ? "b-capital" : "b-custom";
+      const label = e.customName ? e.customName : e.type.toUpperCase();
+      return `<tr>
+        <td>${esc(e.date)}</td>
+        <td>${esc(e.branch)}</td>
+        <td><span class="badge ${badgeClass}">${esc(label)}</span></td>
+        <td>${esc(e.party || "-")}</td>
+        <td>${esc(e.desc || "-")}</td>
+        <td><strong>${fmt(e.amount)}</strong></td>
+        <td><button type="button" class="del-btn" data-action="delete-entry" data-id="${esc(e.id)}">Delete</button></td>
+      </tr>`;
+    }).join("");
+  }
+
+  function renderStaffTable() {
+    const branchVal = document.getElementById("branchFilter").value || "ALL";
+    const list = branchVal === "ALL" ? state.staff : state.staff.filter(s => s.branch === branchVal);
+
+    let totalSal = 0, totalTak = 0;
+    list.forEach(s => {
+      totalSal += Number(s.salary) || 0;
+      totalTak += Number(s.taken) || 0;
+    });
+
+    document.getElementById("stCount").textContent = list.length;
+    document.getElementById("stSalary").textContent = fmt(totalSal);
+    document.getElementById("stTaken").textContent = fmt(totalTak);
+    document.getElementById("stRemain").textContent = fmt(totalSal - totalTak);
+
+    const tbody = document.getElementById("staffListBody");
+    if (!list.length) {
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#94a3b8; padding:18px;">No staff added yet. Click "+ Add Staff".</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = list.map(s => {
+      const rem = (Number(s.salary) || 0) - (Number(s.taken) || 0);
+      return `<tr>
+        <td><strong>${esc(s.name)}</strong></td>
+        <td>${esc(s.branch)}</td>
+        <td>${esc(s.role || "Worker")}</td>
+        <td>${fmt(s.salary)}</td>
+        <td style="color:#6d28d9; font-weight:700;">${fmt(s.taken)}</td>
+        <td style="color:${rem >= 0 ? '#047857' : '#dc2626'}; font-weight:800;">${fmt(rem)}</td>
+        <td><button type="button" class="del-btn" data-action="delete-staff" data-id="${esc(s.id)}">Delete</button></td>
+      </tr>`;
+    }).join("");
+  }
+
+  function applyLanguageLabels() {
+    const mode = state.lang;
+    const btn = document.getElementById("langBtn");
+    if (mode === "en") {
+      btn.textContent = "English";
+      document.getElementById("lblDailySale").textContent = "DAILY SALE";
+      document.getElementById("lblTotalSale").textContent = "TOTAL SALE";
+      document.getElementById("lblTotalPurchase").textContent = "TOTAL PURCHASE";
+      document.getElementById("lblProfit").textContent = "PROFIT / LOSS";
+      document.getElementById("lblCapital").textContent = "CAPITAL / RECEIVED";
+      document.getElementById("lblExpenses").textContent = "TOTAL EXPENSES";
+    } else if (mode === "ur") {
+      btn.textContent = "اردو";
+      document.getElementById("lblDailySale").textContent = "آج کی سیل";
+      document.getElementById("lblTotalSale").textContent = "کل سیل";
+      document.getElementById("lblTotalPurchase").textContent = "کل خریداری";
+      document.getElementById("lblProfit").textContent = "منافع / نقصان";
+      document.getElementById("lblCapital").textContent = "لگایا / آیا ہوا پیسہ";
+      document.getElementById("lblExpenses").textContent = "کل خرچہ";
+    } else {
+      btn.textContent = "EN / اردو";
+      document.getElementById("lblDailySale").textContent = "DAILY SALE (آج کی سیل)";
+      document.getElementById("lblTotalSale").textContent = "TOTAL SALE (کل سیل)";
+      document.getElementById("lblTotalPurchase").textContent = "TOTAL PURCHASE (کل خریداری)";
+      document.getElementById("lblProfit").textContent = "PROFIT / LOSS (منافع / نقصان)";
+      document.getElementById("lblCapital").textContent = "CAPITAL / RECEIVED (لگایا / آیا ہوا پیسہ)";
+      document.getElementById("lblExpenses").textContent = "TOTAL EXPENSES (کل خرچہ)";
+    }
+  }
+
+  /* Modal Helpers */
+  function openModal(title, html) {
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalBody").innerHTML = html;
+    document.getElementById("modalBackdrop").classList.add("open");
+  }
+
+  function closeModal() {
+    document.getElementById("modalBackdrop").classList.remove("open");
+  }
+
+  function branchOptionsHtml() {
+    return state.branches.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
+  }
+
+  /* Central Event Delegation (Guarantees every button works 100%) */
+  document.addEventListener("click", function(ev) {
+    const btn = ev.target.closest("[data-action]");
+    if (!btn) {
+      if (ev.target.id === "modalBackdrop") closeModal();
+      return;
+    }
+
+    const action = btn.dataset.action;
+
+    if (action === "close-modal") {
+      closeModal();
+    }
+
+    else if (action === "print-page") {
+      window.print();
+    }
+
+    else if (action === "toggle-lang") {
+      state.lang = state.lang === "both" ? "ur" : state.lang === "ur" ? "en" : "both";
+      saveState();
+      applyLanguageLabels();
+      showToast("Language updated");
+    }
+
+    else if (action === "switch-view") {
+      const target = btn.dataset.view;
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + target).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(n => {
+        n.classList.toggle("active", n.dataset.view === target);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    else if (action === "open-entry") {
+      const type = btn.dataset.type;
+      const customName = btn.dataset.customName || "";
+      const customFlow = btn.dataset.customFlow || "out";
+      const titles = {
+        capital: "Add Capital / Received (آیا ہوا پیسہ)",
+        sale: "Add New Sale (نئی سیل)",
+        purchase: "Add Purchase / Company (خریداری)",
+        expense: "Add Expense (خرچہ)",
+        custom: `Add ${customName}`
+      };
+      openModal(titles[type] || "New Entry", `
+        <form id="entryForm">
+          <input type="hidden" name="type" value="${esc(type)}">
+          <input type="hidden" name="customName" value="${esc(customName)}">
+          <input type="hidden" name="flow" value="${esc(customFlow)}">
+          <div class="field">
+            <label>Branch (برانچ)</label>
+            <select name="branch" required>${branchOptionsHtml()}</select>
+          </div>
+          <div class="field">
+            <label>Date (تاریخ)</label>
+            <input type="date" name="date" value="${todayStr()}" required>
+          </div>
+          <div class="field">
+            <label>Who / Company / Source (نام / کمپنی)</label>
+            <input type="text" name="party" placeholder="e.g. Wholesale Customer / Supplier" required>
+          </div>
+          <div class="field">
+            <label>Description / Where (تفصیل)</label>
+            <input type="text" name="desc" placeholder="e.g. Ajwa Dates 50 Boxes / Fertilizer">
+          </div>
+          <div class="field">
+            <label>Amount in SAR (رقم سعودی ریال)</label>
+            <input type="number" step="0.01" min="0.01" name="amount" placeholder="0.00" required>
+          </div>
+          <button type="submit" class="submit-btn">Save Entry (محفوظ کریں)</button>
+        </form>
+      `);
+    }
+
+    else if (action === "open-staff-modal") {
+      openModal("Add New Staff (نیا اسٹاف شامل کریں)", `
+        <form id="staffForm">
+          <div class="field">
+            <label>Staff Name (نام)</label>
+            <input type="text" name="name" placeholder="e.g. Ahmad Ali" required>
+          </div>
+          <div class="field">
+            <label>Branch (برانچ)</label>
+            <select name="branch" required>${branchOptionsHtml()}</select>
+          </div>
+          <div class="field">
+            <label>Role / Work (کام)</label>
+            <input type="text" name="role" placeholder="e.g. Orchard Worker / Driver">
+          </div>
+          <div class="field">
+            <label>Monthly Salary in SAR (ماہانہ تنخواہ)</label>
+            <input type="number" step="0.01" min="0" name="salary" placeholder="1500.00" required>
+          </div>
+          <button type="submit" class="submit-btn">Save Staff</button>
+        </form>
+      `);
+    }
+
+    else if (action === "open-taken-modal") {
+      if (!state.staff.length) {
+        showToast("Please add a staff member first!");
+        return;
+      }
+      const staffOpts = state.staff.map(s => `<option value="${esc(s.id)}">${esc(s.name)} (${esc(s.branch)})</option>`).join("");
+      openModal("Staff Taken / Advance (اسٹاف ایڈوانس)", `
+        <form id="takenForm">
+          <div class="field">
+            <label>Select Staff (ملازم منتخب کریں)</label>
+            <select name="staffId" required>${staffOpts}</select>
+          </div>
+          <div class="field">
+            <label>Date (تاریخ)</label>
+            <input type="date" name="date" value="${todayStr()}" required>
+          </div>
+          <div class="field">
+            <label>Amount Taken in SAR (دی گئی رقم)</label>
+            <input type="number" step="0.01" min="0.01" name="amount" placeholder="200.00" required>
+          </div>
+          <div class="field">
+            <label>Note (تفصیل)</label>
+            <input type="text" name="note" placeholder="e.g. Cash Advance">
+          </div>
+          <button type="submit" class="submit-btn">Record Staff Taken</button>
+        </form>
+      `);
+    }
+
+    else if (action === "open-branch-modal") {
+      const listHtml = state.branches.map((b, i) => `
+        <div style="display:flex; gap:6px; margin-bottom:8px;">
+          <input type="text" class="rename-branch-inp" data-idx="${i}" value="${esc(b)}" style="flex:1; padding:8px; border:1px solid #cbd5e1; border-radius:7px;">
+          ${state.branches.length > 1 ? `<button type="button" class="del-btn" data-action="remove-branch" data-idx="${i}">✕</button>` : ""}
         </div>
-        <div>
-          <label id="partyLabel" class="block text-xs font-semibold text-slate-600 mb-1">Who / Company / Source</label>
-          <input 
+      `).join("");
+      openModal("Add / Rename Branches (برانچ مینجمنٹ)", `
+        <div class="field">
+          <label>Existing Branches (نام تبدیل کریں)</label>
+          ${listHtml}
+          <button type="button" id="saveRenamesBtn" class="submit-btn" style="background:#0284c7; margin-bottom:14px;">Update Branch Names</button>
+        </div>
+        <form id="addBranchForm">
+          <div class="field">
+            <label>Add New Branch (نئی برانچ شامل کریں)</label>
+            <input type="text" name="newBranch" placeholder="e.g. Al-Qassim Dates Store" required>
+          </div>
+          <button type="submit" class="submit-btn">+ Add Branch</button>
+        </form>
+      `);
+    }
+
+    else if (action === "remove-branch") {
+      const idx = Number(btn.dataset.idx);
+      state.branches.splice(idx, 1);
+      saveState();
+      renderAll();
+      closeModal();
+      showToast("Branch removed");
+    }
+
+    else if (action === "open-custom-modal") {
+      openModal("New Custom Option (نیا کسٹم بٹن)", `
+        <form id="customOptForm">
+          <div class="field">
+            <label>Option Name (مثلاً Daily Wages / Market Deal)</label>
+            <input type="text" name="name" placeholder="e.g. Daily Wages" required>
+          </div>
+          <div class="field">
+            <label>Account Effect (حساب میں اثر)</label>
+            <select name="flow">
+              <option value="out">Expense / Outflow (خرچہ / رقم نکلنا)</option>
+              <option value="in">Income / Inflow (آمدنی / رقم آنا)</option>
+            </select>
+          </div>
+          <button type="submit" class="submit-btn">Create Custom Button</button>
+        </form>
+      `);
+    }
+
+    else if (action === "delete-entry") {
+      const id = btn.dataset.id;
+      state.entries = state.entries.filter(e => e.id !== id);
+      saveState();
+      renderAll();
+      showToast("Entry deleted");
+    }
+
+    else if (action === "delete-staff") {
+      const id = btn.dataset.id;
+      state.staff = state.staff.filter(s => s.id !== id);
+      saveState();
+      renderAll();
+      showToast("Staff removed");
+    }
+
+    else if (action === "export-csv") {
+      const rows = [["Date", "Branch", "Type", "Party/Source", "Description", "Amount (SAR)"]];
+      state.entries.forEach(e => {
+        rows.push([e.date, e.branch, e.customName || e.type, e.party, e.desc, e.amount]);
+      });
+      const csv = rows.map(r => r.map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(",")).join("\n");
+      downloadFile(csv, `Jam-Murad-Trading-${todayStr()}.csv`, "text/csv;charset=utf-8;");
+    }
+
+    else if (action === "export-json") {
+      downloadFile(JSON.stringify(state, null, 2), `JMMT-Backup-${todayStr()}.json`, "application/json");
+    }
+
+    else if (action === "reset-data") {
+      if (confirm("Are you sure you want to delete all entries and staff data?")) {
+        state = JSON.parse(JSON.stringify(defaultState));
+        saveState();
+        renderAll();
+        showToast("All data cleared");
+      }
+    }
+  });
+
+  /* Form Submissions */
+  document.addEventListener("submit", function(ev) {
+    ev.preventDefault();
+    const form = ev.target;
+    const fd = new FormData(form);
+
+    if (form.id === "entryForm") {
+      state.entries.push({
+        id: "e_" + Date.now(),
+        type: fd.get("type"),
+        customName: fd.get("customName"),
+        flow: fd.get("flow"),
+        branch: fd.get("branch"),
+        date: fd.get("date"),
+        party: fd.get("party"),
+        desc: fd.get("desc"),
+        amount: parseFloat(fd.get("amount")) || 0
+      });
+      saveState();
+      renderAll();
+      closeModal();
+      showToast("Entry saved!");
+    }
+
+    else if (form.id === "staffForm") {
+      state.staff.push({
+        id: "s_" + Date.now(),
+        name: fd.get("name"),
+        branch: fd.get("branch"),
+        role: fd.get("role"),
+        salary: parseFloat(fd.get("salary")) || 0,
+        taken: 0
+      });
+      saveState();
+      renderAll();
+      closeModal();
+      showToast("Staff added!");
+    }
+
+    else if (form.id === "takenForm") {
+      const sId = fd.get("staffId");
+      const amt = parseFloat(fd.get("amount")) || 0;
+      const person = state.staff.find(s => s.id === sId);
+      if (person) {
+        person.taken = (Number(person.taken) || 0) + amt;
+        state.entries.push({
+          id: "e_" + Date.now(),
+          type: "expense",
+          branch: person.branch,
+          date: fd.get("date"),
+          party: person.name,
+          desc: "Staff Taken: " + (fd.get("note") || "Advance"),
+          amount: amt
+        });
+      }
+      saveState();
+      renderAll();
+      closeModal();
+      showToast("Staff advance recorded!");
+    }
+
+    else if (form.id === "addBranchForm") {
+      const name = String(fd.get("newBranch") || "").trim();
+      if (name && !state.branches.includes(name)) {
+        state.branches.push(name);
+        saveState();
+        renderAll();
+        closeModal();
+        showToast("Branch added!");
+      }
+    }
+
+    else if (form.id === "customOptForm") {
+      const name = String(fd.get("name") || "").trim();
+      if (name) {
+        state.customOptions.push({ name: name, flow: fd.get("flow") });
+        saveState();
+        renderAll();
+        closeModal();
+        showToast("Custom option created!");
+      }
+    }
+  });
+
+  /* Branch Rename Save & Filter Listeners */
+  document.addEventListener("click", function(ev) {
+    if (ev.target && ev.target.id === "saveRenamesBtn") {
+      const inputs = document.querySelectorAll(".rename-branch-inp");
+      const oldBranches = [...state.branches];
+      inputs.forEach(inp => {
+        const idx = Number(inp.dataset.idx);
+        const newVal = inp.value.trim();
+        if (newVal && oldBranches[idx] && newVal !== oldBranches[idx]) {
+          state.entries.forEach(e => { if (e.branch === oldBranches[idx]) e.branch = newVal; });
+          state.staff.forEach(s => { if (s.branch === oldBranches[idx]) s.branch = newVal; });
+          state.branches[idx] = newVal;
+        }
+      });
+      saveState();
+      renderAll();
+      closeModal();
+      showToast("Branch names updated!");
+    }
+  });
+
+  document.getElementById("branchFilter").addEventListener("change", renderAll);
+  document.getElementById("typeFilter").addEventListener("change", renderKPIsAndTables);
+
+  document.getElementById("importFile").addEventListener("change", function(ev) {
+    const file = ev.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const imported = JSON.parse(e.target.result);
+        if (imported && Array.isArray(imported.branches)) {
+          state = imported;
+          saveState();
+          renderAll();
+          showToast("Backup restored successfully!");
+        }
+      } catch (err) {
+        showToast("Invalid backup file");
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  function downloadFile(content, filename, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
