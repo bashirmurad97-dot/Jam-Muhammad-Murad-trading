@@ -247,7 +247,6 @@
   .sbox small { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
   .sbox strong { font-size: 15px; font-weight: 800; }
 
-  /* Single Staff / Branch / Party Statement Styling */
   .stmt-toolbar {
     display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-bottom: 10px;
   }
@@ -292,7 +291,6 @@
     cursor: pointer; margin-top: 6px;
   }
 
-  /* Custom In-App Delete Confirmation Box */
   .confirm-box {
     background: #fef2f2; border: 1.5px solid #fca5a5; border-radius: 12px;
     padding: 14px; margin-bottom: 12px;
@@ -381,7 +379,7 @@
   </div>
 </div>
 
-<!-- Top Header (Shown Only Once at Top) -->
+<!-- Top Header -->
 <header class="topbar">
   <div class="topbar-row">
     <div class="brand">
@@ -633,9 +631,6 @@
 (function() {
   "use strict";
 
-  /* =========================================================
-     GOOGLE FIREBASE CONFIG (Jam Muhammad Murad Trading)
-     ========================================================= */
   const FIREBASE_CONFIG = {
     apiKey: "AIzaSyAUiV6F4NOtLHRl6Qvu0filjv7v7WDqay8",
     authDomain: "jam-muhammad-murad-trading.firebaseapp.com",
@@ -657,8 +652,8 @@
     </svg>
   `;
 
-  const STORAGE_KEY = "jmmt_erp_cloud_v6";
-  const SESSION_KEY = "jmmt_active_session_v6";
+  const STORAGE_KEY = "jmmt_erp_cloud_v7";
+  const SESSION_KEY = "jmmt_active_session_v7";
 
   const defaultState = {
     lang: "both",
@@ -677,6 +672,25 @@
   let session = loadSession();
   let dbRef = null;
   let isApplyingRemote = false;
+
+  function createPngIconDataUrl(size) {
+    try {
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return "";
+      ctx.fillStyle = "#043927";
+      ctx.fillRect(0, 0, size, size);
+      ctx.font = `${Math.round(size * 0.58)}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(PALM_EMOJI, size / 2, size * 0.54);
+      return canvas.toDataURL("image/png");
+    } catch (e) {
+      return "";
+    }
+  }
 
   function initFirebase() {
     const badge = document.getElementById("syncStatusBadge");
@@ -762,7 +776,7 @@
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("jmmt_erp_cloud_v5") || localStorage.getItem("jmmt_erp_cloud_v4") || localStorage.getItem("jmmt_erp_cloud_v3") || localStorage.getItem("jmmt_erp_v2_auth") || localStorage.getItem("jmmt_erp_v1");
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("jmmt_erp_cloud_v6") || localStorage.getItem("jmmt_erp_cloud_v5") || localStorage.getItem("jmmt_erp_cloud_v4") || localStorage.getItem("jmmt_erp_cloud_v3") || localStorage.getItem("jmmt_erp_v2_auth") || localStorage.getItem("jmmt_erp_v1");
       if (!raw) return JSON.parse(JSON.stringify(defaultState));
       const parsed = JSON.parse(raw);
       return {
@@ -796,7 +810,7 @@
 
   function loadSession() {
     try {
-      const raw = sessionStorage.getItem(SESSION_KEY) || sessionStorage.getItem("jmmt_active_session_v5") || sessionStorage.getItem("jmmt_active_session_v4") || sessionStorage.getItem("jmmt_active_session_v3");
+      const raw = sessionStorage.getItem(SESSION_KEY) || sessionStorage.getItem("jmmt_active_session_v6") || sessionStorage.getItem("jmmt_active_session_v5") || sessionStorage.getItem("jmmt_active_session_v4") || sessionStorage.getItem("jmmt_active_session_v3");
       return raw ? JSON.parse(raw) : null;
     } catch (e) {
       return null;
@@ -2306,25 +2320,34 @@
 
   function setupPWA() {
     try {
-      const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(PALM_ICON_SVG);
+      const png192 = createPngIconDataUrl(192);
+      const png512 = createPngIconDataUrl(512);
+      const svgIconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(PALM_ICON_SVG);
 
       const appleLink = document.createElement("link");
       appleLink.rel = "apple-touch-icon";
-      appleLink.href = iconUrl;
+      appleLink.href = png192 || svgIconUrl;
       document.head.appendChild(appleLink);
+
+      const iconsArr = [];
+      if (png192) {
+        iconsArr.push({ src: png192, sizes: "192x192", type: "image/png", purpose: "any" });
+      }
+      if (png512) {
+        iconsArr.push({ src: png512, sizes: "512x512", type: "image/png", purpose: "any" });
+      }
+      iconsArr.push({ src: svgIconUrl, sizes: "any", type: "image/svg+xml", purpose: "any" });
 
       const manifestObj = {
         name: "Jam Muhammad Murad Trading",
         short_name: "JMM Trading",
+        description: "Branch accounting, sales, purchases, expenses, and staff management app.",
         start_url: "./",
         scope: "./",
         display: "standalone",
         background_color: "#f3f6f4",
         theme_color: "#043927",
-        icons: [
-          { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any" },
-          { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any" }
-        ]
+        icons: iconsArr
       };
       const mBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
       const mUrl = URL.createObjectURL(mBlob);
@@ -2335,7 +2358,7 @@
 
       if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
         const swCode = `
-          const CACHE_NAME = "jmmt-cloud-v6";
+          const CACHE_NAME = "jmmt-cloud-v7";
           self.addEventListener("install", event => {
             event.waitUntil(
               caches.open(CACHE_NAME).then(cache => cache.addAll(["./", "./index.html"]).catch(() => {}))
