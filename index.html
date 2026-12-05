@@ -44,11 +44,15 @@
     border: 2.5px solid #fde047;
   }
   .login-logo {
-    width: 78px; height: 78px; border-radius: 22px; background: linear-gradient(135deg, #022418, #0b5e42);
+    width: 84px; height: 84px; border-radius: 22px; background: linear-gradient(145deg, #1f2937, #022418);
     color: #fde047; display: inline-flex; align-items: center; justify-content: center; font-size: 38px; margin-bottom: 12px;
-    box-shadow: 0 8px 18px rgba(4,57,39,0.28); border: 2.5px solid #fde047; overflow: hidden;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.42), inset 0 2px 3px rgba(254,240,138,0.65);
+    border: 2.5px solid #f59e0b; overflow: hidden; transform: translateZ(0);
   }
-  .login-logo img, .login-logo svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .login-logo img, .login-logo svg {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: contrast(1.12) saturate(1.15) drop-shadow(0 3px 5px rgba(0,0,0,0.55));
+  }
   .login-card h2 { font-size: 22px; font-weight: 900; color: var(--dark-green); line-height: 1.25; }
   .login-card p { font-size: 20px; color: #b45309; font-weight: 900; margin-top: 4px; margin-bottom: 16px; line-height: 1.35; }
   .login-card .field { text-align: left; }
@@ -67,13 +71,18 @@
   .topbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
   .brand { display: flex; align-items: center; gap: 14px; width: 100%; }
   .brand-icon {
-    width: 68px; height: 68px; border-radius: 18px;
-    background: linear-gradient(135deg, rgba(253,224,71,0.24), rgba(255,255,255,0.14));
-    border: 2px solid #fde047;
+    width: 74px; height: 74px; border-radius: 18px;
+    background: linear-gradient(145deg, #1f2937, #022418);
+    border: 2.5px solid #f59e0b;
     display: flex; align-items: center; justify-content: center;
-    font-size: 34px; flex-shrink: 0; box-shadow: 0 6px 14px rgba(0,0,0,0.28); overflow: hidden;
+    font-size: 34px; flex-shrink: 0;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.45), inset 0 2px 3px rgba(254,240,138,0.65);
+    overflow: hidden; transform: translateZ(0);
   }
-  .brand-icon img, .brand-icon svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .brand-icon img, .brand-icon svg {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: contrast(1.12) saturate(1.15) drop-shadow(0 3px 5px rgba(0,0,0,0.55));
+  }
   .brand-text-wrap { flex: 1; min-width: 0; }
   .brand h1 {
     font-size: 27px; font-weight: 900; letter-spacing: 0.3px; line-height: 1.2;
@@ -244,6 +253,15 @@
   .sbox strong { font-size: 15px; font-weight: 800; }
 
   /* Single Staff / Branch / Party Statement Styling */
+  .stmt-toolbar {
+    display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-bottom: 10px;
+  }
+  .stmt-print-btn {
+    background: linear-gradient(135deg, #0f172a, #334155); color: #fff; border: none;
+    border-radius: 9px; padding: 8px 13px; font-size: 12px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    box-shadow: 0 3px 8px rgba(15,23,42,0.2);
+  }
   .stmt-header {
     background: linear-gradient(135deg, #043927 0%, #0b5e42 100%);
     color: #fff; border-radius: 12px; padding: 12px 14px;
@@ -323,15 +341,27 @@
   }
 
   @media print {
-    .topbar, .bottom-nav-bar, .action-bar, .del-btn, .link-btn, .branch-select, .login-screen { display: none !important; }
-    body { background: #fff; padding-bottom: 0; }
-    .panel, .kpi { box-shadow: none; border: 1px solid #ccc; }
+    body.printing-statement > :not(#statementPrintArea) { display: none !important; }
+    #statementPrintArea { display: block !important; padding: 14px; background: #fff; color: #0f172a; }
+    #statementPrintArea .no-print-in-stmt { display: none !important; }
+    body:not(.printing-statement) .topbar,
+    body:not(.printing-statement) .bottom-nav-bar,
+    body:not(.printing-statement) .action-bar,
+    body:not(.printing-statement) .del-btn,
+    body:not(.printing-statement) .link-btn,
+    body:not(.printing-statement) .branch-select,
+    body:not(.printing-statement) .login-screen { display: none !important; }
+    body:not(.printing-statement) { background: #fff; padding-bottom: 0; }
+    body:not(.printing-statement) .panel,
+    body:not(.printing-statement) .kpi { box-shadow: none; border: 1px solid #ccc; }
   }
+  #statementPrintArea { display: none; }
 </style>
 </head>
 <body>
 
 <div id="toast" class="toast">Saved!</div>
+<div id="statementPrintArea"></div>
 
 <!-- Login / Password Screen -->
 <div id="loginScreen" class="login-screen">
@@ -621,29 +651,39 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  /* Put a custom image URL or data URI here if replacing the default emblem logo */
+  /* Optional custom image URL or data URI to override the default 3D emblem */
   const CUSTOM_LOGO_URL = "";
 
-  const BUILTIN_LOGO_SVG = `
-    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="JMM Trading Emblem">
+  const BUILTIN_3D_LOGO_SVG = `
+    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Jam Muhammad Murad Trading 3D Emblem">
       <defs>
-        <linearGradient id="jmmGold" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id="embGold" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#fef08a"/>
-          <stop offset="55%" stop-color="#f59e0b"/>
-          <stop offset="100%" stop-color="#b45309"/>
+          <stop offset="50%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#92400e"/>
         </linearGradient>
-        <linearGradient id="jmmBg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#064e3b"/>
-          <stop offset="100%" stop-color="#022418"/>
+        <linearGradient id="embCharcoal" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#334155"/>
+          <stop offset="100%" stop-color="#0f172a"/>
         </linearGradient>
+        <filter id="raise3d" x="-15%" y="-15%" width="130%" height="130%">
+          <feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#000000" flood-opacity="0.65"/>
+        </filter>
       </defs>
-      <rect width="120" height="120" rx="28" fill="url(#jmmBg)"/>
-      <circle cx="60" cy="60" r="44" fill="none" stroke="url(#jmmGold)" stroke-width="3.5"/>
-      <path d="M60 22 C44 36, 40 52, 60 66 C80 52, 76 36, 60 22 Z" fill="url(#jmmGold)"/>
-      <path d="M30 50 C42 46, 52 52, 58 66 C44 66, 34 60, 30 50 Z" fill="#fde047" opacity="0.9"/>
-      <path d="M90 50 C78 46, 68 52, 62 66 C76 66, 86 60, 90 50 Z" fill="#fde047" opacity="0.9"/>
-      <rect x="26" y="72" width="68" height="22" rx="7" fill="url(#jmmGold)"/>
-      <text x="60" y="87" text-anchor="middle" fill="#022418" font-size="14" font-weight="900" letter-spacing="1.2">JMMT</text>
+      <rect width="120" height="120" rx="26" fill="url(#embCharcoal)"/>
+      <rect x="5" y="5" width="110" height="110" rx="22" fill="none" stroke="url(#embGold)" stroke-width="2.5"/>
+      <g filter="url(#raise3d)">
+        <polygon points="60,15 51,26 69,26" fill="url(#embGold)"/>
+        <path d="M24,42 C36,36 48,43 55,58 C42,57 30,51 24,42 Z" fill="url(#embGold)"/>
+        <path d="M96,42 C84,36 72,43 65,58 C78,57 90,51 96,42 Z" fill="url(#embGold)"/>
+        <circle cx="60" cy="44" r="13" fill="url(#embGold)"/>
+        <circle cx="60" cy="44" r="8" fill="#1e293b"/>
+        <circle cx="60" cy="72" r="14" fill="none" stroke="url(#embGold)" stroke-width="3.5"/>
+        <polygon points="60,63 63,72 60,81 57,72" fill="#fef08a"/>
+        <circle cx="88" cy="70" r="5" fill="none" stroke="url(#embGold)" stroke-width="2.5"/>
+        <rect x="85" y="75" width="6" height="11" rx="2" fill="url(#embGold)"/>
+      </g>
+      <text x="60" y="102" text-anchor="middle" fill="#fef08a" font-size="11" font-weight="900" letter-spacing="1">JMM TRADING</text>
     </svg>
   `;
 
@@ -670,8 +710,8 @@
     const hBox = document.getElementById("headerLogoBox");
     const lBox = document.getElementById("loginLogoBox");
     const markHtml = CUSTOM_LOGO_URL
-      ? `<img src="${esc(CUSTOM_LOGO_URL)}" alt="JMM Trading Logo">`
-      : BUILTIN_LOGO_SVG;
+      ? `<img src="${esc(CUSTOM_LOGO_URL)}" alt="Jam Muhammad Murad Trading 3D Logo">`
+      : BUILTIN_3D_LOGO_SVG;
     if (hBox) hBox.innerHTML = markHtml;
     if (lBox) lBox.innerHTML = markHtml;
   }
@@ -885,6 +925,22 @@
     const taken = Number(person.taken) || 0;
     const deduction = getStaffLeaveDeduction(person);
     return earned - taken - deduction;
+  }
+
+  function triggerStatementPrint(htmlContent) {
+    const printArea = document.getElementById("statementPrintArea");
+    printArea.innerHTML = `
+      <div style="margin-bottom:12px; border-bottom:2px solid #043927; padding-bottom:8px;">
+        <h2 style="font-size:18px; color:#043927;">Jam Muhammad Murad Trading — جام محمد مراد ٹریڈنگ</h2>
+      </div>
+      ${htmlContent}
+    `;
+    document.body.classList.add("printing-statement");
+    window.print();
+    setTimeout(() => {
+      document.body.classList.remove("printing-statement");
+      printArea.innerHTML = "";
+    }, 600);
   }
 
   /* Reliable In-App Delete Confirmation Modal */
@@ -1395,7 +1451,7 @@
               <td><strong>${esc(l.days)} دِن</strong></td>
               <td>${esc(l.reason || "چھٹی")}</td>
               <td style="color:#dc2626; font-weight:700;">-${fmt(cutAmt)}</td>
-              <td>${isOwner() ? `<button type="button" class="del-btn" data-action="remove-staff-leave" data-sid="${esc(person.id)}" data-lidx="${leaveLogs.length - 1 - idx}">✕</button>` : `<span style="color:#94a3b8; font-size:10px;">🔒</span>`}</td>
+              <td class="no-print-in-stmt">${isOwner() ? `<button type="button" class="del-btn" data-action="remove-staff-leave" data-sid="${esc(person.id)}" data-lidx="${leaveLogs.length - 1 - idx}">✕</button>` : `<span style="color:#94a3b8; font-size:10px;">🔒</span>`}</td>
             </tr>
           `;
         }).join("")
@@ -1412,6 +1468,10 @@
       : `<tr><td colspan="3" style="text-align:center; color:#94a3b8; padding:12px;">${esc(person.name)} ke naam ki koi rakam darj nahi hai.</td></tr>`;
 
     return `
+      <div class="stmt-toolbar no-print-in-stmt">
+        <button type="button" class="stmt-print-btn" data-action="print-staff-statement" data-sid="${esc(person.id)}">🖨️ Print Only This Statement</button>
+      </div>
+
       <div class="stmt-header">
         <div>
           <h4>👷‍♂️ ${esc(person.name)}</h4>
@@ -1447,7 +1507,7 @@
         <strong style="font-size:17px; color:${remaining >= 0 ? '#047857' : '#dc2626'};">${fmt(remaining)}</strong>
       </div>
 
-      <div class="dates-card">
+      <div class="dates-card no-print-in-stmt">
         <div class="dates-grid">
           <div class="field" style="margin-bottom:0;">
             <label>🟢 کب کام شروع کیا (Start Date)</label>
@@ -1462,8 +1522,8 @@
       </div>
 
       <div class="leave-card">
-        <div style="font-size:12px; font-weight:800; color:#92400e; margin-bottom:8px;">🏖️ چھٹی ایڈ کریں (کٹوتی خودکار کٹ جائے گی)</div>
-        <div class="dates-grid">
+        <div class="no-print-in-stmt" style="font-size:12px; font-weight:800; color:#92400e; margin-bottom:8px;">🏖️ چھٹی ایڈ کریں (کٹوتی خودکار کٹ جائے گی)</div>
+        <div class="dates-grid no-print-in-stmt">
           <div class="field" style="margin-bottom:0;">
             <label>🔢 چھٹیوں کی تعداد (Days)</label>
             <input type="number" step="0.5" min="0.5" id="leaveDaysInput" placeholder="e.g. 2">
@@ -1473,11 +1533,11 @@
             <input type="date" id="leaveDateInput" value="${todayStr()}">
           </div>
         </div>
-        <div class="field" style="margin-top:8px; margin-bottom:0;">
+        <div class="field no-print-in-stmt" style="margin-top:8px; margin-bottom:0;">
           <label>📝 وجہ / تفصیل (Note)</label>
           <input type="text" id="leaveReasonInput" placeholder="e.g. Personal Leave / Sick">
         </div>
-        <button type="button" class="leave-btn" data-action="add-staff-leave" data-sid="${esc(person.id)}">➕ چھٹی ایڈ کریں اور رقم کاٹیں (Add Leave)</button>
+        <button type="button" class="leave-btn no-print-in-stmt" data-action="add-staff-leave" data-sid="${esc(person.id)}">➕ چھٹی ایڈ کریں اور رقم کاٹیں (Add Leave)</button>
 
         <div class="table-wrap" style="margin-top:10px;">
           <table style="min-width:360px;">
@@ -1487,7 +1547,7 @@
                 <th>🏖️ DAYS</th>
                 <th>📝 NOTE</th>
                 <th>✂️ CUT</th>
-                <th>✕</th>
+                <th class="no-print-in-stmt">✕</th>
               </tr>
             </thead>
             <tbody>${leaveRowsHtml}</tbody>
@@ -1553,11 +1613,34 @@
     document.getElementById("modalBackdrop").classList.remove("open");
   }
 
-  function branchOptionsHtml() {
+  function branchOptionsHtml(selectedBranch) {
     const locked = allowedBranch();
     if (locked) return `<option value="${esc(locked)}">🔒 ${esc(locked)}</option>`;
-    return state.branches.map(b => `<option value="${esc(b)}">🏬 ${esc(b)}</option>`).join("");
+    return state.branches.map(b =>
+      `<option value="${esc(b)}" ${selectedBranch === b ? "selected" : ""}>🏬 ${esc(b)}</option>`
+    ).join("");
   }
+
+  function refreshTakenStaffDropdown(branchName) {
+    const staffSel = document.getElementById("takenStaffSelect");
+    if (!staffSel) return;
+    const list = state.staff.filter(s => s.branch === branchName);
+    if (!list.length) {
+      staffSel.innerHTML = `<option value="">Is branch mein koi staff nahi hai</option>`;
+      staffSel.disabled = true;
+    } else {
+      staffSel.disabled = false;
+      staffSel.innerHTML = list.map(s =>
+        `<option value="${esc(s.id)}">👷‍♂️ ${esc(s.name)} (${esc(s.branch)})</option>`
+      ).join("");
+    }
+  }
+
+  document.addEventListener("change", function(ev) {
+    if (ev.target && ev.target.id === "takenBranchSelect") {
+      refreshTakenStaffDropdown(ev.target.value);
+    }
+  });
 
   document.addEventListener("click", function(ev) {
     const btn = ev.target.closest("[data-action]");
@@ -1570,6 +1653,9 @@
 
     if (action === "close-modal") {
       closeModal();
+    } else if (action === "print-staff-statement") {
+      const sid = btn.dataset.sid;
+      triggerStatementPrint(buildStaffStatementHtml(sid));
     } else if (action === "open-staff-statement") {
       const sid = btn.dataset.sid;
       const person = state.staff.find(s => s.id === sid);
@@ -1785,12 +1871,16 @@
         showToast("Please add a staff member first!");
         return;
       }
-      const staffOpts = visibleStaff.map(s => `<option value="${esc(s.id)}">👷‍♂️ ${esc(s.name)} (${esc(s.branch)})</option>`).join("");
+      const initialBranch = locked || state.branches[0] || (visibleStaff[0] && visibleStaff[0].branch) || "";
       openModal("💸 Staff Taken / Advance (اسٹاف ایڈوانس)", `
         <form id="takenForm">
           <div class="field">
-            <label>👷‍♂️ Select Staff (ملازم منتخب کریں)</label>
-            <select name="staffId" required>${staffOpts}</select>
+            <label>🏬 پہلے برانچ منتخب کریں (Select Branch First)</label>
+            <select id="takenBranchSelect" name="branch" required>${branchOptionsHtml(initialBranch)}</select>
+          </div>
+          <div class="field">
+            <label>👷‍♂️ ملازم منتخب کریں (Select Staff)</label>
+            <select id="takenStaffSelect" name="staffId" required></select>
           </div>
           <div class="field">
             <label>📅 Date (تاریخ)</label>
@@ -1807,6 +1897,7 @@
           <button type="submit" class="submit-btn">💾 Record Staff Taken</button>
         </form>
       `);
+      refreshTakenStaffDropdown(initialBranch);
     } else if (action === "open-branch-modal" && isOwner()) {
       const listHtml = state.branches.map((b, i) => `
         <div style="display:flex; gap:6px; margin-bottom:8px;">
@@ -1978,7 +2069,11 @@
       const amt = parseFloat(fd.get("amount")) || 0;
       const person = state.staff.find(s => s.id === sId);
       const locked = allowedBranch();
-      if (person && (!locked || person.branch === locked)) {
+      if (!person) {
+        showToast("ملازم منتخب کریں!");
+        return;
+      }
+      if (!locked || person.branch === locked) {
         person.taken = (Number(person.taken) || 0) + amt;
         state.entries.push({
           id: "e_" + Date.now(),
