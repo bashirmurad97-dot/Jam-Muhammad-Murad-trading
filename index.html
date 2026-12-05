@@ -39,50 +39,52 @@
   }
   .login-screen.hidden { display: none; }
   .login-card {
-    background: #fff; width: 100%; max-width: 390px; border-radius: 22px;
-    padding: 24px 20px; box-shadow: 0 24px 52px rgba(0,0,0,0.36); text-align: center;
-    border: 2px solid #fde047;
+    background: #fff; width: 100%; max-width: 400px; border-radius: 24px;
+    padding: 26px 20px; box-shadow: 0 24px 52px rgba(0,0,0,0.38); text-align: center;
+    border: 2.5px solid #fde047;
   }
   .login-logo {
-    width: 64px; height: 64px; border-radius: 18px; background: linear-gradient(135deg, #043927, #0b5e42);
-    color: #fde047; display: inline-flex; align-items: center; justify-content: center; font-size: 34px; margin-bottom: 10px;
-    box-shadow: 0 8px 18px rgba(4,57,39,0.25);
+    width: 78px; height: 78px; border-radius: 22px; background: linear-gradient(135deg, #022418, #0b5e42);
+    color: #fde047; display: inline-flex; align-items: center; justify-content: center; font-size: 38px; margin-bottom: 12px;
+    box-shadow: 0 8px 18px rgba(4,57,39,0.28); border: 2.5px solid #fde047; overflow: hidden;
   }
-  .login-card h2 { font-size: 20px; font-weight: 900; color: var(--dark-green); }
-  .login-card p { font-size: 16px; color: #b45309; font-weight: 900; margin-bottom: 16px; }
+  .login-logo img, .login-logo svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .login-card h2 { font-size: 22px; font-weight: 900; color: var(--dark-green); line-height: 1.25; }
+  .login-card p { font-size: 20px; color: #b45309; font-weight: 900; margin-top: 4px; margin-bottom: 16px; line-height: 1.35; }
   .login-card .field { text-align: left; }
 
-  /* Top Header with Large & Beautiful English + Urdu Brand Title */
+  /* Top Header with Extra Large & Beautiful English + Urdu Brand Title */
   .topbar {
     background: linear-gradient(115deg, #022418 0%, #043927 48%, #09583d 100%);
     color: #fff;
-    padding: 18px 16px 16px;
+    padding: 20px 16px 18px;
     position: sticky;
     top: 0;
     z-index: 50;
-    box-shadow: 0 6px 20px rgba(4,57,39,0.28);
-    border-bottom: 2.5px solid #f59e0b;
+    box-shadow: 0 6px 22px rgba(4,57,39,0.3);
+    border-bottom: 3px solid #f59e0b;
   }
   .topbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
   .brand { display: flex; align-items: center; gap: 14px; width: 100%; }
   .brand-icon {
-    width: 58px; height: 58px; border-radius: 16px;
-    background: linear-gradient(135deg, rgba(253,224,71,0.22), rgba(255,255,255,0.14));
-    border: 1.5px solid rgba(253,224,71,0.65);
+    width: 68px; height: 68px; border-radius: 18px;
+    background: linear-gradient(135deg, rgba(253,224,71,0.24), rgba(255,255,255,0.14));
+    border: 2px solid #fde047;
     display: flex; align-items: center; justify-content: center;
-    font-size: 31px; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+    font-size: 34px; flex-shrink: 0; box-shadow: 0 6px 14px rgba(0,0,0,0.28); overflow: hidden;
   }
+  .brand-icon img, .brand-icon svg { width: 100%; height: 100%; object-fit: cover; display: block; }
   .brand-text-wrap { flex: 1; min-width: 0; }
   .brand h1 {
-    font-size: 24px; font-weight: 900; letter-spacing: 0.3px; line-height: 1.22;
-    color: #ffffff; text-shadow: 0 2px 6px rgba(0,0,0,0.28);
+    font-size: 27px; font-weight: 900; letter-spacing: 0.3px; line-height: 1.2;
+    color: #ffffff; text-shadow: 0 2px 8px rgba(0,0,0,0.35);
   }
   .brand-urdu-line {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 5px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px;
   }
   .brand p {
-    font-size: 20px; color: #fde047; font-weight: 900; line-height: 1.35;
-    text-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    font-size: 24px; color: #fde047; font-weight: 900; line-height: 1.35;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.32);
   }
   .role-pill {
     display: inline-block; background: #fde047; color: #111827; font-size: 10px;
@@ -149,6 +151,8 @@
   @media (max-width: 600px) {
     .grid-3 { grid-template-columns: 1fr; }
     .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .brand h1 { font-size: 22px; }
+    .brand p { font-size: 20px; }
   }
 
   .kpi {
@@ -313,7 +317,7 @@
   }
 
   .toast {
-    position: fixed; top: 92px; left: 50%; transform: translateX(-50%);
+    position: fixed; top: 96px; left: 50%; transform: translateX(-50%);
     background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 99px;
     font-size: 12px; font-weight: 600; z-index: 350; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
   }
@@ -332,7 +336,7 @@
 <!-- Login / Password Screen -->
 <div id="loginScreen" class="login-screen">
   <div class="login-card">
-    <div class="login-logo">🌴</div>
+    <div class="login-logo" id="loginLogoBox"></div>
     <h2>Jam Muhammad Murad Trading</h2>
     <p>جام محمد مراد ٹریڈنگ</p>
     <form id="loginForm">
@@ -349,11 +353,11 @@
   </div>
 </div>
 
-<!-- Top Header with Large & Beautiful English + Urdu Brand Title -->
+<!-- Top Header with Extra Large & Beautiful English + Urdu Brand Title -->
 <header class="topbar">
   <div class="topbar-row">
     <div class="brand">
-      <div class="brand-icon">🌴</div>
+      <div class="brand-icon" id="headerLogoBox"></div>
       <div class="brand-text-wrap">
         <h1>
           Jam Muhammad Murad Trading
@@ -617,6 +621,32 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
+  /* Put a custom image URL or data URI here if replacing the default emblem logo */
+  const CUSTOM_LOGO_URL = "";
+
+  const BUILTIN_LOGO_SVG = `
+    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="JMM Trading Emblem">
+      <defs>
+        <linearGradient id="jmmGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fef08a"/>
+          <stop offset="55%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#b45309"/>
+        </linearGradient>
+        <linearGradient id="jmmBg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#064e3b"/>
+          <stop offset="100%" stop-color="#022418"/>
+        </linearGradient>
+      </defs>
+      <rect width="120" height="120" rx="28" fill="url(#jmmBg)"/>
+      <circle cx="60" cy="60" r="44" fill="none" stroke="url(#jmmGold)" stroke-width="3.5"/>
+      <path d="M60 22 C44 36, 40 52, 60 66 C80 52, 76 36, 60 22 Z" fill="url(#jmmGold)"/>
+      <path d="M30 50 C42 46, 52 52, 58 66 C44 66, 34 60, 30 50 Z" fill="#fde047" opacity="0.9"/>
+      <path d="M90 50 C78 46, 68 52, 62 66 C76 66, 86 60, 90 50 Z" fill="#fde047" opacity="0.9"/>
+      <rect x="26" y="72" width="68" height="22" rx="7" fill="url(#jmmGold)"/>
+      <text x="60" y="87" text-anchor="middle" fill="#022418" font-size="14" font-weight="900" letter-spacing="1.2">JMMT</text>
+    </svg>
+  `;
+
   const STORAGE_KEY = "jmmt_erp_cloud_v3";
   const SESSION_KEY = "jmmt_active_session_v3";
 
@@ -635,6 +665,16 @@
   let session = loadSession();
   let dbRef = null;
   let isApplyingRemote = false;
+
+  function renderLogoMark() {
+    const hBox = document.getElementById("headerLogoBox");
+    const lBox = document.getElementById("loginLogoBox");
+    const markHtml = CUSTOM_LOGO_URL
+      ? `<img src="${esc(CUSTOM_LOGO_URL)}" alt="JMM Trading Logo">`
+      : BUILTIN_LOGO_SVG;
+    if (hBox) hBox.innerHTML = markHtml;
+    if (lBox) lBox.innerHTML = markHtml;
+  }
 
   /* Initialize Firebase Realtime Sync if configured */
   function initFirebase() {
@@ -864,6 +904,7 @@
 
   /* Login & Strict Branch Lock */
   function initAuthUI() {
+    renderLogoMark();
     const params = new URLSearchParams(window.location.search);
     const lockedUserParam = params.get("user");
     const sel = document.getElementById("loginUserSelect");
@@ -943,6 +984,7 @@
 
   function renderAll() {
     if (!session) return;
+    renderLogoMark();
     renderBranchFilter();
     renderCustomButtons();
     renderKPIsAndTables();
@@ -1035,7 +1077,6 @@
     document.getElementById("valExpenses").textContent = fmt(totalExpense + customOut);
     document.getElementById("valNetCash").textContent = fmt(netCash);
 
-    /* Branch Summary strictly matches selected branch or ALL */
     const visibleBranches = locked
       ? [locked]
       : (branchVal === "ALL" ? state.branches : [branchVal]);
@@ -1118,7 +1159,6 @@
     }).join("");
   }
 
-  /* Branch Statement Modal (All entries + staff of a single branch) */
   function buildBranchStatementHtml(branchName) {
     const bEntries = state.entries.filter(e => e.branch === branchName);
     const bStaff = state.staff.filter(s => s.branch === branchName);
@@ -1181,7 +1221,6 @@
     `;
   }
 
-  /* Individual Person / Company / Party Statement Modal */
   function buildPartyStatementHtml(partyName, branchName) {
     const matches = state.entries.filter(e =>
       String(e.party || "").trim().toLowerCase() === String(partyName || "").trim().toLowerCase() &&
@@ -1240,7 +1279,6 @@
     `;
   }
 
-  /* Ordered Branch-by-Branch Staff List Page */
   function renderStaffBranchSections() {
     const container = document.getElementById("staffBranchSectionsContainer");
     const locked = allowedBranch();
@@ -1328,7 +1366,6 @@
     }).join("");
   }
 
-  /* Full Tenure Statement: Start Date to End Date Calculation + Leaves & Deduction + Taken + Remaining */
   function buildStaffStatementHtml(staffId) {
     const person = state.staff.find(s => s.id === staffId);
     if (!person) return `<p style="font-size:13px; color:#dc2626;">Staff record not found.</p>`;
@@ -1410,7 +1447,6 @@
         <strong style="font-size:17px; color:${remaining >= 0 ? '#047857' : '#dc2626'};">${fmt(remaining)}</strong>
       </div>
 
-      <!-- Work Start & End Dates -->
       <div class="dates-card">
         <div class="dates-grid">
           <div class="field" style="margin-bottom:0;">
@@ -1425,7 +1461,6 @@
         <button type="button" class="save-dates-btn" data-action="save-staff-dates" data-sid="${esc(person.id)}">💾 تاریخ محفوظ کریں اور کل حساب نکالیں (Save &amp; Calculate)</button>
       </div>
 
-      <!-- Add Leave & Auto Deduct Amount -->
       <div class="leave-card">
         <div style="font-size:12px; font-weight:800; color:#92400e; margin-bottom:8px;">🏖️ چھٹی ایڈ کریں (کٹوتی خودکار کٹ جائے گی)</div>
         <div class="dates-grid">
@@ -1460,7 +1495,6 @@
         </div>
       </div>
 
-      <!-- Only This Person's Taken History -->
       <div class="field" style="margin-bottom:0;">
         <label>📋 ${esc(person.name)} — لی گئی رقوم کی تفصیل (Taken History)</label>
         <div class="table-wrap">
