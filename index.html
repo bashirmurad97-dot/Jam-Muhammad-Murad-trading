@@ -30,7 +30,7 @@
     --danger: #dc2626;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding-bottom: 84px; line-height: 1.4; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 28px; line-height: 1.4; }
 
   /* Login Overlay */
   .login-screen {
@@ -50,39 +50,38 @@
   .login-card p { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
   .login-card .field { text-align: left; }
 
-  /* Top Header */
+  /* Top Header with Large Brand Title */
   .topbar {
     background: linear-gradient(90deg, #032f20 0%, #043927 55%, #074d35 100%);
     color: #fff;
-    padding: 12px 14px;
+    padding: 16px 16px 14px;
     position: sticky;
     top: 0;
     z-index: 50;
-    box-shadow: 0 4px 14px rgba(4,57,39,0.2);
+    box-shadow: 0 4px 14px rgba(4,57,39,0.22);
   }
-  .topbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-  .brand { display: flex; align-items: center; gap: 10px; }
+  .topbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
   .brand-icon {
-    width: 36px; height: 36px; border-radius: 10px;
-    background: rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center;
-    font-size: 19px;
+    width: 46px; height: 46px; border-radius: 12px;
+    background: rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center;
+    font-size: 25px; flex-shrink: 0;
   }
-  .brand h1 { font-size: 15px; font-weight: 700; letter-spacing: 0.2px; }
-  .brand p { font-size: 11px; color: #a7f3d0; }
+  .brand h1 { font-size: 20px; font-weight: 900; letter-spacing: 0.2px; line-height: 1.2; }
+  .brand p { font-size: 13px; color: #fde047; font-weight: 700; margin-top: 2px; }
   .role-pill {
     display: inline-block; background: #fde047; color: #111827; font-size: 10px;
-    font-weight: 800; padding: 2px 7px; border-radius: 99px; margin-left: 4px;
+    font-weight: 800; padding: 2px 7px; border-radius: 99px; margin-left: 6px; vertical-align: middle;
   }
   .sync-pill {
-    display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px;
-    border-radius: 99px; margin-left: 4px; background: rgba(255,255,255,0.18); color: #fff;
+    display: none; font-size: 10px; font-weight: 700; padding: 2px 7px;
+    border-radius: 99px; margin-left: 4px; vertical-align: middle;
   }
-  .sync-pill.online { background: #10b981; color: #fff; }
-  .sync-pill.offline { background: #f59e0b; color: #111827; }
+  .sync-pill.online { display: inline-block; background: #10b981; color: #fff; }
 
   .top-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .tbtn {
-    border: none; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 600;
+    border: none; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 700;
     cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: transform 0.1s, opacity 0.15s;
   }
   .tbtn:active { transform: scale(0.96); }
@@ -92,25 +91,47 @@
   .tbtn-purple { background: #7c3aed; color: #fff; }
   .tbtn-light { background: rgba(255,255,255,0.16); color: #fff; }
 
+  /* Top Section Switcher Bar (Moved from Bottom to Top) */
+  .top-nav-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
+    padding: 8px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+  }
+  .top-nav-btn {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+    padding: 8px 6px; display: flex; flex-direction: column; align-items: center;
+    gap: 2px; font-size: 11px; font-weight: 700; color: #334155; cursor: pointer;
+  }
+  .top-nav-btn.active {
+    background: var(--dark-green); color: #fff; border-color: var(--dark-green); font-weight: 800;
+  }
+  .top-nav-ico { font-size: 16px; }
+
   .container { max-width: 960px; margin: 0 auto; padding: 14px; }
 
   .dash-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
   .dash-title h2 { font-size: 18px; font-weight: 800; color: var(--text); }
-  .dash-title p { font-size: 12px; color: var(--muted); }
   .branch-select {
     padding: 8px 12px; border-radius: 9px; border: 1px solid #cbd5e1;
     background: #fff; font-size: 13px; font-weight: 600; color: var(--dark-green);
     box-shadow: 0 1px 2px rgba(0,0,0,0.04);
   }
 
-  .action-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  /* Ordered Action Bar Positioned Below Cards */
+  .action-bar {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+    margin-top: 12px; margin-bottom: 14px;
+  }
+  @media (min-width: 640px) {
+    .action-bar { grid-template-columns: repeat(3, 1fr); }
+  }
   .abtn {
-    border: none; border-radius: 10px; padding: 9px 13px; font-size: 12px; font-weight: 700;
-    color: #fff; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    border: none; border-radius: 11px; padding: 11px 13px; font-size: 12px; font-weight: 700;
+    color: #fff; cursor: pointer; display: inline-flex; align-items: center; justify-content: flex-start; gap: 8px;
     box-shadow: 0 2px 5px rgba(15,23,42,0.12); transition: transform 0.12s, box-shadow 0.12s;
   }
   .abtn:active { transform: scale(0.97); }
-  .abtn-ico { font-size: 14px; line-height: 1; }
+  .abtn-ico { font-size: 15px; line-height: 1; }
   .bg-blue { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
   .bg-green { background: linear-gradient(135deg, #059669, #047857); }
   .bg-sky { background: linear-gradient(135deg, #0284c7, #0369a1); }
@@ -207,7 +228,7 @@
   .sbox small { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
   .sbox strong { font-size: 15px; font-weight: 800; }
 
-  /* Monthly Statement Page Inside Modal */
+  /* Single Staff Statement Styling */
   .stmt-header {
     background: linear-gradient(135deg, #043927 0%, #0b5e42 100%);
     color: #fff; border-radius: 12px; padding: 12px 14px;
@@ -215,13 +236,19 @@
   }
   .stmt-header h4 { font-size: 15px; font-weight: 800; }
   .stmt-header p { font-size: 11px; color: #a7f3d0; }
-  .stmt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-  .stmt-box { border: 1px solid var(--border); border-radius: 10px; padding: 9px; background: #f8fafc; }
-  .stmt-box small { display: block; font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
-  .stmt-box strong { font-size: 14px; font-weight: 800; }
-  .stmt-profit-banner {
-    border-radius: 10px; padding: 11px 12px; margin-bottom: 12px;
-    display: flex; justify-content: space-between; align-items: center; font-weight: 800;
+  .stmt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+  .stmt-box { border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: #f8fafc; }
+  .stmt-box small { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+  .stmt-box strong { font-size: 15px; font-weight: 800; }
+  .dates-card {
+    background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px;
+    padding: 11px; margin-bottom: 12px;
+  }
+  .dates-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .save-dates-btn {
+    width: 100%; padding: 8px; border: none; border-radius: 8px;
+    background: #0b5e42; color: #fff; font-size: 12px; font-weight: 700;
+    cursor: pointer; margin-top: 8px;
   }
 
   /* Custom In-App Delete Confirmation Box */
@@ -238,18 +265,6 @@
   .view { display: none; }
   .view.active { display: block; }
   .admin-only.locked { display: none !important; }
-
-  .bottom-nav {
-    position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff;
-    border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
-    padding: 6px 0 8px; z-index: 60; box-shadow: 0 -3px 12px rgba(0,0,0,0.06);
-  }
-  .nav-item {
-    background: none; border: none; display: flex; flex-direction: column; align-items: center;
-    gap: 3px; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; padding: 4px;
-  }
-  .nav-item.active { color: var(--dark-green); font-weight: 800; }
-  .nav-icon { font-size: 18px; }
 
   .modal-backdrop {
     position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62);
@@ -274,13 +289,13 @@
   }
 
   .toast {
-    position: fixed; top: 70px; left: 50%; transform: translateX(-50%);
+    position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
     background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 99px;
     font-size: 12px; font-weight: 600; z-index: 350; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
   }
 
   @media print {
-    .topbar, .action-bar, .bottom-nav, .del-btn, .link-btn, .branch-select, .login-screen { display: none !important; }
+    .topbar, .top-nav-bar, .action-bar, .del-btn, .link-btn, .branch-select, .login-screen { display: none !important; }
     body { background: #fff; padding-bottom: 0; }
     .panel, .kpi { box-shadow: none; border: 1px solid #ccc; }
   }
@@ -295,7 +310,7 @@
   <div class="login-card">
     <div class="login-logo">🌴</div>
     <h2>Jam Muhammad Murad Trading</h2>
-    <p>جام محمد مراد ٹریڈنگ • Select User &amp; Enter PIN</p>
+    <p>جام محمد مراد ٹریڈنگ</p>
     <form id="loginForm">
       <div class="field">
         <label>🔐 Select Account / Branch (اکاؤنٹ منتخب کریں)</label>
@@ -310,7 +325,7 @@
   </div>
 </div>
 
-<!-- Top Header -->
+<!-- Top Header with Large Brand Name -->
 <header class="topbar">
   <div class="topbar-row">
     <div class="brand">
@@ -319,7 +334,7 @@
         <h1>
           Jam Muhammad Murad Trading
           <span id="activeRoleBadge" class="role-pill">OWNER</span>
-          <span id="syncStatusBadge" class="sync-pill">LOCAL</span>
+          <span id="syncStatusBadge" class="sync-pill">☁️ LIVE</span>
         </h1>
         <p id="subBrand">جام محمد مراد ٹریڈنگ • Madinah (SAR)</p>
       </div>
@@ -337,24 +352,29 @@
 
 <main class="container">
 
+  <!-- Top Navigation Switcher (Moved from Bottom to Top) -->
+  <nav class="top-nav-bar" aria-label="Section Navigation">
+    <button type="button" class="top-nav-btn active" data-action="switch-view" data-view="overview">
+      <span class="top-nav-ico">🏠</span><span>Overview</span>
+    </button>
+    <button type="button" class="top-nav-btn" data-action="switch-view" data-view="entries">
+      <span class="top-nav-ico">📋</span><span>Entries</span>
+    </button>
+    <button type="button" class="top-nav-btn" data-action="switch-view" data-view="staff">
+      <span class="top-nav-ico">👷‍♂️</span><span>Staff</span>
+    </button>
+    <button type="button" class="top-nav-btn" data-action="switch-view" data-view="export">
+      <span class="top-nav-ico">☁️</span><span>Export</span>
+    </button>
+  </nav>
+
   <!-- VIEW 1: OVERVIEW -->
   <section id="view-overview" class="view active">
     <div class="dash-head">
       <div class="dash-title">
         <h2 id="dashHeading">📊 Main Dashboard (All Branches)</h2>
-        <p id="dashSub">☁️ Cloud Sync + 📱 Offline Ready • 🔒 Strict Branch-Only Security</p>
       </div>
       <select id="branchFilter" class="branch-select" aria-label="Filter by branch"></select>
-    </div>
-
-    <!-- Action Buttons with Relevant Icons -->
-    <div class="action-bar" id="actionBar">
-      <button type="button" class="abtn bg-blue" data-action="open-entry" data-type="capital"><span class="abtn-ico">💰</span> + Capital / Received</button>
-      <button type="button" class="abtn bg-green" data-action="open-entry" data-type="sale"><span class="abtn-ico">📈</span> + New Sale</button>
-      <button type="button" class="abtn bg-sky" data-action="open-entry" data-type="purchase"><span class="abtn-ico">🛒</span> + Purchase (Company)</button>
-      <button type="button" class="abtn bg-amber" data-action="open-entry" data-type="expense"><span class="abtn-ico">🧾</span> + Expense (Who / Where)</button>
-      <button type="button" class="abtn bg-slate" data-action="open-staff-modal"><span class="abtn-ico">👷‍♂️</span> + Add Staff</button>
-      <button type="button" class="abtn bg-purple" data-action="open-taken-modal"><span class="abtn-ico">💸</span> + Staff Taken</button>
     </div>
 
     <div class="grid-2">
@@ -396,6 +416,16 @@
         <span class="kpi-tag" id="lblNetCash">🏦 NET CASH POSITION</span>
         <div class="kpi-val" id="valNetCash">SAR 0.00</div>
       </div>
+    </div>
+
+    <!-- Action Buttons Ordered Below Cards -->
+    <div class="action-bar" id="actionBar">
+      <button type="button" class="abtn bg-blue" data-action="open-entry" data-type="capital"><span class="abtn-ico">💰</span> + Capital / Received</button>
+      <button type="button" class="abtn bg-green" data-action="open-entry" data-type="sale"><span class="abtn-ico">📈</span> + New Sale</button>
+      <button type="button" class="abtn bg-sky" data-action="open-entry" data-type="purchase"><span class="abtn-ico">🛒</span> + Purchase (Company)</button>
+      <button type="button" class="abtn bg-amber" data-action="open-entry" data-type="expense"><span class="abtn-ico">🧾</span> + Expense (Who / Where)</button>
+      <button type="button" class="abtn bg-slate" data-action="open-staff-modal"><span class="abtn-ico">👷‍♂️</span> + Add Staff</button>
+      <button type="button" class="abtn bg-purple" data-action="open-taken-modal"><span class="abtn-ico">💸</span> + Staff Taken</button>
     </div>
 
     <!-- Branches Summary -->
@@ -497,7 +527,7 @@
     <div class="staff-page-banner">
       <div>
         <h3 id="staffPageTitle">👷‍♂️ Staff Directory by Branch (برانچ کے مطابق اسٹاف لسٹ)</h3>
-        <p id="staffPageSub">Tap any person's name to open their full monthly statement (لیبر، خرچہ، سیل، خریداری اور پرافٹ)</p>
+        <p id="staffPageSub">Tap any person's name to open their individual statement (تنخواہ، لیا ہوا پیسہ، باقی اور کام کی تاریخ)</p>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
         <button type="button" class="abtn bg-slate" data-action="open-staff-modal"><span class="abtn-ico">👷‍♂️</span> + Add Staff</button>
@@ -512,7 +542,7 @@
   <section id="view-export" class="view">
     <div class="panel">
       <div class="panel-head">
-        <h3>☁️ Reports, CSV Export &amp; Cloud Backup</h3>
+        <h3>☁️ Reports, CSV Export &amp; Backup</h3>
       </div>
       <p style="font-size:13px; color:#475569; margin-bottom:14px;">
         Export visible branch accounts to Excel (CSV), print a PDF statement, or manage cloud sync.
@@ -532,22 +562,6 @@
   </section>
 
 </main>
-
-<!-- Bottom Navigation -->
-<nav class="bottom-nav">
-  <button type="button" class="nav-item active" data-action="switch-view" data-view="overview">
-    <span class="nav-icon">🏠</span><span>Overview</span>
-  </button>
-  <button type="button" class="nav-item" data-action="switch-view" data-view="entries">
-    <span class="nav-icon">📋</span><span>Entries</span>
-  </button>
-  <button type="button" class="nav-item" data-action="switch-view" data-view="staff">
-    <span class="nav-icon">👷‍♂️</span><span>Staff</span>
-  </button>
-  <button type="button" class="nav-item" data-action="switch-view" data-view="export">
-    <span class="nav-icon">☁️</span><span>Export</span>
-  </button>
-</nav>
 
 <!-- Universal Modal -->
 <div id="modalBackdrop" class="modal-backdrop">
@@ -616,8 +630,8 @@
             badge.textContent = "☁️ LIVE";
             badge.className = "sync-pill online";
           } else {
-            badge.textContent = "📴 OFFLINE";
-            badge.className = "sync-pill offline";
+            badge.textContent = "";
+            badge.className = "sync-pill";
           }
         });
 
@@ -643,12 +657,8 @@
             dbRef.set(state);
           }
         });
-      } else {
-        badge.textContent = "📱 OFFLINE READY";
       }
-    } catch (e) {
-      badge.textContent = "📱 LOCAL";
-    }
+    } catch (e) {}
   }
 
   function loadState() {
@@ -679,9 +689,7 @@
       showToast("Local storage full");
     }
     if (dbRef && !isApplyingRemote) {
-      dbRef.set(state).catch(() => {
-        showToast("Saved offline — will sync when online");
-      });
+      dbRef.set(state).catch(() => {});
     }
   }
 
@@ -729,10 +737,6 @@
 
   function todayStr() {
     return new Date().toISOString().slice(0, 10);
-  }
-
-  function currentMonthStr() {
-    return todayStr().slice(0, 7);
   }
 
   function esc(str) {
@@ -976,7 +980,7 @@
     const tbody = document.getElementById(targetId);
     const allowDel = canDeleteAny();
     if (!list.length) {
-      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#94a3b8; padding:18px;">No entries yet — click a button above to add.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#94a3b8; padding:18px;">No entries yet.</td></tr>`;
       return;
     }
     tbody.innerHTML = list.map(e => {
@@ -1085,114 +1089,77 @@
     }).join("");
   }
 
-  /* Single-Person Full Monthly Statement Page (Labour, Expense, Sale, Purchase, Profit) */
-  function buildStaffStatementHtml(staffId, selectedMonth) {
+  /* Strictly Single-Person Statement: Salary, Taken, Remaining, Start Date, End Date & Only Their Own Advances */
+  function buildStaffStatementHtml(staffId) {
     const person = state.staff.find(s => s.id === staffId);
     if (!person) return `<p style="font-size:13px; color:#dc2626;">Staff record not found.</p>`;
 
-    const monthVal = selectedMonth || currentMonthStr();
-    const monthEntries = state.entries.filter(e => {
-      const sameBranch = e.branch === person.branch;
-      const sameMonth = !monthVal || String(e.date || "").startsWith(monthVal);
-      return sameBranch && sameMonth;
-    });
+    const salary = Number(person.salary) || 0;
+    const taken = Number(person.taken) || 0;
+    const remaining = salary - taken;
+    const startDateVal = person.startDate || "";
+    const endDateVal = person.endDate || "";
 
-    let saleAmt = 0, purchaseAmt = 0, expenseAmt = 0, customIn = 0, customOut = 0;
-    let personAdvanceInMonth = 0;
+    const personEntries = state.entries.filter(e =>
+      String(e.party || "").trim().toLowerCase() === String(person.name || "").trim().toLowerCase() &&
+      e.branch === person.branch
+    );
 
-    monthEntries.forEach(e => {
-      const amt = Number(e.amount) || 0;
-      const isThisPerson = String(e.party || "").trim().toLowerCase() === String(person.name || "").trim().toLowerCase();
-      if (e.type === "sale") saleAmt += amt;
-      else if (e.type === "purchase") purchaseAmt += amt;
-      else if (e.type === "expense") {
-        expenseAmt += amt;
-        if (isThisPerson) personAdvanceInMonth += amt;
-      } else if (e.type === "custom") {
-        if (e.flow === "in") customIn += amt;
-        else customOut += amt;
-      }
-    });
-
-    const monthlyLabour = Number(person.salary) || 0;
-    const totalTakenAllTime = Number(person.taken) || 0;
-    const remainingSalary = monthlyLabour - totalTakenAllTime;
-    const totalOutflow = purchaseAmt + expenseAmt + customOut + monthlyLabour;
-    const totalInflow = saleAmt + customIn;
-    const netProfit = totalInflow - totalOutflow;
-
-    const rowsHtml = monthEntries.length
-      ? monthEntries.slice().reverse().map(e => `
+    const rowsHtml = personEntries.length
+      ? personEntries.slice().reverse().map(e => `
           <tr>
             <td>${esc(e.date)}</td>
-            <td><span class="badge b-custom">⚡ ${esc(e.customName || e.type.toUpperCase())}</span></td>
-            <td>${esc(e.party || "-")}</td>
-            <td>${esc(e.desc || "-")}</td>
-            <td><strong>${fmt(e.amount)}</strong></td>
+            <td>${esc(e.desc || "Staff Taken / Advance")}</td>
+            <td><strong style="color:#6d28d9;">${fmt(e.amount)}</strong></td>
           </tr>
         `).join("")
-      : `<tr><td colspan="5" style="text-align:center; color:#94a3b8; padding:12px;">No entries recorded in ${esc(monthVal)} for ${esc(person.branch)}.</td></tr>`;
+      : `<tr><td colspan="3" style="text-align:center; color:#94a3b8; padding:12px;">${esc(person.name)} ke naam ki koi rakam darj nahi hai.</td></tr>`;
 
     return `
       <div class="stmt-header">
         <div>
-          <h4>👷‍♂️ ${esc(person.name)} — Monthly Statement</h4>
+          <h4>👷‍♂️ ${esc(person.name)}</h4>
           <p>🏬 Branch: ${esc(person.branch)} • 🛠️ Role: ${esc(person.role || "Worker")}</p>
         </div>
-        <div style="text-align:right; font-size:11px;">
-          <div>📅 Month: <strong>${esc(monthVal)}</strong></div>
-        </div>
-      </div>
-
-      <div class="field">
-        <label>📅 Select Month (مہینہ منتخب کریں)</label>
-        <input type="month" id="stmtMonthPicker" value="${esc(monthVal)}">
       </div>
 
       <div class="stmt-grid">
         <div class="stmt-box">
-          <small>📈 بکا / کل سیل (Total Sale)</small>
-          <strong style="color:#047857;">${fmt(saleAmt + customIn)}</strong>
+          <small>💼 تنخواہ کتنی تھی (Salary)</small>
+          <strong style="color:#0f172a;">${fmt(salary)}</strong>
         </div>
         <div class="stmt-box">
-          <small>🛒 خریداری تھی (Total Purchase)</small>
-          <strong style="color:#0369a1;">${fmt(purchaseAmt)}</strong>
-        </div>
-        <div class="stmt-box">
-          <small>👷‍♂️ لیبر / ماہانہ تنخواہ (Labour / Salary)</small>
-          <strong style="color:#1e293b;">${fmt(monthlyLabour)}</strong>
-        </div>
-        <div class="stmt-box">
-          <small>🧾 خرچہ / ایڈوانس (Expenses &amp; Taken)</small>
-          <strong style="color:#b45309;">${fmt(expenseAmt + customOut)}</strong>
+          <small>💸 کتنے لیے (Taken / Advance)</small>
+          <strong style="color:#6d28d9;">${fmt(taken)}</strong>
         </div>
       </div>
 
-      <div class="stmt-profit-banner" style="background:${netProfit >= 0 ? '#ecfdf5' : '#fef2f2'}; border:1.5px solid ${netProfit >= 0 ? '#10b981' : '#f87171'}; color:${netProfit >= 0 ? '#065f46' : '#991b1b'};">
-        <span>💎 پرافٹ / لاس (Monthly Profit / Loss)</span>
-        <span style="font-size:16px;">${fmt(netProfit)}</span>
+      <div class="stmt-box" style="margin-bottom:10px; background:${remaining >= 0 ? '#ecfdf5' : '#fef2f2'}; border-color:${remaining >= 0 ? '#a7f3d0' : '#fecaca'};">
+        <small>💵 باقی کتنے ہیں (Remaining)</small>
+        <strong style="font-size:17px; color:${remaining >= 0 ? '#047857' : '#dc2626'};">${fmt(remaining)}</strong>
       </div>
 
-      <div class="stmt-grid" style="margin-bottom:14px;">
-        <div class="stmt-box">
-          <small>💸 لی گئی رقم (Taken in ${esc(monthVal)} / Total)</small>
-          <strong style="color:#6d28d9;">${fmt(personAdvanceInMonth)} / ${fmt(totalTakenAllTime)}</strong>
+      <div class="dates-card">
+        <div class="dates-grid">
+          <div class="field" style="margin-bottom:0;">
+            <label>🟢 کب کام شروع کیا (Start Date)</label>
+            <input type="date" id="stmtStartDate" value="${esc(startDateVal)}">
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>🔴 کب کام ختم کیا (End Date)</label>
+            <input type="date" id="stmtEndDate" value="${esc(endDateVal)}">
+          </div>
         </div>
-        <div class="stmt-box">
-          <small>💵 باقی تنخواہ (Remaining Salary)</small>
-          <strong style="color:${remainingSalary >= 0 ? '#047857' : '#dc2626'};">${fmt(remainingSalary)}</strong>
-        </div>
+        <button type="button" class="save-dates-btn" data-action="save-staff-dates" data-sid="${esc(person.id)}">💾 تاریخ محفوظ کریں (Save Start / End Date)</button>
       </div>
 
-      <div class="field">
-        <label>📋 Month Ledger Details (اس مہینے کی تفصیل)</label>
+      <div class="field" style="margin-bottom:0;">
+        <label>📋 ${esc(person.name)} — لی گئی رقوم کی تفصیل (Taken History)</label>
         <div class="table-wrap">
-          <table style="min-width:420px;">
+          <table style="min-width:340px;">
             <thead>
               <tr>
                 <th>📅 DATE</th>
-                <th>🏷️ TYPE</th>
-                <th>👤 PARTY</th>
                 <th>📝 DETAILS</th>
                 <th>💵 AMOUNT</th>
               </tr>
@@ -1251,12 +1218,6 @@
     return state.branches.map(b => `<option value="${esc(b)}">🏬 ${esc(b)}</option>`).join("");
   }
 
-  document.addEventListener("change", function(ev) {
-    if (ev.target && ev.target.id === "stmtMonthPicker" && currentStatementStaffId) {
-      document.getElementById("modalBody").innerHTML = buildStaffStatementHtml(currentStatementStaffId, ev.target.value);
-    }
-  });
-
   document.addEventListener("click", function(ev) {
     const btn = ev.target.closest("[data-action]");
     if (!btn) {
@@ -1272,7 +1233,18 @@
       const sid = btn.dataset.sid;
       const person = state.staff.find(s => s.id === sid);
       currentStatementStaffId = sid;
-      openModal(person ? `👷‍♂️ ${person.name} — Statement` : "📄 Monthly Statement", buildStaffStatementHtml(sid, currentMonthStr()));
+      openModal(person ? `👷‍♂️ ${person.name} — Statement` : "📄 Staff Statement", buildStaffStatementHtml(sid));
+    } else if (action === "save-staff-dates") {
+      const sid = btn.dataset.sid;
+      const person = state.staff.find(s => s.id === sid);
+      if (person) {
+        const sInp = document.getElementById("stmtStartDate");
+        const eInp = document.getElementById("stmtEndDate");
+        person.startDate = sInp ? sInp.value : "";
+        person.endDate = eInp ? eInp.value : "";
+        saveState();
+        showToast("Start / End date saved!");
+      }
     } else if (action === "logout") {
       saveSession(null);
       initAuthUI();
@@ -1288,7 +1260,7 @@
       const target = btn.dataset.view;
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.getElementById("view-" + target).classList.add("active");
-      document.querySelectorAll(".nav-item").forEach(n => {
+      document.querySelectorAll(".top-nav-btn").forEach(n => {
         n.classList.toggle("active", n.dataset.view === target);
       });
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1418,6 +1390,10 @@
           <div class="field">
             <label>💼 Monthly Salary in SAR (ماہانہ تنخواہ)</label>
             <input type="number" step="0.01" min="0" name="salary" placeholder="1500.00" required>
+          </div>
+          <div class="field">
+            <label>🟢 کب کام شروع کیا (Start Date)</label>
+            <input type="date" name="startDate" value="${todayStr()}">
           </div>
           <button type="submit" class="submit-btn">💾 Save Staff</button>
         </form>
@@ -1552,7 +1528,7 @@
         saveState();
         showToast("Synced to Cloud!");
       } else {
-        showToast("Firebase config not added yet");
+        showToast("Cloud sync not configured");
       }
     }
   });
@@ -1607,7 +1583,9 @@
         branch: chosenBranch,
         role: fd.get("role"),
         salary: parseFloat(fd.get("salary")) || 0,
-        taken: 0
+        taken: 0,
+        startDate: fd.get("startDate") || "",
+        endDate: ""
       });
       saveState();
       renderAll();
