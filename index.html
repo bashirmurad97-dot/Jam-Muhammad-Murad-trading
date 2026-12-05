@@ -1,1934 +1,349 @@
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#064e3b" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Murad Trading" />
-  <meta name="application-name" content="Murad Trading" />
   <title>Jam Muhammad Murad Trading | جام محمد مراد ٹریڈنگ</title>
-  <!-- Dynamic PWA Manifest & App Icon Injection -->
-  <link id="pwa-manifest-link" rel="manifest" />
-  <link id="pwa-apple-icon" rel="apple-touch-icon" />
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Noto Nastaliq Urdu & Tajawal -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <!-- Chart.js for Visual Analytics -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            emerald: {
-              850: '#064e3b',
-              950: '#022c22',
-            },
-            gold: {
-              500: '#d97706',
-              600: '#b45309',
-            }
-          },
-          fontFamily: {
-            sans: ['Inter', 'Tajawal', 'sans-serif'],
-            urdu: ['Tajawal', 'Noto Nastaliq Urdu', 'sans-serif'],
-            nastaliq: ['Noto Nastaliq Urdu', 'serif'],
-          }
-        }
-      }
-    }
-  </script>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
-    /* Custom typography and RTL/LTR smooth transitions */
     body {
       font-family: 'Inter', 'Tajawal', sans-serif;
       background-color: #f8fafc;
       color: #0f172a;
       -webkit-tap-highlight-color: transparent;
     }
-
     html[dir="rtl"] body {
       font-family: 'Tajawal', 'Noto Nastaliq Urdu', sans-serif;
     }
-
-    .urdu-title {
+    .urdu-font {
       font-family: 'Noto Nastaliq Urdu', 'Tajawal', serif;
       line-height: 1.9;
     }
-
-    /* Smooth custom scrollbars */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #f1f5f9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-
-    /* Print & PDF Export Styling */
     @media print {
-      @page {
-        size: A4 portrait;
-        margin: 12mm;
-      }
-
-      body {
-        background: #ffffff !important;
-        color: #000000 !important;
-        font-size: 12pt;
-      }
-
-      .no-print {
-        display: none !important;
-      }
-
-      .print-only {
-        display: block !important;
-      }
-
-      /* When printing a single invoice modal, hide main app wrapper */
-      body.printing-invoice #app-shell {
-        display: none !important;
-      }
-      body.printing-invoice #invoice-modal {
-        position: static !important;
-        display: block !important;
-        background: white !important;
-        padding: 0 !important;
-        overflow: visible !important;
-      }
-      body.printing-invoice #invoice-modal-card {
-        box-shadow: none !important;
-        border: 1px solid #cbd5e1 !important;
-        max-width: 100% !important;
-        width: 100% !important;
-        margin: 0 !important;
-      }
-
-      /* Ensure tables and cards don't break awkwardly across pages */
-      .card-shadow {
-        box-shadow: none !important;
-        border: 1px solid #e2e8f0 !important;
-      }
-
-      table {
-        width: 100% !important;
-        border-collapse: collapse !important;
-      }
-      th, td {
-        border: 1px solid #cbd5e1 !important;
-        padding: 6px 8px !important;
-      }
-    }
-
-    /* Android-style bottom navigation clearance on mobile */
-    .android-main-pad {
-      padding-bottom: 5.75rem;
-    }
-    @media (min-width: 1024px) {
-      .android-main-pad {
-        padding-bottom: 2rem;
-      }
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col select-none sm:select-auto">
+<body class="min-h-screen pb-24">
+  <!-- Header -->
+  <header class="bg-emerald-950 text-white shadow-md sticky top-0 z-30 no-print">
+    <div class="max-w-7xl mx-auto px-4 py-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 text-lg">
+            <i class="fa-solid fa-tree"></i>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-xl font-bold">Jam Muhammad Murad Trading</h1>
+            <p class="text-xs text-emerald-200 urdu-font">جام محمد مراد ٹریڈنگ • <span id="activeBranchBadge">Main App (All Branches)</span></p>
+          </div>
+        </div>
 
-  <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-24 lg:bottom-5 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openBranchesManagerModal()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-800 hover:bg-emerald-700 text-white cursor-pointer">
+            <i class="fa-solid fa-code-branch mr-1"></i> + Add / Rename Branches
+          </button>
+          <button onclick="openCustomOptionModal()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-600 hover:bg-cyan-500 text-white cursor-pointer">
+            <i class="fa-solid fa-sliders mr-1"></i> + New Custom Option
+          </button>
+          <button onclick="toggleLanguage()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 cursor-pointer">
+            <i class="fa-solid fa-language mr-1"></i> اردو / EN
+          </button>
+          <button onclick="window.print()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-white cursor-pointer">
+            <i class="fa-solid fa-print mr-1"></i> Print
+          </button>
+        </div>
+      </div>
 
-  <!-- Main App Shell -->
-  <div id="app-shell" class="flex-1 flex flex-col">
-    
-    <!-- Print-Only Official Company Letterhead -->
-    <div class="hidden print-only border-b-2 border-emerald-800 pb-4 mb-6">
-      <div class="flex justify-between items-center">
+      <!-- Branch Switcher Bar -->
+      <div id="branchSwitcherBar" class="mt-3 pt-3 border-t border-emerald-800/80 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5" id="branchButtonsContainer"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 pt-5">
+    <!-- Quick Action Buttons -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-5 no-print">
+      <div>
+        <h2 id="viewHeading" class="text-xl font-bold text-slate-900">Main Dashboard (All Branches)</h2>
+        <p id="viewSubheading" class="text-sm text-slate-500">Dynamic branches, custom options (daily wages, market deals), profit/loss & 50+ staff</p>
+      </div>
+      <div class="flex flex-wrap gap-2" id="quickActionButtons">
+        <button onclick="openEntryModal('capital')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-700 hover:bg-indigo-800 text-white cursor-pointer">
+          <i class="fa-solid fa-money-bill-transfer mr-1"></i> + Capital / Received
+        </button>
+        <button onclick="openEntryModal('sale')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white cursor-pointer">
+          <i class="fa-solid fa-plus mr-1"></i> + New Sale
+        </button>
+        <button onclick="openEntryModal('purchase')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer">
+          <i class="fa-solid fa-building mr-1"></i> + Purchase (Company)
+        </button>
+        <button onclick="openEntryModal('expense')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 hover:bg-amber-600 text-slate-950 cursor-pointer">
+          <i class="fa-solid fa-receipt mr-1"></i> + Expense (Who / Where)
+        </button>
+        <button onclick="openStaffModal()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white cursor-pointer">
+          <i class="fa-solid fa-user-plus mr-1"></i> + Add Staff
+        </button>
+        <button onclick="openAdvanceModal()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-purple-700 hover:bg-purple-800 text-white cursor-pointer">
+          <i class="fa-solid fa-hand-holding-dollar mr-1"></i> + Staff Taken
+        </button>
+      </div>
+    </div>
+
+    <!-- Tab 1: Overview -->
+    <section id="tab-home" class="space-y-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-4 border-2 border-emerald-200 shadow-xs">
+          <div class="text-xs font-bold uppercase text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-md inline-block mb-2">Daily Sale (آج کی سیل)</div>
+          <div id="sumDailySale" class="text-2xl font-extrabold text-emerald-800">SAR 0.00</div>
+          <p id="sumDailySaleDate" class="text-xs text-slate-500 mt-1">Today</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+          <div class="text-xs font-bold uppercase text-teal-800 bg-teal-50 px-2.5 py-1 rounded-md inline-block mb-2">Total Sale (کل سیل)</div>
+          <div id="sumTotalSale" class="text-2xl font-extrabold text-slate-900">SAR 0.00</div>
+          <p id="sumSaleCount" class="text-xs text-slate-500 mt-1">0 entries</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+          <div class="text-xs font-bold uppercase text-blue-800 bg-blue-50 px-2.5 py-1 rounded-md inline-block mb-2">Total Purchase (کل خریداری)</div>
+          <div id="sumTotalPurchase" class="text-2xl font-extrabold text-slate-900">SAR 0.00</div>
+          <p id="sumPurchaseCount" class="text-xs text-slate-500 mt-1">0 entries</p>
+        </div>
+
+        <div class="bg-emerald-950 text-white rounded-2xl p-4 shadow-sm">
+          <div id="profitLabel" class="text-xs font-bold uppercase text-amber-300 bg-emerald-900 px-2.5 py-1 rounded-md inline-block mb-2">Profit / Loss (منافع / نقصان)</div>
+          <div id="sumProfitLoss" class="text-2xl font-extrabold text-amber-300">SAR 0.00</div>
+          <p class="text-xs text-emerald-200 mt-1">Sales − (Purchases + Expenses + Custom Out)</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-4 border border-indigo-200 shadow-xs">
+          <div class="text-xs font-bold uppercase text-indigo-800 mb-1">Capital / Received (لگایا / آیا ہوا پیسہ)</div>
+          <div id="sumCapital" class="text-xl font-extrabold text-indigo-900">SAR 0.00</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-xs">
+          <div class="text-xs font-bold uppercase text-amber-800 mb-1">Total Expenses (کل خرچہ)</div>
+          <div id="sumTotalExpense" class="text-xl font-extrabold text-amber-900">SAR 0.00</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+          <div class="text-xs font-bold uppercase text-slate-700 mb-1">Net Cash Position</div>
+          <div id="sumCashPosition" class="text-xl font-extrabold text-slate-900">SAR 0.00</div>
+        </div>
+      </div>
+
+      <!-- Custom Options Summary Cards -->
+      <div id="customOptionsSummaryCard" class="bg-white rounded-2xl p-5 border border-cyan-200 shadow-xs hidden">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-bold text-slate-900">Custom Options Summary (آپ کے بنائے گئے نئے آپشنز)</h3>
+          <button onclick="openCustomOptionModal()" class="text-xs font-semibold text-cyan-700 hover:underline cursor-pointer">+ Add Another Option</button>
+        </div>
+        <div id="customOptionsCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- Branch-by-Branch Comparison Table -->
+      <div id="allBranchesComparisonCard" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+        <h3 class="text-base font-bold text-slate-900 mb-3">All Branches Summary (تمام برانچوں کا الگ الگ حساب)</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase">
+                <th class="py-2 px-3">Branch</th>
+                <th class="py-2 px-3 text-right">Daily Sale</th>
+                <th class="py-2 px-3 text-right">Total Sale</th>
+                <th class="py-2 px-3 text-right">Purchases</th>
+                <th class="py-2 px-3 text-right">Expenses</th>
+                <th class="py-2 px-3 text-right">Profit / Loss</th>
+              </tr>
+            </thead>
+            <tbody id="branchComparisonBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Staff Combined Totals -->
+      <div class="bg-white rounded-2xl p-5 border border-purple-200 shadow-xs">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-bold text-slate-900">Staff Totals (اسٹاف کا مجموعی حساب)</h3>
+          <button onclick="switchTab('staff')" class="text-xs font-semibold text-purple-700 hover:underline cursor-pointer">View Individual Staff &rarr;</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+            <div class="text-xs text-slate-500 font-semibold">Staff Count</div>
+            <div id="staffCountBox" class="text-lg font-extrabold text-slate-900">0</div>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+            <div class="text-xs text-slate-500 font-semibold">Total Salary</div>
+            <div id="staffSalaryBox" class="text-lg font-extrabold text-slate-900">SAR 0.00</div>
+          </div>
+          <div class="bg-purple-50 rounded-xl p-3 border border-purple-200">
+            <div class="text-xs text-purple-800 font-semibold">Total Taken</div>
+            <div id="staffTakenBox" class="text-lg font-extrabold text-purple-900">SAR 0.00</div>
+          </div>
+          <div class="bg-emerald-50 rounded-xl p-3 border border-emerald-200">
+            <div class="text-xs text-emerald-800 font-semibold">Total Remaining</div>
+            <div id="staffRemainingBox" class="text-lg font-extrabold text-emerald-900">SAR 0.00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Entries -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-bold text-slate-900">Recent Entries</h3>
+          <button onclick="switchTab('ledger')" class="text-xs font-semibold text-emerald-700 hover:underline cursor-pointer">All Entries</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase">
+                <th class="py-2 px-3">Date</th>
+                <th class="py-2 px-3">Branch</th>
+                <th class="py-2 px-3">Type / Option</th>
+                <th class="py-2 px-3">Who / Company / Source</th>
+                <th class="py-2 px-3">Description / Where</th>
+                <th class="py-2 px-3 text-right">Amount (SAR)</th>
+                <th class="py-2 px-3 text-right no-print">Action</th>
+              </tr>
+            </thead>
+            <tbody id="recentBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Ledger -->
+    <section id="tab-ledger" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-base font-bold text-slate-900">All Entries</h3>
+          <select id="filterType" onchange="renderAll()" class="border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-semibold"></select>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase">
+                <th class="py-2 px-3">Date</th>
+                <th class="py-2 px-3">Branch</th>
+                <th class="py-2 px-3">Type / Option</th>
+                <th class="py-2 px-3">Who / Company / Source</th>
+                <th class="py-2 px-3">Description / Where</th>
+                <th class="py-2 px-3 text-right">Amount (SAR)</th>
+                <th class="py-2 px-3 text-right no-print">Delete</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Staff -->
+    <section id="tab-staff" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Individual & Total Staff Ledger (50+ Supported)</h3>
+            <p class="text-xs text-slate-500">Each person's salary, taken amount, and remaining balance</p>
+          </div>
+          <div class="flex gap-2 no-print">
+            <button onclick="openStaffModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-white cursor-pointer">+ Add Staff</button>
+            <button onclick="openAdvanceModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-purple-700 text-white cursor-pointer">+ Add Taken</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase">
+                <th class="py-2.5 px-3">#</th>
+                <th class="py-2.5 px-3">Name</th>
+                <th class="py-2.5 px-3">Branch</th>
+                <th class="py-2.5 px-3 text-right">Salary</th>
+                <th class="py-2.5 px-3 text-right">Taken</th>
+                <th class="py-2.5 px-3 text-right">Remaining</th>
+                <th class="py-2.5 px-3 text-right no-print">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="staffTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+        <h3 class="text-base font-bold text-slate-900 mb-3">Staff Taken History</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase">
+                <th class="py-2 px-3">Date</th>
+                <th class="py-2 px-3">Staff Name</th>
+                <th class="py-2 px-3">Note</th>
+                <th class="py-2 px-3 text-right">Taken (SAR)</th>
+                <th class="py-2 px-3 text-right no-print">Delete</th>
+              </tr>
+            </thead>
+            <tbody id="advancesBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Export -->
+    <section id="tab-export" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
+        <h3 class="text-base font-bold text-slate-900">Export CSV, Backup & Reset</h3>
+        <div class="flex flex-wrap gap-3 no-print">
+          <button onclick="exportCSV()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-700 text-white cursor-pointer">Export CSV</button>
+          <button onclick="downloadBackup()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-white cursor-pointer">Download JSON Backup</button>
+          <button onclick="resetAllData()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 text-white cursor-pointer">Reset All Data</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Nav -->
+  <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-lg z-30 no-print">
+    <div class="max-w-7xl mx-auto grid grid-cols-4 text-center py-2 text-xs font-medium">
+      <button onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center gap-1 text-emerald-700 font-bold cursor-pointer">
+        <i class="fa-solid fa-house text-base"></i><span>Overview</span>
+      </button>
+      <button onclick="switchTab('ledger')" id="nav-ledger" class="flex flex-col items-center gap-1 text-slate-500 cursor-pointer">
+        <i class="fa-solid fa-list-check text-base"></i><span>Entries</span>
+      </button>
+      <button onclick="switchTab('staff')" id="nav-staff" class="flex flex-col items-center gap-1 text-slate-500 cursor-pointer">
+        <i class="fa-solid fa-users text-base"></i><span>Staff</span>
+      </button>
+      <button onclick="switchTab('export')" id="nav-export" class="flex flex-col items-center gap-1 text-slate-500 cursor-pointer">
+        <i class="fa-solid fa-cloud-arrow-down text-base"></i><span>Export</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal: Entry -->
+  <div id="entryModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 id="entryModalTitle" class="text-lg font-bold text-slate-900">New Entry</h3>
+        <button onclick="closeModal('entryModal')" class="text-slate-400 text-xl cursor-pointer">&times;</button>
+      </div>
+      <form onsubmit="saveEntry(event)" class="space-y-3">
+        <input type="hidden" id="entryType" value="sale" />
+        <div id="entryBranchSelectBox">
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Branch</label>
+          <select id="entryBranch" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"></select>
+        </div>
         <div>
-          <h1 class="text-2xl font-extrabold text-emerald-900">JAM MUHAMMAD MURAD TRADING</h1>
-          <p class="text-sm text-slate-600">Date Palm Cultivation & Wholesale Date Trading — Al-Madinah Al-Munawwarah, KSA</p>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Date</label>
+          <input type="date" id="entryDate" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" />
         </div>
-        <div class="text-right" dir="rtl">
-          <h1 class="text-2xl font-bold text-emerald-900 urdu-title">جام محمد مراد ٹریڈنگ</h1>
-          <p class="text-sm text-slate-600">کھجور کے باغات اور ہول سیل تجارت — المدینہ المنورہ، سعودی عرب</p>
-        </div>
-      </div>
-      <div class="mt-3 flex justify-between text-xs text-slate-500 border-t pt-2">
-        <span id="print-report-title">Official Accounting Statement</span>
-        <span id="print-report-date"></span>
-      </div>
-    </div>
-
-    <!-- Top Navigation Header -->
-    <header class="bg-emerald-900 text-white shadow-lg sticky top-0 z-30 no-print">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap items-center justify-between py-3 gap-3">
-          
-          <!-- Brand Logo & Name -->
-          <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 shadow-inner shrink-0">
-              <i class="fa-solid fa-tree text-xl"></i>
-            </div>
-            <div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <h1 id="brand-title" class="text-base sm:text-lg font-bold tracking-tight text-white">Jam Muhammad Murad Trading</h1>
-                <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-800 text-emerald-200 border border-emerald-700 font-medium">SAR (ر.س)</span>
-              </div>
-              <p id="brand-subtitle" class="text-xs text-emerald-200">Madinah Date Palm & Wholesale Management</p>
-            </div>
-          </div>
-
-          <!-- Header Actions: Cloud Sync Status, Language Toggle, Print/Export -->
-          <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
-            <!-- Android Home Screen Install Button -->
-            <button type="button" onclick="triggerInstallPrompt()" id="install-app-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 active:scale-95 text-amber-300 border border-amber-400/40 font-semibold text-xs transition cursor-pointer" title="Install Android App on Home Screen">
-              <i class="fa-brands fa-android text-sm"></i>
-              <span data-i18n="installAppBtn">Install App</span>
-            </button>
-
-            <!-- Cloud Sync Badge -->
-            <div id="sync-status-badge" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-700/70 text-xs text-emerald-200" title="Online Cloud Database Status">
-              <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-              <span id="sync-text">Connecting...</span>
-            </div>
-
-            <!-- Language Switcher (English | اردو | Both) -->
-            <div class="inline-flex rounded-xl bg-emerald-950 p-1 border border-emerald-700" role="group">
-              <button type="button" onclick="setLanguage('en')" id="lang-btn-en" class="px-2.5 py-1 text-xs font-semibold rounded-lg transition bg-amber-500 text-white shadow">
-                English
-              </button>
-              <button type="button" onclick="setLanguage('ur')" id="lang-btn-ur" class="px-3 py-1 text-xs font-semibold rounded-lg transition text-emerald-200 hover:text-white">
-                اردو
-              </button>
-              <button type="button" onclick="setLanguage('both')" id="lang-btn-both" class="px-2.5 py-1 text-xs font-semibold rounded-lg transition text-emerald-200 hover:text-white">
-                EN/اردو
-              </button>
-            </div>
-
-            <!-- Print / Save PDF Button -->
-            <button type="button" onclick="printCurrentReport()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-semibold text-xs sm:text-sm shadow transition cursor-pointer">
-              <i class="fa-solid fa-file-pdf"></i>
-              <span data-i18n="printPdf">Print / PDF</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Desktop / Tablet Module Navigation Tabs -->
-        <nav class="hidden lg:flex overflow-x-auto gap-1 pb-2 pt-1 no-scrollbar" aria-label="Tabs">
-          <button onclick="switchTab('dashboard')" id="tab-dashboard" class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition bg-white text-emerald-900 shadow">
-            <i class="fa-solid fa-chart-pie"></i>
-            <span data-i18n="navDashboard">Dashboard</span>
-          </button>
-          <button onclick="switchTab('trades')" id="tab-trades" class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition text-emerald-100 hover:bg-emerald-800/70">
-            <i class="fa-solid fa-scale-balanced"></i>
-            <span data-i18n="navTrades">Sales & Purchases</span>
-          </button>
-          <button onclick="switchTab('expenses')" id="tab-expenses" class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition text-emerald-100 hover:bg-emerald-800/70">
-            <i class="fa-solid fa-receipt"></i>
-            <span data-i18n="navExpenses">Orchard & Expenses</span>
-          </button>
-          <button onclick="switchTab('salaries')" id="tab-salaries" class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition text-emerald-100 hover:bg-emerald-800/70">
-            <i class="fa-solid fa-users-gear"></i>
-            <span data-i18n="navSalaries">Employees & Salaries</span>
-          </button>
-          <button onclick="switchTab('backup')" id="tab-backup" class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition text-emerald-100 hover:bg-emerald-800/70">
-            <i class="fa-solid fa-cloud-arrow-down"></i>
-            <span data-i18n="navBackup">Data & Export</span>
-          </button>
-        </nav>
-      </div>
-    </header>
-
-    <!-- Main Content Container -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 android-main-pad">
-
-      <!-- ==================== 1. DASHBOARD SECTION ==================== -->
-      <section id="view-dashboard" class="space-y-6">
-        <!-- Section Top Bar -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-bold text-slate-800" data-i18n="dashHeading">Financial Overview</h2>
-            <p class="text-sm text-slate-500" data-i18n="dashSub">Real-time summary of date trading, orchard expenses & payroll (SAR)</p>
-          </div>
-          <div class="flex items-center gap-2 no-print">
-            <button onclick="switchTab('trades'); openTradeModal('sale')" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
-              <i class="fa-solid fa-plus"></i>
-              <span data-i18n="quickNewSale">New Sale</span>
-            </button>
-            <button onclick="switchTab('expenses')" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-semibold shadow-sm transition">
-              <i class="fa-solid fa-plus text-amber-600"></i>
-              <span data-i18n="quickNewExpense">Add Expense</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- KPI Summary Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <!-- Total Sales -->
-          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm card-shadow">
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg" data-i18n="kpiSales">Total Sales</span>
-              <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
-                <i class="fa-solid fa-arrow-trend-up"></i>
-              </div>
-            </div>
-            <div id="kpi-total-sales" class="text-2xl font-extrabold text-slate-900">SAR 0.00</div>
-            <p id="kpi-sales-sub" class="text-xs text-slate-500 mt-1">0 transactions</p>
-          </div>
-
-          <!-- Total Purchases -->
-          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm card-shadow">
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg" data-i18n="kpiPurchases">Total Purchases</span>
-              <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
-                <i class="fa-solid fa-cart-flatbed"></i>
-              </div>
-            </div>
-            <div id="kpi-total-purchases" class="text-2xl font-extrabold text-slate-900">SAR 0.00</div>
-            <p id="kpi-purchases-sub" class="text-xs text-slate-500 mt-1">Stock procurement</p>
-          </div>
-
-          <!-- Expenses + Salaries -->
-          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm card-shadow">
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg" data-i18n="kpiExpenses">Expenses & Salaries</span>
-              <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
-                <i class="fa-solid fa-wallet"></i>
-              </div>
-            </div>
-            <div id="kpi-total-expenses" class="text-2xl font-extrabold text-slate-900">SAR 0.00</div>
-            <p id="kpi-expenses-sub" class="text-xs text-slate-500 mt-1">Orchard + Payroll paid</p>
-          </div>
-
-          <!-- Net Profit / Cash Balance -->
-          <div class="bg-gradient-to-br from-emerald-900 to-emerald-800 rounded-2xl p-5 text-white shadow-md card-shadow">
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-300 bg-white/10 px-2.5 py-1 rounded-lg" data-i18n="kpiNetBalance">Net Balance / Profit</span>
-              <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center">
-                <i class="fa-solid fa-coins"></i>
-              </div>
-            </div>
-            <div id="kpi-net-profit" class="text-2xl font-extrabold text-white">SAR 0.00</div>
-            <p id="kpi-pending-info" class="text-xs text-emerald-200 mt-1">Receivables: SAR 0.00</p>
-          </div>
-        </div>
-
-        <!-- Charts & Date Variety Summary -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- Variety Breakdown Table -->
-          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 card-shadow">
-            <div class="flex items-center justify-between mb-4">
-              <h3 class="text-base font-bold text-slate-800" data-i18n="varietySummaryTitle">Date Varieties Performance (عجوہ / صفوی / مبروم)</h3>
-              <span class="text-xs text-slate-500 font-medium">SAR</span>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-sm text-start">
-                <thead class="bg-slate-50 text-slate-600 text-xs uppercase">
-                  <tr>
-                    <th class="py-3 px-3 rounded-s-xl text-start" data-i18n="colVariety">Date Variety</th>
-                    <th class="py-3 px-3 text-end" data-i18n="colSoldQty">Sold Qty</th>
-                    <th class="py-3 px-3 text-end" data-i18n="colSalesRev">Sales Revenue</th>
-                    <th class="py-3 px-3 rounded-e-xl text-end" data-i18n="colPurchaseCost">Purchases</th>
-                  </tr>
-                </thead>
-                <tbody id="variety-summary-body" class="divide-y divide-slate-100">
-                  <!-- Populated via JS -->
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Visual Chart -->
-          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 flex flex-col justify-between card-shadow no-print">
-            <h3 class="text-base font-bold text-slate-800 mb-3" data-i18n="chartTitle">Income vs Outflow</h3>
-            <div class="relative h-56 w-full flex items-center justify-center">
-              <canvas id="financeChart"></canvas>
-            </div>
-            <div class="mt-3 pt-3 border-t border-slate-100 flex justify-between text-xs text-slate-500">
-              <span data-i18n="pendingReceivablesLabel">Pending Customer Dues:</span>
-              <span id="dash-receivables" class="font-bold text-amber-600">SAR 0.00</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Recent Activity Feed -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 card-shadow">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="text-base font-bold text-slate-800" data-i18n="recentActivityTitle">Recent Ledger Entries</h3>
-            <button onclick="switchTab('trades')" class="text-xs font-semibold text-emerald-700 hover:underline no-print" data-i18n="viewAllBtn">View All →</button>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm">
-              <thead class="bg-slate-50 text-slate-600 text-xs uppercase">
-                <tr>
-                  <th class="py-2.5 px-3 text-start" data-i18n="colDate">Date</th>
-                  <th class="py-2.5 px-3 text-start" data-i18n="colType">Type</th>
-                  <th class="py-2.5 px-3 text-start" data-i18n="colParty">Party / Description</th>
-                  <th class="py-2.5 px-3 text-end" data-i18n="colAmount">Amount (SAR)</th>
-                  <th class="py-2.5 px-3 text-center" data-i18n="colStatus">Status</th>
-                </tr>
-              </thead>
-              <tbody id="recent-activity-body" class="divide-y divide-slate-100">
-                <!-- Populated via JS -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 2. SALES & PURCHASES SECTION ==================== -->
-      <section id="view-trades" class="hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-bold text-slate-800" data-i18n="tradesHeading">Sales & Purchases Ledger</h2>
-            <p class="text-sm text-slate-500" data-i18n="tradesSub">Manage wholesale date sales, orchard harvests, and supplier purchases</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 no-print">
-            <button onclick="openTradeModal('sale')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold shadow transition">
-              <i class="fa-solid fa-plus"></i>
-              <span data-i18n="addSaleBtn">Record Sale</span>
-            </button>
-            <button onclick="openTradeModal('purchase')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold shadow transition">
-              <i class="fa-solid fa-cart-plus"></i>
-              <span data-i18n="addPurchaseBtn">Record Purchase</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Filters Bar -->
-        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 no-print">
-          <div>
-            <label class="block text-xs font-semibold text-slate-500 mb-1" data-i18n="filterSearch">Search Party / Notes</label>
-            <input type="text" id="trade-search" oninput="renderTrades()" placeholder="e.g., Al-Baik Dates, Dubai..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 outline-none">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-500 mb-1" data-i18n="filterType">Transaction Type</label>
-            <select id="trade-filter-type" onchange="renderTrades()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 outline-none">
-              <option value="all" data-i18n="optAllTypes">All (Sales & Purchases)</option>
-              <option value="sale" data-i18n="optSalesOnly">Sales Only (فروخت)</option>
-              <option value="purchase" data-i18n="optPurchasesOnly">Purchases Only (خریداری)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-500 mb-1" data-i18n="filterVariety">Date Variety</label>
-            <select id="trade-filter-variety" onchange="renderTrades()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 outline-none">
-              <option value="all" data-i18n="optAllVarieties">All Varieties</option>
-              <option value="Ajwa">Ajwa (عجوہ)</option>
-              <option value="Safawi">Safawi (صفوی)</option>
-              <option value="Mabroom">Mabroom (مبروم)</option>
-              <option value="Sukkari">Sukkari (سکری)</option>
-              <option value="Anbara">Anbara (عنبرہ)</option>
-              <option value="Other">Other (دیگر)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-500 mb-1" data-i18n="filterStatus">Payment Status</label>
-            <select id="trade-filter-status" onchange="renderTrades()" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 outline-none">
-              <option value="all" data-i18n="optAllStatus">All Statuses</option>
-              <option value="Paid" data-i18n="optPaid">Paid (ادا شدہ)</option>
-              <option value="Pending" data-i18n="optPending">Pending / Credit (ادھار)</option>
-              <option value="Partial" data-i18n="optPartial">Partial (جزوی)</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Trades Ledger Table -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden card-shadow">
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm">
-              <thead class="bg-emerald-900 text-white text-xs uppercase">
-                <tr>
-                  <th class="py-3.5 px-3 text-start" data-i18n="colInvNo">Inv #</th>
-                  <th class="py-3.5 px-3 text-start" data-i18n="colDate">Date</th>
-                  <th class="py-3.5 px-3 text-start" data-i18n="colType">Type</th>
-                  <th class="py-3.5 px-3 text-start" data-i18n="colParty">Customer / Supplier</th>
-                  <th class="py-3.5 px-3 text-start" data-i18n="colVariety">Variety</th>
-                  <th class="py-3.5 px-3 text-end" data-i18n="colQtyRate">Qty × Rate</th>
-                  <th class="py-3.5 px-3 text-end" data-i18n="colTotalSar">Total (SAR)</th>
-                  <th class="py-3.5 px-3 text-center" data-i18n="colStatus">Status</th>
-                  <th class="py-3.5 px-3 text-center no-print" data-i18n="colActions">Invoice / Edit</th>
-                </tr>
-              </thead>
-              <tbody id="trades-table-body" class="divide-y divide-slate-100">
-                <!-- Populated via JS -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 3. ORCHARD & BUSINESS EXPENSES SECTION ==================== -->
-      <section id="view-expenses" class="hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-bold text-slate-800" data-i18n="expensesHeading">Orchard & Business Expenses</h2>
-            <p class="text-sm text-slate-500" data-i18n="expensesSub">Track Madinah palm farm maintenance, fertilizers, irrigation, packaging & transport</p>
-          </div>
-        </div>
-
-        <!-- Add Expense Card -->
-        <form id="expense-form" onsubmit="saveExpense(event)" class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4 no-print">
-          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
-            <i class="fa-solid fa-circle-plus text-amber-600"></i>
-            <span data-i18n="newExpenseTitle">Record New Expense</span>
-          </h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="colDate">Date</label>
-              <input type="date" id="exp-date" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="colCategory">Category</label>
-              <select id="exp-category" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 outline-none">
-                <option value="Orchard Maintenance">Orchard Maintenance (باغ کی دیکھ بھال)</option>
-                <option value="Fertilizers & Pest Control">Fertilizers & Pest Control (کھاد اور ادویات)</option>
-                <option value="Irrigation & Fuel">Irrigation & Fuel (آبپاشی اور ڈیزل)</option>
-                <option value="Packing & Cartons">Packing & Cartons (پیکنگ اور کارٹن)</option>
-                <option value="Transport & Logistics">Transport & Logistics (ٹرانسپورٹ)</option>
-                <option value="Other">Other Expense (دیگر اخراجات)</option>
-              </select>
-            </div>
-            <div class="lg:col-span-2">
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="colDescription">Description / Details</label>
-              <input type="text" id="exp-desc" required placeholder="e.g., Organic compost & palm pruning" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="colAmountSar">Amount (SAR)</label>
-              <input type="number" step="0.01" min="0" id="exp-amount" required placeholder="0.00" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-emerald-600 outline-none">
-            </div>
-          </div>
-          <div class="flex justify-end">
-            <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold shadow transition cursor-pointer">
-              <i class="fa-solid fa-check"></i>
-              <span data-i18n="saveExpenseBtn">Save Expense</span>
-            </button>
-          </div>
-        </form>
-
-        <!-- Expenses Table -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden card-shadow">
-          <div class="p-4 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
-            <span class="font-bold text-slate-700 text-sm" data-i18n="expenseListHeader">Recorded Expenses</span>
-            <span class="text-sm font-extrabold text-amber-700" id="expense-table-total">Total: SAR 0.00</span>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm">
-              <thead class="bg-slate-100 text-slate-600 text-xs uppercase">
-                <tr>
-                  <th class="py-3 px-4 text-start" data-i18n="colDate">Date</th>
-                  <th class="py-3 px-4 text-start" data-i18n="colCategory">Category</th>
-                  <th class="py-3 px-4 text-start" data-i18n="colDescription">Description</th>
-                  <th class="py-3 px-4 text-end" data-i18n="colAmountSar">Amount (SAR)</th>
-                  <th class="py-3 px-4 text-center no-print" data-i18n="colActions">Action</th>
-                </tr>
-              </thead>
-              <tbody id="expenses-table-body" class="divide-y divide-slate-100">
-                <!-- Populated via JS -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 4. EMPLOYEES & SALARIES SECTION ==================== -->
-      <section id="view-salaries" class="hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-bold text-slate-800" data-i18n="salariesHeading">Employees & Monthly Payroll</h2>
-            <p class="text-sm text-slate-500" data-i18n="salariesSub">Manage orchard workers, drivers & staff salaries, advances, and salary slips in SAR</p>
-          </div>
-        </div>
-
-        <!-- Add Employee Form -->
-        <form id="employee-form" onsubmit="saveEmployee(event)" class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4 no-print">
-          <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
-            <i class="fa-solid fa-user-plus text-emerald-700"></i>
-            <span data-i18n="addEmployeeTitle">Add Staff / Worker</span>
-          </h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="empName">Employee Name</label>
-              <input type="text" id="emp-name" required placeholder="e.g., Muhammad Tariq" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="empRole">Role / Position</label>
-              <input type="text" id="emp-role" required placeholder="e.g., Orchard Supervisor / Driver" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="empAttendance">Present Days (/30)</label>
-              <input type="number" min="0" max="30" id="emp-days" value="30" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-emerald-600 outline-none">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="empBaseSalary">Monthly Salary (SAR)</label>
-              <input type="number" step="0.01" min="0" id="emp-salary" required placeholder="2500.00" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-emerald-600 outline-none">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1" data-i18n="empAdvance">Advance Taken (SAR)</label>
-              <input type="number" step="0.01" min="0" id="emp-advance" value="0" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
-            </div>
-          </div>
-          <div class="flex justify-end">
-            <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold shadow transition cursor-pointer">
-              <i class="fa-solid fa-user-check"></i>
-              <span data-i18n="saveEmployeeBtn">Add Employee</span>
-            </button>
-          </div>
-        </form>
-
-        <!-- Payroll Table -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden card-shadow">
-          <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-wrap justify-between items-center gap-2">
-            <span class="font-bold text-slate-700 text-sm" data-i18n="payrollTableHeader">Monthly Payroll Sheet</span>
-            <span class="text-sm font-extrabold text-emerald-800" id="payroll-total-net">Total Net Payable: SAR 0.00</span>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm">
-              <thead class="bg-emerald-900 text-white text-xs uppercase">
-                <tr>
-                  <th class="py-3.5 px-4 text-start" data-i18n="empName">Employee Name</th>
-                  <th class="py-3.5 px-4 text-start" data-i18n="empRole">Role</th>
-                  <th class="py-3.5 px-4 text-center" data-i18n="empAttendance">Days (/30)</th>
-                  <th class="py-3.5 px-4 text-end" data-i18n="empBaseSalary">Base Salary</th>
-                  <th class="py-3.5 px-4 text-end" data-i18n="empAdvance">Advance</th>
-                  <th class="py-3.5 px-4 text-end" data-i18n="empNetPayable">Net Payable</th>
-                  <th class="py-3.5 px-4 text-center" data-i18n="colStatus">Status</th>
-                  <th class="py-3.5 px-4 text-center no-print" data-i18n="colActions">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="employees-table-body" class="divide-y divide-slate-100">
-                <!-- Populated via JS -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 5. DATA BACKUP, CLOUD & EXPORT SECTION ==================== -->
-      <section id="view-backup" class="hidden space-y-6">
         <div>
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-800" data-i18n="backupHeading">Cloud Sync, PDF Reports & Excel Backup</h2>
-          <p class="text-sm text-slate-500" data-i18n="backupSub">Your accounting records are automatically synchronized online and can be exported anytime.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <!-- Cloud Account Card -->
-          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">
-              <i class="fa-solid fa-cloud-check"></i>
-            </div>
-            <h3 class="font-bold text-slate-800 text-lg" data-i18n="cloudCardTitle">Online Cloud Storage</h3>
-            <p class="text-xs text-slate-500 leading-relaxed" data-i18n="cloudCardDesc">All sales, purchases, orchard expenses, and payroll records are automatically saved to your secure online database.</p>
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs break-all">
-              <span class="font-semibold text-slate-600">Workspace ID:</span>
-              <span id="display-user-id" class="font-mono text-emerald-800">Initializing...</span>
-            </div>
-          </div>
-
-          <!-- Print / PDF Card -->
-          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
-            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl">
-              <i class="fa-solid fa-file-pdf"></i>
-            </div>
-            <h3 class="font-bold text-slate-800 text-lg" data-i18n="pdfCardTitle">PDF & Direct Printing</h3>
-            <p class="text-xs text-slate-500 leading-relaxed" data-i18n="pdfCardDesc">Generate clean bilingual A4 reports with Jam Muhammad Murad Trading letterhead for accounting or partner review.</p>
-            <div class="pt-2 flex flex-col gap-2">
-              <button onclick="switchTab('dashboard'); setTimeout(printCurrentReport, 200)" class="w-full py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow transition cursor-pointer">
-                <i class="fa-solid fa-print me-1"></i> <span data-i18n="printFullSummaryBtn">Print Financial Summary (PDF)</span>
-              </button>
-              <button onclick="switchTab('trades'); setTimeout(printCurrentReport, 200)" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow transition cursor-pointer">
-                <i class="fa-solid fa-file-invoice me-1"></i> <span data-i18n="printLedgerBtn">Print Sales & Purchase Ledger (PDF)</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Excel / CSV Export Card -->
-          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
-            <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl">
-              <i class="fa-solid fa-file-csv"></i>
-            </div>
-            <h3 class="font-bold text-slate-800 text-lg" data-i18n="csvCardTitle">Excel / CSV Download</h3>
-            <p class="text-xs text-slate-500 leading-relaxed" data-i18n="csvCardDesc">Download your entire ledger in CSV spreadsheet format compatible with Microsoft Excel and Google Sheets.</p>
-            <div class="pt-2 flex flex-col gap-2">
-              <button onclick="exportToCSV()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow transition cursor-pointer">
-                <i class="fa-solid fa-download me-1"></i> <span data-i18n="downloadCsvBtn">Download Complete Ledger (.CSV)</span>
-              </button>
-              <button onclick="loadSampleData(true)" class="w-full py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
-                <i class="fa-solid fa-rotate me-1"></i> <span data-i18n="restoreDemoBtn">Load Madinah Sample Entries</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- Android-Style Native Bottom Navigation Bar (Mobile & Tablet) -->
-    <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] z-30 no-print" aria-label="Android Bottom Navigation">
-      <div class="grid grid-cols-5 h-16 max-w-2xl mx-auto">
-        <button type="button" onclick="switchTab('dashboard')" id="bnav-dashboard" class="flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-emerald-800 bg-emerald-50/70 transition active:scale-95">
-          <i class="fa-solid fa-chart-pie text-base"></i>
-          <span class="truncate max-w-[68px]" data-i18n="bnavHome">Home</span>
-        </button>
-        <button type="button" onclick="switchTab('trades')" id="bnav-trades" class="flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-slate-500 hover:text-emerald-800 transition active:scale-95">
-          <i class="fa-solid fa-scale-balanced text-base"></i>
-          <span class="truncate max-w-[68px]" data-i18n="bnavTrades">Trades</span>
-        </button>
-        <button type="button" onclick="switchTab('expenses')" id="bnav-expenses" class="flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-slate-500 hover:text-emerald-800 transition active:scale-95">
-          <i class="fa-solid fa-receipt text-base"></i>
-          <span class="truncate max-w-[68px]" data-i18n="bnavExpenses">Orchard</span>
-        </button>
-        <button type="button" onclick="switchTab('salaries')" id="bnav-salaries" class="flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-slate-500 hover:text-emerald-800 transition active:scale-95">
-          <i class="fa-solid fa-users-gear text-base"></i>
-          <span class="truncate max-w-[68px]" data-i18n="bnavStaff">Staff</span>
-        </button>
-        <button type="button" onclick="switchTab('backup')" id="bnav-backup" class="flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-slate-500 hover:text-emerald-800 transition active:scale-95">
-          <i class="fa-solid fa-cloud-arrow-down text-base"></i>
-          <span class="truncate max-w-[68px]" data-i18n="bnavExport">Export</span>
-        </button>
-      </div>
-    </nav>
-  </div>
-
-  <!-- ==================== MODAL 1: ADD / EDIT SALE OR PURCHASE ==================== -->
-  <div id="trade-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 hidden items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden">
-      <div class="bg-emerald-900 text-white px-6 py-4 flex items-center justify-between">
-        <h3 id="trade-modal-title" class="text-lg font-bold">Record Sale / Purchase</h3>
-        <button onclick="closeTradeModal()" class="text-emerald-200 hover:text-white text-xl leading-none">&times;</button>
-      </div>
-      <form id="trade-form" onsubmit="saveTrade(event)" class="p-6 space-y-4 max-h-[85vh] overflow-y-auto">
-        <input type="hidden" id="trade-id">
-        
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="colType">Transaction Type</label>
-            <select id="trade-type" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white focus:ring-2 focus:ring-emerald-600 outline-none">
-              <option value="sale">Sale (فروخت - آمدن)</option>
-              <option value="purchase">Purchase (خریداری - اسٹاک)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="colDate">Date</label>
-            <input type="date" id="trade-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="colParty">Customer / Supplier Name</label>
-            <input type="text" id="trade-party" required placeholder="e.g., Al-Haramain Dates Export" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="colVariety">Date Variety</label>
-            <select id="trade-variety" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 outline-none">
-              <option value="Ajwa">Ajwa Madinah (عجوہ مدینہ)</option>
-              <option value="Safawi">Safawi (صفوی)</option>
-              <option value="Mabroom">Mabroom (مبروم)</option>
-              <option value="Sukkari">Sukkari (سکری)</option>
-              <option value="Anbara">Anbara (عنبرہ)</option>
-              <option value="Other">Other Variety (دیگر)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-3 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="colQty">Quantity</label>
-            <input type="number" step="0.01" min="0.01" id="trade-qty" oninput="calcTradeTotal()" required placeholder="100" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-emerald-600 outline-none">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="colUnit">Unit</label>
-            <select id="trade-unit" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 outline-none">
-              <option value="kg">Kg (کلوگرام)</option>
-              <option value="Cartons">Cartons (کارٹن)</option>
-              <option value="Mann">Mann / 40kg (من)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="colRate">Rate (SAR)</label>
-            <input type="number" step="0.01" min="0" id="trade-rate" oninput="calcTradeTotal()" required placeholder="35.00" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:ring-2 focus:ring-emerald-600 outline-none">
-          </div>
-        </div>
-
-        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
-          <span class="text-xs font-bold text-emerald-900 uppercase" data-i18n="colTotalSar">Total Amount (SAR):</span>
-          <span id="trade-total-preview" class="text-xl font-extrabold text-emerald-800">SAR 0.00</span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="colStatus">Payment Status</label>
-            <select id="trade-status" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 outline-none">
-              <option value="Paid">Paid (ادا شدہ)</option>
-              <option value="Pending">Pending / Credit (ادھار / بقایا)</option>
-              <option value="Partial">Partial Payment (جزوی ادائیگی)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1" data-i18n="colNotes">Notes / Destination</label>
-            <input type="text" id="trade-notes" placeholder="e.g., Export batch #4 / Grade A" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 outline-none">
-          </div>
-        </div>
-
-        <div class="flex justify-end gap-3 pt-3 border-t border-slate-100">
-          <button type="button" onclick="closeTradeModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">
-            <span data-i18n="cancelBtn">Cancel</span>
-          </button>
-          <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold shadow">
-            <span data-i18n="saveRecordBtn">Save Record</span>
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL 2: PRINTABLE BILINGUAL INVOICE / RECEIPT ==================== -->
-  <div id="invoice-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
-    <div id="invoice-modal-card" class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
-      <!-- Modal Top Controls (Hidden on Print) -->
-      <div class="bg-slate-800 text-white px-5 py-3 flex items-center justify-between no-print">
-        <span class="text-sm font-bold"><i class="fa-solid fa-file-invoice me-2 text-amber-400"></i>Bilingual Invoice / رسید</span>
-        <div class="flex items-center gap-2">
-          <button onclick="printSingleInvoice()" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow cursor-pointer">
-            <i class="fa-solid fa-print me-1"></i> Print / Save PDF
-          </button>
-          <button onclick="closeInvoiceModal()" class="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-sm">&times;</button>
-        </div>
-      </div>
-
-      <!-- Bilingual Invoice Body -->
-      <div id="invoice-printable-area" class="p-6 sm:p-8 space-y-6 bg-white text-slate-900">
-        <!-- Bilingual Header -->
-        <div class="flex justify-between items-start border-b-2 border-emerald-800 pb-4 gap-4">
-          <div>
-            <h2 class="text-xl font-extrabold text-emerald-900">JAM MUHAMMAD MURAD TRADING</h2>
-            <p class="text-xs text-slate-600 mt-0.5">Date Palm Cultivation & Wholesale Trading</p>
-            <p class="text-xs text-slate-500">Al-Madinah Al-Munawwarah, Kingdom of Saudi Arabia</p>
-          </div>
-          <div class="text-right" dir="rtl">
-            <h2 class="text-xl font-bold text-emerald-900 urdu-title">جام محمد مراد ٹریڈنگ</h2>
-            <p class="text-xs text-slate-600">کھجور کے باغات اور ہول سیل تجارت</p>
-            <p class="text-xs text-slate-500">المدینہ المنورہ، سعودی عرب</p>
-          </div>
-        </div>
-
-        <!-- Invoice Meta -->
-        <div class="grid grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs sm:text-sm">
-          <div>
-            <p class="text-slate-500">Invoice / Voucher # (رسید نمبر):</p>
-            <p id="inv-number" class="font-bold text-slate-900 font-mono">INV-1001</p>
-            <p class="text-slate-500 mt-2">Party / Customer (گاہک / بیوپاری):</p>
-            <p id="inv-party" class="font-bold text-slate-900 text-base">-</p>
-          </div>
-          <div class="text-right">
-            <p class="text-slate-500">Date (تاریخ):</p>
-            <p id="inv-date" class="font-bold text-slate-900">-</p>
-            <p class="text-slate-500 mt-2">Payment Status (ادائیگی کی کیفیت):</p>
-            <p id="inv-status" class="font-bold text-emerald-800">-</p>
-          </div>
-        </div>
-
-        <!-- Invoice Line Item Table -->
-        <table class="w-full text-sm border border-slate-300">
-          <thead class="bg-emerald-900 text-white text-xs">
-            <tr>
-              <th class="py-2.5 px-3 text-left">Description / Variety (تفصیل / قسم)</th>
-              <th class="py-2.5 px-3 text-right">Quantity (مقدار)</th>
-              <th class="py-2.5 px-3 text-right">Unit Rate (ریٹ)</th>
-              <th class="py-2.5 px-3 text-right">Total (کل رقم SAR)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="border-b border-slate-200">
-              <td class="py-3 px-3">
-                <div id="inv-item-title" class="font-bold text-slate-900">Ajwa Madinah Dates</div>
-                <div id="inv-item-notes" class="text-xs text-slate-500 mt-0.5">Grade A</div>
-              </td>
-              <td id="inv-item-qty" class="py-3 px-3 text-right font-medium">100 kg</td>
-              <td id="inv-item-rate" class="py-3 px-3 text-right font-medium">SAR 45.00</td>
-              <td id="inv-item-total" class="py-3 px-3 text-right font-extrabold text-slate-900">SAR 4,500.00</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <!-- Grand Total Box -->
-        <div class="flex justify-end">
-          <div class="w-full sm:w-72 bg-emerald-50 border border-emerald-300 rounded-xl p-4 flex justify-between items-center">
-            <div>
-              <div class="text-xs font-bold text-emerald-900 uppercase">Grand Total</div>
-              <div class="text-xs text-emerald-700">کل واجب الادا رقم</div>
-            </div>
-            <div id="inv-grand-total" class="text-xl font-extrabold text-emerald-900">SAR 0.00</div>
-          </div>
-        </div>
-
-        <!-- Signatures -->
-        <div class="grid grid-cols-2 gap-8 pt-8 text-xs text-slate-500">
-          <div class="border-t border-slate-300 pt-2">
-            Receiver Signature / دستخط وصول کنندہ
-          </div>
-          <div class="border-t border-slate-300 pt-2 text-right">
-            Authorized Signature / جام محمد مراد ٹریڈنگ
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== FIREBASE & APPLICATION LOGIC ==================== -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    // Global State
-    window.appState = {
-      lang: 'en', // 'en' | 'ur' | 'both'
-      activeTab: 'dashboard',
-      userId: null,
-      dbReady: false,
-      trades: [],
-      expenses: [],
-      employees: []
-    };
-
-    let db = null;
-    let auth = null;
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'jam-murad-trading-madinah';
-
-    // Dictionary for Bilingual UI (English, Urdu, Both)
-    const i18n = {
-      en: {
-        brandTitle: "Jam Muhammad Murad Trading",
-        brandSub: "Madinah Date Palm & Wholesale Management",
-        installAppBtn: "Install App",
-        printPdf: "Print / PDF",
-        navDashboard: "Dashboard",
-        navTrades: "Sales & Purchases",
-        navExpenses: "Orchard & Expenses",
-        navSalaries: "Employees & Salaries",
-        navBackup: "Data & Export",
-        bnavHome: "Home",
-        bnavTrades: "Trades",
-        bnavExpenses: "Orchard",
-        bnavStaff: "Staff",
-        bnavExport: "Export",
-        dashHeading: "Financial Overview",
-        dashSub: "Real-time summary of date trading, orchard expenses & payroll (SAR)",
-        quickNewSale: "New Sale",
-        quickNewExpense: "Add Expense",
-        kpiSales: "Total Sales",
-        kpiPurchases: "Total Purchases",
-        kpiExpenses: "Expenses & Salaries",
-        kpiNetBalance: "Net Balance / Profit",
-        varietySummaryTitle: "Date Varieties Performance",
-        colVariety: "Date Variety",
-        colSoldQty: "Sold Qty",
-        colSalesRev: "Sales Revenue",
-        colPurchaseCost: "Purchases",
-        chartTitle: "Income vs Outflow",
-        pendingReceivablesLabel: "Pending Customer Dues:",
-        recentActivityTitle: "Recent Ledger Entries",
-        viewAllBtn: "View All →",
-        colDate: "Date",
-        colType: "Type",
-        colParty: "Party / Description",
-        colAmount: "Amount (SAR)",
-        colStatus: "Status",
-        tradesHeading: "Sales & Purchases Ledger",
-        tradesSub: "Manage wholesale date sales, orchard harvests, and supplier purchases",
-        addSaleBtn: "Record Sale",
-        addPurchaseBtn: "Record Purchase",
-        filterSearch: "Search Party / Notes",
-        filterType: "Transaction Type",
-        filterVariety: "Date Variety",
-        filterStatus: "Payment Status",
-        optAllTypes: "All (Sales & Purchases)",
-        optSalesOnly: "Sales Only",
-        optPurchasesOnly: "Purchases Only",
-        optAllVarieties: "All Varieties",
-        optAllStatus: "All Statuses",
-        optPaid: "Paid",
-        optPending: "Pending / Credit",
-        optPartial: "Partial",
-        colInvNo: "Inv #",
-        colQtyRate: "Qty × Rate",
-        colTotalSar: "Total (SAR)",
-        colActions: "Actions",
-        expensesHeading: "Orchard & Business Expenses",
-        expensesSub: "Track Madinah palm farm maintenance, fertilizers, irrigation, packaging & transport",
-        newExpenseTitle: "Record New Expense",
-        colCategory: "Category",
-        colDescription: "Description / Details",
-        colAmountSar: "Amount (SAR)",
-        saveExpenseBtn: "Save Expense",
-        expenseListHeader: "Recorded Expenses",
-        salariesHeading: "Employees & Monthly Payroll",
-        salariesSub: "Manage orchard workers, drivers & staff salaries, advances, and salary slips in SAR",
-        addEmployeeTitle: "Add Staff / Worker",
-        empName: "Employee Name",
-        empRole: "Role / Position",
-        empAttendance: "Present Days (/30)",
-        empBaseSalary: "Monthly Salary (SAR)",
-        empAdvance: "Advance Taken (SAR)",
-        empNetPayable: "Net Payable",
-        saveEmployeeBtn: "Add Employee",
-        payrollTableHeader: "Monthly Payroll Sheet",
-        backupHeading: "Cloud Sync, PDF Reports & Excel Backup",
-        backupSub: "Your accounting records are automatically synchronized online and can be exported anytime.",
-        cloudCardTitle: "Online Cloud Storage",
-        cloudCardDesc: "All sales, purchases, orchard expenses, and payroll records are automatically saved to your secure online database.",
-        pdfCardTitle: "PDF & Direct Printing",
-        pdfCardDesc: "Generate clean bilingual A4 reports with Jam Muhammad Murad Trading letterhead for accounting or partner review.",
-        printFullSummaryBtn: "Print Financial Summary (PDF)",
-        printLedgerBtn: "Print Sales & Purchase Ledger (PDF)",
-        csvCardTitle: "Excel / CSV Download",
-        csvCardDesc: "Download your entire ledger in CSV spreadsheet format compatible with Microsoft Excel and Google Sheets.",
-        downloadCsvBtn: "Download Complete Ledger (.CSV)",
-        restoreDemoBtn: "Load Madinah Sample Entries",
-        colQty: "Quantity",
-        colUnit: "Unit",
-        colRate: "Rate (SAR)",
-        colNotes: "Notes / Destination",
-        cancelBtn: "Cancel",
-        saveRecordBtn: "Save Record"
-      },
-      ur: {
-        brandTitle: "جام محمد مراد ٹریڈنگ",
-        brandSub: "مدینہ کھجور باغات اور ہول سیل اکاؤنٹنگ سسٹم",
-        installAppBtn: "ایپ انسٹال کریں",
-        printPdf: "پرنٹ / پی ڈی ایف",
-        navDashboard: "ڈیش بورڈ",
-        navTrades: "خرید و فروخت",
-        navExpenses: "باغ اور اخراجات",
-        navSalaries: "ملازمین اور تنخواہیں",
-        navBackup: "ڈیٹا اور بیک اپ",
-        bnavHome: "ہوم",
-        bnavTrades: "خرید/فروخت",
-        bnavExpenses: "باغ/خرچہ",
-        bnavStaff: "عملہ",
-        bnavExport: "بیک اپ/PDF",
-        dashHeading: "مالیاتی جائزہ (ڈیش بورڈ)",
-        dashSub: "کھجور کی تجارت، باغ کے اخراجات اور تنخواہوں کا مکمل حساب (سعودی ریال)",
-        quickNewSale: "نئی فروخت درج کریں",
-        quickNewExpense: "نیا خرچہ درج کریں",
-        kpiSales: "کل فروخت (آمدن)",
-        kpiPurchases: "کل خریداری (اسٹاک)",
-        kpiExpenses: "اخراجات اور تنخواہیں",
-        kpiNetBalance: "خالص منافع / بیلنس",
-        varietySummaryTitle: "کھجور کی اقسام کے لحاظ سے کارکردگی",
-        colVariety: "کھجور کی قسم",
-        colSoldQty: "فروخت شدہ مقدار",
-        colSalesRev: "فروخت کی رقم",
-        colPurchaseCost: "خریداری کی لاگت",
-        chartTitle: "آمدن بمقابلہ اخراجات",
-        pendingReceivablesLabel: "گاہکوں کے ذمہ بقایا رقم:",
-        recentActivityTitle: "حالیہ اندراجات",
-        viewAllBtn: "تمام دیکھیں ←",
-        colDate: "تاریخ",
-        colType: "قسم",
-        colParty: "گاہک / تفصیل",
-        colAmount: "رقم (ریال)",
-        colStatus: "کیفیت",
-        tradesHeading: "خرید و فروخت کا کھاتہ",
-        tradesSub: "ہول سیل کھجور کی فروخت، فصل کی پیداوار اور خریداری کا ریکارڈ",
-        addSaleBtn: "فروخت درج کریں",
-        addPurchaseBtn: "خریداری درج کریں",
-        filterSearch: "تلاش کریں (نام یا تفصیل)",
-        filterType: "لین دین کی قسم",
-        filterVariety: "کھجور کی قسم",
-        filterStatus: "ادائیگی کی کیفیت",
-        optAllTypes: "تمام (خرید و فروخت)",
-        optSalesOnly: "صرف فروخت",
-        optPurchasesOnly: "صرف خریداری",
-        optAllVarieties: "تمام اقسام",
-        optAllStatus: "تمام کیفیات",
-        optPaid: "ادا شدہ",
-        optPending: "ادھار / بقایا",
-        optPartial: "جزوی ادائیگی",
-        colInvNo: "رسید نمبر",
-        colQtyRate: "مقدار × ریٹ",
-        colTotalSar: "کل رقم (ریال)",
-        colActions: "رسید / ترمیم",
-        expensesHeading: "باغ اور کاروباری اخراجات",
-        expensesSub: "مدینہ کھجور کے باغ کی دیکھ بھال، کھاد، آبپاشی، پیکنگ اور ٹرانسپورٹ کے اخراجات",
-        newExpenseTitle: "نیا خرچہ درج کریں",
-        colCategory: "شعبہ / کیٹیگری",
-        colDescription: "تفصیل",
-        colAmountSar: "رقم (سعودی ریال)",
-        saveExpenseBtn: "خرچہ محفوظ کریں",
-        expenseListHeader: "درج شدہ اخراجات",
-        salariesHeading: "ملازمین اور ماہانہ تنخواہیں",
-        salariesSub: "باغ کے کارکنان، ڈرائیورز اور عملے کی تنخواہوں اور ایڈوانس کا حساب",
-        addEmployeeTitle: "نیا ملازم شامل کریں",
-        empName: "ملازم کا نام",
-        empRole: "عہدہ / کام",
-        empAttendance: "حاضری کے دن (/30)",
-        empBaseSalary: "ماہانہ تنخواہ (ریال)",
-        empAdvance: "ایڈوانس رقم (ریال)",
-        empNetPayable: "بقایا تنخواہ",
-        saveEmployeeBtn: "ملازم شامل کریں",
-          employees: [
-            {
-              id: 'EMP-101',
-              name: 'Muhammad Tariq',
-              role: 'Orchard Supervisor (نگران باغ)',
-              attendanceDays: 30,
-              baseSalary: 3200.00,
-              advance: 500.00,
-              paidThisMonth: false
-            },
-            {
-              id: 'EMP-102',
-              name: 'Abdul Rehman',
-              role: 'Date Palm Worker (مالی / کارکن)',
-              attendanceDays: 28,
-              baseSalary: 2000.00,
-              advance: 200.00,
-              paidThisMonth: true
-            },
-            {
-              id: 'EMP-103',
-              name: 'Salman Khan',
-              role: 'Logistics & Pickup Driver (ڈرائیور)',
-              attendanceDays: 30,
-              baseSalary: 2400.00,
-              advance: 0.00,
-              paidThisMonth: false
-            }
-          ]
-        };
-      }
-    };
-
-    // Initial Realistic Sample Data for Madinah Date Trading
-    function getDefaultSampleData() {
-      const today = new Date().toISOString().split('T')[0];
-      return {
-        trades: [
-          {
-            id: 'TR-101',
-            invNo: 'INV-1001',
-            date: today,
-            type: 'sale',
-            party: 'Al-Haramain Dates Export (Dubai)',
-            variety: 'Ajwa',
-            qty: 500,
-            unit: 'kg',
-            rate: 48.00,
-            total: 24000.00,
-            status: 'Paid',
-            notes: 'Grade A Madinah Ajwa - Export Lot #1'
-          },
-          {
-            id: 'TR-102',
-            invNo: 'INV-1002',
-            date: today,
-            type: 'sale',
-            party: 'Quba Wholesale Market Traders',
-            variety: 'Safawi',
-            qty: 120,
-            unit: 'Cartons',
-            rate: 95.00,
-            total: 11400.00,
-            status: 'Pending',
-            notes: '5kg Premium Cartons - Credit 15 days'
-          },
-          {
-            id: 'TR-103',
-            invNo: 'PUR-201',
-            date: today,
-            type: 'purchase',
-            party: 'Al-Awali Palm Farms',
-            variety: 'Mabroom',
-            qty: 400,
-            unit: 'kg',
-            rate: 28.00,
-            total: 11200.00,
-            status: 'Paid',
-            notes: 'Fresh harvest procurement'
-          }
-        ],
-        expenses: [
-          {
-            id: 'EXP-101',
-            date: today,
-            category: 'Irrigation & Fuel',
-            desc: 'Solar & diesel water pump maintenance - Madinah Orchard',
-            amount: 1450.00
-          },
-          {
-            id: 'EXP-102',
-            date: today,
-            category: 'Packing & Cartons',
-            desc: '1,000 Luxury Gold-Printed Ajwa Cartons',
-            amount: 3200.00
-          },
-          {
-            id: 'EXP-103',
-            date: today,
-            category: 'Fertilizers & Pest Control',
-            desc: 'Organic palm fertilizer & seasonal spray',
-            amount: 1850.00
-          }
-        ],
-        employees: [
-          {
-            id: 'EMP-101',
-            name: 'Muhammad Tariq',
-            role: 'Orchard Supervisor (نگران باغ)',
-            baseSalary: 3200.00,
-            advance: 500.00,
-            paidThisMonth: false
-          },
-          {
-            id: 'EMP-102',
-    // Tab Navigation (Syncs both Desktop Tabs & Android Bottom Nav)
-    window.switchTab = function(tabName) {
-      window.appState.activeTab = tabName;
-      const tabs = ['dashboard', 'trades', 'expenses', 'salaries', 'backup'];
-      tabs.forEach(t => {
-        const section = document.getElementById(`view-${t}`);
-        const btn = document.getElementById(`tab-${t}`);
-        const bnavBtn = document.getElementById(`bnav-${t}`);
-
-        if (t === tabName) {
-          section.classList.remove('hidden');
-          if (btn) btn.className = 'nav-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition bg-white text-emerald-900 shadow';
-          if (bnavBtn) bnavBtn.className = 'flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-emerald-800 bg-emerald-50/70 transition active:scale-95';
-        } else {
-          section.classList.add('hidden');
-          if (btn) btn.className = 'nav-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition text-emerald-100 hover:bg-emerald-800/70';
-          if (bnavBtn) bnavBtn.className = 'flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-slate-500 hover:text-emerald-800 transition active:scale-95';
-        }
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (tabName === 'dashboard') updateChart();
-    };
-
-    // ==================== ANDROID PWA INSTALL & SERVICE WORKER ====================
-    let deferredInstallPrompt = null;
-
-    function initPWAFeatures() {
-      // Generate crisp custom SVG icon for Android Home Screen & Apple Touch Icon
-      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#064e3b"/><circle cx="256" cy="240" r="145" fill="#065f46"/><path d="M256 125 L256 385" stroke="#fbbf24" stroke-width="18" stroke-linecap="round"/><path d="M256 165 C185 135, 130 165, 110 210 C160 195, 210 190, 256 185 Z" fill="#f59e0b"/><path d="M256 165 C327 135, 382 165, 402 210 C352 195, 302 190, 256 185 Z" fill="#f59e0b"/><path d="M256 205 C195 190, 145 215, 130 250 C175 235, 215 225, 256 220 Z" fill="#fbbf24"/><path d="M256 205 C317 190, 367 215, 382 250 C337 235, 297 225, 256 220 Z" fill="#fbbf24"/><text x="256" y="445" font-family="Arial, sans-serif" font-size="52" font-weight="bold" fill="#ffffff" text-anchor="middle">JMMT SAR</text></svg>`;
-      const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
-
-      const appleIconLink = document.getElementById('pwa-apple-icon');
-      if (appleIconLink) appleIconLink.href = iconDataUrl;
-
-      // Inject Web App Manifest dynamically so Android recognizes installability
-      const manifestObj = {
-        name: "Jam Muhammad Murad Trading | جام محمد مراد ٹریڈنگ",
-        short_name: "Murad Trading",
-        description: "Bilingual Madinah Date Palm & Wholesale Accounting App in SAR",
-        start_url: "./",
-        display: "standalone",
-        orientation: "portrait-primary",
-        background_color: "#f8fafc",
-        theme_color: "#064e3b",
-        icons: [
-          {
-            src: iconDataUrl,
-            sizes: "192x192",
-            type: "image/svg+xml",
-            purpose: "any maskable"
-          },
-          {
-            src: iconDataUrl,
-            sizes: "512x512",
-            type: "image/svg+xml",
-            purpose: "any maskable"
-          }
-        ]
-      };
-      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-      const manifestUrl = URL.createObjectURL(manifestBlob);
-      const manifestLink = document.getElementById('pwa-manifest-link');
-      if (manifestLink) manifestLink.href = manifestUrl;
-
-      // Register lightweight Service Worker via Blob URL for PWA offline shell support
-      if ('serviceWorker' in navigator) {
-        const swCode = `
-          const CACHE_NAME = 'jmmt-madinah-pwa-v1';
-          self.addEventListener('install', (event) => {
-            self.skipWaiting();
-          });
-          self.addEventListener('activate', (event) => {
-            event.waitUntil(self.clients.claim());
-          });
-          self.addEventListener('fetch', (event) => {
-            if (event.request.method !== 'GET') return;
-            event.respondWith(
-              fetch(event.request).catch(() => caches.match(event.request))
-            );
-          });
-        `;
-        const swBlob = new Blob([swCode], { type: 'application/javascript' });
-        const swUrl = URL.createObjectURL(swBlob);
-        navigator.serviceWorker.register(swUrl).catch(() => {});
-      }
-
-      // Listen for Android Chrome install prompt
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredInstallPrompt = e;
-      });
-    }
-
-    window.triggerInstallPrompt = async function() {
-      const isUr = window.appState.lang === 'ur';
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        const choice = await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
-        if (choice.outcome === 'accepted') {
-          showToast(isUr ? 'ایپ آپ کے اینڈرائیڈ فون میں انسٹال ہو رہی ہے!' : 'Installing app on your Android home screen!');
-        }
-      } else {
-        showToast(
-          isUr
-            ? 'کروم (Chrome) کے مینو ⋮ سے "Add to Home screen" یا "Install app" منتخب کریں'
-            : 'In Chrome menu (⋮), tap "Add to Home screen" or "Install app"',
-          'info'
-        );
-      }
-    };
-
-    // ==================== CLOUD PERSISTENCE (FIREBASE FIRESTORE) ====================
-    async function initCloudSync() {
-      const syncDot = document.getElementById('sync-dot');
-      const syncText = document.getElementById('sync-text');
-      const userIdDisplay = document.getElementById('display-user-id');
-
-      try {
-        if (typeof __firebase_config === 'undefined') {
-          throw new Error('Offline mode');
-        }
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
-
-        // Rule 3: Authenticate before Firestore queries
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-
-        const user = auth.currentUser;
-        if (!user) return;
-
-        window.appState.userId = user.uid;
-        window.appState.dbReady = true;
-        userIdDisplay.textContent = user.uid;
-
-        syncDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        syncText.textContent = window.appState.lang === 'ur' ? 'آن لائن محفوظ' : 'Cloud Saved';
-
-        // Rule 1: Strict Path /artifacts/{appId}/users/{userId}/{collectionName}
-        const ledgerDocRef = doc(db, 'artifacts', appId, 'users', user.uid, 'companyData', 'mainLedger');
-
-        onSnapshot(ledgerDocRef, (snap) => {
-          if (snap.exists()) {
-            const data = snap.data();
-            window.appState.trades = Array.isArray(data.trades) ? data.trades : [];
-            window.appState.expenses = Array.isArray(data.expenses) ? data.expenses : [];
-            window.appState.employees = Array.isArray(data.employees) ? data.employees : [];
-            renderAll();
-          } else {
-            // First time user: seed with realistic Madinah sample data and save to cloud
-            const defaults = getDefaultSampleData();
-            window.appState.trades = defaults.trades;
-            window.appState.expenses = defaults.expenses;
-            window.appState.employees = defaults.employees;
-            persistToCloud();
-            renderAll();
-          }
-        }, (err) => {
-          console.error('Firestore listener error:', err);
-          syncDot.className = 'w-2 h-2 rounded-full bg-amber-400';
-          syncText.textContent = 'Sync Warning';
-        });
-
-      } catch (e) {
-        // Fallback to in-memory session if environment config unavailable
-        const defaults = getDefaultSampleData();
-        window.appState.trades = defaults.trades;
-        window.appState.expenses = defaults.expenses;
-        window.appState.employees = defaults.employees;
-        syncDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        syncText.textContent = 'Active Session';
-        userIdDisplay.textContent = 'Local-Session-Mode';
-        renderAll();
-      }
-    }
-
-    async function persistToCloud() {
-      const syncDot = document.getElementById('sync-dot');
-      const syncText = document.getElementById('sync-text');
-
-      if (!window.appState.dbReady || !db || !window.appState.userId) {
-        return;
-      }
-
-      try {
-        syncDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
-        syncText.textContent = window.appState.lang === 'ur' ? 'محفوظ ہو رہا ہے...' : 'Saving...';
-
-        const ledgerDocRef = doc(db, 'artifacts', appId, 'users', window.appState.userId, 'companyData', 'mainLedger');
-        await setDoc(ledgerDocRef, {
-          trades: window.appState.trades,
-          expenses: window.appState.expenses,
-          employees: window.appState.employees,
-          updatedAt: new Date().toISOString()
-        });
-
-        syncDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        syncText.textContent = window.appState.lang === 'ur' ? 'آن لائن محفوظ' : 'Cloud Saved';
-      } catch (error) {
-        console.error('Save error:', error);
-        syncDot.className = 'w-2 h-2 rounded-full bg-red-400';
-        syncText.textContent = 'Save Error';
-      }
-    }
-
-    window.loadSampleData = function(notify = false) {
-      const defaults = getDefaultSampleData();
-      window.appState.trades = defaults.trades;
-      window.appState.expenses = defaults.expenses;
-      window.appState.employees = defaults.employees;
-      persistToCloud();
-      renderAll();
-      if (notify) {
-        showToast(window.appState.lang === 'ur' ? 'نمونے کا ڈیٹا لوڈ کر دیا گیا ہے' : 'Madinah sample entries loaded & saved!');
-      }
-    };
-
-    // ==================== SALES & PURCHASES CRUD ====================
-    window.openTradeModal = function(defaultType = 'sale', editId = null) {
-      const modal = document.getElementById('trade-modal');
-      const form = document.getElementById('trade-form');
-      form.reset();
-      document.getElementById('trade-id').value = '';
-      document.getElementById('trade-date').value = new Date().toISOString().split('T')[0];
-      document.getElementById('trade-type').value = defaultType;
-
-      if (editId) {
-        const item = window.appState.trades.find(t => t.id === editId);
-        if (item) {
-          document.getElementById('trade-id').value = item.id;
-          document.getElementById('trade-type').value = item.type;
-          document.getElementById('trade-date').value = item.date;
-          document.getElementById('trade-party').value = item.party;
-          document.getElementById('trade-variety').value = item.variety;
-          document.getElementById('trade-qty').value = item.qty;
-          document.getElementById('trade-unit').value = item.unit;
-          document.getElementById('trade-rate').value = item.rate;
-          document.getElementById('trade-status').value = item.status;
-          document.getElementById('trade-notes').value = item.notes || '';
-        }
-      }
-
-      calcTradeTotal();
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    };
-
-    window.closeTradeModal = function() {
-      const modal = document.getElementById('trade-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    };
-
-    window.calcTradeTotal = function() {
-      const qty = parseFloat(document.getElementById('trade-qty').value) || 0;
-      const rate = parseFloat(document.getElementById('trade-rate').value) || 0;
-      document.getElementById('trade-total-preview').textContent = formatSAR(qty * rate);
-    };
-
-    window.saveTrade = function(e) {
-      e.preventDefault();
-      const id = document.getElementById('trade-id').value;
-      const type = document.getElementById('trade-type').value;
-      const date = document.getElementById('trade-date').value;
-      const party = document.getElementById('trade-party').value.trim();
-      const variety = document.getElementById('trade-variety').value;
-      const qty = parseFloat(document.getElementById('trade-qty').value) || 0;
-      const unit = document.getElementById('trade-unit').value;
-      const rate = parseFloat(document.getElementById('trade-rate').value) || 0;
-      const total = +(qty * rate).toFixed(2);
-      const status = document.getElementById('trade-status').value;
-      const notes = document.getElementById('trade-notes').value.trim();
-
-      if (id) {
-        const idx = window.appState.trades.findIndex(t => t.id === id);
-        if (idx !== -1) {
-          window.appState.trades[idx] = { ...window.appState.trades[idx], type, date, party, variety, qty, unit, rate, total, status, notes };
-        }
-      } else {
-        const prefix = type === 'sale' ? 'INV' : 'PUR';
-        const seq = 1001 + window.appState.trades.length;
-        window.appState.trades.unshift({
-          id: 'TR-' + Date.now(),
-          invNo: `${prefix}-${seq}`,
-          date, type, party, variety, qty, unit, rate, total, status, notes
-        });
-      }
-
-      closeTradeModal();
-      persistToCloud();
-      renderAll();
-      showToast(window.appState.lang === 'ur' ? 'اندراج محفوظ کر لیا گیا ہے!' : 'Transaction saved to ledger!');
-    };
-
-    window.deleteTrade = function(id) {
-      window.appState.trades = window.appState.trades.filter(t => t.id !== id);
-      persistToCloud();
-      renderAll();
-      showToast(window.appState.lang === 'ur' ? 'ریکارڈ حذف کر دیا گیا' : 'Record removed', 'info');
-    };
-
-    // ==================== EXPENSES CRUD ====================
-    window.saveExpense = function(e) {
-      e.preventDefault();
-      const date = document.getElementById('exp-date').value;
-      const category = document.getElementById('exp-category').value;
-      const desc = document.getElementById('exp-desc').value.trim();
-      const amount = parseFloat(document.getElementById('exp-amount').value) || 0;
-
-      window.appState.expenses.unshift({
-        id: 'EXP-' + Date.now(),
-        date, category, desc, amount
-      });
-
-      document.getElementById('exp-desc').value = '';
-      document.getElementById('exp-amount').value = '';
-      persistToCloud();
-      renderAll();
-      showToast(window.appState.lang === 'ur' ? 'خرچہ محفوظ کر لیا گیا ہے!' : 'Expense recorded!');
-    };
-
-    window.deleteExpense = function(id) {
-      window.appState.expenses = window.appState.expenses.filter(x => x.id !== id);
-      persistToCloud();
-      renderAll();
-      showToast(window.appState.lang === 'ur' ? 'خرچہ حذف کر دیا گیا' : 'Expense removed', 'info');
-    };
-
-    // ==================== EMPLOYEES & SALARIES CRUD ====================
-    window.saveEmployee = function(e) {
-      e.preventDefault();
-      const name = document.getElementById('emp-name').value.trim();
-      const role = document.getElementById('emp-role').value.trim();
-      const attendanceDays = Math.min(30, Math.max(0, parseInt(document.getElementById('emp-days').value, 10) || 30));
-      const baseSalary = parseFloat(document.getElementById('emp-salary').value) || 0;
-      const advance = parseFloat(document.getElementById('emp-advance').value) || 0;
-
-      window.appState.employees.push({
-        id: 'EMP-' + Date.now(),
-        name, role, attendanceDays, baseSalary, advance,
-        paidThisMonth: false
-      });
-
-      document.getElementById('employee-form').reset();
-      document.getElementById('emp-days').value = '30';
-      document.getElementById('emp-advance').value = '0';
-      persistToCloud();
-      renderAll();
-      showToast(window.appState.lang === 'ur' ? 'ملازم کا ریکارڈ شامل ہو گیا!' : 'Employee added to payroll!');
-    };
-
-    window.adjustAttendance = function(id, delta) {
-      const emp = window.appState.employees.find(e => e.id === id);
-      if (emp) {
-        const currentDays = typeof emp.attendanceDays === 'number' ? emp.attendanceDays : 30;
-        emp.attendanceDays = Math.min(30, Math.max(0, currentDays + delta));
-        persistToCloud();
-        renderAll();
-      }
-    };
-
-    window.toggleSalaryPaid = function(id) {
-      const emp = window.appState.employees.find(e => e.id === id);
-      if (emp) {
-        emp.paidThisMonth = !emp.paidThisMonth;
-        persistToCloud();
-        renderAll();
-        showToast(emp.paidThisMonth
-          ? (window.appState.lang === 'ur' ? 'تنخواہ ادا شدہ مارک کر دی گئی' : 'Salary marked as Paid')
-          : (window.appState.lang === 'ur' ? 'تنخواہ بقایا مارک کر دی گئی' : 'Salary marked as Pending'));
-      }
-    };
-
-    window.deleteEmployee = function(id) {
-      window.appState.employees = window.appState.employees.filter(e => e.id !== id);
-      persistToCloud();
-      renderAll();
-    };
-
-    // ==================== PRINTABLE INVOICE & PDF EXPORT ====================
-    window.openInvoiceModal = function(tradeId) {
-      const t = window.appState.trades.find(item => item.id === tradeId);
-      if (!t) return;
-
-      document.getElementById('inv-number').textContent = t.invNo || t.id;
-      document.getElementById('inv-party').textContent = t.party;
-      document.getElementById('inv-date').textContent = t.date;
-      document.getElementById('inv-status').textContent = `${t.status} (${t.type === 'sale' ? 'Sale / فروخت' : 'Purchase / خریداری'})`;
-      document.getElementById('inv-item-title').textContent = `${t.variety} Dates — کھجور (${t.variety})`;
-      document.getElementById('inv-item-notes').textContent = t.notes || 'Standard Wholesale Grade';
-      document.getElementById('inv-item-qty').textContent = `${t.qty} ${t.unit}`;
-      document.getElementById('inv-item-rate').textContent = formatSAR(t.rate);
-      document.getElementById('inv-item-total').textContent = formatSAR(t.total);
-      document.getElementById('inv-grand-total').textContent = formatSAR(t.total);
-
-      const modal = document.getElementById('invoice-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    };
-
-    window.closeInvoiceModal = function() {
-      const modal = document.getElementById('invoice-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.classList.remove('printing-invoice');
-    };
-
-    window.printSingleInvoice = function() {
-      document.body.classList.add('printing-invoice');
-      window.print();
-      setTimeout(() => {
-        document.body.classList.remove('printing-invoice');
-      }, 500);
-    };
-
-    window.printCurrentReport = function() {
-      document.body.classList.remove('printing-invoice');
-      const titleMap = {
-        dashboard: 'Executive Financial Summary / مالیاتی خلاصہ',
-        trades: 'Sales & Purchases Ledger / خرید و فروخت کھاتہ',
-        expenses: 'Orchard & Business Expenses / اخراجات رپورٹ',
-        salaries: 'Monthly Payroll Sheet / تنخواہوں کی فہرست',
-        backup: 'Company Statement / کمپنی ریکارڈ'
-      };
-      document.getElementById('print-report-title').textContent = titleMap[window.appState.activeTab] || 'Company Statement';
-      document.getElementById('print-report-date').textContent = 'Printed: ' + new Date().toLocaleString();
-      window.print();
-    };
-
-    window.exportToCSV = function() {
-      const rows = [
-        ['Record Type', 'Ref/ID', 'Date', 'Party / Category', 'Variety / Details', 'Qty', 'Unit', 'Rate (SAR)', 'Total (SAR)', 'Status']
-      ];
-
-      window.appState.trades.forEach(t => {
-        rows.push([
-          t.type.toUpperCase(), t.invNo, t.date, `"${t.party}"`, t.variety, t.qty, t.unit, t.rate, t.total, t.status
-        ]);
-      });
-
-      window.appState.expenses.forEach(e => {
-        rows.push([
-          'EXPENSE', e.id, e.date, `"${e.category}"`, `"${e.desc}"`, 1, 'Item', e.amount, e.amount, 'Paid'
-        ]);
-      });
-
-      window.appState.employees.forEach(emp => {
-        const days = typeof emp.attendanceDays === 'number' ? emp.attendanceDays : 30;
-        const earned = (emp.baseSalary * days) / 30;
-        const net = Math.max(0, earned - emp.advance);
-        rows.push([
-          'SALARY', emp.id, new Date().toISOString().split('T')[0], `"${emp.name}"`, `"${emp.role} (${days}/30d)"`, days, 'Days', emp.baseSalary, net.toFixed(2), emp.paidThisMonth ? 'Paid' : 'Pending'
-        ]);
-      });
-
-      const csvContent = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Jam_Muhammad_Murad_Trading_${new Date().toISOString().split('T')[0]}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast(window.appState.lang === 'ur' ? 'ایکسل (CSV) فائل ڈاؤن لوڈ ہو گئی!' : 'CSV file downloaded!');
-    };
-
-    // ==================== RENDERING FUNCTIONS ====================
-    let chartInstance = null;
-
-    function updateChart() {
-      const ctx = document.getElementById('financeChart');
-      if (!ctx) return;
-
-      const totalSales = window.appState.trades.filter(t => t.type === 'sale').reduce((s, t) => s + t.total, 0);
-      const totalPurchases = window.appState.trades.filter(t => t.type === 'purchase').reduce((s, t) => s + t.total, 0);
-      const totalExp = window.appState.expenses.reduce((s, e) => s + e.amount, 0);
-      const totalPayroll = window.appState.employees.reduce((s, emp) => s + Math.max(0, emp.baseSalary - emp.advance), 0);
-
-      if (chartInstance) chartInstance.destroy();
-
-      chartInstance = new Chart(ctx, {
-        type: 'doughnut',
-        data: {
-          labels: ['Sales (فروخت)', 'Purchases (خریداری)', 'Expenses (اخراجات)', 'Salaries (تنخواہیں)'],
-          datasets: [{
-            data: [totalSales, totalPurchases, totalExp, totalPayroll],
-            backgroundColor: ['#059669', '#2563eb', '#d97706', '#64748b'],
-            borderWidth: 2,
-            borderColor: '#ffffff'
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: {
-              position: 'bottom',
-              labels: { boxWidth: 12, font: { size: 11 } }
-            }
-          }
-        }
-      });
-    }
-
-    window.renderAll = function() {
-      renderDashboard();
-      renderTrades();
-      renderExpenses();
-      renderEmployees();
-      updateChart();
-    };
-
-    function renderDashboard() {
-      const sales = window.appState.trades.filter(t => t.type === 'sale');
-      const purchases = window.appState.trades.filter(t => t.type === 'purchase');
-
-      const totalSales = sales.reduce((sum, t) => sum + t.total, 0);
-      const totalPurchases = purchases.reduce((sum, t) => sum + t.total, 0);
-      const totalExpenses = window.appState.expenses.reduce((sum, e) => sum + e.amount, 0);
-      const paidPayroll = window.appState.employees.filter(e => e.paidThisMonth).reduce((sum, e) => sum + Math.max(0, e.baseSalary - e.advance), 0);
-      const combinedOutflow = totalExpenses + paidPayroll;
-      const netProfit = totalSales - (totalPurchases + combinedOutflow);
-      const pendingReceivables = sales.filter(t => t.status !== 'Paid').reduce((sum, t) => sum + t.total, 0);
-
-      document.getElementById('kpi-total-sales').textContent = formatSAR(totalSales);
-      document.getElementById('kpi-sales-sub').textContent = `${sales.length} ${window.appState.lang === 'ur' ? 'بل / رسیدیں' : 'invoices recorded'}`;
-      document.getElementById('kpi-total-purchases').textContent = formatSAR(totalPurchases);
-      document.getElementById('kpi-total-expenses').textContent = formatSAR(combinedOutflow);
-      document.getElementById('kpi-net-profit').textContent = formatSAR(netProfit);
-      document.getElementById('kpi-pending-info').textContent = `${window.appState.lang === 'ur' ? 'وصول طلب بقایا:' : 'Receivables:'} ${formatSAR(pendingReceivables)}`;
-      document.getElementById('dash-receivables').textContent = formatSAR(pendingReceivables);
-
-      // Variety Breakdown
-      const varieties = [
-        { key: 'Ajwa', label: 'Ajwa Madinah (عجوہ)' },
-        { key: 'Safawi', label: 'Safawi (صفوی)' },
-        { key: 'Mabroom', label: 'Mabroom (مبروم)' },
-        { key: 'Sukkari', label: 'Sukkari (سکری)' },
-        { key: 'Anbara', label: 'Anbara (عنبرہ)' },
-        { key: 'Other', label: 'Other (دیگر)' }
-      ];
-
-      const varBody = document.getElementById('variety-summary-body');
-      varBody.innerHTML = varieties.map(v => {
-        const vSales = sales.filter(t => t.variety === v.key);
-        const vPur = purchases.filter(t => t.variety === v.key);
-        const qtyStr = vSales.length ? vSales.map(x => `${x.qty} ${x.unit}`).join(', ') : '0';
-        const rev = vSales.reduce((s, x) => s + x.total, 0);
-        const cost = vPur.reduce((s, x) => s + x.total, 0);
-
-        return `
-          <tr class="hover:bg-slate-50">
-            <td class="py-2.5 px-3 font-semibold text-slate-800">${v.label}</td>
-            <td class="py-2.5 px-3 text-end text-slate-600 text-xs">${qtyStr}</td>
-            <td class="py-2.5 px-3 text-end font-bold text-emerald-700">${formatSAR(rev)}</td>
-            <td class="py-2.5 px-3 text-end font-medium text-blue-700">${formatSAR(cost)}</td>
-          </tr>
-        `;
-      }).join('');
-
-      // Recent Activity
-      const recentBody = document.getElementById('recent-activity-body');
-      const recentItems = window.appState.trades.slice(0, 5);
-      if (recentItems.length === 0) {
-        recentBody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">No entries yet</td></tr>`;
-      } else {
-        recentBody.innerHTML = recentItems.map(t => `
-          <tr class="hover:bg-slate-50">
-            <td class="py-2.5 px-3 text-slate-600 whitespace-nowrap">${t.date}</td>
-            <td class="py-2.5 px-3">
-              <span class="px-2 py-0.5 rounded-md text-xs font-bold ${t.type === 'sale' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'}">
-                ${t.type === 'sale' ? (window.appState.lang === 'ur' ? 'فروخت' : 'Sale') : (window.appState.lang === 'ur' ? 'خریداری' : 'Purchase')}
-              </span>
-            </td>
-            <td class="py-2.5 px-3 font-medium text-slate-800">${t.party} <span class="text-xs text-slate-400">(${t.variety})</span></td>
-            <td class="py-2.5 px-3 text-end font-bold text-slate-900">${formatSAR(t.total)}</td>
-            <td class="py-2.5 px-3 text-center">
-              <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${t.status === 'Paid' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}">
-                ${t.status}
-              </span>
-            </td>
-          </tr>
-        `).join('');
-      }
-    }
-
-    window.renderTrades = function() {
-      const search = (document.getElementById('trade-search')?.value || '').toLowerCase();
-      const typeFilter = document.getElementById('trade-filter-type')?.value || 'all';
-      const varietyFilter = document.getElementById('trade-filter-variety')?.value || 'all';
-      const statusFilter = document.getElementById('trade-filter-status')?.value || 'all';
-
-      const filtered = window.appState.trades.filter(t => {
-        const matchSearch = t.party.toLowerCase().includes(search) || (t.notes || '').toLowerCase().includes(search) || (t.invNo || '').toLowerCase().includes(search);
-        const matchType = typeFilter === 'all' || t.type === typeFilter;
-        const matchVariety = varietyFilter === 'all' || t.variety === varietyFilter;
-        const matchStatus = statusFilter === 'all' || t.status === statusFilter;
-        return matchSearch && matchType && matchVariety && matchStatus;
-      });
-
-      const tbody = document.getElementById('trades-table-body');
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400">No matching sales or purchase records found.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = filtered.map(t => `
-        <tr class="hover:bg-slate-50 transition">
-          <td class="py-3 px-3 font-mono text-xs font-bold text-slate-600 whitespace-nowrap">${t.invNo || '-'}</td>
-          <td class="py-3 px-3 text-slate-600 whitespace-nowrap">${t.date}</td>
-          <td class="py-3 px-3 whitespace-nowrap">
-            <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${t.type === 'sale' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'}">
-              ${t.type === 'sale' ? (window.appState.lang === 'ur' ? 'فروخت' : 'Sale') : (window.appState.lang === 'ur' ? 'خریداری' : 'Purchase')}
-            </span>
-          </td>
-          <td class="py-3 px-3">
-            <div class="font-bold text-slate-800">${t.party}</div>
-            ${t.notes ? `<div class="text-xs text-slate-400">${t.notes}</div>` : ''}
-          </td>
-          <td class="py-3 px-3 font-semibold text-slate-700">${t.variety}</td>
-          <td class="py-3 px-3 text-end text-xs text-slate-600 whitespace-nowrap">${t.qty} ${t.unit} × ${t.rate}</td>
-          <td class="py-3 px-3 text-end font-extrabold text-slate-900 whitespace-nowrap">${formatSAR(t.total)}</td>
-          <td class="py-3 px-3 text-center whitespace-nowrap">
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${t.status === 'Paid' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200'}">
-              ${t.status}
-            </span>
-          </td>
-          <td class="py-3 px-3 text-center whitespace-nowrap no-print">
-            <div class="inline-flex items-center gap-1.5">
-              <button onclick="openInvoiceModal('${t.id}')" title="Print Bilingual Invoice" class="p-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 transition cursor-pointer">
-                <i class="fa-solid fa-print"></i>
-              </button>
-              <button onclick="openTradeModal('${t.type}', '${t.id}')" title="Edit" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
-                <i class="fa-solid fa-pen"></i>
-              </button>
-              <button onclick="deleteTrade('${t.id}')" title="Delete" class="p-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 transition cursor-pointer">
-                <i class="fa-solid fa-trash"></i>
-              </button>
-            </div>
-          </td>
-        </tr>
-      `).join('');
-    };
-
-    function renderExpenses() {
-      const tbody = document.getElementById('expenses-table-body');
-      const total = window.appState.expenses.reduce((s, e) => s + e.amount, 0);
-      document.getElementById('expense-table-total').textContent = `${window.appState.lang === 'ur' ? 'کل اخراجات:' : 'Total:'} ${formatSAR(total)}`;
-
-      if (window.appState.expenses.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">No expenses recorded yet.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = window.appState.expenses.map(e => `
-        <tr class="hover:bg-slate-50">
-          <td class="py-3 px-4 text-slate-600 whitespace-nowrap">${e.date}</td>
-          <td class="py-3 px-4">
-            <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">${e.category}</span>
-          </td>
-          <td class="py-3 px-4 font-medium text-slate-800">${e.desc}</td>
-          <td class="py-3 px-4 text-end font-extrabold text-slate-900 whitespace-nowrap">${formatSAR(e.amount)}</td>
-          <td class="py-3 px-4 text-center no-print">
-            <button onclick="deleteExpense('${e.id}')" class="p-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 transition cursor-pointer">
-              <i class="fa-solid fa-trash"></i>
-            </button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    function renderEmployees() {
-      const tbody = document.getElementById('employees-table-body');
-      const totalNet = window.appState.employees.reduce((s, emp) => {
-        const days = typeof emp.attendanceDays === 'number' ? emp.attendanceDays : 30;
-        const earned = (emp.baseSalary * days) / 30;
-        return s + Math.max(0, earned - emp.advance);
-      }, 0);
-      document.getElementById('payroll-total-net').textContent = `${window.appState.lang === 'ur' ? 'کل قابل ادائیگی:' : 'Total Net Payable:'} ${formatSAR(totalNet)}`;
-
-      if (window.appState.employees.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">No employees added yet.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = window.appState.employees.map(emp => {
-        const days = typeof emp.attendanceDays === 'number' ? emp.attendanceDays : 30;
-        const earned = (emp.baseSalary * days) / 30;
-        const net = Math.max(0, earned - emp.advance);
-        return `
-          <tr class="hover:bg-slate-50">
-            <td class="py-3 px-4 font-bold text-slate-800">${emp.name}</td>
-            <td class="py-3 px-4 text-slate-600 text-xs">${emp.role}</td>
-            <td class="py-3 px-4 text-center whitespace-nowrap">
-              <div class="inline-flex items-center gap-1.5 bg-slate-100 px-2 py-1 rounded-lg">
-                <button type="button" onclick="adjustAttendance('${emp.id}', -1)" class="w-6 h-6 rounded bg-white border border-slate-300 text-xs font-bold hover:bg-slate-50 cursor-pointer">-</button>
-                <span class="font-bold text-xs text-slate-800 min-w-[44px]">${days}/30</span>
-                <button type="button" onclick="adjustAttendance('${emp.id}', 1)" class="w-6 h-6 rounded bg-white border border-slate-300 text-xs font-bold hover:bg-slate-50 cursor-pointer">+</button>
-              </div>
-            </td>
-            <td class="py-3 px-4 text-end font-medium text-slate-700">${formatSAR(emp.baseSalary)}</td>
-            <td class="py-3 px-4 text-end text-amber-700 font-medium">${formatSAR(emp.advance)}</td>
-            <td class="py-3 px-4 text-end font-extrabold text-emerald-800">${formatSAR(net)}</td>
-            <td class="py-3 px-4 text-center">
-              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${emp.paidThisMonth ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
-                ${emp.paidThisMonth ? (window.appState.lang === 'ur' ? 'ادا شدہ' : 'Paid') : (window.appState.lang === 'ur' ? 'بقایا' : 'Pending')}
-              </span>
-            </td>
-            <td class="py-3 px-4 text-center whitespace-nowrap no-print">
-              <div class="inline-flex items-center gap-1.5">
-                <button onclick="toggleSalaryPaid('${emp.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold ${emp.paidThisMonth ? 'bg-slate-200 text-slate-700' : 'bg-emerald-700 text-white hover:bg-emerald-800'} transition cursor-pointer">
-                  ${emp.paidThisMonth ? (window.appState.lang === 'ur' ? 'واپس کریں' : 'Undo') : (window.appState.lang === 'ur' ? 'تنخواہ ادا کریں' : 'Mark Paid')}
-                </button>
-                <button onclick="deleteEmployee('${emp.id}')" class="p-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 transition cursor-pointer">
-                  <i class="fa-solid fa-trash"></i>
-                </button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    // Boot Application
-    window.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('exp-date').value = new Date().toISOString().split('T')[0];
-      initPWAFeatures();
-      initCloudSync();
-    });
-  </script>
-</body>
-</html>
+          <label id="partyLabel" class="block text-xs font-semibold text-slate-600 mb-1">Who / Company / Source</label>
+          <input 
