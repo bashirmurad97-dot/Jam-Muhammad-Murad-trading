@@ -650,36 +650,35 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  /* Set a custom image URL/data-URI here to override the palm tree icon */
+  /* Set a custom image URL/data-URI here to override the palm tree logo */
   const CUSTOM_LOGO_URL = "";
   const EMERGENCY_RECOVERY_CODE = "JMMT-RESET-2026";
 
   const PALM_ICON_SVG = `
-    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="JMM Trading Palm Icon">
+    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="JMM Trading Palm Logo">
       <rect width="120" height="120" rx="26" fill="#043927"/>
-      <circle cx="60" cy="60" r="42" fill="#0b5e42"/>
-      <!-- Palm Trunk -->
-      <path d="M56,92 Q58,72 60,54 L65,54 Q63,72 65,92 Z" fill="#c26d1f"/>
-      <line x1="57" y1="84" x2="64" y2="84" stroke="#7c3f08" stroke-width="1.6"/>
-      <line x1="57.5" y1="76" x2="63.5" y2="76" stroke="#7c3f08" stroke-width="1.6"/>
-      <line x1="58" y1="68" x2="63" y2="68" stroke="#7c3f08" stroke-width="1.6"/>
-      <line x1="58.5" y1="60" x2="62.5" y2="60" stroke="#7c3f08" stroke-width="1.6"/>
+      <circle cx="60" cy="60" r="41" fill="#08593d"/>
+      <!-- Curved Orange-Gold Trunk -->
+      <path d="M55,95 C56,77 58,64 59,54 L65,54 C64,65 63,78 64,95 Z" fill="#ea7a17"/>
+      <path d="M56,88 L63.5,87 M56.8,80 L63.8,79 M57.6,72 L64.2,71 M58.4,64 L64.6,63" stroke="#9a4206" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- Center Sprout -->
+      <path d="M61,54 C59,45 58,41 61,37 C64,41 63,45 61,54 Z" fill="#a3e635"/>
       <!-- Palm Fronds -->
-      <path d="M61,54 C44,36 24,38 18,48 C30,45 45,47 60,55 Z" fill="#4ade80"/>
-      <path d="M61,54 C48,28 32,22 24,28 C35,31 47,40 60,54 Z" fill="#22c55e"/>
-      <path d="M61,53 C58,24 52,14 46,16 C52,25 56,38 61,53 Z" fill="#86efac"/>
-      <path d="M61,53 C66,24 74,14 80,16 C73,25 67,38 62,53 Z" fill="#4ade80"/>
-      <path d="M62,54 C76,28 92,22 100,28 C89,31 77,40 62,54 Z" fill="#22c55e"/>
-      <path d="M62,54 C78,36 98,38 104,48 C92,45 77,47 62,55 Z" fill="#86efac"/>
+      <path d="M61,54 C45,42 30,42 22,50 C33,48 47,50 60,55 Z" fill="#5a8f29"/>
+      <path d="M61,54 C48,33 34,29 25,35 C37,37 49,44 60,54 Z" fill="#6ca332"/>
+      <path d="M61,53 C55,29 48,22 39,25 C48,32 54,42 61,53 Z" fill="#7cb53b"/>
+      <path d="M61,53 C68,29 76,22 85,25 C76,32 69,42 62,53 Z" fill="#6ca332"/>
+      <path d="M62,54 C76,33 90,29 99,35 C87,37 75,44 62,54 Z" fill="#5a8f29"/>
+      <path d="M62,54 C78,42 93,42 101,50 C90,48 76,50 62,55 Z" fill="#7cb53b"/>
       <!-- Dates Cluster -->
-      <circle cx="57" cy="57" r="3" fill="#eab308"/>
-      <circle cx="62" cy="58" r="3" fill="#eab308"/>
-      <circle cx="66" cy="57" r="3" fill="#ca8a04"/>
+      <circle cx="57" cy="57" r="2.8" fill="#d97706"/>
+      <circle cx="62" cy="58" r="2.8" fill="#f59e0b"/>
+      <circle cx="66" cy="57" r="2.8" fill="#b45309"/>
     </svg>
   `;
 
-  const STORAGE_KEY = "jmmt_erp_cloud_v4";
-  const SESSION_KEY = "jmmt_active_session_v4";
+  const STORAGE_KEY = "jmmt_erp_cloud_v5";
+  const SESSION_KEY = "jmmt_active_session_v5";
 
   const defaultState = {
     lang: "both",
@@ -793,7 +792,7 @@
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("jmmt_erp_cloud_v3") || localStorage.getItem("jmmt_erp_v2_auth") || localStorage.getItem("jmmt_erp_v1");
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("jmmt_erp_cloud_v4") || localStorage.getItem("jmmt_erp_cloud_v3") || localStorage.getItem("jmmt_erp_v2_auth") || localStorage.getItem("jmmt_erp_v1");
       if (!raw) return JSON.parse(JSON.stringify(defaultState));
       const parsed = JSON.parse(raw);
       return {
@@ -827,7 +826,7 @@
 
   function loadSession() {
     try {
-      const raw = sessionStorage.getItem(SESSION_KEY) || sessionStorage.getItem("jmmt_active_session_v3");
+      const raw = sessionStorage.getItem(SESSION_KEY) || sessionStorage.getItem("jmmt_active_session_v4") || sessionStorage.getItem("jmmt_active_session_v3");
       return raw ? JSON.parse(raw) : null;
     } catch (e) {
       return null;
@@ -2368,7 +2367,7 @@
 
       if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
         const swCode = `
-          const CACHE_NAME = "jmmt-cloud-v4";
+          const CACHE_NAME = "jmmt-cloud-v5";
           self.addEventListener("install", event => {
             event.waitUntil(
               caches.open(CACHE_NAME).then(cache => cache.addAll(["./", "./index.html"]).catch(() => {}))
