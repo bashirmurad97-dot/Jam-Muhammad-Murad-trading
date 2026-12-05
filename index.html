@@ -62,7 +62,7 @@
     cursor: pointer; text-decoration: underline; margin-top: 10px; display: inline-block;
   }
 
-  /* Top Header with Extra Large & Beautiful English + Urdu Brand Title */
+  /* Top Header */
   .topbar {
     background: linear-gradient(115deg, #022418 0%, #043927 48%, #09583d 100%);
     color: #fff;
@@ -110,7 +110,40 @@
   }
   .sync-pill.online { display: inline-block; background: #10b981; color: #fff; }
 
-  /* Unified Action & Utility Bar (Matching Large Button Size) */
+  /* Dashboard Brand Banner inside Overview */
+  .dash-brand-banner {
+    background: linear-gradient(125deg, #022418 0%, #043927 55%, #0b5e42 100%);
+    border: 2px solid #f59e0b;
+    border-radius: 18px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(4,57,39,0.18);
+  }
+  .dash-logo-box {
+    width: 72px; height: 72px; border-radius: 16px;
+    background: linear-gradient(145deg, #1f2937, #022418);
+    border: 2px solid #fde047;
+    overflow: hidden; flex-shrink: 0;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+  }
+  .dash-logo-box svg, .dash-logo-box img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .dash-banner-text h3 {
+    font-size: 18px; font-weight: 900; color: #ffffff; line-height: 1.2;
+  }
+  .dash-banner-text .urdu-sub {
+    font-size: 17px; font-weight: 900; color: #fde047; margin-top: 2px;
+  }
+  .dash-banner-text .meta-sub {
+    font-size: 11px; color: #a7f3d0; margin-top: 3px;
+  }
+
+  /* Unified Action & Utility Bar */
   .action-bar {
     display: flex; flex-wrap: wrap; gap: 8px;
     background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
@@ -133,7 +166,7 @@
   .bg-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #111827; }
   .bg-dark { background: linear-gradient(135deg, #0f172a, #334155); }
 
-  /* Bottom-Placed Section Switcher Bar (Below Actions) */
+  /* Bottom-Placed Section Switcher Bar */
   .bottom-nav-bar {
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
     background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
@@ -392,7 +425,7 @@
   </div>
 </div>
 
-<!-- Top Header with Extra Large & Beautiful English + Urdu Brand Title -->
+<!-- Top Header -->
 <header class="topbar">
   <div class="topbar-row">
     <div class="brand">
@@ -444,8 +477,17 @@
     </button>
   </nav>
 
-  <!-- VIEW 1: OVERVIEW (Everything Opens Below Overview) -->
+  <!-- VIEW 1: OVERVIEW -->
   <section id="view-overview" class="view active">
+    <div class="dash-brand-banner">
+      <div class="dash-logo-box" id="dashLogoBox"></div>
+      <div class="dash-banner-text">
+        <h3>Jam Muhammad Murad Trading</h3>
+        <div class="urdu-sub">جام محمد مراد ٹریڈنگ</div>
+        <div class="meta-sub">🌴 Dates &amp; Trading Account Dashboard</div>
+      </div>
+    </div>
+
     <div class="dash-head">
       <div class="dash-title">
         <h2 id="dashHeading">📊 Main Dashboard (All Branches)</h2>
@@ -589,7 +631,7 @@
     </div>
   </section>
 
-  <!-- VIEW 3: STAFF PAGE (Branch-by-Branch Ordered List + Statement on Tap) -->
+  <!-- VIEW 3: STAFF PAGE -->
   <section id="view-staff" class="view">
     <div class="staff-page-banner">
       <div>
@@ -690,20 +732,16 @@
       <rect width="120" height="120" rx="24" fill="url(#dtBg)"/>
       <rect x="4" y="4" width="112" height="112" rx="20" fill="none" stroke="url(#dtGold)" stroke-width="2.2"/>
       <g filter="url(#dtShadow)">
-        <!-- Palm Fronds -->
         <path d="M60,46 C44,24 22,22 14,32 C28,31 44,36 58,49 Z" fill="url(#dtLeaf)"/>
         <path d="M60,46 C50,20 38,10 28,14 C38,19 48,31 58,48 Z" fill="url(#dtLeaf)"/>
         <path d="M60,46 C70,20 82,10 92,14 C82,19 72,31 62,48 Z" fill="url(#dtLeaf)"/>
         <path d="M60,46 C76,24 98,22 106,32 C92,31 76,36 62,49 Z" fill="url(#dtLeaf)"/>
-        <!-- Stem -->
         <path d="M60,45 Q58,56 52,64" stroke="url(#dtGold)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-        <!-- Dates Cluster -->
         <ellipse cx="47" cy="64" rx="8.5" ry="13" transform="rotate(18 47 64)" fill="url(#dtFruit)" stroke="#fbbf24" stroke-width="1"/>
         <ellipse cx="60" cy="67" rx="9" ry="13.5" transform="rotate(-4 60 67)" fill="url(#dtFruit)" stroke="#fbbf24" stroke-width="1"/>
         <ellipse cx="72" cy="63" rx="8.5" ry="13" transform="rotate(-20 72 63)" fill="url(#dtFruit)" stroke="#fbbf24" stroke-width="1"/>
         <ellipse cx="53" cy="77" rx="8" ry="12" transform="rotate(12 53 77)" fill="url(#dtFruit)" stroke="#fbbf24" stroke-width="0.9"/>
         <ellipse cx="66" cy="76" rx="8" ry="12" transform="rotate(-14 66 76)" fill="url(#dtFruit)" stroke="#fbbf24" stroke-width="0.9"/>
-        <!-- Gloss Highlights -->
         <ellipse cx="45" cy="60" rx="2.2" ry="5" transform="rotate(18 45 60)" fill="#fde68a" opacity="0.55"/>
         <ellipse cx="58" cy="63" rx="2.4" ry="5.5" transform="rotate(-4 58 63)" fill="#fde68a" opacity="0.55"/>
         <ellipse cx="70" cy="59" rx="2.2" ry="5" transform="rotate(-20 70 59)" fill="#fde68a" opacity="0.55"/>
@@ -737,11 +775,13 @@
   function renderLogoMark() {
     const hBox = document.getElementById("headerLogoBox");
     const lBox = document.getElementById("loginLogoBox");
+    const dBox = document.getElementById("dashLogoBox");
     const markHtml = CUSTOM_LOGO_URL
       ? `<img src="${esc(CUSTOM_LOGO_URL)}" alt="Jam Muhammad Murad Trading Logo">`
       : BUILTIN_3D_LOGO_SVG;
     if (hBox) hBox.innerHTML = markHtml;
     if (lBox) lBox.innerHTML = markHtml;
+    if (dBox) dBox.innerHTML = markHtml;
   }
 
   /* Initialize Firebase Realtime Sync & Auth if configured */
@@ -814,12 +854,17 @@
         showToast(`ری سیٹ ای میل ${cleanEmail} پر بھیج دی گئی ہے! ان باکس یا اسپام چیک کریں۔`);
       })
       .catch((err) => {
-        if (err && err.code === "auth/user-not-found") {
-          showToast("یہ جی میل Firebase Authentication میں رجسٹرڈ نہیں ہے!");
-        } else if (err && err.code === "auth/invalid-email") {
+        const code = err && err.code ? err.code : "";
+        if (code === "auth/user-not-found") {
+          showToast("یہ جی میل Firebase Auth > Users میں موجود نہیں ہے!");
+        } else if (code === "auth/invalid-email") {
           showToast("جی میل کا ایڈریس درست نہیں ہے!");
+        } else if (code === "auth/operation-not-allowed") {
+          showToast("Firebase میں Email/Password فعال (Enable) کریں!");
+        } else if (code === "auth/too-many-requests") {
+          showToast("بہت زیادہ کوششیں ہوئیں، تھوڑی دیر بعد کوشش کریں!");
         } else {
-          showToast("ای میل بھیجنے میں مسئلہ آیا: " + (err && err.message ? err.message : "Error"));
+          showToast("ای میل مسئلہ (" + (code || "Error") + "): " + (err && err.message ? err.message : "چیک کریں"));
         }
       });
   }
@@ -892,7 +937,7 @@
     t.textContent = msg;
     t.style.display = "block";
     clearTimeout(t._timer);
-    t._timer = setTimeout(() => { t.style.display = "none"; }, 2800);
+    t._timer = setTimeout(() => { t.style.display = "none"; }, 3200);
   }
 
   function fmt(num) {
@@ -916,7 +961,7 @@
     return String(val || "").trim().toLowerCase().replace(/\s+/g, "");
   }
 
-  /* Tenure & Full Period Salary Calculation (Start Date -> End Date or Today) */
+  /* Tenure & Full Period Salary Calculation */
   function getStaffTenureInfo(person) {
     const monthlySalary = Number(person.salary) || 0;
     const dailyRate = monthlySalary / 30;
@@ -967,7 +1012,6 @@
     };
   }
 
-  /* Unified Leave Days & Deduction Helpers */
   function getStaffLeaveDays(person) {
     const logs = Array.isArray(person.leaveLogs) ? person.leaveLogs : [];
     const loggedDays = logs.reduce((acc, item) => acc + (Number(item.days) || 0), 0);
@@ -1012,7 +1056,6 @@
     }, 600);
   }
 
-  /* Reliable In-App Delete Confirmation Modal */
   function openDeleteConfirm(title, detailText, confirmAction, targetIdOrIdx) {
     openModal(title, `
       <div class="confirm-box">
@@ -1148,7 +1191,7 @@
     `);
   }
 
-  /* Login & Strict Branch Lock (Super Admin All Branches + Single Branch Only) */
+  /* Login & Branch Lock (Admin + Single Branch Only) */
   function initAuthUI() {
     renderLogoMark();
     const sel = document.getElementById("loginUserSelect");
