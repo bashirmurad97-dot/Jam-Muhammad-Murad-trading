@@ -45,11 +45,10 @@
     border: 2.5px solid #fde047;
   }
   .login-logo {
-    width: 84px; height: 84px; border-radius: 22px; background: #043927;
-    display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px;
-    box-shadow: 0 8px 18px rgba(4,57,39,0.32); overflow: hidden;
+    width: 64px; height: 64px; border-radius: 18px; background: linear-gradient(135deg, #043927, #0b5e42);
+    color: #fde047; display: inline-flex; align-items: center; justify-content: center; font-size: 34px; margin-bottom: 10px;
+    box-shadow: 0 8px 18px rgba(4,57,39,0.25);
   }
-  .login-logo svg { width: 100%; height: 100%; display: block; }
   .login-card h2 { font-size: 22px; font-weight: 900; color: var(--dark-green); line-height: 1.25; }
   .login-card p { font-size: 20px; color: #b45309; font-weight: 900; margin-top: 4px; margin-bottom: 16px; line-height: 1.35; }
   .login-card .field { text-align: left; }
@@ -72,14 +71,12 @@
   .topbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
   .brand { display: flex; align-items: center; gap: 14px; width: 100%; }
   .brand-icon {
-    width: 66px; height: 66px; border-radius: 16px;
-    background: #043927;
+    width: 58px; height: 58px; border-radius: 16px;
+    background: linear-gradient(135deg, rgba(253,224,71,0.22), rgba(255,255,255,0.14));
+    border: 1.5px solid rgba(253,224,71,0.65);
     display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-    box-shadow: 0 6px 14px rgba(0,0,0,0.35);
-    overflow: hidden;
+    font-size: 31px; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.22);
   }
-  .brand-icon svg { width: 100%; height: 100%; display: block; }
   .brand-text-wrap { flex: 1; min-width: 0; }
   .brand h1 {
     font-size: 26px; font-weight: 900; letter-spacing: 0.3px; line-height: 1.2;
@@ -364,7 +361,7 @@
 <!-- Login / Password Screen -->
 <div id="loginScreen" class="login-screen">
   <div class="login-card">
-    <div class="login-logo" id="loginLogoBox"></div>
+    <div class="login-logo">🌴</div>
     <h2>Jam Muhammad Murad Trading</h2>
     <p>جام محمد مراد ٹریڈنگ</p>
     <form id="loginForm">
@@ -388,7 +385,7 @@
 <header class="topbar">
   <div class="topbar-row">
     <div class="brand">
-      <div class="brand-icon" id="headerLogoBox"></div>
+      <div class="brand-icon">🌴</div>
       <div class="brand-text-wrap">
         <h1>
           Jam Muhammad Murad Trading
@@ -650,35 +647,18 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  /* Set a custom image URL/data-URI here to override the palm tree logo */
-  const CUSTOM_LOGO_URL = "";
   const EMERGENCY_RECOVERY_CODE = "JMMT-RESET-2026";
+  const PALM_EMOJI = "🌴";
 
   const PALM_ICON_SVG = `
-    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="JMM Trading Palm Logo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
       <rect width="120" height="120" rx="26" fill="#043927"/>
-      <circle cx="60" cy="60" r="41" fill="#08593d"/>
-      <!-- Curved Orange-Gold Trunk -->
-      <path d="M55,95 C56,77 58,64 59,54 L65,54 C64,65 63,78 64,95 Z" fill="#ea7a17"/>
-      <path d="M56,88 L63.5,87 M56.8,80 L63.8,79 M57.6,72 L64.2,71 M58.4,64 L64.6,63" stroke="#9a4206" stroke-width="1.8" stroke-linecap="round"/>
-      <!-- Center Sprout -->
-      <path d="M61,54 C59,45 58,41 61,37 C64,41 63,45 61,54 Z" fill="#a3e635"/>
-      <!-- Palm Fronds -->
-      <path d="M61,54 C45,42 30,42 22,50 C33,48 47,50 60,55 Z" fill="#5a8f29"/>
-      <path d="M61,54 C48,33 34,29 25,35 C37,37 49,44 60,54 Z" fill="#6ca332"/>
-      <path d="M61,53 C55,29 48,22 39,25 C48,32 54,42 61,53 Z" fill="#7cb53b"/>
-      <path d="M61,53 C68,29 76,22 85,25 C76,32 69,42 62,53 Z" fill="#6ca332"/>
-      <path d="M62,54 C76,33 90,29 99,35 C87,37 75,44 62,54 Z" fill="#5a8f29"/>
-      <path d="M62,54 C78,42 93,42 101,50 C90,48 76,50 62,55 Z" fill="#7cb53b"/>
-      <!-- Dates Cluster -->
-      <circle cx="57" cy="57" r="2.8" fill="#d97706"/>
-      <circle cx="62" cy="58" r="2.8" fill="#f59e0b"/>
-      <circle cx="66" cy="57" r="2.8" fill="#b45309"/>
+      <text x="60" y="82" font-size="68" text-anchor="middle" dominant-baseline="middle">${PALM_EMOJI}</text>
     </svg>
   `;
 
-  const STORAGE_KEY = "jmmt_erp_cloud_v5";
-  const SESSION_KEY = "jmmt_active_session_v5";
+  const STORAGE_KEY = "jmmt_erp_cloud_v6";
+  const SESSION_KEY = "jmmt_active_session_v6";
 
   const defaultState = {
     lang: "both",
@@ -697,16 +677,6 @@
   let session = loadSession();
   let dbRef = null;
   let isApplyingRemote = false;
-
-  function renderLogoMark() {
-    const hBox = document.getElementById("headerLogoBox");
-    const lBox = document.getElementById("loginLogoBox");
-    const markHtml = CUSTOM_LOGO_URL
-      ? `<img src="${esc(CUSTOM_LOGO_URL)}" alt="JMM Trading Logo" style="width:100%;height:100%;object-fit:cover;">`
-      : PALM_ICON_SVG;
-    if (hBox) hBox.innerHTML = markHtml;
-    if (lBox) lBox.innerHTML = markHtml;
-  }
 
   function initFirebase() {
     const badge = document.getElementById("syncStatusBadge");
@@ -792,7 +762,7 @@
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("jmmt_erp_cloud_v4") || localStorage.getItem("jmmt_erp_cloud_v3") || localStorage.getItem("jmmt_erp_v2_auth") || localStorage.getItem("jmmt_erp_v1");
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("jmmt_erp_cloud_v5") || localStorage.getItem("jmmt_erp_cloud_v4") || localStorage.getItem("jmmt_erp_cloud_v3") || localStorage.getItem("jmmt_erp_v2_auth") || localStorage.getItem("jmmt_erp_v1");
       if (!raw) return JSON.parse(JSON.stringify(defaultState));
       const parsed = JSON.parse(raw);
       return {
@@ -826,7 +796,7 @@
 
   function loadSession() {
     try {
-      const raw = sessionStorage.getItem(SESSION_KEY) || sessionStorage.getItem("jmmt_active_session_v4") || sessionStorage.getItem("jmmt_active_session_v3");
+      const raw = sessionStorage.getItem(SESSION_KEY) || sessionStorage.getItem("jmmt_active_session_v5") || sessionStorage.getItem("jmmt_active_session_v4") || sessionStorage.getItem("jmmt_active_session_v3");
       return raw ? JSON.parse(raw) : null;
     } catch (e) {
       return null;
@@ -1112,7 +1082,6 @@
   }
 
   function initAuthUI() {
-    renderLogoMark();
     const sel = document.getElementById("loginUserSelect");
     let opts = `<option value="ADMIN">👑 Super Admin / Owner (All Branches)</option>`;
     state.branches.forEach(bName => {
@@ -1179,7 +1148,6 @@
 
   function renderAll() {
     if (!session) return;
-    renderLogoMark();
     renderBranchFilter();
     renderCustomButtons();
     renderKPIsAndTables();
@@ -2367,7 +2335,7 @@
 
       if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
         const swCode = `
-          const CACHE_NAME = "jmmt-cloud-v5";
+          const CACHE_NAME = "jmmt-cloud-v6";
           self.addEventListener("install", event => {
             event.waitUntil(
               caches.open(CACHE_NAME).then(cache => cache.addAll(["./", "./index.html"]).catch(() => {}))
