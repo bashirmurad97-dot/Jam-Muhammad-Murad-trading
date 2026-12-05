@@ -48,11 +48,11 @@
     color: #fde047; display: inline-flex; align-items: center; justify-content: center; font-size: 34px; margin-bottom: 10px;
     box-shadow: 0 8px 18px rgba(4,57,39,0.25);
   }
-  .login-card h2 { font-size: 19px; font-weight: 900; color: var(--dark-green); }
-  .login-card p { font-size: 14px; color: #b45309; font-weight: 800; margin-bottom: 16px; }
+  .login-card h2 { font-size: 20px; font-weight: 900; color: var(--dark-green); }
+  .login-card p { font-size: 16px; color: #b45309; font-weight: 900; margin-bottom: 16px; }
   .login-card .field { text-align: left; }
 
-  /* Top Header with Beautiful Large Brand Title */
+  /* Top Header with Large & Beautiful English + Urdu Brand Title */
   .topbar {
     background: linear-gradient(115deg, #022418 0%, #043927 48%, #09583d 100%);
     color: #fff;
@@ -66,27 +66,23 @@
   .topbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
   .brand { display: flex; align-items: center; gap: 14px; width: 100%; }
   .brand-icon {
-    width: 56px; height: 56px; border-radius: 16px;
+    width: 58px; height: 58px; border-radius: 16px;
     background: linear-gradient(135deg, rgba(253,224,71,0.22), rgba(255,255,255,0.14));
     border: 1.5px solid rgba(253,224,71,0.65);
     display: flex; align-items: center; justify-content: center;
-    font-size: 30px; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+    font-size: 31px; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.22);
   }
   .brand-text-wrap { flex: 1; min-width: 0; }
   .brand h1 {
-    font-size: 23px; font-weight: 900; letter-spacing: 0.3px; line-height: 1.2;
+    font-size: 24px; font-weight: 900; letter-spacing: 0.3px; line-height: 1.22;
     color: #ffffff; text-shadow: 0 2px 6px rgba(0,0,0,0.28);
   }
   .brand-urdu-line {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 5px;
   }
   .brand p {
-    font-size: 16px; color: #fde047; font-weight: 900; line-height: 1.3;
-  }
-  .top-ribbon {
-    display: inline-flex; align-items: center; gap: 4px;
-    background: rgba(245, 158, 11, 0.2); border: 1px solid rgba(253, 224, 71, 0.55);
-    color: #fef08a; font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 99px;
+    font-size: 20px; color: #fde047; font-weight: 900; line-height: 1.35;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.25);
   }
   .role-pill {
     display: inline-block; background: #fde047; color: #111827; font-size: 10px;
@@ -220,12 +216,19 @@
 
   .person-link {
     background: #ecfdf5; color: #043927; border: 1px solid #a7f3d0;
-    border-radius: 8px; padding: 6px 11px; font-size: 12px; font-weight: 800;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
     transition: background 0.15s, transform 0.1s;
   }
   .person-link:hover { background: #d1fae5; }
   .person-link:active { transform: scale(0.97); }
+
+  .stmt-mini-btn {
+    background: #f0fdf4; color: #065f46; border: 1px solid #86efac;
+    border-radius: 7px; padding: 4px 8px; font-size: 11px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 3px;
+  }
+  .stmt-mini-btn:hover { background: #dcfce7; }
 
   .del-btn { background: #fee2e2; color: #b91c1c; border: none; border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
   .copy-btn { background: #e0f2fe; color: #0369a1; border: none; border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
@@ -236,7 +239,7 @@
   .sbox small { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
   .sbox strong { font-size: 15px; font-weight: 800; }
 
-  /* Single Staff Statement Styling */
+  /* Single Staff / Branch / Party Statement Styling */
   .stmt-header {
     background: linear-gradient(135deg, #043927 0%, #0b5e42 100%);
     color: #fff; border-radius: 12px; padding: 12px 14px;
@@ -293,7 +296,7 @@
   }
   .modal-backdrop.open { display: flex; }
   .modal {
-    background: #fff; width: 100%; max-width: 520px; border-radius: 16px;
+    background: #fff; width: 100%; max-width: 540px; border-radius: 16px;
     padding: 18px; box-shadow: 0 22px 44px rgba(0,0,0,0.28); max-height: 90vh; overflow-y: auto;
   }
   .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
@@ -310,7 +313,7 @@
   }
 
   .toast {
-    position: fixed; top: 88px; left: 50%; transform: translateX(-50%);
+    position: fixed; top: 92px; left: 50%; transform: translateX(-50%);
     background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 99px;
     font-size: 12px; font-weight: 600; z-index: 350; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
   }
@@ -346,7 +349,7 @@
   </div>
 </div>
 
-<!-- Top Header with Beautiful Large Brand Title -->
+<!-- Top Header with Large & Beautiful English + Urdu Brand Title -->
 <header class="topbar">
   <div class="topbar-row">
     <div class="brand">
@@ -359,7 +362,6 @@
         </h1>
         <div class="brand-urdu-line">
           <p id="subBrand">جام محمد مراد ٹریڈنگ</p>
-          <span class="top-ribbon">✨ Madinah • Dates &amp; Trading</span>
         </div>
       </div>
     </div>
@@ -465,6 +467,7 @@
               <th>🛒 PURCHASES</th>
               <th>🧾 EXPENSES</th>
               <th>💎 PROFIT / LOSS</th>
+              <th>📄 STATEMENT</th>
             </tr>
           </thead>
           <tbody id="branchSummaryBody"></tbody>
@@ -632,7 +635,6 @@
   let session = loadSession();
   let dbRef = null;
   let isApplyingRemote = false;
-  let currentStatementStaffId = null;
 
   /* Initialize Firebase Realtime Sync if configured */
   function initFirebase() {
@@ -820,7 +822,7 @@
     };
   }
 
-  /* Unified Leave Days & Deduction Helpers (Always synced with total calculation) */
+  /* Unified Leave Days & Deduction Helpers */
   function getStaffLeaveDays(person) {
     const logs = Array.isArray(person.leaveLogs) ? person.leaveLogs : [];
     const loggedDays = logs.reduce((acc, item) => acc + (Number(item.days) || 0), 0);
@@ -1033,7 +1035,11 @@
     document.getElementById("valExpenses").textContent = fmt(totalExpense + customOut);
     document.getElementById("valNetCash").textContent = fmt(netCash);
 
-    const visibleBranches = locked ? [locked] : state.branches;
+    /* Branch Summary strictly matches selected branch or ALL */
+    const visibleBranches = locked
+      ? [locked]
+      : (branchVal === "ALL" ? state.branches : [branchVal]);
+
     const bBody = document.getElementById("branchSummaryBody");
     bBody.innerHTML = visibleBranches.map(bName => {
       const bEntries = state.entries.filter(e => e.branch === bName);
@@ -1047,12 +1053,17 @@
       });
       const bProf = (bSale + bCIn) - (bPur + bExp + bCOut);
       return `<tr>
-        <td><strong>🏬 ${esc(bName)}</strong></td>
+        <td>
+          <button type="button" class="person-link" data-action="open-branch-statement" data-branch="${esc(bName)}">
+            🏬 ${esc(bName)} 📄
+          </button>
+        </td>
         <td>${fmt(bDaily)}</td>
         <td>${fmt(bSale)}</td>
         <td>${fmt(bPur)}</td>
         <td>${fmt(bExp + bCOut)}</td>
         <td style="font-weight:700; color:${bProf >= 0 ? '#047857' : '#dc2626'};">${fmt(bProf)}</td>
+        <td><button type="button" class="stmt-mini-btn" data-action="open-branch-statement" data-branch="${esc(bName)}">📄 Statement</button></td>
       </tr>`;
     }).join("");
 
@@ -1092,16 +1103,141 @@
         : e.type === "expense" ? "🧾"
         : e.type === "capital" ? "💰" : "⚡";
       const label = e.customName ? e.customName : e.type.toUpperCase();
+      const partyBtn = e.party
+        ? `<button type="button" class="stmt-mini-btn" data-action="open-party-statement" data-party="${esc(e.party)}" data-branch="${esc(e.branch)}">👤 ${esc(e.party)} 📄</button>`
+        : "-";
       return `<tr>
         <td>${esc(e.date)}</td>
         <td>${esc(e.branch)}</td>
         <td><span class="badge ${badgeClass}">${badgeIco} ${esc(label)}</span></td>
-        <td>${esc(e.party || "-")}</td>
+        <td>${partyBtn}</td>
         <td>${esc(e.desc || "-")}</td>
         <td><strong>${fmt(e.amount)}</strong></td>
         <td>${allowDel ? `<button type="button" class="del-btn" data-action="ask-delete-entry" data-id="${esc(e.id)}">🗑️ Delete</button>` : `<span style="color:#94a3b8; font-size:11px;">🔒 No Delete</span>`}</td>
       </tr>`;
     }).join("");
+  }
+
+  /* Branch Statement Modal (All entries + staff of a single branch) */
+  function buildBranchStatementHtml(branchName) {
+    const bEntries = state.entries.filter(e => e.branch === branchName);
+    const bStaff = state.staff.filter(s => s.branch === branchName);
+
+    let sale = 0, purchase = 0, expense = 0, capital = 0, cIn = 0, cOut = 0;
+    bEntries.forEach(e => {
+      const a = Number(e.amount) || 0;
+      if (e.type === "sale") sale += a;
+      else if (e.type === "purchase") purchase += a;
+      else if (e.type === "expense") expense += a;
+      else if (e.type === "capital") capital += a;
+      else if (e.type === "custom") { if (e.flow === "in") cIn += a; else cOut += a; }
+    });
+    const profit = (sale + cIn) - (purchase + expense + cOut);
+
+    const rowsHtml = bEntries.length
+      ? bEntries.slice().reverse().map(e => `
+          <tr>
+            <td>${esc(e.date)}</td>
+            <td>${esc(e.customName || e.type.toUpperCase())}</td>
+            <td>${esc(e.party || "-")}</td>
+            <td>${esc(e.desc || "-")}</td>
+            <td><strong>${fmt(e.amount)}</strong></td>
+          </tr>
+        `).join("")
+      : `<tr><td colspan="5" style="text-align:center; color:#94a3b8; padding:12px;">Is branch ki koi entry darj nahi hai.</td></tr>`;
+
+    return `
+      <div class="stmt-header">
+        <div>
+          <h4>🏬 ${esc(branchName)} — Branch Statement</h4>
+          <p>👷‍♂️ Staff: ${bStaff.length} • 📋 Entries: ${bEntries.length}</p>
+        </div>
+      </div>
+
+      <div class="stmt-grid">
+        <div class="stmt-box"><small>📈 کل سیل (Total Sale)</small><strong style="color:#047857;">${fmt(sale)}</strong></div>
+        <div class="stmt-box"><small>🛒 کل خریداری (Purchase)</small><strong style="color:#0369a1;">${fmt(purchase)}</strong></div>
+        <div class="stmt-box"><small>🧾 کل خرچہ (Expenses)</small><strong style="color:#b45309;">${fmt(expense + cOut)}</strong></div>
+        <div class="stmt-box"><small>💎 منافع / نقصان (Profit/Loss)</small><strong style="color:${profit >= 0 ? '#047857' : '#dc2626'};">${fmt(profit)}</strong></div>
+      </div>
+
+      <div class="field" style="margin-bottom:0;">
+        <label>📋 ${esc(branchName)} — مکمل تفصیل (Branch Ledger)</label>
+        <div class="table-wrap">
+          <table style="min-width:440px;">
+            <thead>
+              <tr>
+                <th>📅 DATE</th>
+                <th>🏷️ TYPE</th>
+                <th>👤 WHO / PARTY</th>
+                <th>📝 DESC</th>
+                <th>💵 AMOUNT</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  /* Individual Person / Company / Party Statement Modal */
+  function buildPartyStatementHtml(partyName, branchName) {
+    const matches = state.entries.filter(e =>
+      String(e.party || "").trim().toLowerCase() === String(partyName || "").trim().toLowerCase() &&
+      (!branchName || e.branch === branchName)
+    );
+
+    let totalIn = 0, totalOut = 0;
+    matches.forEach(e => {
+      const a = Number(e.amount) || 0;
+      if (e.type === "sale" || e.type === "capital" || (e.type === "custom" && e.flow === "in")) {
+        totalIn += a;
+      } else {
+        totalOut += a;
+      }
+    });
+
+    const rowsHtml = matches.length
+      ? matches.slice().reverse().map(e => `
+          <tr>
+            <td>${esc(e.date)}</td>
+            <td>${esc(e.branch)}</td>
+            <td>${esc(e.customName || e.type.toUpperCase())}</td>
+            <td>${esc(e.desc || "-")}</td>
+            <td><strong>${fmt(e.amount)}</strong></td>
+          </tr>
+        `).join("")
+      : `<tr><td colspan="5" style="text-align:center; color:#94a3b8; padding:12px;">Koi record nahi mila.</td></tr>`;
+
+    return `
+      <div class="stmt-header">
+        <div>
+          <h4>👤 ${esc(partyName)} — Statement</h4>
+          <p>🏬 Branch: ${esc(branchName || "All")} • 📋 Transactions: ${matches.length}</p>
+        </div>
+      </div>
+
+      <div class="stmt-grid">
+        <div class="stmt-box"><small>📥 کل موصول / سیل (Inflow)</small><strong style="color:#047857;">${fmt(totalIn)}</strong></div>
+        <div class="stmt-box"><small>📤 کل ادائیگی / خرچہ (Outflow)</small><strong style="color:#dc2626;">${fmt(totalOut)}</strong></div>
+      </div>
+
+      <div class="table-wrap">
+        <table style="min-width:420px;">
+          <thead>
+            <tr>
+              <th>📅 DATE</th>
+              <th>🏬 BRANCH</th>
+              <th>🏷️ TYPE</th>
+              <th>📝 DESC</th>
+              <th>💵 AMOUNT</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+    `;
   }
 
   /* Ordered Branch-by-Branch Staff List Page */
@@ -1380,7 +1516,6 @@
   }
 
   function closeModal() {
-    currentStatementStaffId = null;
     document.getElementById("modalBackdrop").classList.remove("open");
   }
 
@@ -1404,8 +1539,14 @@
     } else if (action === "open-staff-statement") {
       const sid = btn.dataset.sid;
       const person = state.staff.find(s => s.id === sid);
-      currentStatementStaffId = sid;
       openModal(person ? `👷‍♂️ ${person.name} — Statement` : "📄 Staff Statement", buildStaffStatementHtml(sid));
+    } else if (action === "open-branch-statement") {
+      const bName = btn.dataset.branch || "";
+      openModal(`🏬 ${bName} — Branch Statement`, buildBranchStatementHtml(bName));
+    } else if (action === "open-party-statement") {
+      const pName = btn.dataset.party || "";
+      const bName = btn.dataset.branch || "";
+      openModal(`👤 ${pName} — Statement`, buildPartyStatementHtml(pName, bName));
     } else if (action === "add-staff-leave") {
       const sid = btn.dataset.sid;
       const person = state.staff.find(s => s.id === sid);
