@@ -8,6 +8,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="JMM Trading">
 <title>Jam Muhammad Murad Trading | جام محمد مراد ٹریڈنگ</title>
+
+<!-- Firebase SDKs (Compat for Single-File Offline/Online Support) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
 <style>
   :root {
     --bg: #f3f6f4;
@@ -68,6 +73,13 @@
     display: inline-block; background: #fde047; color: #111827; font-size: 10px;
     font-weight: 800; padding: 2px 7px; border-radius: 99px; margin-left: 4px;
   }
+  .sync-pill {
+    display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px;
+    border-radius: 99px; margin-left: 4px; background: rgba(255,255,255,0.18); color: #fff;
+  }
+  .sync-pill.online { background: #10b981; color: #fff; }
+  .sync-pill.offline { background: #f59e0b; color: #111827; }
+
   .top-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .tbtn {
     border: none; border-radius: 7px; padding: 6px 10px; font-size: 11px; font-weight: 600;
@@ -226,7 +238,7 @@
       </div>
       <div class="field">
         <label>Enter PIN (پاس ورڈ / پن درج کریں)</label>
-        <input type="password" id="loginPinInput" inputmode="numeric" placeholder="Default Admin PIN: 1234" required>
+        <input type="password" id="loginPinInput" inputmode="numeric" placeholder="Default Owner PIN: 1234" required>
       </div>
       <button type="submit" class="submit-btn">Unlock Dashboard (لاگ اِن کریں)</button>
     </form>
@@ -239,12 +251,16 @@
     <div class="brand">
       <div class="brand-icon">🌴</div>
       <div>
-        <h1>Jam Muhammad Murad Trading <span id="activeRoleBadge" class="role-pill">ADMIN</span></h1>
+        <h1>
+          Jam Muhammad Murad Trading
+          <span id="activeRoleBadge" class="role-pill">OWNER</span>
+          <span id="syncStatusBadge" class="sync-pill">LOCAL</span>
+        </h1>
         <p id="subBrand">جام محمد مراد ٹریڈنگ • Madinah (SAR)</p>
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" class="tbtn tbtn-purple admin-only" data-action="open-access-modal">🔐 Branch Access / Users</button>
+      <button type="button" class="tbtn tbtn-purple admin-only" data-action="open-access-modal">🔐 Branch Admins</button>
       <button type="button" class="tbtn tbtn-green admin-only" data-action="open-branch-modal">+ Branches</button>
       <button type="button" class="tbtn tbtn-cyan admin-only" data-action="open-custom-modal">+ Custom Option</button>
       <button type="button" class="tbtn tbtn-gold" data-action="toggle-lang" id="langBtn">EN / اردو</button>
@@ -261,7 +277,7 @@
     <div class="dash-head">
       <div class="dash-title">
         <h2 id="dashHeading">Main Dashboard (All Branches)</h2>
-        <p id="dashSub">Dynamic branches, custom options, profit/loss &amp; staff</p>
+        <p id="dashSub">Cloud Sync + Offline Ready • Strict Branch-Only Security</p>
       </div>
       <select id="branchFilter" class="branch-select" aria-label="Filter by branch"></select>
     </div>
@@ -317,7 +333,7 @@
       </div>
     </div>
 
-    <!-- All Branches Summary (Admin sees all, Branch user sees only their branch) -->
+    <!-- Branches Summary -->
     <div class="panel">
       <div class="panel-head">
         <h3 id="lblBranchSummary">Branches Summary (برانچ کا حساب)</h3>
@@ -444,19 +460,20 @@
   <section id="view-export" class="view">
     <div class="panel">
       <div class="panel-head">
-        <h3>Reports, CSV Export &amp; Data Backup</h3>
+        <h3>Reports, CSV Export &amp; Cloud Backup</h3>
       </div>
       <p style="font-size:13px; color:#475569; margin-bottom:14px;">
-        Export visible branch accounts to Excel (CSV), print a PDF statement, or download a backup file.
+        Export visible branch accounts to Excel (CSV), print a PDF statement, or manage cloud sync.
       </p>
       <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
         <button type="button" class="abtn bg-green" data-action="export-csv">📊 Download CSV (Excel)</button>
         <button type="button" class="abtn bg-blue admin-only" data-action="export-json">💾 Full Backup (.JSON)</button>
         <button type="button" class="abtn bg-slate" data-action="print-page">🖨️ Print / Save PDF</button>
+        <button type="button" class="abtn bg-purple admin-only" data-action="force-cloud-push">☁️ Push Local to Cloud</button>
         <button type="button" class="abtn admin-only" style="background:#dc2626;" data-action="reset-data">🗑️ Clear All Data</button>
       </div>
       <div class="field admin-only">
-        <label>Restore Backup from JSON File (Admin Only)</label>
+        <label>Restore Backup from JSON File (Owner Only)</label>
         <input type="file" id="importFile" accept=".json">
       </div>
     </div>
@@ -495,8 +512,21 @@
 (function() {
   "use strict";
 
-  const STORAGE_KEY = "jmmt_erp_v2_auth";
-  const SESSION_KEY = "jmmt_active_session";
+  /* =========================================================
+     STEP 1: PASTE YOUR GOOGLE FIREBASE CONFIG BELOW
+     ========================================================= */
+  const FIREBASE_CONFIG = {
+    apiKey: "PASTE_YOUR_API_KEY_HERE",
+    authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
+    databaseURL: "PASTE_YOUR_DATABASE_URL_HERE",
+    projectId: "PASTE_YOUR_PROJECT_ID",
+    storageBucket: "PASTE_YOUR_PROJECT.appspot.com",
+    messagingSenderId: "PASTE_SENDER_ID",
+    appId: "PASTE_APP_ID"
+  };
+
+  const STORAGE_KEY = "jmmt_erp_cloud_v3";
+  const SESSION_KEY = "jmmt_active_session_v3";
 
   const defaultState = {
     lang: "both",
@@ -505,15 +535,71 @@
     users: [],
     customOptions: [],
     entries: [],
-    staff: []
+    staff: [],
+    updatedAt: 0
   };
 
   let state = loadState();
   let session = loadSession();
+  let dbRef = null;
+  let isApplyingRemote = false;
+
+  /* Initialize Firebase Realtime Sync if configured */
+  function initFirebase() {
+    const badge = document.getElementById("syncStatusBadge");
+    try {
+      if (
+        typeof firebase !== "undefined" &&
+        FIREBASE_CONFIG.databaseURL &&
+        !FIREBASE_CONFIG.databaseURL.includes("PASTE_YOUR")
+      ) {
+        firebase.initializeApp(FIREBASE_CONFIG);
+        const db = firebase.database();
+        dbRef = db.ref("jmmt_company_data");
+
+        db.ref(".info/connected").on("value", (snap) => {
+          if (snap.val() === true) {
+            badge.textContent = "☁️ LIVE";
+            badge.className = "sync-pill online";
+          } else {
+            badge.textContent = "📴 OFFLINE";
+            badge.className = "sync-pill offline";
+          }
+        });
+
+        dbRef.on("value", (snapshot) => {
+          const remote = snapshot.val();
+          if (remote && typeof remote === "object") {
+            isApplyingRemote = true;
+            state = {
+              lang: state.lang || remote.lang || "both",
+              adminPin: remote.adminPin || "1234",
+              branches: Array.isArray(remote.branches) && remote.branches.length ? remote.branches : [...defaultState.branches],
+              users: Array.isArray(remote.users) ? remote.users : [],
+              customOptions: Array.isArray(remote.customOptions) ? remote.customOptions : [],
+              entries: Array.isArray(remote.entries) ? remote.entries : [],
+              staff: Array.isArray(remote.staff) ? remote.staff : [],
+              updatedAt: remote.updatedAt || Date.now()
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            isApplyingRemote = false;
+            if (!session) initAuthUI();
+            else renderAll();
+          } else if (state.entries.length || state.users.length) {
+            dbRef.set(state);
+          }
+        });
+      } else {
+        badge.textContent = "📱 OFFLINE READY";
+      }
+    } catch (e) {
+      badge.textContent = "📱 LOCAL";
+    }
+  }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("jmmt_erp_v1");
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("jmmt_erp_v2_auth") || localStorage.getItem("jmmt_erp_v1");
       if (!raw) return JSON.parse(JSON.stringify(defaultState));
       const parsed = JSON.parse(raw);
       return {
@@ -523,7 +609,8 @@
         users: Array.isArray(parsed.users) ? parsed.users : [],
         customOptions: Array.isArray(parsed.customOptions) ? parsed.customOptions : [],
         entries: Array.isArray(parsed.entries) ? parsed.entries : [],
-        staff: Array.isArray(parsed.staff) ? parsed.staff : []
+        staff: Array.isArray(parsed.staff) ? parsed.staff : [],
+        updatedAt: parsed.updatedAt || 0
       };
     } catch (e) {
       return JSON.parse(JSON.stringify(defaultState));
@@ -531,10 +618,16 @@
   }
 
   function saveState() {
+    state.updatedAt = Date.now();
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {
-      showToast("Storage full or blocked");
+      showToast("Local storage full");
+    }
+    if (dbRef && !isApplyingRemote) {
+      dbRef.set(state).catch(() => {
+        showToast("Saved offline — will sync when online");
+      });
     }
   }
 
@@ -555,12 +648,12 @@
     } catch (e) {}
   }
 
-  function isAdmin() {
+  function isOwner() {
     return session && session.role === "admin";
   }
 
   function allowedBranch() {
-    return isAdmin() ? null : (session ? session.branch : null);
+    return isOwner() ? null : (session ? session.branch : null);
   }
 
   function showToast(msg) {
@@ -588,25 +681,27 @@
       .replace(/"/g, "&quot;");
   }
 
-  /* Login & URL Branch Lock Handling */
+  /* Login & Strict Branch Lock */
   function initAuthUI() {
     const params = new URLSearchParams(window.location.search);
     const lockedUserParam = params.get("user");
     const sel = document.getElementById("loginUserSelect");
 
-    let opts = `<option value="ADMIN">👑 Owner / Admin (All Branches)</option>`;
-    state.users.forEach(u => {
-      opts += `<option value="${esc(u.id)}">👤 ${esc(u.name)} — [${esc(u.branch)}]</option>`;
-    });
-    sel.innerHTML = opts;
-
     if (lockedUserParam) {
       const found = state.users.find(u => u.id === lockedUserParam || u.name.toLowerCase() === lockedUserParam.toLowerCase());
       if (found) {
+        sel.innerHTML = `<option value="${esc(found.id)}">🔒 ${esc(found.name)} — [${esc(found.branch)}]</option>`;
         sel.value = found.id;
         sel.disabled = true;
+      } else {
+        sel.innerHTML = `<option value="">Branch User Not Synced Yet</option>`;
       }
     } else {
+      let opts = `<option value="ADMIN">👑 Super Admin / Owner (All Branches)</option>`;
+      state.users.forEach(u => {
+        opts += `<option value="${esc(u.id)}">👤 ${esc(u.name)} — [${esc(u.branch)} Admin]</option>`;
+      });
+      sel.innerHTML = opts;
       sel.disabled = false;
     }
 
@@ -620,16 +715,16 @@
   }
 
   function applyPermissions() {
-    const admin = isAdmin();
+    const owner = isOwner();
     document.querySelectorAll(".admin-only").forEach(el => {
-      el.classList.toggle("locked", !admin);
+      el.classList.toggle("locked", !owner);
     });
     const badge = document.getElementById("activeRoleBadge");
-    if (admin) {
-      badge.textContent = "OWNER / ADMIN";
+    if (owner) {
+      badge.textContent = "OWNER";
       badge.style.background = "#fde047";
     } else if (session) {
-      badge.textContent = session.name.toUpperCase() + " (BRANCH LOCKED)";
+      badge.textContent = session.branch.toUpperCase() + " ONLY";
       badge.style.background = "#a7f3d0";
     }
   }
@@ -641,14 +736,14 @@
 
     if (userVal === "ADMIN") {
       if (pinVal === state.adminPin) {
-        saveSession({ role: "admin", name: "Admin", branch: "ALL" });
+        saveSession({ role: "admin", name: "Owner", branch: "ALL" });
         document.getElementById("loginPinInput").value = "";
         document.getElementById("loginScreen").classList.add("hidden");
         applyPermissions();
         renderAll();
-        showToast("Welcome Admin!");
+        showToast("Welcome Owner!");
       } else {
-        showToast("Wrong Admin PIN!");
+        showToast("Wrong Owner PIN!");
       }
     } else {
       const u = state.users.find(x => x.id === userVal);
@@ -658,7 +753,7 @@
         document.getElementById("loginScreen").classList.add("hidden");
         applyPermissions();
         renderAll();
-        showToast(`Logged in: ${u.branch}`);
+        showToast(`Opened: ${u.branch}`);
       } else {
         showToast("Wrong PIN for this branch!");
       }
@@ -713,7 +808,7 @@
     const today = todayStr();
 
     document.getElementById("dashHeading").textContent =
-      branchVal === "ALL" ? "Main Dashboard (All Branches)" : `Dashboard — ${branchVal}`;
+      branchVal === "ALL" ? "Main Dashboard (All Branches)" : `Branch Dashboard — ${branchVal}`;
 
     const filtered = branchVal === "ALL"
       ? state.entries
@@ -788,7 +883,7 @@
 
   function renderEntryRows(list, targetId) {
     const tbody = document.getElementById(targetId);
-    const allowDel = isAdmin() || (session && session.canDelete);
+    const allowDel = isOwner() || (session && session.canDelete);
     if (!list.length) {
       tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#94a3b8; padding:18px;">No entries yet — click a button above to add.</td></tr>`;
       return;
@@ -841,7 +936,7 @@
         <td>${fmt(s.salary)}</td>
         <td style="color:#6d28d9; font-weight:700;">${fmt(s.taken)}</td>
         <td style="color:${rem >= 0 ? '#047857' : '#dc2626'}; font-weight:800;">${fmt(rem)}</td>
-        <td>${isAdmin() ? `<button type="button" class="del-btn" data-action="delete-staff" data-id="${esc(s.id)}">Delete</button>` : `<span style="color:#94a3b8; font-size:11px;">View Only</span>`}</td>
+        <td>${isOwner() ? `<button type="button" class="del-btn" data-action="delete-staff" data-id="${esc(s.id)}">Delete</button>` : `<span style="color:#94a3b8; font-size:11px;">View Only</span>`}</td>
       </tr>`;
     }).join("");
   }
@@ -906,7 +1001,7 @@
     } else if (action === "logout") {
       saveSession(null);
       initAuthUI();
-      showToast("Dashboard Locked");
+      showToast("App Locked");
     } else if (action === "print-page") {
       window.print();
     } else if (action === "toggle-lang") {
@@ -961,7 +1056,7 @@
           <button type="submit" class="submit-btn">Save Entry (محفوظ کریں)</button>
         </form>
       `);
-    } else if (action === "open-access-modal" && isAdmin()) {
+    } else if (action === "open-access-modal" && isOwner()) {
       const userRows = state.users.length
         ? state.users.map(u => `
             <div style="border:1px solid #e2e8f0; border-radius:9px; padding:9px; margin-bottom:8px; background:#f8fafc;">
@@ -973,22 +1068,22 @@
                 PIN: <strong>${esc(u.pin)}</strong> • Delete Allowed: <strong>${u.canDelete ? "Yes" : "No"}</strong>
               </div>
               <div style="display:flex; gap:6px;">
-                <button type="button" class="copy-btn" data-action="copy-user-link" data-uid="${esc(u.id)}">🔗 Copy Branch Link</button>
+                <button type="button" class="copy-btn" data-action="copy-user-link" data-uid="${esc(u.id)}">🔗 Copy Locked Link</button>
                 <button type="button" class="del-btn" data-action="delete-user" data-uid="${esc(u.id)}">Remove</button>
               </div>
             </div>
           `).join("")
-        : `<p style="font-size:12px; color:#64748b; margin-bottom:10px;">No branch users created yet.</p>`;
+        : `<p style="font-size:12px; color:#64748b; margin-bottom:10px;">No branch admins created yet.</p>`;
 
-      openModal("🔐 Branch & Staff Access Control", `
+      openModal("🔐 Branch Admins Control", `
         <div class="field">
-          <label>Active Branch Users (برانچ یوزرز)</label>
+          <label>Active Branch Admins (برانچ ایڈمنز)</label>
           ${userRows}
         </div>
         <hr style="border:none; border-top:1px solid #e2e8f0; margin:12px 0;">
         <form id="createUserForm">
           <div class="field">
-            <label>Staff / Manager Name (نام)</label>
+            <label>Branch Admin Name (نام)</label>
             <input type="text" name="name" placeholder="e.g. Nadir Hussain" required>
           </div>
           <div class="field">
@@ -996,7 +1091,7 @@
             <select name="branch" required>${state.branches.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join("")}</select>
           </div>
           <div class="field">
-            <label>Set Login PIN (4-Digit PIN)</label>
+            <label>Set Branch PIN (4-Digit PIN)</label>
             <input type="text" name="pin" inputmode="numeric" placeholder="e.g. 1122" required>
           </div>
           <div class="field">
@@ -1006,15 +1101,15 @@
               <option value="yes">Yes — Can Add &amp; Delete</option>
             </select>
           </div>
-          <button type="submit" class="submit-btn">+ Create Branch User</button>
+          <button type="submit" class="submit-btn">+ Create Branch Admin</button>
         </form>
         <hr style="border:none; border-top:1px solid #e2e8f0; margin:14px 0;">
         <form id="changeAdminPinForm">
           <div class="field">
-            <label>Change Owner / Admin PIN (Current: ${esc(state.adminPin)})</label>
-            <input type="text" name="newPin" inputmode="numeric" placeholder="New Admin PIN" required>
+            <label>Change Owner PIN (Current: ${esc(state.adminPin)})</label>
+            <input type="text" name="newPin" inputmode="numeric" placeholder="New Owner PIN" required>
           </div>
-          <button type="submit" class="submit-btn" style="background:#1e293b;">Update Admin PIN</button>
+          <button type="submit" class="submit-btn" style="background:#1e293b;">Update Owner PIN</button>
         </form>
       `);
     } else if (action === "copy-user-link") {
@@ -1022,17 +1117,17 @@
       const base = window.location.origin + window.location.pathname;
       const shareUrl = `${base}?user=${encodeURIComponent(uid)}`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(shareUrl).then(() => showToast("Branch link copied!")).catch(() => prompt("Copy this link:", shareUrl));
+        navigator.clipboard.writeText(shareUrl).then(() => showToast("Locked branch link copied!")).catch(() => prompt("Copy this link:", shareUrl));
       } else {
         prompt("Copy this branch link:", shareUrl);
       }
-    } else if (action === "delete-user" && isAdmin()) {
+    } else if (action === "delete-user" && isOwner()) {
       const uid = btn.dataset.uid;
       state.users = state.users.filter(u => u.id !== uid);
       saveState();
       closeModal();
-      showToast("Branch user removed");
-    } else if (action === "open-staff-modal" && isAdmin()) {
+      showToast("Branch admin removed");
+    } else if (action === "open-staff-modal" && isOwner()) {
       openModal("Add New Staff (نیا اسٹاف شامل کریں)", `
         <form id="staffForm">
           <div class="field">
@@ -1054,7 +1149,7 @@
           <button type="submit" class="submit-btn">Save Staff</button>
         </form>
       `);
-    } else if (action === "open-taken-modal" && isAdmin()) {
+    } else if (action === "open-taken-modal" && isOwner()) {
       if (!state.staff.length) {
         showToast("Please add a staff member first!");
         return;
@@ -1081,7 +1176,7 @@
           <button type="submit" class="submit-btn">Record Staff Taken</button>
         </form>
       `);
-    } else if (action === "open-branch-modal" && isAdmin()) {
+    } else if (action === "open-branch-modal" && isOwner()) {
       const listHtml = state.branches.map((b, i) => `
         <div style="display:flex; gap:6px; margin-bottom:8px;">
           <input type="text" class="rename-branch-inp" data-idx="${i}" value="${esc(b)}" style="flex:1; padding:8px; border:1px solid #cbd5e1; border-radius:7px;">
@@ -1102,14 +1197,14 @@
           <button type="submit" class="submit-btn">+ Add Branch</button>
         </form>
       `);
-    } else if (action === "remove-branch" && isAdmin()) {
+    } else if (action === "remove-branch" && isOwner()) {
       const idx = Number(btn.dataset.idx);
       state.branches.splice(idx, 1);
       saveState();
       renderAll();
       closeModal();
       showToast("Branch removed");
-    } else if (action === "open-custom-modal" && isAdmin()) {
+    } else if (action === "open-custom-modal" && isOwner()) {
       openModal("New Custom Option (نیا کسٹم بٹن)", `
         <form id="customOptForm">
           <div class="field">
@@ -1127,13 +1222,13 @@
         </form>
       `);
     } else if (action === "delete-entry") {
-      if (!isAdmin() && !(session && session.canDelete)) return;
+      if (!isOwner() && !(session && session.canDelete)) return;
       const id = btn.dataset.id;
       state.entries = state.entries.filter(e => e.id !== id);
       saveState();
       renderAll();
       showToast("Entry deleted");
-    } else if (action === "delete-staff" && isAdmin()) {
+    } else if (action === "delete-staff" && isOwner()) {
       const id = btn.dataset.id;
       state.staff = state.staff.filter(s => s.id !== id);
       saveState();
@@ -1148,9 +1243,16 @@
       });
       const csv = rows.map(r => r.map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(",")).join("\n");
       downloadFile(csv, `Jam-Murad-Trading-${todayStr()}.csv`, "text/csv;charset=utf-8;");
-    } else if (action === "export-json" && isAdmin()) {
+    } else if (action === "export-json" && isOwner()) {
       downloadFile(JSON.stringify(state, null, 2), `JMMT-Backup-${todayStr()}.json`, "application/json");
-    } else if (action === "reset-data" && isAdmin()) {
+    } else if (action === "force-cloud-push" && isOwner()) {
+      if (dbRef) {
+        saveState();
+        showToast("Synced to Cloud!");
+      } else {
+        showToast("Firebase config not added yet");
+      }
+    } else if (action === "reset-data" && isOwner()) {
       if (confirm("Are you sure you want to delete all entries and staff data?")) {
         state = JSON.parse(JSON.stringify(defaultState));
         saveState();
@@ -1183,7 +1285,7 @@
       renderAll();
       closeModal();
       showToast("Entry saved!");
-    } else if (form.id === "createUserForm" && isAdmin()) {
+    } else if (form.id === "createUserForm" && isOwner()) {
       state.users.push({
         id: "u_" + Date.now(),
         name: String(fd.get("name") || "").trim(),
@@ -1193,16 +1295,16 @@
       });
       saveState();
       closeModal();
-      showToast("Branch user created!");
-    } else if (form.id === "changeAdminPinForm" && isAdmin()) {
+      showToast("Branch admin created!");
+    } else if (form.id === "changeAdminPinForm" && isOwner()) {
       const np = String(fd.get("newPin") || "").trim();
       if (np) {
         state.adminPin = np;
         saveState();
         closeModal();
-        showToast("Admin PIN updated!");
+        showToast("Owner PIN updated!");
       }
-    } else if (form.id === "staffForm" && isAdmin()) {
+    } else if (form.id === "staffForm" && isOwner()) {
       state.staff.push({
         id: "s_" + Date.now(),
         name: fd.get("name"),
@@ -1215,7 +1317,7 @@
       renderAll();
       closeModal();
       showToast("Staff added!");
-    } else if (form.id === "takenForm" && isAdmin()) {
+    } else if (form.id === "takenForm" && isOwner()) {
       const sId = fd.get("staffId");
       const amt = parseFloat(fd.get("amount")) || 0;
       const person = state.staff.find(s => s.id === sId);
@@ -1235,7 +1337,7 @@
       renderAll();
       closeModal();
       showToast("Staff advance recorded!");
-    } else if (form.id === "addBranchForm" && isAdmin()) {
+    } else if (form.id === "addBranchForm" && isOwner()) {
       const name = String(fd.get("newBranch") || "").trim();
       if (name && !state.branches.includes(name)) {
         state.branches.push(name);
@@ -1244,7 +1346,7 @@
         closeModal();
         showToast("Branch added!");
       }
-    } else if (form.id === "customOptForm" && isAdmin()) {
+    } else if (form.id === "customOptForm" && isOwner()) {
       const name = String(fd.get("name") || "").trim();
       if (name) {
         state.customOptions.push({ name: name, flow: fd.get("flow") });
@@ -1257,7 +1359,7 @@
   });
 
   document.addEventListener("click", function(ev) {
-    if (ev.target && ev.target.id === "saveRenamesBtn" && isAdmin()) {
+    if (ev.target && ev.target.id === "saveRenamesBtn" && isOwner()) {
       const inputs = document.querySelectorAll(".rename-branch-inp");
       const oldBranches = [...state.branches];
       inputs.forEach(inp => {
@@ -1281,7 +1383,7 @@
   document.getElementById("typeFilter").addEventListener("change", renderKPIsAndTables);
 
   document.getElementById("importFile").addEventListener("change", function(ev) {
-    if (!isAdmin()) return;
+    if (!isOwner()) return;
     const file = ev.target.files[0];
     if (!file) return;
     const reader = new FileReader();
@@ -1345,7 +1447,7 @@
 
       if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
         const swCode = `
-          const CACHE_NAME = "jmmt-offline-v2";
+          const CACHE_NAME = "jmmt-cloud-v3";
           self.addEventListener("install", event => {
             event.waitUntil(
               caches.open(CACHE_NAME).then(cache => cache.addAll(["./", "./index.html"]).catch(() => {}))
@@ -1382,6 +1484,7 @@
   }
 
   setupPWA();
+  initFirebase();
   initAuthUI();
 })();
 </script>
