@@ -256,21 +256,66 @@
   .sbox strong { font-size: 15px; font-weight: 800; }
 
   .stmt-toolbar {
-    display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-bottom: 16px;
+    display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-bottom: 14px;
   }
   .stmt-print-btn {
     background: linear-gradient(135deg, #0f172a, #334155); color: #fff; border: none;
-    border-radius: 13px; padding: 14px 22px; font-size: 20px; font-weight: 900;
+    border-radius: 13px; padding: 12px 20px; font-size: 18px; font-weight: 900;
     cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
     box-shadow: 0 4px 12px rgba(15,23,42,0.22);
   }
-  .stmt-header {
-    background: linear-gradient(135deg, #043927 0%, #0b5e42 100%);
-    color: #fff; border-radius: 18px; padding: 20px 22px;
-    margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+
+  /* Upper Green Banner & Lower Yellow Banner (Both in Statement Modal & Print) */
+  .stmt-top-green-banner {
+    background: linear-gradient(135deg, #043927 0%, #059669 100%);
+    color: #ffffff;
+    border: 2px solid #047857;
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
   }
-  .stmt-header h4 { font-size: 26px; font-weight: 900; }
-  .stmt-header p { font-size: 19px; color: #a7f3d0; font-weight: 800; margin-top: 5px; }
+  .stmt-top-brand-en {
+    font-size: 22px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+  .stmt-top-brand-ur {
+    font-size: 19px;
+    font-weight: 900;
+    color: #fde047;
+    margin-top: 3px;
+  }
+  .stmt-top-date {
+    font-size: 12px;
+    font-weight: 900;
+    color: #043927;
+    background: #fde047;
+    border: 1.5px solid #eab308;
+    padding: 6px 11px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+
+  .stmt-header {
+    background: linear-gradient(135deg, #facc15 0%, #fde047 100%);
+    color: #043927;
+    border: 2px solid #eab308;
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .stmt-header h4 { font-size: 24px; font-weight: 900; color: #043927; }
+  .stmt-header p { font-size: 17px; color: #1e293b; font-weight: 800; margin-top: 4px; }
+
   .tenure-banner {
     background: #eff6ff; border: 2px solid #bfdbfe; color: #1e3a8a;
     border-radius: 14px; padding: 16px 18px; margin-bottom: 16px; font-size: 20px; font-weight: 900;
@@ -350,44 +395,6 @@
 
   #statementPrintArea { display: none; }
 
-  /* Print Styling — Crisp Green Top Banner & Yellow Statement Banner */
-  .print-top-header {
-    margin-bottom: 14px;
-    background: linear-gradient(135deg, #043927 0%, #059669 100%);
-    color: #ffffff;
-    border: 2px solid #047857;
-    border-radius: 16px;
-    padding: 14px 18px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-  .print-brand-en {
-    font-size: 23px;
-    font-weight: 900;
-    color: #ffffff;
-    letter-spacing: 0.3px;
-    line-height: 1.2;
-  }
-  .print-brand-ur {
-    font-size: 20px;
-    font-weight: 900;
-    color: #fde047;
-    margin-top: 4px;
-  }
-  .print-date-badge {
-    font-size: 12px;
-    font-weight: 900;
-    color: #043927;
-    background: #fde047;
-    border: 1.5px solid #eab308;
-    padding: 6px 11px;
-    border-radius: 8px;
-    text-align: right;
-    white-space: nowrap;
-  }
-
   @media print {
     body.printing-statement > :not(#statementPrintArea) { display: none !important; }
     #statementPrintArea {
@@ -402,32 +409,15 @@
     #statementPrintArea .table-wrap { overflow: visible !important; }
     #statementPrintArea table { min-width: 100% !important; width: 100% !important; }
 
-    /* Green Top Banner on Print */
-    #statementPrintArea .print-top-header {
+    #statementPrintArea .stmt-top-green-banner {
       background: linear-gradient(135deg, #043927 0%, #059669 100%) !important;
       color: #ffffff !important;
       border: 2px solid #047857 !important;
     }
-    #statementPrintArea .print-brand-en {
-      color: #ffffff !important;
-    }
-    #statementPrintArea .print-brand-ur {
-      color: #fde047 !important;
-    }
-
-    /* Yellow Lower Banner on Print */
     #statementPrintArea .stmt-header {
       background: linear-gradient(135deg, #facc15 0%, #fde047 100%) !important;
       color: #043927 !important;
       border: 2px solid #eab308 !important;
-    }
-    #statementPrintArea .stmt-header h4 {
-      color: #043927 !important;
-      font-weight: 900 !important;
-    }
-    #statementPrintArea .stmt-header p {
-      color: #1e293b !important;
-      font-weight: 800 !important;
     }
   }
 </style>
@@ -755,17 +745,16 @@
   let isApplyingRemote = false;
 
   /* =========================================================
-     INSTANT BACK EXIT LOCK + 1-MINUTE MINIMIZE LOCK SYSTEM
-     - Main screen active: never locks while working
-     - Back / page unload / app exit: logs out immediately and asks code
-     - Minimize / background / tab switch: starts 1-minute (60,000 ms) timer;
-       locks automatically after 1 minute if not returned
+     SESSION & LOCK SYSTEM
+     - Refresh / active window: never locks
+     - Minimize / background / tab switch: 60s (1 min) timer
+     - Back / app removed from screen: locks & asks login again
      ========================================================= */
   const MINIMIZE_LOCK_MS = 60 * 1000;
   let minimizeLockTimer = null;
   let minimizedAtTimestamp = null;
 
-  function lockAppImmediately(reasonMsg) {
+  function lockApp(reasonMsg) {
     clearMinimizeLockTimer();
     minimizedAtTimestamp = null;
     if (!session) return;
@@ -789,7 +778,7 @@
     }
     clearMinimizeLockTimer();
     minimizeLockTimer = setTimeout(() => {
-      lockAppImmediately("🔒 1 منٹ منیمائز رہنے پر ایپ لاک ہو گئی! دوبارہ کوڈ درج کریں۔");
+      lockApp("🔒 1 منٹ منیمائز رہنے پر ایپ لاک ہو گئی! دوبارہ لاگ اِن کریں۔");
     }, MINIMIZE_LOCK_MS);
   }
 
@@ -800,14 +789,14 @@
       return;
     }
     if (minimizedAtTimestamp && (Date.now() - minimizedAtTimestamp >= MINIMIZE_LOCK_MS)) {
-      lockAppImmediately("🔒 1 منٹ گزرنے پر ایپ لاک ہو گئی! دوبارہ کوڈ درج کریں۔");
+      lockApp("🔒 1 منٹ گزرنے پر ایپ لاک ہو گئی! دوبارہ لاگ اِن کریں۔");
     } else {
       clearMinimizeLockTimer();
       minimizedAtTimestamp = null;
     }
   }
 
-  // Minimize / switch tab / switch app -> 1-minute timer
+  // Minimize / background / tab switch -> 60-second timer
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       startMinimizeLockTimer();
@@ -828,23 +817,14 @@
     handleAppReturned();
   });
 
-  // Back / closing window / leaving app -> immediate logout
-  window.addEventListener("pagehide", () => {
-    lockAppImmediately();
-  });
-
-  window.addEventListener("beforeunload", () => {
-    lockAppImmediately();
-  });
-
-  // Hardware / Browser Back button -> immediate logout & ask code
-  (function initBackButtonTrap() {
+  // Back button / leaving app -> lock & require login again (without locking on refresh)
+  (function initBackLock() {
     try {
-      window.history.pushState({ jmmtTrap: true }, "");
+      window.history.pushState({ jmmtAppGuard: true }, "");
       window.addEventListener("popstate", () => {
-        window.history.pushState({ jmmtTrap: true }, "");
+        window.history.pushState({ jmmtAppGuard: true }, "");
         if (session) {
-          lockAppImmediately("🔒 بیک کرنے پر ایپ لاک ہو گئی! دوبارہ کوڈ درج کریں۔");
+          lockApp("🔒 بیک کرنے پر ایپ لاک ہو گئی! دوبارہ لاگ اِن کریں۔");
         }
       });
     } catch (e) {}
@@ -1126,18 +1106,21 @@
     return earned - taken - deduction;
   }
 
+  function buildStatementTopGreenBanner() {
+    return `
+      <div class="stmt-top-green-banner">
+        <div>
+          <div class="stmt-top-brand-en">🌴 Jam Muhammad Murad Trading</div>
+          <div class="stmt-top-brand-ur">جام محمد مراد ٹریڈنگ</div>
+        </div>
+        <div class="stmt-top-date">📅 Date: ${esc(todayStr())}</div>
+      </div>
+    `;
+  }
+
   function triggerStatementPrint(htmlContent) {
     const printArea = document.getElementById("statementPrintArea");
-    printArea.innerHTML = `
-      <div class="print-top-header">
-        <div>
-          <div class="print-brand-en">🌴 Jam Muhammad Murad Trading</div>
-          <div class="print-brand-ur">جام محمد مراد ٹریڈنگ</div>
-        </div>
-        <div class="print-date-badge">📅 Date: ${esc(todayStr())}</div>
-      </div>
-      ${htmlContent}
-    `;
+    printArea.innerHTML = htmlContent;
     document.body.classList.add("printing-statement");
     window.print();
     setTimeout(() => {
@@ -1555,6 +1538,8 @@
         <button type="button" class="stmt-print-btn" data-action="print-branch-statement" data-branch="${esc(branchName)}">🖨️ Print Statement</button>
       </div>
 
+      ${buildStatementTopGreenBanner()}
+
       <div class="stmt-header">
         <div>
           <h4>🏬 ${esc(branchName)} — Branch Statement</h4>
@@ -1621,6 +1606,8 @@
       <div class="stmt-toolbar no-print-in-stmt">
         <button type="button" class="stmt-print-btn" data-action="print-party-statement" data-party="${esc(partyName)}" data-branch="${esc(branchName)}">🖨️ Print Statement</button>
       </div>
+
+      ${buildStatementTopGreenBanner()}
 
       <div class="stmt-header">
         <div>
@@ -1787,6 +1774,8 @@
       <div class="stmt-toolbar no-print-in-stmt">
         <button type="button" class="stmt-print-btn" data-action="print-staff-statement" data-sid="${esc(person.id)}">🖨️ Print Statement</button>
       </div>
+
+      ${buildStatementTopGreenBanner()}
 
       <div class="stmt-header">
         <div>
