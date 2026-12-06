@@ -130,21 +130,44 @@
   .bg-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #111827; }
   .bg-dark { background: linear-gradient(135deg, #0f172a, #334155); }
 
-  /* Bottom-Placed Section Switcher Bar */
+  /* Colorful Section Switcher Bar */
   .bottom-nav-bar {
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-    background: #ffffff; border: 1.5px solid #a7f3d0; border-radius: 16px;
-    padding: 8px; margin-bottom: 12px; box-shadow: 0 3px 10px rgba(15,23,42,0.06);
+    background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 50%, #fdf4ff 100%);
+    border: 2px solid #93c5fd; border-radius: 18px;
+    padding: 9px; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(15,23,42,0.08);
   }
   .top-nav-btn {
-    background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 11px;
-    padding: 8px 6px; display: flex; flex-direction: column; align-items: center;
-    gap: 3px; font-size: 11px; font-weight: 800; color: #065f46; cursor: pointer;
+    border-radius: 13px;
+    padding: 10px 6px; display: flex; flex-direction: column; align-items: center;
+    gap: 4px; font-size: 13px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 3px 8px rgba(15,23,42,0.1); transition: transform 0.14s, box-shadow 0.14s;
   }
-  .top-nav-btn.active {
-    background: linear-gradient(135deg, #043927, #059669); color: #fde047; border-color: var(--dark-green); font-weight: 900;
+  .top-nav-btn:active { transform: scale(0.96); }
+
+  .nav-home { background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 2px solid #34d399; color: #047857; }
+  .nav-staff { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 2px solid #60a5fa; color: #1d4ed8; }
+  .nav-entries { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 2px solid #fbbf24; color: #b45309; }
+  .nav-explore { background: linear-gradient(135deg, #f5f3ff, #ede9fe); border: 2px solid #a78bfa; color: #6d28d9; }
+
+  .top-nav-btn.nav-home.active {
+    background: linear-gradient(135deg, #059669, #047857); color: #fde047; border-color: #fde047;
+    box-shadow: 0 5px 14px rgba(5,150,105,0.35);
   }
-  .top-nav-ico { font-size: 20px; line-height: 1; }
+  .top-nav-btn.nav-staff.active {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fde047; border-color: #fde047;
+    box-shadow: 0 5px 14px rgba(37,99,235,0.35);
+  }
+  .top-nav-btn.nav-entries.active {
+    background: linear-gradient(135deg, #d97706, #b45309); color: #ffffff; border-color: #fde047;
+    box-shadow: 0 5px 14px rgba(217,119,6,0.35);
+  }
+  .top-nav-btn.nav-explore.active {
+    background: linear-gradient(135deg, #7c3aed, #6d28d9); color: #fde047; border-color: #fde047;
+    box-shadow: 0 5px 14px rgba(124,58,237,0.35);
+  }
+
+  .top-nav-ico { font-size: 24px; line-height: 1; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.14)); }
 
   .container { max-width: 1020px; margin: 0 auto; padding: 16px; }
 
@@ -537,23 +560,23 @@
     <button type="button" class="abtn bg-dark" data-action="logout"><span class="abtn-ico">🔒</span> Lock</button>
   </div>
 
-  <!-- Section Switcher Bar Placed Below Actions -->
+  <!-- Section Switcher Bar: Home, Staff, Entries, Explore -->
   <nav class="bottom-nav-bar" aria-label="Section Navigation">
-    <button type="button" class="top-nav-btn active" data-action="switch-view" data-view="overview">
-      <span class="top-nav-ico">🏠</span><span>Overview</span>
+    <button type="button" class="top-nav-btn nav-home active" data-action="switch-view" data-view="overview">
+      <span class="top-nav-ico">🏡</span><span>Home</span>
     </button>
-    <button type="button" class="top-nav-btn" data-action="switch-view" data-view="entries">
-      <span class="top-nav-ico">📋</span><span>Entries</span>
+    <button type="button" class="top-nav-btn nav-staff" data-action="switch-view" data-view="staff">
+      <span class="top-nav-ico">👥</span><span>Staff</span>
     </button>
-    <button type="button" class="top-nav-btn" data-action="switch-view" data-view="staff">
-      <span class="top-nav-ico">👷‍♂️</span><span>Staff</span>
+    <button type="button" class="top-nav-btn nav-entries" data-action="switch-view" data-view="entries">
+      <span class="top-nav-ico">🧾</span><span>Entries</span>
     </button>
-    <button type="button" class="top-nav-btn" data-action="switch-view" data-view="export">
-      <span class="top-nav-ico">☁️</span><span>Export</span>
+    <button type="button" class="top-nav-btn nav-explore" data-action="switch-view" data-view="export">
+      <span class="top-nav-ico">🧭</span><span>Explore</span>
     </button>
   </nav>
 
-  <!-- VIEW 1: OVERVIEW -->
+  <!-- VIEW 1: HOME -->
   <section id="view-overview" class="view active">
     <div class="dash-head">
       <div class="dash-title">
@@ -630,7 +653,7 @@
     <div class="panel">
       <div class="panel-head">
         <h3 id="lblStaffTotals">👷‍♂️ Staff Totals (اسٹاف کا مجموعی حساب)</h3>
-        <button type="button" class="link-btn" data-action="switch-view" data-view="staff">👷‍♂️ View Individual Staff →</button>
+        <button type="button" class="link-btn" data-action="switch-view" data-view="staff">👥 View Individual Staff →</button>
       </div>
       <div class="grid-4">
         <div class="sbox gold-box"><small>👷‍♂️ Staff Count</small><strong id="stCount" style="color:#b45309;">0</strong></div>
@@ -644,7 +667,7 @@
     <div class="panel">
       <div class="panel-head">
         <h3>🕒 Recent Entries</h3>
-        <button type="button" class="link-btn" data-action="switch-view" data-view="entries">📋 All Entries →</button>
+        <button type="button" class="link-btn" data-action="switch-view" data-view="entries">🧾 All Entries →</button>
       </div>
       <div class="table-wrap">
         <table>
@@ -669,7 +692,7 @@
   <section id="view-entries" class="view">
     <div class="panel">
       <div class="panel-head">
-        <h3>📋 All Ledger Entries (مکمل کھاتہ)</h3>
+        <h3>🧾 All Ledger Entries (مکمل کھاتہ)</h3>
         <select id="typeFilter" class="branch-select">
           <option value="ALL">All Types</option>
           <option value="sale">📈 Sales</option>
@@ -702,7 +725,7 @@
   <section id="view-staff" class="view">
     <div class="staff-page-banner">
       <div>
-        <h3 id="staffPageTitle">👷‍♂️ Staff Directory by Branch (برانچ کے مطابق اسٹاف لسٹ)</h3>
+        <h3 id="staffPageTitle">👥 Staff Directory by Branch (برانچ کے مطابق اسٹاف لسٹ)</h3>
         <p id="staffPageSub">Tap any person's name to open their full tenure statement (شروع سے اینڈ ڈیٹ تک مدت، تنخواہ، چھٹیاں، کٹوتی اور باقی رقم)</p>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
@@ -714,11 +737,11 @@
     <div id="staffBranchSectionsContainer"></div>
   </section>
 
-  <!-- VIEW 4: EXPORT & BACKUP -->
+  <!-- VIEW 4: EXPLORE & BACKUP -->
   <section id="view-export" class="view">
     <div class="panel">
       <div class="panel-head">
-        <h3>☁️ Reports, CSV Export &amp; Backup</h3>
+        <h3>🧭 Explore Reports, CSV Export &amp; Backup</h3>
       </div>
       <p style="font-size:13px; font-weight:700; color:#0369a1; margin-bottom:14px;">
         Export visible branch accounts to Excel (CSV) or manage cloud sync and backups.
@@ -742,7 +765,7 @@
 <div id="modalBackdrop" class="modal-backdrop">
   <div class="modal">
     <div class="modal-head">
-      <h3 id="modalTitle">Add Entry</h3>
+      <h3 id="modalTitle">Statement</h3>
       <button type="button" class="close-modal" data-action="close-modal">✕</button>
     </div>
     <div id="modalBody"></div>
@@ -775,7 +798,7 @@
   `;
 
   const STORAGE_KEY = "jmmt_erp_cloud_v7";
-  const SESSION_KEY = "jmmt_active_session_v7";
+  const SESSION_KEY = "jmmt_active_session_v8";
 
   const defaultState = {
     lang: "both",
@@ -796,75 +819,34 @@
   let isApplyingRemote = false;
 
   /* =========================================================
-     SESSION & LOCK SYSTEM
-     - Refresh / active window: never locks
-     - Minimize / background / tab switch: 60s (1 min) timer
-     - Back / app removed from screen: locks & asks login again
+     LOCK ON CLOSE / REMOVE FROM SCREEN / BACK / MINIMIZE
+     - Closing or removing app from screen: session cleared -> asks password on reopen
+     - Background / minimize / tab switch: locks & asks password
+     - Back button: locks & asks password
      ========================================================= */
-  const MINIMIZE_LOCK_MS = 60 * 1000;
-  let minimizeLockTimer = null;
-  let minimizedAtTimestamp = null;
-
   function lockApp(reasonMsg) {
-    clearMinimizeLockTimer();
-    minimizedAtTimestamp = null;
-    if (!session) return;
     closeModal();
     saveSession(null);
     initAuthUI();
     if (reasonMsg) showToast(reasonMsg);
   }
 
-  function clearMinimizeLockTimer() {
-    if (minimizeLockTimer) {
-      clearTimeout(minimizeLockTimer);
-      minimizeLockTimer = null;
-    }
-  }
-
-  function startMinimizeLockTimer() {
-    if (!session) return;
-    if (!minimizedAtTimestamp) {
-      minimizedAtTimestamp = Date.now();
-    }
-    clearMinimizeLockTimer();
-    minimizeLockTimer = setTimeout(() => {
-      lockApp("🔒 1 منٹ منیمائز رہنے پر ایپ لاک ہو گئی! دوبارہ لاگ اِن کریں۔");
-    }, MINIMIZE_LOCK_MS);
-  }
-
-  function handleAppReturned() {
-    if (!session) {
-      clearMinimizeLockTimer();
-      minimizedAtTimestamp = null;
-      return;
-    }
-    if (minimizedAtTimestamp && (Date.now() - minimizedAtTimestamp >= MINIMIZE_LOCK_MS)) {
-      lockApp("🔒 1 منٹ گزرنے پر ایپ لاک ہو گئی! دوبارہ لاگ اِن کریں۔");
-    } else {
-      clearMinimizeLockTimer();
-      minimizedAtTimestamp = null;
-    }
-  }
-
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      startMinimizeLockTimer();
-    } else {
-      handleAppReturned();
+    if (document.hidden && session) {
+      lockApp("🔒 ایپ بند یا بیک گراؤنڈ ہونے پر لاک ہو گئی! دوبارہ پاسورڈ درج کریں۔");
     }
   });
 
-  window.addEventListener("blur", () => {
-    startMinimizeLockTimer();
+  window.addEventListener("pagehide", () => {
+    saveSession(null);
   });
 
-  window.addEventListener("focus", () => {
-    handleAppReturned();
+  window.addEventListener("beforeunload", () => {
+    saveSession(null);
   });
 
-  window.addEventListener("pageshow", () => {
-    handleAppReturned();
+  window.addEventListener("freeze", () => {
+    saveSession(null);
   });
 
   (function initBackLock() {
@@ -873,7 +855,7 @@
       window.addEventListener("popstate", () => {
         window.history.pushState({ jmmtAppGuard: true }, "");
         if (session) {
-          lockApp("🔒 بیک کرنے پر ایپ لاک ہو گئی! دوبارہ لاگ اِن کریں۔");
+          lockApp("🔒 بیک کرنے پر ایپ لاک ہو گئی! دوبارہ پاسورڈ درج کریں۔");
         }
       });
     } catch (e) {}
@@ -1016,7 +998,7 @@
 
   function loadSession() {
     try {
-      const raw = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY) || localStorage.getItem("jmmt_active_session_v6") || sessionStorage.getItem("jmmt_active_session_v6");
+      const raw = sessionStorage.getItem(SESSION_KEY);
       return raw ? JSON.parse(raw) : null;
     } catch (e) {
       return null;
@@ -1025,16 +1007,12 @@
 
   function saveSession(obj) {
     session = obj;
-    if (!obj) {
-      clearMinimizeLockTimer();
-      minimizedAtTimestamp = null;
-    }
     try {
+      localStorage.removeItem("jmmt_active_session_v7");
+      localStorage.removeItem("jmmt_active_session_v6");
       if (obj) {
-        localStorage.setItem(SESSION_KEY, JSON.stringify(obj));
         sessionStorage.setItem(SESSION_KEY, JSON.stringify(obj));
       } else {
-        localStorage.removeItem(SESSION_KEY);
         sessionStorage.removeItem(SESSION_KEY);
       }
     } catch (e) {}
@@ -1702,8 +1680,8 @@
     }
 
     document.getElementById("staffPageTitle").textContent = locked
-      ? `👷‍♂️ ${locked} — Staff List (اسٹاف لسٹ)`
-      : "👷‍♂️ Staff Directory by Branch (ہر برانچ کی الگ اور ترتیب وار لسٹ)";
+      ? `👥 ${locked} — Staff List (اسٹاف لسٹ)`
+      : "👥 Staff Directory by Branch (ہر برانچ کی الگ اور ترتیب وار لسٹ)";
 
     if (!orderedBranches.length) {
       container.innerHTML = `<div class="panel"><p style="text-align:center; color:#6d28d9; font-weight:800; padding:18px;">No branches found.</p></div>`;
@@ -1751,7 +1729,7 @@
         <div class="branch-group-card">
           <div class="branch-group-head">
             <div class="branch-group-title">🏬 ${bIndex + 1}. ${esc(bName)}</div>
-            <span class="branch-count-pill">👷‍♂️ ${branchPeople.length} Staff</span>
+            <span class="branch-count-pill">👥 ${branchPeople.length} Staff</span>
           </div>
           <div class="table-wrap">
             <table>
@@ -1958,8 +1936,10 @@
     }
   }
 
-  function openModal(title, html) {
-    document.getElementById("modalTitle").textContent = title;
+  function openModal(title, html, hideHeaderTitle) {
+    const titleEl = document.getElementById("modalTitle");
+    titleEl.textContent = title || "";
+    titleEl.style.display = hideHeaderTitle ? "none" : "block";
     document.getElementById("modalBody").innerHTML = html;
     document.getElementById("modalBackdrop").classList.add("open");
   }
@@ -2041,15 +2021,14 @@
       triggerStatementPrint(buildPartyStatementHtml(pName, bName));
     } else if (action === "open-staff-statement") {
       const sid = btn.dataset.sid;
-      const person = state.staff.find(s => s.id === sid);
-      openModal(person ? `👷‍♂️ ${person.name} — Statement` : "📄 Staff Statement", buildStaffStatementHtml(sid));
+      openModal("", buildStaffStatementHtml(sid), true);
     } else if (action === "open-branch-statement") {
       const bName = btn.dataset.branch || "";
-      openModal(`🏬 ${bName} — Branch Statement`, buildBranchStatementHtml(bName));
+      openModal("", buildBranchStatementHtml(bName), true);
     } else if (action === "open-party-statement") {
       const pName = btn.dataset.party || "";
       const bName = btn.dataset.branch || "";
-      openModal(`👤 ${pName} — Statement`, buildPartyStatementHtml(pName, bName));
+      openModal("", buildPartyStatementHtml(pName, bName), true);
     } else if (action === "add-staff-leave") {
       const sid = btn.dataset.sid;
       const person = state.staff.find(s => s.id === sid);
@@ -2584,7 +2563,7 @@
 
       if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
         const swCode = `
-          const CACHE_NAME = "jmmt-cloud-v7";
+          const CACHE_NAME = "jmmt-cloud-v8";
           self.addEventListener("install", event => {
             event.waitUntil(
               caches.open(CACHE_NAME).then(cache => cache.addAll(["./", "./index.html"]).catch(() => {}))
