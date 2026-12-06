@@ -130,7 +130,7 @@
   .bg-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #111827; }
   .bg-dark { background: linear-gradient(135deg, #0f172a, #334155); }
 
-  /* Colorful Section Switcher Bar — Vibrant Icon Badges Matching Top Bar */
+  /* Colorful Section Switcher Bar — Full Color-Filled Icon Badges */
   .bottom-nav-bar {
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
     background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 50%, #fdf4ff 100%);
@@ -146,37 +146,37 @@
   .top-nav-btn:active { transform: scale(0.96); }
 
   .top-nav-ico {
-    width: 38px; height: 38px; border-radius: 11px;
+    width: 42px; height: 42px; border-radius: 12px;
     display: inline-flex; align-items: center; justify-content: center;
-    font-size: 22px; line-height: 1;
-    box-shadow: 0 3px 7px rgba(15,23,42,0.22);
-    border: 1.5px solid rgba(255,255,255,0.85);
+    font-size: 23px; line-height: 1;
+    box-shadow: 0 4px 10px rgba(15,23,42,0.25);
+    border: 2px solid #ffffff;
   }
-  .ico-home { background: linear-gradient(135deg, #059669, #047857); color: #fde047; }
-  .ico-staff { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #ffffff; }
-  .ico-entries { background: linear-gradient(135deg, #d97706, #b45309); color: #fef08a; }
-  .ico-explore { background: linear-gradient(135deg, #7c3aed, #6d28d9); color: #fde047; }
+  .ico-home { background: linear-gradient(135deg, #10b981, #047857); color: #fef08a; }
+  .ico-staff { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #ffffff; }
+  .ico-entries { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #ffffff; }
+  .ico-explore { background: linear-gradient(135deg, #a855f7, #6d28d9); color: #fde047; }
 
-  .nav-home { background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 2px solid #34d399; color: #047857; }
-  .nav-staff { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 2px solid #60a5fa; color: #1d4ed8; }
-  .nav-entries { background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 2px solid #fbbf24; color: #b45309; }
-  .nav-explore { background: linear-gradient(135deg, #f5f3ff, #ede9fe); border: 2px solid #a78bfa; color: #6d28d9; }
+  .nav-home { background: linear-gradient(135deg, #ecfdf5, #a7f3d0); border: 2px solid #10b981; color: #065f46; }
+  .nav-staff { background: linear-gradient(135deg, #eff6ff, #bfdbfe); border: 2px solid #3b82f6; color: #1e40af; }
+  .nav-entries { background: linear-gradient(135deg, #fffbeb, #fde68a); border: 2px solid #f59e0b; color: #92400e; }
+  .nav-explore { background: linear-gradient(135deg, #f5f3ff, #ddd6fe); border: 2px solid #8b5cf6; color: #5b21b6; }
 
   .top-nav-btn.nav-home.active {
     background: linear-gradient(135deg, #059669, #047857); color: #fde047; border-color: #fde047;
-    box-shadow: 0 5px 14px rgba(5,150,105,0.35);
+    box-shadow: 0 5px 14px rgba(5,150,105,0.38);
   }
   .top-nav-btn.nav-staff.active {
     background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fde047; border-color: #fde047;
-    box-shadow: 0 5px 14px rgba(37,99,235,0.35);
+    box-shadow: 0 5px 14px rgba(37,99,235,0.38);
   }
   .top-nav-btn.nav-entries.active {
-    background: linear-gradient(135deg, #d97706, #b45309); color: #ffffff; border-color: #fde047;
-    box-shadow: 0 5px 14px rgba(217,119,6,0.35);
+    background: linear-gradient(135deg, #ea580c, #b45309); color: #ffffff; border-color: #fde047;
+    box-shadow: 0 5px 14px rgba(217,119,6,0.38);
   }
   .top-nav-btn.nav-explore.active {
     background: linear-gradient(135deg, #7c3aed, #6d28d9); color: #fde047; border-color: #fde047;
-    box-shadow: 0 5px 14px rgba(124,58,237,0.35);
+    box-shadow: 0 5px 14px rgba(124,58,237,0.38);
   }
 
   .container { max-width: 1020px; margin: 0 auto; padding: 16px; }
@@ -318,7 +318,6 @@
     box-shadow: 0 4px 12px rgba(37,99,235,0.28);
   }
 
-  /* Upper Green Banner & Lower Yellow Banner (Both in Statement Modal & Print) */
   .stmt-top-green-banner {
     background: linear-gradient(135deg, #043927 0%, #059669 100%);
     color: #ffffff;
@@ -511,7 +510,7 @@
 <div id="toast" class="toast">Saved!</div>
 <div id="statementPrintArea"></div>
 
-<!-- Login / Password Screen -->
+<!-- Login / PIN Overlay -->
 <div id="loginScreen" class="login-screen">
   <div class="login-card">
     <div class="login-logo">🌴</div>
@@ -523,13 +522,13 @@
         <select id="loginUserSelect" required></select>
       </div>
       <div class="field">
-        <label>🔑 Enter Password (پاس ورڈ درج کریں)</label>
-        <input type="password" id="loginPinInput" placeholder="Enter Password" required>
+        <label>🔑 Enter Password / PIN (پاسورڈ یا پن کوڈ درج کریں)</label>
+        <input type="password" id="loginPinInput" inputmode="numeric" autocomplete="current-password" placeholder="Enter Password / PIN" required>
       </div>
       <button type="submit" class="submit-btn">🔓 Unlock Dashboard (لاگ اِن کریں)</button>
     </form>
     <button type="button" class="forgot-link-btn" data-action="open-forgot-password">
-      📧📱 پاسورڈ بھول گئے یا جی میل / موبائل نمبر اٹیچ کریں؟ (Forgot / Recovery)
+      📧📱 پاسورڈ / پن بھول گئے یا جی میل / موبائل نمبر اٹیچ کریں؟ (Forgot / Recovery)
     </button>
   </div>
 </div>
@@ -799,7 +798,7 @@
 
   const EMERGENCY_RECOVERY_CODE = "JMMT-RESET-2026";
   const PALM_EMOJI = "🌴";
-  const BACKGROUND_GRACE_MS = 60000; // 1 minute in background before locking
+  const BACKGROUND_LOCK_MS = 60000; // 1 minute when minimized/background; no lock while open; lock on session close
 
   const PALM_ICON_SVG = `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
@@ -809,7 +808,7 @@
   `;
 
   const STORAGE_KEY = "jmmt_erp_cloud_v7";
-  const SESSION_KEY = "jmmt_active_session_v9";
+  const SESSION_KEY = "jmmt_active_session_v10";
   const HIDDEN_AT_KEY = "jmmt_hidden_at_ms";
 
   const defaultState = {
@@ -829,19 +828,24 @@
   let session = loadSession();
   let dbRef = null;
   let isApplyingRemote = false;
+  let backgroundLockTimer = null;
 
   /* =========================================================
-     SESSION & LOCK BEHAVIOR:
-     - Reload / Refresh: session stays active (NO logout on refresh)
-     - Back button / Close / Remove from screen: clears session -> asks password on reopen
-     - Minimize / Background: 1-minute grace timer -> locks if hidden > 1 min
-     - Stay open: never auto-locks
+     SESSION & SCREEN LOCK RULES:
+     1) Open / active screen -> NO auto-lock (and reload keeps session)
+     2) Minimized / background -> 1 minute (60,000 ms) timer;
+        if still hidden or >= 1 min elapsed, locks & asks password/PIN
+     3) Session closed (tab/window closed) -> locks & asks password/PIN
      ========================================================= */
   function clearHiddenStamp() {
+    if (backgroundLockTimer) {
+      clearTimeout(backgroundLockTimer);
+      backgroundLockTimer = null;
+    }
     try { sessionStorage.removeItem(HIDDEN_AT_KEY); } catch (e) {}
   }
 
-  function lockApp(reasonMsg) {
+  function lockScreen(reasonMsg) {
     closeModal();
     clearHiddenStamp();
     saveSession(null);
@@ -849,43 +853,62 @@
     if (reasonMsg) showToast(reasonMsg);
   }
 
+  function startBackgroundOneMinuteTimer() {
+    if (!session) return;
+    if (backgroundLockTimer) clearTimeout(backgroundLockTimer);
+    backgroundLockTimer = setTimeout(() => {
+      if (session && document.hidden) {
+        lockScreen("🔒 1 منٹ بیک گراؤنڈ/منیمائز رہنے پر اسکرین لاک ہو گئی! پاسورڈ / پن دوبارہ درج کریں۔");
+      }
+    }, BACKGROUND_LOCK_MS);
+  }
+
   document.addEventListener("visibilitychange", () => {
     if (!session) return;
     if (document.hidden) {
-      try {
-        sessionStorage.setItem(HIDDEN_AT_KEY, String(Date.now()));
-      } catch (e) {}
+      try { sessionStorage.setItem(HIDDEN_AT_KEY, String(Date.now())); } catch (e) {}
+      startBackgroundOneMinuteTimer();
     } else {
       let hiddenAt = 0;
-      try {
-        hiddenAt = Number(sessionStorage.getItem(HIDDEN_AT_KEY) || "0");
-      } catch (e) {}
+      try { hiddenAt = Number(sessionStorage.getItem(HIDDEN_AT_KEY) || "0"); } catch (e) {}
       clearHiddenStamp();
-      if (hiddenAt > 0 && (Date.now() - hiddenAt) >= BACKGROUND_GRACE_MS) {
-        lockApp("🔒 1 منٹ سے زیادہ بیک گراؤنڈ میں رہنے پر ایپ لاک ہو گئی! پاسورڈ درج کریں۔");
+      if (hiddenAt > 0 && (Date.now() - hiddenAt) >= BACKGROUND_LOCK_MS) {
+        lockScreen("🔒 1 منٹ گزرنے پر اسکرین لاک ہو گئی! پاسورڈ / پن دوبارہ درج کریں۔");
       }
     }
   });
 
+  window.addEventListener("blur", () => {
+    if (!session) return;
+    if (!document.hidden) {
+      let existing = 0;
+      try { existing = Number(sessionStorage.getItem(HIDDEN_AT_KEY) || "0"); } catch (e) {}
+      if (!existing) {
+        try { sessionStorage.setItem(HIDDEN_AT_KEY, String(Date.now())); } catch (e) {}
+        startBackgroundOneMinuteTimer();
+      }
+    }
+  });
+
+  window.addEventListener("focus", () => {
+    if (!session) return;
+    let hiddenAt = 0;
+    try { hiddenAt = Number(sessionStorage.getItem(HIDDEN_AT_KEY) || "0"); } catch (e) {}
+    if (hiddenAt > 0 && (Date.now() - hiddenAt) >= BACKGROUND_LOCK_MS) {
+      lockScreen("🔒 1 منٹ بیک گراؤنڈ میں رہنے پر اسکرین لاک ہو گئی! پاسورڈ / پن دوبارہ درج کریں۔");
+    } else if (!document.hidden) {
+      clearHiddenStamp();
+    }
+  });
+
   window.addEventListener("pagehide", () => {
-    saveSession(null);
+    if (!session) return;
+    let existing = 0;
+    try { existing = Number(sessionStorage.getItem(HIDDEN_AT_KEY) || "0"); } catch (e) {}
+    if (!existing) {
+      try { sessionStorage.setItem(HIDDEN_AT_KEY, String(Date.now())); } catch (e) {}
+    }
   });
-
-  window.addEventListener("freeze", () => {
-    saveSession(null);
-  });
-
-  (function initBackLock() {
-    try {
-      window.history.pushState({ jmmtAppGuard: true }, "");
-      window.addEventListener("popstate", () => {
-        window.history.pushState({ jmmtAppGuard: true }, "");
-        if (session) {
-          lockApp("🔒 بیک کرنے پر ایپ لاک ہو گئی! دوبارہ پاسورڈ درج کریں۔");
-        }
-      });
-    } catch (e) {}
-  })();
 
   function createPngIconDataUrl(size) {
     try {
@@ -1025,7 +1048,14 @@
   function loadSession() {
     try {
       const raw = sessionStorage.getItem(SESSION_KEY);
-      return raw ? JSON.parse(raw) : null;
+      if (!raw) return null;
+      const hiddenAt = Number(sessionStorage.getItem(HIDDEN_AT_KEY) || "0");
+      if (hiddenAt > 0 && (Date.now() - hiddenAt) >= BACKGROUND_LOCK_MS) {
+        sessionStorage.removeItem(SESSION_KEY);
+        sessionStorage.removeItem(HIDDEN_AT_KEY);
+        return null;
+      }
+      return JSON.parse(raw);
     } catch (e) {
       return null;
     }
@@ -1034,6 +1064,7 @@
   function saveSession(obj) {
     session = obj;
     try {
+      localStorage.removeItem("jmmt_active_session_v9");
       localStorage.removeItem("jmmt_active_session_v7");
       localStorage.removeItem("jmmt_active_session_v6");
       if (obj) {
@@ -1205,11 +1236,11 @@
               <span class="badge b-sale">🏬 ${esc(u.branch)}</span>
             </div>
             <div style="font-size:12px; color:#334155; font-weight:700; margin:5px 0 8px;">
-              🔑 Password: <strong style="color:#047857;">${esc(u.pin)}</strong> • 🗑️ Delete: <strong style="color:#6d28d9;">Allowed</strong> • 🏬 Single Branch Lock: <strong style="color:#b45309;">Active</strong>
+              🔑 Password / PIN: <strong style="color:#047857;">${esc(u.pin)}</strong> • 🗑️ Delete: <strong style="color:#6d28d9;">Allowed</strong> • 🏬 Single Branch Lock: <strong style="color:#b45309;">Active</strong>
             </div>
             <div style="display:flex; gap:6px; margin-bottom:8px;">
-              <input type="text" id="branchPinInput_${esc(u.id)}" placeholder="نیا پاسورڈ لکھیں (New Branch Password)" style="flex:1; padding:8px 10px; border:1.5px solid #94a3b8; border-radius:8px; font-size:13px; font-weight:700;">
-              <button type="button" class="upd-pin-btn" data-action="update-branch-user-pin" data-uid="${esc(u.id)}">🔑 Update Password</button>
+              <input type="text" id="branchPinInput_${esc(u.id)}" placeholder="نیا پاسورڈ یا پن کوڈ لکھیں" style="flex:1; padding:8px 10px; border:1.5px solid #94a3b8; border-radius:8px; font-size:13px; font-weight:700;">
+              <button type="button" class="upd-pin-btn" data-action="update-branch-user-pin" data-uid="${esc(u.id)}">🔑 Update PIN</button>
             </div>
             <div style="display:flex; gap:6px;">
               <button type="button" class="copy-btn" data-action="copy-user-link" data-uid="${esc(u.id)}">🔗 Copy Locked Link</button>
@@ -1221,7 +1252,7 @@
 
     return `
       <div class="field">
-        <label>👥 Active Branch Admins &amp; Password Change (برانچ ایڈمنز اور پاسورڈ تبدیلی)</label>
+        <label>👥 Active Branch Admins &amp; PIN / Password Change (برانچ ایڈمنز اور پن تبدیلی)</label>
         ${userRows}
       </div>
       <hr style="border:none; border-top:1.5px solid #cbd5e1; margin:12px 0;">
@@ -1235,8 +1266,8 @@
           <select name="branch" required>${state.branches.map(b => `<option value="${esc(b)}">🏬 ${esc(b)}</option>`).join("")}</select>
         </div>
         <div class="field">
-          <label>🔑 Set Branch Password</label>
-          <input type="text" name="pin" placeholder="e.g. Branch@1122" required>
+          <label>🔑 Set Branch Password / PIN</label>
+          <input type="text" name="pin" placeholder="e.g. 5678 or Branch@1122" required>
         </div>
         <button type="submit" class="submit-btn">➕ Create Branch Admin</button>
       </form>
@@ -1255,10 +1286,10 @@
       <hr style="border:none; border-top:1.5px solid #cbd5e1; margin:14px 0;">
       <form id="changeAdminPinForm">
         <div class="field">
-          <label>🔑 Change Owner Password (Current: ${esc(state.adminPin)})</label>
-          <input type="text" name="newPin" placeholder="New Password" required>
+          <label>🔑 Change Owner Password / PIN (Current: ${esc(state.adminPin)})</label>
+          <input type="text" name="newPin" placeholder="New Password or PIN" required>
         </div>
-        <button type="submit" class="submit-btn" style="background:linear-gradient(135deg,#7c3aed,#6d28d9); color:#fde047;">🔄 Update Owner Password</button>
+        <button type="submit" class="submit-btn" style="background:linear-gradient(135deg,#7c3aed,#6d28d9); color:#fde047;">🔄 Update Owner Password / PIN</button>
       </form>
     `;
   }
@@ -1273,10 +1304,10 @@
           ${hasPhone ? `<br>📱 Mobile: <strong style="color:#6d28d9;">${esc(state.recoveryPhone)}</strong>` : ""}
         </div>`
       : `<div style="background:#fffbeb; border:1.5px solid #fbbf24; border-radius:12px; padding:11px; margin-bottom:12px; font-size:13px; font-weight:800; color:#b45309;">
-          ⚠️ ابھی کوئی جی میل یا موبائل نمبر اٹیچ نہیں ہے۔ آپ Firebase جی میل ری سیٹ لنک بھیج سکتے ہیں یا ریکوری کوڈ <strong style="color:#1d4ed8;">${esc(EMERGENCY_RECOVERY_CODE)}</strong> لگا کر نیا پاسورڈ سیٹ کر سکتے ہیں۔
+          ⚠️ ابھی کوئی جی میل یا موبائل نمبر اٹیچ نہیں ہے۔ آپ Firebase جی میل ری سیٹ لنک بھیج سکتے ہیں یا ریکوری کوڈ <strong style="color:#1d4ed8;">${esc(EMERGENCY_RECOVERY_CODE)}</strong> لگا کر نیا پاسورڈ / پن سیٹ کر سکتے ہیں۔
         </div>`;
 
-    openModal("📧📱 Password Recovery & Gmail/Mobile Reset", `
+    openModal("📧📱 Password / PIN Recovery & Gmail/Mobile Reset", `
       ${contactStatus}
       <div style="background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:12px; margin-bottom:14px;">
         <div class="field" style="margin-bottom:8px;">
@@ -1290,7 +1321,7 @@
 
       <form id="resetPasswordForm">
         <div class="field">
-          <label>🔐 کس اکاؤنٹ کا پاسورڈ بدلنا ہے؟ (Account to Reset)</label>
+          <label>🔐 کس اکاؤنٹ کا پاسورڈ / پن بدلنا ہے؟ (Account to Reset)</label>
           <select name="accountType" required>
             <option value="ADMIN">👑 Super Admin / Owner</option>
             ${state.users.map(u => `<option value="USER:${esc(u.id)}">👤 ${esc(u.name)} (${esc(u.branch)})</option>`).join("")}
@@ -1301,8 +1332,8 @@
           <input type="text" name="verifyInput" placeholder="Gmail / Mobile Number or ${esc(EMERGENCY_RECOVERY_CODE)}" required>
         </div>
         <div class="field">
-          <label>🔑 نیا پاسورڈ لکھیں (New Password)</label>
-          <input type="text" name="newPassword" placeholder="Enter new password" required>
+          <label>🔑 نیا پاسورڈ یا پن کوڈ لکھیں (New Password / PIN)</label>
+          <input type="text" name="newPassword" placeholder="Enter new password or PIN" required>
         </div>
         <div class="field">
           <label>📧 جی میل محفوظ/اٹیچ کریں (Attach / Update Gmail — Optional)</label>
@@ -1312,7 +1343,7 @@
           <label>📱 موبائل نمبر محفوظ/اٹیچ کریں (Attach / Update Mobile — Optional)</label>
           <input type="text" name="attachPhone" value="${esc(state.recoveryPhone)}" placeholder="+9665XXXXXXXX">
         </div>
-        <button type="submit" class="submit-btn">🔄 پاسورڈ ریسیٹ اور رابطہ محفوظ کریں</button>
+        <button type="submit" class="submit-btn">🔄 پاسورڈ / پن ریسیٹ اور رابطہ محفوظ کریں</button>
       </form>
     `);
   }
@@ -1366,7 +1397,7 @@
         renderAll();
         showToast("Welcome Owner!");
       } else {
-        showToast("پاس ورڈ غلط ہے! نیچے Forgot Password سے ریسیٹ کریں۔");
+        showToast("پاسورڈ یا پن کوڈ غلط ہے! نیچے Forgot Password سے ریسیٹ کریں۔");
       }
     } else if (userVal.startsWith("SINGLE_BRANCH:")) {
       const bName = userVal.slice("SINGLE_BRANCH:".length);
@@ -1380,7 +1411,7 @@
         renderAll();
         showToast(`صرف ${bName} برانچ کھل گئی!`);
       } else {
-        showToast("پاس ورڈ غلط ہے! نیچے Forgot Password سے ریسیٹ کریں۔");
+        showToast("پاسورڈ یا پن کوڈ غلط ہے! نیچے Forgot Password سے ریسیٹ کریں۔");
       }
     }
   });
@@ -2025,7 +2056,7 @@
       const inp = document.getElementById("branchPinInput_" + uid);
       const nextPin = inp ? String(inp.value || "").trim() : "";
       if (!nextPin) {
-        showToast("نیا پاسورڈ درج کریں!");
+        showToast("نیا پاسورڈ یا پن کوڈ درج کریں!");
         return;
       }
       const targetUser = state.users.find(u => u.id === uid);
@@ -2033,7 +2064,7 @@
         targetUser.pin = nextPin;
         saveState();
         document.getElementById("modalBody").innerHTML = buildBranchAdminsModalHtml();
-        showToast(`${targetUser.branch} ایڈمن کا پاسورڈ اپڈیٹ ہو گیا!`);
+        showToast(`${targetUser.branch} ایڈمن کا پاسورڈ/پن اپڈیٹ ہو گیا!`);
       }
     } else if (action === "close-modal") {
       closeModal();
@@ -2102,7 +2133,7 @@
         showToast("مدت محفوظ اور کل حساب اپڈیٹ ہو گیا!");
       }
     } else if (action === "logout") {
-      lockApp("App Locked");
+      lockScreen("🔒 اسکرین لاک ہو گئی! پاسورڈ / پن کوڈ دوبارہ درج کریں۔");
     } else if (action === "toggle-lang") {
       state.lang = state.lang === "both" ? "ur" : state.lang === "ur" ? "en" : "both";
       saveState();
@@ -2367,7 +2398,7 @@
         return;
       }
       if (!newPassword) {
-        showToast("نیا پاسورڈ درج کریں!");
+        showToast("نیا پاسورڈ یا پن کوڈ درج کریں!");
         return;
       }
 
@@ -2385,7 +2416,7 @@
       saveState();
       initAuthUI();
       closeModal();
-      showToast("نیا پاسورڈ محفوظ ہو گیا! اب لاگ اِن کریں۔");
+      showToast("نیا پاسورڈ / پن محفوظ ہو گیا! اب لاگ اِن کریں۔");
     } else if (form.id === "saveRecoveryContactForm" && isOwner()) {
       state.recoveryEmail = String(fd.get("recoveryEmail") || "").trim();
       state.recoveryPhone = String(fd.get("recoveryPhone") || "").trim();
@@ -2426,7 +2457,7 @@
         state.adminPin = np;
         saveState();
         closeModal();
-        showToast("Owner Password updated!");
+        showToast("Owner Password / PIN updated!");
       }
     } else if (form.id === "staffForm") {
       const chosenBranch = allowedBranch() || fd.get("branch");
@@ -2589,7 +2620,7 @@
 
       if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
         const swCode = `
-          const CACHE_NAME = "jmmt-cloud-v9";
+          const CACHE_NAME = "jmmt-cloud-v10";
           self.addEventListener("install", event => {
             event.waitUntil(
               caches.open(CACHE_NAME).then(cache => cache.addAll(["./", "./index.html"]).catch(() => {}))
