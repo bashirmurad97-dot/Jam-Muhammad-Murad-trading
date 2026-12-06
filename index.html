@@ -350,6 +350,40 @@
 
   #statementPrintArea { display: none; }
 
+  /* Print Styling — Green Top Header & Yellow Banner */
+  .print-top-header {
+    margin-bottom: 14px;
+    border-bottom: 3px solid #047857;
+    padding-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .print-brand-en {
+    font-size: 24px;
+    font-weight: 900;
+    color: #047857;
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+  }
+  .print-brand-ur {
+    font-size: 20px;
+    font-weight: 900;
+    color: #065f46;
+    margin-top: 3px;
+  }
+  .print-date-badge {
+    font-size: 12px;
+    font-weight: 800;
+    color: #043927;
+    background: #ecfdf5;
+    border: 1.5px solid #a7f3d0;
+    padding: 6px 10px;
+    border-radius: 8px;
+    text-align: right;
+  }
+
   @media print {
     body.printing-statement > :not(#statementPrintArea) { display: none !important; }
     #statementPrintArea {
@@ -363,6 +397,21 @@
     #statementPrintArea .no-print-in-stmt { display: none !important; }
     #statementPrintArea .table-wrap { overflow: visible !important; }
     #statementPrintArea table { min-width: 100% !important; width: 100% !important; }
+
+    /* Yellow Banner on Print */
+    #statementPrintArea .stmt-header {
+      background: linear-gradient(135deg, #facc15 0%, #fde047 100%) !important;
+      color: #043927 !important;
+      border: 2px solid #eab308 !important;
+    }
+    #statementPrintArea .stmt-header h4 {
+      color: #043927 !important;
+      font-weight: 900 !important;
+    }
+    #statementPrintArea .stmt-header p {
+      color: #1e293b !important;
+      font-weight: 800 !important;
+    }
   }
 </style>
 </head>
@@ -688,6 +737,86 @@
   let dbRef = null;
   let isApplyingRemote = false;
 
+  /* =========================================================
+     1-MINUTE BACKGROUND / BACK LOCK SYSTEM
+     - Never locks while actively working inside the open window
+     - Starts a 1-minute (60,000 ms) timer as soon as user leaves,
+       minimizes, switches app/tab, or presses Back
+     ========================================================= */
+  const BACKGROUND_LOCK_MS = 60 * 1000;
+  let backgroundLockTimer = null;
+  let leftWindowTimestamp = null;
+
+  function lockAppAutomatically() {
+    clearBackgroundLockTimer();
+    leftWindowTimestamp = null;
+    if (!session) return;
+    closeModal();
+    saveSession(null);
+    initAuthUI();
+    showToast("🔒 1 منٹ باہر رہنے پر سیکیورٹی لاک فعال ہو گیا!");
+  }
+
+  function clearBackgroundLockTimer() {
+    if (backgroundLockTimer) {
+      clearTimeout(backgroundLockTimer);
+      backgroundLockTimer = null;
+    }
+  }
+
+  function startBackgroundLockTimer() {
+    if (!session) return;
+    if (!leftWindowTimestamp) {
+      leftWindowTimestamp = Date.now();
+    }
+    clearBackgroundLockTimer();
+    backgroundLockTimer = setTimeout(() => {
+      lockAppAutomatically();
+    }, BACKGROUND_LOCK_MS);
+  }
+
+  function handleReturnToWindow() {
+    if (!session) {
+      clearBackgroundLockTimer();
+      leftWindowTimestamp = null;
+      return;
+    }
+    if (leftWindowTimestamp && (Date.now() - leftWindowTimestamp >= BACKGROUND_LOCK_MS)) {
+      lockAppAutomatically();
+    } else {
+      clearBackgroundLockTimer();
+      leftWindowTimestamp = null;
+    }
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      startBackgroundLockTimer();
+    } else {
+      handleReturnToWindow();
+    }
+  });
+
+  window.addEventListener("pagehide", () => {
+    startBackgroundLockTimer();
+  });
+
+  window.addEventListener("pageshow", () => {
+    handleReturnToWindow();
+  });
+
+  window.addEventListener("blur", () => {
+    startBackgroundLockTimer();
+  });
+
+  window.addEventListener("focus", () => {
+    handleReturnToWindow();
+  });
+
+  window.addEventListener("popstate", () => {
+    startBackgroundLockTimer();
+  });
+
   function createPngIconDataUrl(size) {
     try {
       const canvas = document.createElement("canvas");
@@ -834,6 +963,10 @@
 
   function saveSession(obj) {
     session = obj;
+    if (!obj) {
+      clearBackgroundLockTimer();
+      leftWindowTimestamp = null;
+    }
     try {
       if (obj) {
         localStorage.setItem(SESSION_KEY, JSON.stringify(obj));
@@ -963,12 +1096,12 @@
   function triggerStatementPrint(htmlContent) {
     const printArea = document.getElementById("statementPrintArea");
     printArea.innerHTML = `
-      <div style="margin-bottom:12px; border-bottom:2px solid #043927; padding-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
+      <div class="print-top-header">
         <div>
-          <h2 style="font-size:18px; font-weight:900; color:#043927;">Jam Muhammad Murad Trading</h2>
-          <div style="font-size:15px; font-weight:800; color:#b45309;">جام محمد مراد ٹریڈنگ</div>
+          <div class="print-brand-en">🌴 Jam Muhammad Murad Trading</div>
+          <div class="print-brand-ur">جام محمد مراد ٹریڈنگ</div>
         </div>
-        <div style="font-size:11px; color:#64748b; text-align:right;">Date: ${esc(todayStr())}</div>
+        <div class="print-date-badge">📅 Date: ${esc(todayStr())}</div>
       </div>
       ${htmlContent}
     `;
