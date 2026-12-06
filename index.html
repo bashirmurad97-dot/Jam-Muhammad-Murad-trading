@@ -488,8 +488,9 @@
 
   .toast {
     position: fixed; top: 96px; left: 50%; transform: translateX(-50%);
-    background: #043927; color: #fde047; border: 2px solid #f59e0b; padding: 10px 18px; border-radius: 99px;
-    font-size: 13px; font-weight: 800; z-index: 500; display: none; box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    background: #043927; color: #fde047; border: 3px solid #f59e0b; padding: 15px 28px; border-radius: 20px;
+    font-size: 22px; font-weight: 900; z-index: 500; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    max-width: 92%; text-align: center; line-height: 1.35;
   }
 
   #statementPrintArea { display: none; }
@@ -828,6 +829,7 @@
   const SESSION_KEY = "jmmt_active_session_v11";
   const HIDDEN_AT_KEY = "jmmt_hidden_at_ms";
   const SELECTED_BRANCH_KEY = "jmmt_selected_branch_v1";
+  const LINK_LOCK_USER_KEY = "jmmt_link_locked_user_v1";
 
   const defaultState = {
     lang: "both",
@@ -847,6 +849,33 @@
   let dbRef = null;
   let isApplyingRemote = false;
   let backgroundLockTimer = null;
+
+  function getSharedLinkUser() {
+    try {
+      const params = new URLSearchParams(window.location.search || "");
+      const qUser = String(params.get("user") || "").trim();
+      if (qUser) {
+        try { sessionStorage.setItem(LINK_LOCK_USER_KEY, qUser); } catch (e) {}
+        return qUser;
+      }
+      return String(sessionStorage.getItem(LINK_LOCK_USER_KEY) || "").trim();
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function getSharedLinkBranchInfo() {
+    const uid = getSharedLinkUser();
+    if (!uid) return null;
+    const matchedUser = state.users.find(u => u.id === uid);
+    if (matchedUser && matchedUser.branch) {
+      return { userId: matchedUser.id, userName: matchedUser.name, branch: matchedUser.branch };
+    }
+    if (state.branches.includes(uid)) {
+      return { userId: "", userName: uid, branch: uid };
+    }
+    return { userId: uid, userName: "Branch Admin", branch: state.branches[0] || "" };
+  }
 
   function loadSavedBranchFilter() {
     try {
@@ -1107,7 +1136,11 @@
   }
 
   function allowedBranch() {
-    return isOwner() ? null : (session ? session.branch : null);
+    if (isOwner()) return null;
+    if (session && session.branch && session.branch !== "ALL") return session.branch;
+    const linkInfo = getSharedLinkBranchInfo();
+    if (linkInfo && linkInfo.branch) return linkInfo.branch;
+    return null;
   }
 
   function canDeleteAny() {
@@ -1119,7 +1152,7 @@
     t.textContent = msg;
     t.style.display = "block";
     clearTimeout(t._timer);
-    t._timer = setTimeout(() => { t.style.display = "none"; }, 3200);
+    t._timer = setTimeout(() => { t.style.display = "none"; }, 3400);
   }
 
   function fmt(num) {
@@ -1377,12 +1410,20 @@
 
   function initAuthUI() {
     const sel = document.getElementById("loginUserSelect");
-    let opts = `<option value="ADMIN">👑 Super Admin / Owner (All Branches)</option>`;
-    state.branches.forEach(bName => {
-      opts += `<option value="SINGLE_BRANCH:${esc(bName)}">🏬 Single Branch Only — ${esc(bName)}</option>`;
-    });
-    sel.innerHTML = opts;
-    sel.disabled = false;
+    const linkInfo = getSharedLinkBranchInfo();
+
+    if (linkInfo && linkInfo.branch) {
+      sel.innerHTML = `<option value="SINGLE_BRANCH:${esc(linkInfo.branch)}">🏬 ${esc(linkInfo.branch)} (Locked Branch)</option>`;
+      sel.value = `SINGLE_BRANCH:${linkInfo.branch}`;
+      sel.disabled = true;
+    } else {
+      let opts = `<option value="ADMIN">👑 Super Admin / Owner (All Branches)</option>`;
+      state.branches.forEach(bName => {
+        opts += `<option value="SINGLE_BRANCH:${esc(bName)}">🏬 Single Branch Only — ${esc(bName)}</option>`;
+      });
+      sel.innerHTML = opts;
+      sel.disabled = false;
+    }
 
     if (session) {
       document.getElementById("loginScreen").classList.add("hidden");
@@ -1399,11 +1440,15 @@
       el.classList.toggle("locked", !owner);
     });
     const badge = document.getElementById("activeRoleBadge");
-    if (owner) {
+    const lockedBranch = allowedBranch();
+    if (owner && !lockedBranch) {
       badge.textContent = "OWNER";
       badge.style.background = "#fde047";
+    } else if (lockedBranch) {
+      badge.textContent = lockedBranch.toUpperCase() + " ONLY";
+      badge.style.background = "#a7f3d0";
     } else if (session) {
-      badge.textContent = session.branch.toUpperCase() + " ONLY";
+      badge.textContent = "USER";
       badge.style.background = "#a7f3d0";
     }
   }
@@ -1412,8 +1457,9 @@
     ev.preventDefault();
     const userVal = document.getElementById("loginUserSelect").value;
     const pinVal = document.getElementById("loginPinInput").value.trim();
+    const linkInfo = getSharedLinkBranchInfo();
 
-    if (userVal === "ADMIN") {
+    if (userVal === "ADMIN" && !linkInfo) {
       const validAdminPin = String(state.adminPin || "1234").trim();
       if (pinVal === validAdminPin) {
         clearHiddenStamp();
@@ -1422,21 +1468,30 @@
         document.getElementById("loginScreen").classList.add("hidden");
         applyPermissions();
         renderAll();
-        showToast("Welcome Owner!");
+        showToast("🎉 Welcome Owner! خوش آمدید");
       } else {
         showToast("پاسورڈ یا پن کوڈ غلط ہے! نیچے Forgot Password سے ریسیٹ کریں۔");
       }
     } else if (userVal.startsWith("SINGLE_BRANCH:")) {
-      const bName = userVal.slice("SINGLE_BRANCH:".length);
-      const matchedBranchUser = state.users.find(u => u.branch === bName && pinVal === String(u.pin || "").trim());
+      const bName = (linkInfo && linkInfo.branch) ? linkInfo.branch : userVal.slice("SINGLE_BRANCH:".length);
+      const matchedBranchUser = linkInfo && linkInfo.userId
+        ? state.users.find(u => u.id === linkInfo.userId && pinVal === String(u.pin || "").trim())
+        : state.users.find(u => u.branch === bName && pinVal === String(u.pin || "").trim());
+
       if (pinVal === String(state.adminPin || "").trim() || matchedBranchUser) {
         clearHiddenStamp();
-        saveSession({ role: "branch_single", name: matchedBranchUser ? matchedBranchUser.name : "Owner", branch: bName, canDelete: true });
+        saveBranchFilter(bName);
+        saveSession({
+          role: "branch_single",
+          name: matchedBranchUser ? matchedBranchUser.name : (linkInfo && linkInfo.userName) || bName,
+          branch: bName,
+          canDelete: true
+        });
         document.getElementById("loginPinInput").value = "";
         document.getElementById("loginScreen").classList.add("hidden");
         applyPermissions();
         renderAll();
-        showToast(`صرف ${bName} برانچ کھل گئی!`);
+        showToast(`🎉 Welcome! ${bName} برانچ کھل گئی!`);
       } else {
         showToast("پاسورڈ یا پن کوڈ غلط ہے! نیچے Forgot Password سے ریسیٹ کریں۔");
       }
@@ -1459,6 +1514,7 @@
       sel.innerHTML = `<option value="${esc(locked)}">🔒 ${esc(locked)}</option>`;
       sel.value = locked;
       sel.disabled = true;
+      saveBranchFilter(locked);
       return;
     }
     sel.disabled = false;
@@ -2587,6 +2643,7 @@
   });
 
   document.getElementById("branchFilter").addEventListener("change", function(ev) {
+    if (allowedBranch()) return;
     ev.target.dataset.userSelected = "1";
     saveBranchFilter(ev.target.value);
     renderAll();
