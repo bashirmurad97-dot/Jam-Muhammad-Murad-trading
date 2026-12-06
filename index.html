@@ -523,7 +523,7 @@
       </div>
       <div class="field">
         <label>🔑 Enter Password / PIN (پاسورڈ یا پن کوڈ درج کریں)</label>
-        <input type="password" id="loginPinInput" inputmode="numeric" autocomplete="current-password" placeholder="Enter Password / PIN" required>
+        <input type="password" id="loginPinInput" autocomplete="current-password" placeholder="Enter Password / PIN" required>
       </div>
       <button type="submit" class="submit-btn">🔓 Unlock Dashboard (لاگ اِن کریں)</button>
     </form>
@@ -808,7 +808,7 @@
   `;
 
   const STORAGE_KEY = "jmmt_erp_cloud_v7";
-  const SESSION_KEY = "jmmt_active_session_v10";
+  const SESSION_KEY = "jmmt_active_session_v11";
   const HIDDEN_AT_KEY = "jmmt_hidden_at_ms";
 
   const defaultState = {
@@ -1064,6 +1064,7 @@
   function saveSession(obj) {
     session = obj;
     try {
+      localStorage.removeItem("jmmt_active_session_v10");
       localStorage.removeItem("jmmt_active_session_v9");
       localStorage.removeItem("jmmt_active_session_v7");
       localStorage.removeItem("jmmt_active_session_v6");
@@ -2620,7 +2621,7 @@
 
       if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
         const swCode = `
-          const CACHE_NAME = "jmmt-cloud-v10";
+          const CACHE_NAME = "jmmt-cloud-v11";
           self.addEventListener("install", event => {
             event.waitUntil(
               caches.open(CACHE_NAME).then(cache => cache.addAll(["./", "./index.html"]).catch(() => {}))
