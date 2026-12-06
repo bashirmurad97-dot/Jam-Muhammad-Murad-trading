@@ -350,38 +350,42 @@
 
   #statementPrintArea { display: none; }
 
-  /* Print Styling — Green Top Header & Yellow Banner */
+  /* Print Styling — Crisp Green Top Banner & Yellow Statement Banner */
   .print-top-header {
     margin-bottom: 14px;
-    border-bottom: 3px solid #047857;
-    padding-bottom: 10px;
+    background: linear-gradient(135deg, #043927 0%, #059669 100%);
+    color: #ffffff;
+    border: 2px solid #047857;
+    border-radius: 16px;
+    padding: 14px 18px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
   }
   .print-brand-en {
-    font-size: 24px;
+    font-size: 23px;
     font-weight: 900;
-    color: #047857;
+    color: #ffffff;
     letter-spacing: 0.3px;
     line-height: 1.2;
   }
   .print-brand-ur {
     font-size: 20px;
     font-weight: 900;
-    color: #065f46;
-    margin-top: 3px;
+    color: #fde047;
+    margin-top: 4px;
   }
   .print-date-badge {
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 900;
     color: #043927;
-    background: #ecfdf5;
-    border: 1.5px solid #a7f3d0;
-    padding: 6px 10px;
+    background: #fde047;
+    border: 1.5px solid #eab308;
+    padding: 6px 11px;
     border-radius: 8px;
     text-align: right;
+    white-space: nowrap;
   }
 
   @media print {
@@ -398,7 +402,20 @@
     #statementPrintArea .table-wrap { overflow: visible !important; }
     #statementPrintArea table { min-width: 100% !important; width: 100% !important; }
 
-    /* Yellow Banner on Print */
+    /* Green Top Banner on Print */
+    #statementPrintArea .print-top-header {
+      background: linear-gradient(135deg, #043927 0%, #059669 100%) !important;
+      color: #ffffff !important;
+      border: 2px solid #047857 !important;
+    }
+    #statementPrintArea .print-brand-en {
+      color: #ffffff !important;
+    }
+    #statementPrintArea .print-brand-ur {
+      color: #fde047 !important;
+    }
+
+    /* Yellow Lower Banner on Print */
     #statementPrintArea .stmt-header {
       background: linear-gradient(135deg, #facc15 0%, #fde047 100%) !important;
       color: #043927 !important;
@@ -738,84 +755,100 @@
   let isApplyingRemote = false;
 
   /* =========================================================
-     1-MINUTE BACKGROUND / BACK LOCK SYSTEM
-     - Never locks while actively working inside the open window
-     - Starts a 1-minute (60,000 ms) timer as soon as user leaves,
-       minimizes, switches app/tab, or presses Back
+     INSTANT BACK EXIT LOCK + 1-MINUTE MINIMIZE LOCK SYSTEM
+     - Main screen active: never locks while working
+     - Back / page unload / app exit: logs out immediately and asks code
+     - Minimize / background / tab switch: starts 1-minute (60,000 ms) timer;
+       locks automatically after 1 minute if not returned
      ========================================================= */
-  const BACKGROUND_LOCK_MS = 60 * 1000;
-  let backgroundLockTimer = null;
-  let leftWindowTimestamp = null;
+  const MINIMIZE_LOCK_MS = 60 * 1000;
+  let minimizeLockTimer = null;
+  let minimizedAtTimestamp = null;
 
-  function lockAppAutomatically() {
-    clearBackgroundLockTimer();
-    leftWindowTimestamp = null;
+  function lockAppImmediately(reasonMsg) {
+    clearMinimizeLockTimer();
+    minimizedAtTimestamp = null;
     if (!session) return;
     closeModal();
     saveSession(null);
     initAuthUI();
-    showToast("🔒 1 منٹ باہر رہنے پر سیکیورٹی لاک فعال ہو گیا!");
+    if (reasonMsg) showToast(reasonMsg);
   }
 
-  function clearBackgroundLockTimer() {
-    if (backgroundLockTimer) {
-      clearTimeout(backgroundLockTimer);
-      backgroundLockTimer = null;
+  function clearMinimizeLockTimer() {
+    if (minimizeLockTimer) {
+      clearTimeout(minimizeLockTimer);
+      minimizeLockTimer = null;
     }
   }
 
-  function startBackgroundLockTimer() {
+  function startMinimizeLockTimer() {
     if (!session) return;
-    if (!leftWindowTimestamp) {
-      leftWindowTimestamp = Date.now();
+    if (!minimizedAtTimestamp) {
+      minimizedAtTimestamp = Date.now();
     }
-    clearBackgroundLockTimer();
-    backgroundLockTimer = setTimeout(() => {
-      lockAppAutomatically();
-    }, BACKGROUND_LOCK_MS);
+    clearMinimizeLockTimer();
+    minimizeLockTimer = setTimeout(() => {
+      lockAppImmediately("🔒 1 منٹ منیمائز رہنے پر ایپ لاک ہو گئی! دوبارہ کوڈ درج کریں۔");
+    }, MINIMIZE_LOCK_MS);
   }
 
-  function handleReturnToWindow() {
+  function handleAppReturned() {
     if (!session) {
-      clearBackgroundLockTimer();
-      leftWindowTimestamp = null;
+      clearMinimizeLockTimer();
+      minimizedAtTimestamp = null;
       return;
     }
-    if (leftWindowTimestamp && (Date.now() - leftWindowTimestamp >= BACKGROUND_LOCK_MS)) {
-      lockAppAutomatically();
+    if (minimizedAtTimestamp && (Date.now() - minimizedAtTimestamp >= MINIMIZE_LOCK_MS)) {
+      lockAppImmediately("🔒 1 منٹ گزرنے پر ایپ لاک ہو گئی! دوبارہ کوڈ درج کریں۔");
     } else {
-      clearBackgroundLockTimer();
-      leftWindowTimestamp = null;
+      clearMinimizeLockTimer();
+      minimizedAtTimestamp = null;
     }
   }
 
+  // Minimize / switch tab / switch app -> 1-minute timer
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
-      startBackgroundLockTimer();
+      startMinimizeLockTimer();
     } else {
-      handleReturnToWindow();
+      handleAppReturned();
     }
-  });
-
-  window.addEventListener("pagehide", () => {
-    startBackgroundLockTimer();
-  });
-
-  window.addEventListener("pageshow", () => {
-    handleReturnToWindow();
   });
 
   window.addEventListener("blur", () => {
-    startBackgroundLockTimer();
+    startMinimizeLockTimer();
   });
 
   window.addEventListener("focus", () => {
-    handleReturnToWindow();
+    handleAppReturned();
   });
 
-  window.addEventListener("popstate", () => {
-    startBackgroundLockTimer();
+  window.addEventListener("pageshow", () => {
+    handleAppReturned();
   });
+
+  // Back / closing window / leaving app -> immediate logout
+  window.addEventListener("pagehide", () => {
+    lockAppImmediately();
+  });
+
+  window.addEventListener("beforeunload", () => {
+    lockAppImmediately();
+  });
+
+  // Hardware / Browser Back button -> immediate logout & ask code
+  (function initBackButtonTrap() {
+    try {
+      window.history.pushState({ jmmtTrap: true }, "");
+      window.addEventListener("popstate", () => {
+        window.history.pushState({ jmmtTrap: true }, "");
+        if (session) {
+          lockAppImmediately("🔒 بیک کرنے پر ایپ لاک ہو گئی! دوبارہ کوڈ درج کریں۔");
+        }
+      });
+    } catch (e) {}
+  })();
 
   function createPngIconDataUrl(size) {
     try {
@@ -964,8 +997,8 @@
   function saveSession(obj) {
     session = obj;
     if (!obj) {
-      clearBackgroundLockTimer();
-      leftWindowTimestamp = null;
+      clearMinimizeLockTimer();
+      minimizedAtTimestamp = null;
     }
     try {
       if (obj) {
