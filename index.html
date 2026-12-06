@@ -130,7 +130,7 @@
   .bg-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #111827; }
   .bg-dark { background: linear-gradient(135deg, #0f172a, #334155); }
 
-  /* Colorful Section Switcher Bar — Full Color-Filled Icon Badges */
+  /* Colorful Section Switcher Bar — Text Left, Larger Icon Right Inside Box */
   .bottom-nav-bar {
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
     background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 50%, #fdf4ff 100%);
@@ -138,17 +138,32 @@
     padding: 9px; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(15,23,42,0.08);
   }
   .top-nav-btn {
-    border-radius: 13px;
-    padding: 10px 6px; display: flex; flex-direction: column; align-items: center;
-    gap: 5px; font-size: 13px; font-weight: 900; cursor: pointer;
-    box-shadow: 0 3px 8px rgba(15,23,42,0.1); transition: transform 0.14s, box-shadow 0.14s;
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(15,23,42,0.1);
+    transition: transform 0.14s, box-shadow 0.14s;
+    min-height: 62px;
   }
   .top-nav-btn:active { transform: scale(0.96); }
+  .top-nav-label {
+    text-align: left;
+    line-height: 1.15;
+    font-size: 16px;
+    font-weight: 900;
+  }
 
   .top-nav-ico {
-    width: 42px; height: 42px; border-radius: 12px;
+    width: 48px; height: 48px; border-radius: 13px;
     display: inline-flex; align-items: center; justify-content: center;
-    font-size: 23px; line-height: 1;
+    font-size: 27px; line-height: 1; flex-shrink: 0;
     box-shadow: 0 4px 10px rgba(15,23,42,0.25);
     border: 2px solid #ffffff;
   }
@@ -197,6 +212,8 @@
     .grid-4 { grid-template-columns: repeat(2, 1fr); }
     .brand h1 { font-size: 22px; }
     .brand p { font-size: 20px; }
+    .top-nav-label { font-size: 14px; }
+    .top-nav-ico { width: 42px; height: 42px; font-size: 23px; }
   }
 
   .kpi {
@@ -572,16 +589,16 @@
   <!-- Section Switcher Bar: Home, Staff, Entries, Explore -->
   <nav class="bottom-nav-bar" aria-label="Section Navigation">
     <button type="button" class="top-nav-btn nav-home active" data-action="switch-view" data-view="overview">
-      <span class="top-nav-ico ico-home">🏡</span><span>Home</span>
+      <span class="top-nav-label">Home</span><span class="top-nav-ico ico-home">🏡</span>
     </button>
     <button type="button" class="top-nav-btn nav-staff" data-action="switch-view" data-view="staff">
-      <span class="top-nav-ico ico-staff">👥</span><span>Staff</span>
+      <span class="top-nav-label">Staff</span><span class="top-nav-ico ico-staff">👥</span>
     </button>
     <button type="button" class="top-nav-btn nav-entries" data-action="switch-view" data-view="entries">
-      <span class="top-nav-ico ico-entries">🧾</span><span>Entries</span>
+      <span class="top-nav-label">Entries</span><span class="top-nav-ico ico-entries">🧾</span>
     </button>
     <button type="button" class="top-nav-btn nav-explore" data-action="switch-view" data-view="export">
-      <span class="top-nav-ico ico-explore">🧭</span><span>Explore</span>
+      <span class="top-nav-label">Explore</span><span class="top-nav-ico ico-explore">🧭</span>
     </button>
   </nav>
 
@@ -798,7 +815,7 @@
 
   const EMERGENCY_RECOVERY_CODE = "JMMT-RESET-2026";
   const PALM_EMOJI = "🌴";
-  const BACKGROUND_LOCK_MS = 60000; // 1 minute when minimized/background; no lock while open; lock on session close
+  const BACKGROUND_LOCK_MS = 60000;
 
   const PALM_ICON_SVG = `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
@@ -810,6 +827,7 @@
   const STORAGE_KEY = "jmmt_erp_cloud_v7";
   const SESSION_KEY = "jmmt_active_session_v11";
   const HIDDEN_AT_KEY = "jmmt_hidden_at_ms";
+  const SELECTED_BRANCH_KEY = "jmmt_selected_branch_v1";
 
   const defaultState = {
     lang: "both",
@@ -830,13 +848,21 @@
   let isApplyingRemote = false;
   let backgroundLockTimer = null;
 
-  /* =========================================================
-     SESSION & SCREEN LOCK RULES:
-     1) Open / active screen -> NO auto-lock (and reload keeps session)
-     2) Minimized / background -> 1 minute (60,000 ms) timer;
-        if still hidden or >= 1 min elapsed, locks & asks password/PIN
-     3) Session closed (tab/window closed) -> locks & asks password/PIN
-     ========================================================= */
+  function loadSavedBranchFilter() {
+    try {
+      const saved = sessionStorage.getItem(SELECTED_BRANCH_KEY);
+      return saved ? saved : "ALL";
+    } catch (e) {
+      return "ALL";
+    }
+  }
+
+  function saveBranchFilter(val) {
+    try {
+      sessionStorage.setItem(SELECTED_BRANCH_KEY, val || "ALL");
+    } catch (e) {}
+  }
+
   function clearHiddenStamp() {
     if (backgroundLockTimer) {
       clearTimeout(backgroundLockTimer);
@@ -1436,10 +1462,15 @@
       return;
     }
     sel.disabled = false;
-    const current = sel.value || "ALL";
+    const desired = sel.dataset.userSelected ? sel.value : loadSavedBranchFilter();
     sel.innerHTML = `<option value="ALL">🏬 All Branches (تمام برانچز)</option>` +
       state.branches.map(b => `<option value="${esc(b)}">🏬 ${esc(b)}</option>`).join("");
-    sel.value = state.branches.includes(current) || current === "ALL" ? current : "ALL";
+    if (desired && (state.branches.includes(desired) || desired === "ALL")) {
+      sel.value = desired;
+    } else {
+      sel.value = "ALL";
+    }
+    saveBranchFilter(sel.value);
   }
 
   function renderCustomButtons() {
@@ -1464,7 +1495,8 @@
 
   function renderKPIsAndTables() {
     const locked = allowedBranch();
-    const branchVal = locked || document.getElementById("branchFilter").value || "ALL";
+    const selEl = document.getElementById("branchFilter");
+    const branchVal = locked || (selEl && selEl.value) || loadSavedBranchFilter() || "ALL";
     const today = todayStr();
 
     document.getElementById("dashHeading").textContent =
@@ -2296,7 +2328,11 @@
       openDeleteConfirm("🗑️ Confirm Remove Branch", `Branch: ${bName}`, "confirm-remove-branch", idx);
     } else if (action === "confirm-remove-branch" && isOwner()) {
       const idx = Number(btn.dataset.target);
+      const removedName = state.branches[idx];
       state.branches.splice(idx, 1);
+      if (removedName && loadSavedBranchFilter() === removedName) {
+        saveBranchFilter("ALL");
+      }
       saveState();
       renderAll();
       closeModal();
@@ -2350,6 +2386,7 @@
       openDeleteConfirm("🗑️ Confirm Clear All Data", "All entries, staff, custom buttons, and branch admins will be erased!", "confirm-reset-data", "ALL");
     } else if (action === "confirm-reset-data" && isOwner()) {
       state = JSON.parse(JSON.stringify(defaultState));
+      saveBranchFilter("ALL");
       saveState();
       renderAll();
       closeModal();
@@ -2528,6 +2565,7 @@
     if (ev.target && ev.target.id === "saveRenamesBtn" && isOwner()) {
       const inputs = document.querySelectorAll(".rename-branch-inp");
       const oldBranches = [...state.branches];
+      const currentFilterVal = loadSavedBranchFilter();
       inputs.forEach(inp => {
         const idx = Number(inp.dataset.idx);
         const newVal = inp.value.trim();
@@ -2535,6 +2573,9 @@
           state.entries.forEach(e => { if (e.branch === oldBranches[idx]) e.branch = newVal; });
           state.staff.forEach(s => { if (s.branch === oldBranches[idx]) s.branch = newVal; });
           state.users.forEach(u => { if (u.branch === oldBranches[idx]) u.branch = newVal; });
+          if (currentFilterVal === oldBranches[idx]) {
+            saveBranchFilter(newVal);
+          }
           state.branches[idx] = newVal;
         }
       });
@@ -2545,7 +2586,12 @@
     }
   });
 
-  document.getElementById("branchFilter").addEventListener("change", renderAll);
+  document.getElementById("branchFilter").addEventListener("change", function(ev) {
+    ev.target.dataset.userSelected = "1";
+    saveBranchFilter(ev.target.value);
+    renderAll();
+  });
+
   document.getElementById("typeFilter").addEventListener("change", renderKPIsAndTables);
 
   document.getElementById("importFile").addEventListener("change", function(ev) {
