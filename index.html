@@ -509,10 +509,10 @@
   .toast {
     position: fixed; top: 104px; left: 50%; transform: translateX(-50%);
     background: linear-gradient(135deg, #022418 0%, #043927 100%);
-    color: #fde047; border: 4px solid #f59e0b; padding: 20px 36px; border-radius: 24px;
-    font-size: 28px; font-weight: 900; z-index: 500; display: none;
-    box-shadow: 0 14px 36px rgba(0,0,0,0.45);
-    max-width: 94%; text-align: center; line-height: 1.35;
+    color: #fde047; border: 4px solid #f59e0b; padding: 24px 44px; border-radius: 26px;
+    font-size: 32px; font-weight: 900; z-index: 500; display: none;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.48);
+    max-width: 94%; text-align: center; line-height: 1.3; letter-spacing: 0.4px;
   }
 
   #statementPrintArea { display: none; }
@@ -547,7 +547,7 @@
 </head>
 <body>
 
-<div id="toast" class="toast">Saved!</div>
+<div id="toast" class="toast">Welcome</div>
 <div id="statementPrintArea"></div>
 
 <!-- Login / PIN Overlay -->
@@ -836,6 +836,10 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
+  /* Increment APP_VERSION whenever you update index.html on GitHub to auto-refresh all branch users */
+  const APP_VERSION = "jmmt_v13_2026_12_06";
+  const SEEN_VERSION_KEY = "jmmt_seen_app_version_v1";
+
   const EMERGENCY_RECOVERY_CODE = "JMMT-RESET-2026";
   const PALM_EMOJI = "🌴";
   const BACKGROUND_LOCK_MS = 60000;
@@ -863,14 +867,53 @@
     customOptions: [],
     entries: [],
     staff: [],
+    appVersion: APP_VERSION,
     updatedAt: 0
   };
 
   let state = loadState();
   let session = loadSession();
   let dbRef = null;
+  let versionRef = null;
   let isApplyingRemote = false;
+  let isAutoUpdating = false;
   let backgroundLockTimer = null;
+
+  function applyAutoUpdateIfNeeded(remoteVersion) {
+    if (!remoteVersion || isAutoUpdating) return false;
+    let lastSeen = "";
+    try { lastSeen = localStorage.getItem(SEEN_VERSION_KEY) || ""; } catch (e) {}
+
+    if (remoteVersion !== APP_VERSION || (lastSeen && lastSeen !== remoteVersion && remoteVersion === APP_VERSION)) {
+      isAutoUpdating = true;
+      showToast("Updating");
+      try { localStorage.setItem(SEEN_VERSION_KEY, remoteVersion); } catch (e) {}
+
+      const clearCachesAndReload = () => {
+        if ("caches" in window && typeof caches.keys === "function") {
+          caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).finally(() => {
+            if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+              navigator.serviceWorker.getRegistrations().then(regs => {
+                Promise.all(regs.map(r => r.unregister())).finally(() => {
+                  window.location.reload();
+                });
+              }).catch(() => window.location.reload());
+            } else {
+              window.location.reload();
+            }
+          });
+        } else {
+          window.location.reload();
+        }
+      };
+
+      setTimeout(clearCachesAndReload, 900);
+      return true;
+    }
+
+    try { localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION); } catch (e) {}
+    return false;
+  }
 
   function getSharedLinkUser() {
     try {
@@ -935,7 +978,7 @@
     if (backgroundLockTimer) clearTimeout(backgroundLockTimer);
     backgroundLockTimer = setTimeout(() => {
       if (session && document.hidden) {
-        lockScreen("🔒 1 منٹ بیک گراؤنڈ/منیمائز رہنے پر اسکرین لاک ہو گئی! پاسورڈ / پن دوبارہ درج کریں۔");
+        lockScreen("Locked");
       }
     }, BACKGROUND_LOCK_MS);
   }
@@ -950,7 +993,7 @@
       try { hiddenAt = Number(sessionStorage.getItem(HIDDEN_AT_KEY) || "0"); } catch (e) {}
       clearHiddenStamp();
       if (hiddenAt > 0 && (Date.now() - hiddenAt) >= BACKGROUND_LOCK_MS) {
-        lockScreen("🔒 1 منٹ گزرنے پر اسکرین لاک ہو گئی! پاسورڈ / پن دوبارہ درج کریں۔");
+        lockScreen("Locked");
       }
     }
   });
@@ -972,7 +1015,7 @@
     let hiddenAt = 0;
     try { hiddenAt = Number(sessionStorage.getItem(HIDDEN_AT_KEY) || "0"); } catch (e) {}
     if (hiddenAt > 0 && (Date.now() - hiddenAt) >= BACKGROUND_LOCK_MS) {
-      lockScreen("🔒 1 منٹ بیک گراؤنڈ میں رہنے پر اسکرین لاک ہو گئی! پاسورڈ / پن دوبارہ درج کریں۔");
+      lockScreen("Locked");
     } else if (!document.hidden) {
       clearHiddenStamp();
     }
@@ -1019,6 +1062,7 @@
         }
         const db = firebase.database();
         dbRef = db.ref("jmmt_company_data");
+        versionRef = db.ref("jmmt_company_data/appVersion");
 
         db.ref(".info/connected").on("value", (snap) => {
           if (snap.val() === true) {
@@ -1030,9 +1074,20 @@
           }
         });
 
+        versionRef.on("value", (vSnap) => {
+          const remoteVer = vSnap.val();
+          if (remoteVer && remoteVer !== APP_VERSION) {
+            applyAutoUpdateIfNeeded(remoteVer);
+          }
+        });
+
         dbRef.on("value", (snapshot) => {
           const remote = snapshot.val();
           if (remote && typeof remote === "object") {
+            if (remote.appVersion && remote.appVersion !== APP_VERSION) {
+              applyAutoUpdateIfNeeded(remote.appVersion);
+              return;
+            }
             isApplyingRemote = true;
             state = {
               lang: state.lang || remote.lang || "both",
@@ -1044,14 +1099,20 @@
               customOptions: Array.isArray(remote.customOptions) ? remote.customOptions : [],
               entries: Array.isArray(remote.entries) ? remote.entries : [],
               staff: Array.isArray(remote.staff) ? remote.staff : [],
+              appVersion: APP_VERSION,
               updatedAt: remote.updatedAt || Date.now()
             };
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             isApplyingRemote = false;
             if (!session) initAuthUI();
             else renderAll();
-          } else if (state.entries.length || state.users.length || state.staff.length) {
-            dbRef.set(state);
+          } else {
+            if (dbRef) {
+              dbRef.child("appVersion").set(APP_VERSION).catch(() => {});
+              if (state.entries.length || state.users.length || state.staff.length) {
+                dbRef.set({ ...state, appVersion: APP_VERSION });
+              }
+            }
           }
         });
       }
@@ -1103,6 +1164,7 @@
         customOptions: Array.isArray(parsed.customOptions) ? parsed.customOptions : [],
         entries: Array.isArray(parsed.entries) ? parsed.entries : [],
         staff: Array.isArray(parsed.staff) ? parsed.staff : [],
+        appVersion: APP_VERSION,
         updatedAt: parsed.updatedAt || 0
       };
     } catch (e) {
@@ -1111,9 +1173,11 @@
   }
 
   function saveState() {
+    state.appVersion = APP_VERSION;
     state.updatedAt = Date.now();
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION);
     } catch (e) {
       showToast("Local storage full");
     }
@@ -1490,7 +1554,7 @@
         document.getElementById("loginScreen").classList.add("hidden");
         applyPermissions();
         renderAll();
-        showToast("🎉 Welcome Owner! خوش آمدید");
+        showToast("Welcome Owner");
       } else {
         showToast("پاسورڈ یا پن کوڈ غلط ہے! نیچے Forgot Password سے ریسیٹ کریں۔");
       }
@@ -1513,7 +1577,7 @@
         document.getElementById("loginScreen").classList.add("hidden");
         applyPermissions();
         renderAll();
-        showToast(`🎉 Welcome! ${bName} برانچ کھل گئی!`);
+        showToast(`Welcome — ${bName}`);
       } else {
         showToast("پاسورڈ یا پن کوڈ غلط ہے! نیچے Forgot Password سے ریسیٹ کریں۔");
       }
@@ -2244,7 +2308,7 @@
         showToast("مدت محفوظ اور کل حساب اپڈیٹ ہو گیا!");
       }
     } else if (action === "logout") {
-      lockScreen("🔒 اسکرین لاک ہو گئی! پاسورڈ / پن کوڈ دوبارہ درج کریں۔");
+      lockScreen("Locked");
     } else if (action === "toggle-lang") {
       state.lang = state.lang === "both" ? "ur" : state.lang === "ur" ? "en" : "both";
       saveState();
@@ -2746,7 +2810,7 @@
 
       if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
         const swCode = `
-          const CACHE_NAME = "jmmt-cloud-v11";
+          const CACHE_NAME = "${APP_VERSION}";
           self.addEventListener("install", event => {
             event.waitUntil(
               caches.open(CACHE_NAME).then(cache => cache.addAll(["./", "./index.html"]).catch(() => {}))
@@ -2762,16 +2826,13 @@
           self.addEventListener("fetch", event => {
             if (event.request.method !== "GET") return;
             event.respondWith(
-              caches.match(event.request).then(cached => {
-                const netFetch = fetch(event.request).then(res => {
-                  if (res && res.status === 200) {
-                    const copy = res.clone();
-                    caches.open(CACHE_NAME).then(c => c.put(event.request, copy));
-                  }
-                  return res;
-                }).catch(() => cached);
-                return cached || netFetch;
-              })
+              fetch(event.request).then(res => {
+                if (res && res.status === 200) {
+                  const copy = res.clone();
+                  caches.open(CACHE_NAME).then(c => c.put(event.request, copy));
+                }
+                return res;
+              }).catch(() => caches.match(event.request))
             );
           });
         `;
