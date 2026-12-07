@@ -737,20 +737,20 @@
 <div id="loginScreen" class="login-screen">
   <div class="login-card">
     <div class="login-logo">🌴</div>
-    <h2>Jam Muhammad Murad Trading</h2>
-    <p>جام محمد مراد ٹریڈنگ</p>
+    <h2 id="loginTitleEn">Jam Muhammad Murad Trading</h2>
+    <p id="loginTitleUr">جام محمد مراد ٹریڈنگ</p>
     <form id="loginForm">
       <div class="field">
-        <label>🔐 Select Account / Branch (اکاؤنٹ یا برانچ منتخب کریں)</label>
+        <label id="lblLoginAccount">🔐 Select Account / Branch (اکاؤنٹ یا برانچ منتخب کریں)</label>
         <select id="loginUserSelect" required></select>
       </div>
       <div class="field">
-        <label>🔑 Enter Password / PIN (پاسورڈ یا پن کوڈ درج کریں)</label>
+        <label id="lblLoginPin">🔑 Enter Password / PIN (پاسورڈ یا پن کوڈ درج کریں)</label>
         <input type="password" id="loginPinInput" autocomplete="current-password" placeholder="Enter Password / PIN" required>
       </div>
-      <button type="submit" class="submit-btn">🔓 Unlock Dashboard (لاگ اِن کریں)</button>
+      <button type="submit" class="submit-btn" id="btnUnlock">🔓 Unlock Dashboard (لاگ اِن کریں)</button>
     </form>
-    <button type="button" class="forgot-link-btn" data-action="open-forgot-password">
+    <button type="button" class="forgot-link-btn" id="btnForgotLink" data-action="open-forgot-password">
       📧📱 پاسورڈ / پن بھول گئے یا جی میل / موبائل نمبر اٹیچ کریں؟ (Forgot / Recovery)
     </button>
   </div>
@@ -763,7 +763,7 @@
       <div class="brand-icon">🌴</div>
       <div class="brand-text-wrap">
         <h1>
-          Jam Muhammad Murad Trading
+          <span id="brandTitleEn">Jam Muhammad Murad Trading</span>
           <span id="activeRoleBadge" class="role-pill">OWNER</span>
           <span id="syncStatusBadge" class="sync-pill">☁️ LIVE</span>
         </h1>
@@ -780,39 +780,39 @@
   <!-- Section Switcher Bar -->
   <nav class="bottom-nav-bar" aria-label="Section Navigation">
     <button type="button" class="top-nav-btn nav-home active" data-action="switch-view" data-view="overview">
-      <span class="top-nav-label">Home</span><span class="top-nav-ico ico-home">🏡</span>
+      <span class="top-nav-label" id="navLblHome">Home</span><span class="top-nav-ico ico-home">🏡</span>
     </button>
     <button type="button" class="top-nav-btn nav-suppliers" data-action="switch-view" data-view="suppliers">
-      <span class="top-nav-label">Suppliers</span><span class="top-nav-ico ico-suppliers">🤝</span>
+      <span class="top-nav-label" id="navLblSuppliers">Suppliers</span><span class="top-nav-ico ico-suppliers">🤝</span>
     </button>
     <button type="button" class="top-nav-btn nav-staff" data-action="switch-view" data-view="staff">
-      <span class="top-nav-label">Staff</span><span class="top-nav-ico ico-staff">👥</span>
+      <span class="top-nav-label" id="navLblStaff">Staff</span><span class="top-nav-ico ico-staff">👥</span>
     </button>
     <button type="button" class="top-nav-btn nav-entries" data-action="switch-view" data-view="entries">
-      <span class="top-nav-label">Entries</span><span class="top-nav-ico ico-entries">🧾</span>
+      <span class="top-nav-label" id="navLblEntries">Entries</span><span class="top-nav-ico ico-entries">🧾</span>
     </button>
     <button type="button" class="top-nav-btn nav-explore" data-action="switch-view" data-view="export">
-      <span class="top-nav-label">Explore</span><span class="top-nav-ico ico-explore">🧭</span>
+      <span class="top-nav-label" id="navLblExplore">Explore</span><span class="top-nav-ico ico-explore">🧭</span>
     </button>
   </nav>
 
   <!-- Sequenced Full-Width Action & Admin Grid Bar Below -->
   <div class="action-bar" id="actionBar">
-    <button type="button" class="abtn bg-blue" data-action="open-entry" data-type="capital"><span class="abtn-ico">💰</span> + Capital / Received</button>
-    <button type="button" class="abtn bg-green" data-action="open-entry" data-type="sale"><span class="abtn-ico">📈</span> + New Sale</button>
-    <button type="button" class="abtn bg-sky" data-action="open-entry" data-type="purchase"><span class="abtn-ico">🛒</span> + Purchase (Supplier)</button>
-    <button type="button" class="abtn bg-emerald" data-action="open-party-receive-modal"><span class="abtn-ico">📥</span> Receive (وصولی)</button>
-    <button type="button" class="abtn bg-rose" data-action="open-supplier-pay-modal"><span class="abtn-ico">💸</span> Pay Supplier (پیمنٹ)</button>
-    <button type="button" class="abtn bg-amber" data-action="open-entry" data-type="expense"><span class="abtn-ico">🧾</span> + Expense (Who / Where)</button>
-    <button type="button" class="abtn bg-teal" data-action="open-add-supplier-modal"><span class="abtn-ico">🤝</span> + Add Supplier</button>
-    <button type="button" class="abtn bg-slate" data-action="open-staff-modal"><span class="abtn-ico">👷‍♂️</span> + Add Staff</button>
-    <button type="button" class="abtn bg-purple" data-action="open-taken-modal"><span class="abtn-ico">💳</span> + Staff Taken</button>
-    <button type="button" class="abtn bg-green" data-action="open-blank-invoice-modal"><span class="abtn-ico">📄</span> Invoice / Letterhead</button>
-    <button type="button" class="abtn bg-purple admin-only" data-action="open-access-modal"><span class="abtn-ico">🔐</span> Branch Admins</button>
-    <button type="button" class="abtn bg-green admin-only" data-action="open-branch-modal"><span class="abtn-ico">🏬</span> + Branches</button>
-    <button type="button" class="abtn bg-teal admin-only" data-action="open-custom-modal"><span class="abtn-ico">⚡</span> + Custom Option</button>
-    <button type="button" class="abtn bg-gold" data-action="toggle-lang" id="langBtn"><span class="abtn-ico">🌐</span> EN / اردو</button>
-    <button type="button" class="abtn bg-dark" data-action="logout"><span class="abtn-ico">🔒</span> Lock</button>
+    <button type="button" class="abtn bg-blue" data-action="open-entry" data-type="capital"><span class="abtn-ico">💰</span> <span id="actLblCapital">+ Capital / Received</span></button>
+    <button type="button" class="abtn bg-green" data-action="open-entry" data-type="sale"><span class="abtn-ico">📈</span> <span id="actLblSale">+ New Sale</span></button>
+    <button type="button" class="abtn bg-sky" data-action="open-entry" data-type="purchase"><span class="abtn-ico">🛒</span> <span id="actLblPurchase">+ Purchase (Supplier)</span></button>
+    <button type="button" class="abtn bg-emerald" data-action="open-party-receive-modal"><span class="abtn-ico">📥</span> <span id="actLblReceive">Receive (وصولی)</span></button>
+    <button type="button" class="abtn bg-rose" data-action="open-supplier-pay-modal"><span class="abtn-ico">💸</span> <span id="actLblPay">Pay Supplier (پیمنٹ)</span></button>
+    <button type="button" class="abtn bg-amber" data-action="open-entry" data-type="expense"><span class="abtn-ico">🧾</span> <span id="actLblExpense">+ Expense (Who / Where)</span></button>
+    <button type="button" class="abtn bg-teal" data-action="open-add-supplier-modal"><span class="abtn-ico">🤝</span> <span id="actLblAddSup">+ Add Supplier</span></button>
+    <button type="button" class="abtn bg-slate" data-action="open-staff-modal"><span class="abtn-ico">👷‍♂️</span> <span id="actLblAddStaff">+ Add Staff</span></button>
+    <button type="button" class="abtn bg-purple" data-action="open-taken-modal"><span class="abtn-ico">💳</span> <span id="actLblTaken">+ Staff Taken</span></button>
+    <button type="button" class="abtn bg-green" data-action="open-blank-invoice-modal"><span class="abtn-ico">📄</span> <span id="actLblInvoice">Invoice / Letterhead</span></button>
+    <button type="button" class="abtn bg-purple admin-only" data-action="open-access-modal"><span class="abtn-ico">🔐</span> <span id="actLblAdmins">Branch Admins</span></button>
+    <button type="button" class="abtn bg-green admin-only" data-action="open-branch-modal"><span class="abtn-ico">🏬</span> <span id="actLblBranches">+ Branches</span></button>
+    <button type="button" class="abtn bg-teal admin-only" data-action="open-custom-modal"><span class="abtn-ico">⚡</span> <span id="actLblCustom">+ Custom Option</span></button>
+    <button type="button" class="abtn bg-gold" data-action="toggle-lang" id="langBtn"><span class="abtn-ico">🌐</span> <span id="actLblLang">EN / اردو</span></button>
+    <button type="button" class="abtn bg-dark" data-action="logout"><span class="abtn-ico">🔒</span> <span id="actLblLock">Lock</span></button>
   </div>
 
   <!-- VIEW 1: HOME -->
@@ -828,7 +828,7 @@
       <div class="kpi highlight-green">
         <span class="kpi-tag" id="lblDailySale">🗓️ DAILY SALE (آج کی سیل)</span>
         <div class="kpi-val" id="valDailySale">SAR 0.00</div>
-        <div class="kpi-sub">Today</div>
+        <div class="kpi-sub" id="subDailySale">Today</div>
       </div>
       <div class="kpi kpi-blue">
         <span class="kpi-tag" id="lblTotalSale">📈 TOTAL SALE (کل سیل)</span>
@@ -846,7 +846,7 @@
       <div class="kpi dark-card">
         <span class="kpi-tag" id="lblProfit">💎 PROFIT / LOSS (منافع / نقصان)</span>
         <div class="kpi-val" id="valProfit">SAR 0.00</div>
-        <div class="kpi-sub">Sales - (Purchases + Expenses + Custom Out)</div>
+        <div class="kpi-sub" id="subProfit">Sales - (Purchases + Expenses + Custom Out)</div>
       </div>
     </div>
 
@@ -873,7 +873,7 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr>
+            <tr id="branchSummaryHeadRow">
               <th>🏬 BRANCH</th>
               <th>🗓️ DAILY SALE</th>
               <th>📈 TOTAL SALE</th>
@@ -891,14 +891,14 @@
     <!-- Supplier / Party Totals Summary -->
     <div class="panel">
       <div class="panel-head">
-        <h3>🤝 Suppliers &amp; Accounts Totals (سپلائرز اور کھاتوں کا مجموعہ)</h3>
-        <button type="button" class="link-btn" data-action="switch-view" data-view="suppliers">🤝 Open Suppliers &amp; Pay/Receive →</button>
+        <h3 id="lblSupSummaryTitle">🤝 Suppliers &amp; Accounts Totals (سپلائرز اور کھاتوں کا مجموعہ)</h3>
+        <button type="button" class="link-btn" id="btnOpenSuppliersFromHome" data-action="switch-view" data-view="suppliers">🤝 Open Suppliers &amp; Pay/Receive →</button>
       </div>
       <div class="grid-4">
-        <div class="sbox"><small>🤝 Registered Accounts</small><strong id="supCount" style="color:#1d4ed8;">0</strong></div>
-        <div class="sbox gold-box"><small>📈 Sale Credit (وصول طلب سیل)</small><strong id="supSaleCredit" style="color:#047857;">SAR 0.00</strong></div>
-        <div class="sbox rose"><small>🛒 Purchase Due (واجب الادا خرید)</small><strong id="supPurchaseDue" style="color:#be123c;">SAR 0.00</strong></div>
-        <div class="sbox green"><small>📥 Total Collected (کل وصولی)</small><strong id="supCollected" style="color:#0f766e;">SAR 0.00</strong></div>
+        <div class="sbox"><small id="lblSupCount">🤝 Registered Accounts</small><strong id="supCount" style="color:#1d4ed8;">0</strong></div>
+        <div class="sbox gold-box"><small id="lblSupCredit">📈 Sale Credit (وصول طلب سیل)</small><strong id="supSaleCredit" style="color:#047857;">SAR 0.00</strong></div>
+        <div class="sbox rose"><small id="lblSupDue">🛒 Purchase Due (واجب الادا خرید)</small><strong id="supPurchaseDue" style="color:#be123c;">SAR 0.00</strong></div>
+        <div class="sbox green"><small id="lblSupCollected">📥 Total Collected (کل وصولی)</small><strong id="supCollected" style="color:#0f766e;">SAR 0.00</strong></div>
       </div>
     </div>
 
@@ -906,13 +906,13 @@
     <div class="panel">
       <div class="panel-head">
         <h3 id="lblStaffTotals">👷‍♂️ Staff Totals (اسٹاف کا مجموعی حساب)</h3>
-        <button type="button" class="link-btn" data-action="switch-view" data-view="staff">👥 View Individual Staff →</button>
+        <button type="button" class="link-btn" id="btnOpenStaffFromHome" data-action="switch-view" data-view="staff">👥 View Individual Staff →</button>
       </div>
       <div class="grid-4">
-        <div class="sbox gold-box"><small>👷‍♂️ Staff Count</small><strong id="stCount" style="color:#b45309;">0</strong></div>
-        <div class="sbox"><small>💼 Total Earned Salary</small><strong id="stSalary" style="color:#1d4ed8;">SAR 0.00</strong></div>
-        <div class="sbox purple"><small>💸 Total Taken</small><strong id="stTaken" style="color:#6d28d9;">SAR 0.00</strong></div>
-        <div class="sbox green"><small>💵 Total Remaining</small><strong id="stRemain" style="color:#047857;">SAR 0.00</strong></div>
+        <div class="sbox gold-box"><small id="lblStCount">👷‍♂️ Staff Count</small><strong id="stCount" style="color:#b45309;">0</strong></div>
+        <div class="sbox"><small id="lblStSalary">💼 Total Earned Salary</small><strong id="stSalary" style="color:#1d4ed8;">SAR 0.00</strong></div>
+        <div class="sbox purple"><small id="lblStTaken">💸 Total Taken</small><strong id="stTaken" style="color:#6d28d9;">SAR 0.00</strong></div>
+        <div class="sbox green"><small id="lblStRemain">💵 Total Remaining</small><strong id="stRemain" style="color:#047857;">SAR 0.00</strong></div>
       </div>
     </div>
   </section>
@@ -921,19 +921,19 @@
   <section id="view-suppliers" class="view">
     <div class="staff-page-banner">
       <div>
-        <h3>🤝 Suppliers &amp; Party Accounts</h3>
-        <p>Tap any name to open their full statement</p>
+        <h3 id="supPageTitle">🤝 Suppliers &amp; Party Accounts</h3>
+        <p id="supPageSub">Tap any name to open their full statement</p>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
-        <button type="button" class="abtn bg-emerald" data-action="open-party-receive-modal"><span class="abtn-ico">📥</span> Receive</button>
-        <button type="button" class="abtn bg-rose" data-action="open-supplier-pay-modal"><span class="abtn-ico">💸</span> Pay Supplier</button>
-        <button type="button" class="abtn bg-teal" data-action="open-add-supplier-modal"><span class="abtn-ico">🤝</span> + Add Supplier</button>
+        <button type="button" class="abtn bg-emerald" data-action="open-party-receive-modal"><span class="abtn-ico">📥</span> <span id="supBtnReceive">Receive</span></button>
+        <button type="button" class="abtn bg-rose" data-action="open-supplier-pay-modal"><span class="abtn-ico">💸</span> <span id="supBtnPay">Pay Supplier</span></button>
+        <button type="button" class="abtn bg-teal" data-action="open-add-supplier-modal"><span class="abtn-ico">🤝</span> <span id="supBtnAdd">+ Add Supplier</span></button>
       </div>
     </div>
 
     <div class="panel">
       <div class="panel-head">
-        <h3>📋 Registered Supplier &amp; Party Accounts</h3>
+        <h3 id="supListHeading">📋 Registered Supplier &amp; Party Accounts</h3>
         <div class="filter-bar">
           <input type="search" id="supplierSearchInput" class="search-input" placeholder="🔍 Search name, phone or note..." aria-label="Search suppliers">
           <select id="supplierBalanceFilter" class="branch-select" aria-label="Filter suppliers by balance due">
@@ -947,7 +947,7 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr>
+            <tr id="suppliersTableHeadRow">
               <th>#</th>
               <th>🤝 NAME / COMPANY</th>
               <th>🏬 BRANCH</th>
@@ -971,8 +971,8 @@
         <p id="staffPageSub">Tap any person's name to open their full tenure statement (شروع سے اینڈ ڈیٹ تک مدت، تنخواہ، چھٹیاں، کٹوتی اور باقی رقم)</p>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
-        <button type="button" class="abtn bg-slate" data-action="open-staff-modal"><span class="abtn-ico">👷‍♂️</span> + Add Staff</button>
-        <button type="button" class="abtn bg-purple" data-action="open-taken-modal"><span class="abtn-ico">💳</span> + Staff Taken</button>
+        <button type="button" class="abtn bg-slate" data-action="open-staff-modal"><span class="abtn-ico">👷‍♂️</span> <span id="staffBtnAdd">+ Add Staff</span></button>
+        <button type="button" class="abtn bg-purple" data-action="open-taken-modal"><span class="abtn-ico">💳</span> <span id="staffBtnTaken">+ Staff Taken</span></button>
       </div>
     </div>
 
@@ -983,7 +983,7 @@
   <section id="view-entries" class="view">
     <div class="panel">
       <div class="panel-head">
-        <h3>🧾 All Ledger Entries (مکمل کھاتہ)</h3>
+        <h3 id="entriesHeading">🧾 All Ledger Entries (مکمل کھاتہ)</h3>
         <select id="typeFilter" class="branch-select">
           <option value="ALL">All Types</option>
           <option value="sale">📈 Sales</option>
@@ -998,7 +998,7 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr>
+            <tr id="entriesTableHeadRow">
               <th>📅 DATE</th>
               <th>🏬 BRANCH</th>
               <th>🏷️ TYPE / OPTION</th>
@@ -1019,19 +1019,19 @@
   <section id="view-export" class="view">
     <div class="panel">
       <div class="panel-head">
-        <h3>🧭 Explore Reports, CSV Export &amp; Backup</h3>
+        <h3 id="exploreHeading">🧭 Explore Reports, CSV Export &amp; Backup</h3>
       </div>
-      <p style="font-size:13px; font-weight:700; color:#0369a1; margin-bottom:14px;">
+      <p id="exploreDesc" style="font-size:13px; font-weight:700; color:#0369a1; margin-bottom:14px;">
         Export visible branch accounts to Excel (CSV) or manage cloud sync and backups.
       </p>
       <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
-        <button type="button" class="abtn bg-green" data-action="export-csv"><span class="abtn-ico">📊</span> Download CSV (Excel)</button>
-        <button type="button" class="abtn bg-blue admin-only" data-action="export-json"><span class="abtn-ico">💾</span> Full Backup (.JSON)</button>
-        <button type="button" class="abtn bg-purple admin-only" data-action="force-cloud-push"><span class="abtn-ico">☁️</span> Push Local to Cloud</button>
-        <button type="button" class="abtn admin-only" style="background:#dc2626;" data-action="ask-reset-data"><span class="abtn-ico">🗑️</span> Clear All Data</button>
+        <button type="button" class="abtn bg-green" data-action="export-csv"><span class="abtn-ico">📊</span> <span id="btnExpCsv">Download CSV (Excel)</span></button>
+        <button type="button" class="abtn bg-blue admin-only" data-action="export-json"><span class="abtn-ico">💾</span> <span id="btnExpJson">Full Backup (.JSON)</span></button>
+        <button type="button" class="abtn bg-purple admin-only" data-action="force-cloud-push"><span class="abtn-ico">☁️</span> <span id="btnCloudPush">Push Local to Cloud</span></button>
+        <button type="button" class="abtn admin-only" style="background:#dc2626;" data-action="ask-reset-data"><span class="abtn-ico">🗑️</span> <span id="btnResetAll">Clear All Data</span></button>
       </div>
       <div class="field admin-only">
-        <label>📥 Restore Backup from JSON File (Owner Only)</label>
+        <label id="lblRestoreJson">📥 Restore Backup from JSON File (Owner Only)</label>
         <input type="file" id="importFile" accept=".json">
       </div>
     </div>
@@ -1065,7 +1065,7 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  const APP_VERSION = "jmmt_v26_2026_12_07_blank_letterhead_invoice";
+  const APP_VERSION = "jmmt_v28_2026_12_07_staff_stmt_preserved";
   const SEEN_VERSION_KEY = "jmmt_seen_app_version_v1";
   const RELOAD_GUARD_KEY = "jmmt_reload_guard_ver";
 
@@ -1109,6 +1109,12 @@
   let isAutoUpdating = false;
   let backgroundLockTimer = null;
 
+  function bi(en, ur) {
+    if (state.lang === "en") return en;
+    if (state.lang === "ur") return ur;
+    return `${en} (${ur})`;
+  }
+
   function applyAutoUpdateIfNeeded(remoteVersion) {
     if (!remoteVersion || typeof remoteVersion !== "string" || isAutoUpdating) return false;
     if (remoteVersion === APP_VERSION) {
@@ -1124,7 +1130,7 @@
     if (alreadyTried === remoteVersion) return false;
 
     isAutoUpdating = true;
-    showToast("اپڈیٹ ہو رہا ہے...");
+    showToast(bi("Updating...", "اپڈیٹ ہو رہا ہے..."));
     try {
       sessionStorage.setItem(RELOAD_GUARD_KEY, remoteVersion);
       localStorage.setItem(SEEN_VERSION_KEY, remoteVersion);
@@ -1216,7 +1222,7 @@
     if (!session) return;
     if (backgroundLockTimer) clearTimeout(backgroundLockTimer);
     backgroundLockTimer = setTimeout(() => {
-      if (session && document.hidden) lockScreen("Locked");
+      if (session && document.hidden) lockScreen(bi("Locked", "لاک ہو گیا"));
     }, BACKGROUND_LOCK_MS);
   }
 
@@ -1230,7 +1236,7 @@
       try { hiddenAt = Number(sessionStorage.getItem(HIDDEN_AT_KEY) || "0"); } catch (e) {}
       clearHiddenStamp();
       if (hiddenAt > 0 && (Date.now() - hiddenAt) >= BACKGROUND_LOCK_MS) {
-        lockScreen("Locked");
+        lockScreen(bi("Locked", "لاک ہو گیا"));
       }
     }
   });
@@ -1252,7 +1258,7 @@
     let hiddenAt = 0;
     try { hiddenAt = Number(sessionStorage.getItem(HIDDEN_AT_KEY) || "0"); } catch (e) {}
     if (hiddenAt > 0 && (Date.now() - hiddenAt) >= BACKGROUND_LOCK_MS) {
-      lockScreen("Locked");
+      lockScreen(bi("Locked", "لاک ہو گیا"));
     } else if (!document.hidden) {
       clearHiddenStamp();
     }
@@ -1358,22 +1364,22 @@
   function sendGmailResetEmail(email) {
     const cleanEmail = String(email || "").trim();
     if (!cleanEmail) {
-      showToast("براہِ کرم اپنا جی میل درج کریں!");
+      showToast(bi("Please enter your Gmail!", "براہِ کرم اپنا جی میل درج کریں!"));
       return;
     }
     if (typeof firebase === "undefined" || !firebase.auth) {
-      showToast("Firebase Auth لوڈ نہیں ہوا!");
+      showToast(bi("Firebase Auth not loaded!", "Firebase Auth لوڈ نہیں ہوا!"));
       return;
     }
     firebase.auth().sendPasswordResetEmail(cleanEmail)
       .then(() => {
         state.recoveryEmail = cleanEmail;
         saveState();
-        showToast(`ری سیٹ ای میل ${cleanEmail} پر بھیج دی گئی ہے!`);
+        showToast(bi(`Reset email sent to ${cleanEmail}!`, `ری سیٹ ای میل ${cleanEmail} پر بھیج دی گئی ہے!`));
       })
       .catch((err) => {
         const code = err && err.code ? err.code : "";
-        showToast("ای میل مسئلہ (" + (code || "Error") + ")");
+        showToast(bi("Email error: " + (code || "Error"), "ای میل مسئلہ (" + (code || "Error") + ")"));
       });
   }
 
@@ -1408,7 +1414,7 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION);
     } catch (e) {
-      showToast("Local storage full");
+      showToast(bi("Local storage full", "اسٹوریج مکمل ہو گئی ہے"));
     }
     if (dbRef && !isApplyingRemote) {
       dbRef.set(state).catch(() => {});
@@ -1600,14 +1606,14 @@
         hasRange: false,
         daysWorked: 30,
         earnedSalary: monthlySalary,
-        summaryText: "1 مہینہ (30 دِن) — Start Date منتخب کریں"
+        summaryText: bi("1 Month (30 Days) — Select Start Date", "1 مہینہ (30 دِن) — Start Date منتخب کریں")
       };
     }
 
     const sDate = new Date(startStr + "T00:00:00");
     const eDate = new Date(endStr + "T00:00:00");
     if (isNaN(sDate.getTime()) || isNaN(eDate.getTime())) {
-      return { hasRange: false, daysWorked: 30, earnedSalary: monthlySalary, summaryText: "1 مہینہ (30 دِن)" };
+      return { hasRange: false, daysWorked: 30, earnedSalary: monthlySalary, summaryText: bi("1 Month (30 Days)", "1 مہینہ (30 دِن)") };
     }
 
     const diffMs = eDate.getTime() - sDate.getTime();
@@ -1620,17 +1626,24 @@
     const months = Math.floor(remAfterYears / 30);
     const days = remAfterYears % 30;
 
-    const parts = [];
-    if (years > 0) parts.push(`${years} سال`);
-    if (months > 0) parts.push(`${months} مہینے`);
-    if (days > 0 || parts.length === 0) parts.push(`${days} دِن`);
+    const enParts = [];
+    if (years > 0) enParts.push(`${years}y`);
+    if (months > 0) enParts.push(`${months}m`);
+    if (days > 0 || enParts.length === 0) enParts.push(`${days}d`);
 
-    const rangeLabel = person.endDate ? `${startStr} سے ${person.endDate} تک` : `${startStr} سے آج (${todayStr()}) تک`;
+    const urParts = [];
+    if (years > 0) urParts.push(`${years} سال`);
+    if (months > 0) urParts.push(`${months} مہینے`);
+    if (days > 0 || urParts.length === 0) urParts.push(`${days} دِن`);
+
+    const enRange = person.endDate ? `${startStr} to ${person.endDate}` : `${startStr} to Today (${todayStr()})`;
+    const urRange = person.endDate ? `${startStr} سے ${person.endDate} تک` : `${startStr} سے آج (${todayStr()}) تک`;
+
     return {
       hasRange: true,
       daysWorked,
       earnedSalary,
-      summaryText: `${rangeLabel} • کل مدت: ${parts.join(" ")} (${daysWorked} دِن)`
+      summaryText: bi(`${enRange} • Tenure: ${enParts.join(" ")} (${daysWorked} days)`, `${urRange} • کل مدت: ${urParts.join(" ")} (${daysWorked} دِن)`)
     };
   }
 
@@ -1654,35 +1667,40 @@
   }
 
   function buildStatementTopGreenBanner() {
+    const showEn = state.lang !== "ur";
+    const showUr = state.lang !== "en";
     return `
       <div class="stmt-top-green-banner">
         <div>
-          <div class="stmt-top-brand-en">🌴 Jam Muhammad Murad Trading</div>
-          <div class="stmt-top-brand-ur">جام محمد مراد ٹریڈنگ</div>
+          ${showEn ? `<div class="stmt-top-brand-en">🌴 Jam Muhammad Murad Trading</div>` : ""}
+          ${showUr ? `<div class="stmt-top-brand-ur" ${!showEn ? 'style="margin-top:0; font-size:24px;"' : ''}>🌴 جام محمد مراد ٹریڈنگ</div>` : ""}
         </div>
-        <div class="stmt-top-date">📅 Date: ${esc(todayStr())}</div>
+        <div class="stmt-top-date">📅 ${bi("Date", "تاریخ")}: ${esc(todayStr())}</div>
       </div>
     `;
   }
 
   function buildBlankLetterheadHtml() {
+    const showEn = state.lang !== "ur";
+    const showUr = state.lang !== "en";
+    const wmText = showUr && !showEn ? "🌴 جام محمد مراد ٹریڈنگ" : (showEn && !showUr ? "🌴 Jam Muhammad Murad Trading" : "🌴 جام محمد مراد ٹریڈنگ");
     const sheetWatermarks = Array.from({ length: 24 }, () =>
-      `<div class="blank-lh-sheet-wm-item">🌴 جام محمد مراد ٹریڈنگ</div>`
+      `<div class="blank-lh-sheet-wm-item">${esc(wmText)}</div>`
     ).join("");
 
     return `
       <div class="stmt-toolbar no-print-in-stmt">
-        <button type="button" class="stmt-print-btn" data-action="print-blank-invoice">🖨️ Print Letterhead / Invoice</button>
+        <button type="button" class="stmt-print-btn" data-action="print-blank-invoice">🖨️ ${bi("Print Letterhead / Invoice", "پرنٹ لیٹر ہیڈ / انوائس")}</button>
       </div>
       <div class="blank-lh-banner">
         <div class="blank-lh-logo-row">
           <div class="blank-lh-logo-box">🌴</div>
           <div>
-            <div class="blank-lh-title-en">Jam Muhammad Murad Trading</div>
-            <div class="blank-lh-title-ur">جام محمد مراد ٹریڈنگ</div>
+            ${showEn ? `<div class="blank-lh-title-en">Jam Muhammad Murad Trading</div>` : ""}
+            ${showUr ? `<div class="blank-lh-title-ur" ${!showEn ? 'style="margin-top:0; font-size:28px;"' : ''}>جام محمد مراد ٹریڈنگ</div>` : ""}
           </div>
         </div>
-        <div class="blank-lh-date-box">📅 Date: ${esc(todayStr())}</div>
+        <div class="blank-lh-date-box">📅 ${bi("Date", "تاریخ")}: ${esc(todayStr())}</div>
       </div>
       <div class="blank-lh-clean-sheet">
         <div class="blank-lh-sheet-wm-grid" aria-hidden="true">${sheetWatermarks}</div>
@@ -1691,8 +1709,9 @@
   }
 
   function buildDiagonalPrintWatermarkHtml() {
+    const wmLabel = state.lang === "en" ? "Jam Muhammad Murad Trading" : "جام محمد مراد ٹریڈنگ";
     const items = Array.from({ length: 120 }, () =>
-      `<div class="print-watermark-item"><span class="print-watermark-palm">🌴</span> جام محمد مراد ٹریڈنگ</div>`
+      `<div class="print-watermark-item"><span class="print-watermark-palm">🌴</span> ${esc(wmLabel)}</div>`
     ).join("");
     return `
       <div class="print-watermark-layer" aria-hidden="true">
@@ -1721,12 +1740,11 @@
       : "";
     openModal(title, `
       <div class="confirm-box">
-        <p>⚠️ کیا آپ واقعی یہ ڈیلیٹ کرنا چاہتے ہیں؟</p>
-        <p style="font-size:13px; font-weight:700; color:#b45309;">Are you sure you want to delete this permanently?</p>
+        <p>⚠️ ${bi("Are you sure you want to delete this permanently?", "کیا آپ واقعی یہ ڈیلیٹ کرنا چاہتے ہیں؟")}</p>
         <div class="confirm-detail">${esc(detailText)}</div>
         <div class="confirm-actions">
-          <button type="button" class="btn-cancel-del" data-action="close-modal">✕ نہیں، کینسل (Cancel)</button>
-          <button type="button" class="btn-yes-del" data-action="${esc(confirmAction)}" data-target="${esc(String(targetIdOrIdx))}"${extraAttrs}>🗑️ ہاں، ڈیلیٹ کریں (Yes, Delete)</button>
+          <button type="button" class="btn-cancel-del" data-action="close-modal">✕ ${bi("Cancel", "نہیں، کینسل")}</button>
+          <button type="button" class="btn-yes-del" data-action="${esc(confirmAction)}" data-target="${esc(String(targetIdOrIdx))}"${extraAttrs}>🗑️ ${bi("Yes, Delete", "ہاں، ڈیلیٹ کریں")}</button>
         </div>
       </div>
     `);
@@ -1735,32 +1753,32 @@
   function openEditEntryModal(entryId, returnParty, returnBranch) {
     const entry = state.entries.find(e => e.id === entryId);
     if (!entry) return;
-    openModal("✏️ Edit Entry (انٹری میں تبدیلی)", `
+    openModal(`✏️ ${bi("Edit Entry", "انٹری میں تبدیلی")}`, `
       <form id="editEntryForm">
         <input type="hidden" name="entryId" value="${esc(entry.id)}">
         <input type="hidden" name="returnParty" value="${esc(returnParty || "")}">
         <input type="hidden" name="returnBranch" value="${esc(returnBranch || "")}">
         <div class="field">
-          <label>📅 Date (تاریخ)</label>
+          <label>📅 ${bi("Date", "تاریخ")}</label>
           <input type="date" name="date" value="${esc(entry.date || todayStr())}" required>
         </div>
         <div class="field">
-          <label>🤝 Party / Name</label>
+          <label>🤝 ${bi("Party / Name", "نام / پارٹی")}</label>
           <input type="text" name="party" value="${esc(entry.party || "")}" required>
         </div>
         <div class="field">
-          <label>🧾 Receipt / Cheque #</label>
+          <label>🧾 ${bi("Receipt / Cheque #", "رسید / چیک نمبر")}</label>
           <input type="text" name="refNo" value="${esc(entry.refNo || "")}">
         </div>
         <div class="field">
-          <label>📝 Description (تفصیل)</label>
+          <label>📝 ${bi("Description", "تفصیل")}</label>
           <input type="text" name="desc" value="${esc(entry.desc || "")}">
         </div>
         <div class="field">
-          <label>💵 Amount in SAR (رقم)</label>
+          <label>💵 ${bi("Amount in SAR", "رقم")}</label>
           <input type="number" step="0.01" min="0.01" name="amount" value="${esc(String(Number(entry.amount) || 0))}" required>
         </div>
-        <button type="submit" class="submit-btn">💾 Save Changes</button>
+        <button type="submit" class="submit-btn">💾 ${bi("Save Changes", "تبدیلی محفوظ کریں")}</button>
       </form>
     `);
   }
@@ -1774,60 +1792,60 @@
               <span class="badge b-sale">🏬 ${esc(u.branch)}</span>
             </div>
             <div style="font-size:12px; color:#334155; font-weight:700; margin:5px 0 8px;">
-              🔑 Password / PIN: <strong style="color:#047857;">${esc(u.pin)}</strong> • 🗑️ Delete: <strong style="color:#6d28d9;">Allowed</strong> • 🏬 Single Branch Lock: <strong style="color:#b45309;">Active</strong>
+              🔑 ${bi("Password / PIN", "پاسورڈ / پن")}: <strong style="color:#047857;">${esc(u.pin)}</strong> • 🗑️ ${bi("Delete", "ڈیلیٹ")}: <strong style="color:#6d28d9;">${bi("Allowed", "فعال")}</strong> • 🏬 ${bi("Single Branch Lock", "برانچ لاک")}: <strong style="color:#b45309;">${bi("Active", "فعال")}</strong>
             </div>
             <div style="display:flex; gap:6px; margin-bottom:8px;">
-              <input type="text" id="branchPinInput_${esc(u.id)}" placeholder="نیا پاسورڈ یا پن کوڈ لکھیں" style="flex:1; padding:8px 10px; border:1.5px solid #94a3b8; border-radius:8px; font-size:13px; font-weight:700;">
-              <button type="button" class="upd-pin-btn" data-action="update-branch-user-pin" data-uid="${esc(u.id)}">🔑 Update PIN</button>
+              <input type="text" id="branchPinInput_${esc(u.id)}" placeholder="${esc(bi("Enter new password or PIN", "نیا پاسورڈ یا پن کوڈ لکھیں"))}" style="flex:1; padding:8px 10px; border:1.5px solid #94a3b8; border-radius:8px; font-size:13px; font-weight:700;">
+              <button type="button" class="upd-pin-btn" data-action="update-branch-user-pin" data-uid="${esc(u.id)}">🔑 ${bi("Update PIN", "پن اپڈیٹ")}</button>
             </div>
             <div style="display:flex; gap:6px;">
-              <button type="button" class="copy-btn" data-action="copy-user-link" data-uid="${esc(u.id)}">🔗 Copy Locked Link</button>
-              <button type="button" class="del-btn" data-action="ask-delete-user" data-uid="${esc(u.id)}">🗑️ Remove</button>
+              <button type="button" class="copy-btn" data-action="copy-user-link" data-uid="${esc(u.id)}">🔗 ${bi("Copy Locked Link", "لنک کاپی کریں")}</button>
+              <button type="button" class="del-btn" data-action="ask-delete-user" data-uid="${esc(u.id)}">🗑️ ${bi("Remove", "ہٹائیں")}</button>
             </div>
           </div>
         `).join("")
-      : `<p style="font-size:13px; font-weight:700; color:#64748b; margin-bottom:10px;">No branch admins created yet.</p>`;
+      : `<p style="font-size:13px; font-weight:700; color:#64748b; margin-bottom:10px;">${bi("No branch admins created yet.", "ابھی کوئی برانچ ایڈمن نہیں بنایا گیا۔")}</p>`;
 
     return `
       <div class="field">
-        <label>👥 Active Branch Admins &amp; PIN / Password Change</label>
+        <label>👥 ${bi("Active Branch Admins & PIN / Password Change", "برانچ ایڈمنز اور پن / پاسورڈ تبدیلی")}</label>
         ${userRows}
       </div>
       <hr style="border:none; border-top:1.5px solid #cbd5e1; margin:12px 0;">
       <form id="createUserForm">
         <div class="field">
-          <label>👤 Branch Admin Name (نام)</label>
+          <label>👤 ${bi("Branch Admin Name", "برانچ ایڈمن کا نام")}</label>
           <input type="text" name="name" placeholder="e.g. Nadir Hussain" required>
         </div>
         <div class="field">
-          <label>🏬 Assign Single Branch (صرف ایک برانچ چنیں)</label>
+          <label>🏬 ${bi("Assign Single Branch", "صرف ایک برانچ منتخب کریں")}</label>
           <select name="branch" required>${state.branches.map(b => `<option value="${esc(b)}">🏬 ${esc(b)}</option>`).join("")}</select>
         </div>
         <div class="field">
-          <label>🔑 Set Branch Password / PIN</label>
+          <label>🔑 ${bi("Set Branch Password / PIN", "برانچ پاسورڈ یا پن سیٹ کریں")}</label>
           <input type="text" name="pin" placeholder="e.g. 5678" required>
         </div>
-        <button type="submit" class="submit-btn">➕ Create Branch Admin</button>
+        <button type="submit" class="submit-btn">➕ ${bi("Create Branch Admin", "برانچ ایڈمن بنائیں")}</button>
       </form>
       <hr style="border:none; border-top:1.5px solid #cbd5e1; margin:14px 0;">
       <form id="saveRecoveryContactForm">
         <div class="field">
-          <label>📧 Attach / Update Gmail for Password Reset</label>
+          <label>📧 ${bi("Attach / Update Gmail for Password Reset", "پاسورڈ ری سیٹ کے لیے جی میل محفوظ کریں")}</label>
           <input type="email" name="recoveryEmail" value="${esc(state.recoveryEmail)}" placeholder="example@gmail.com">
         </div>
         <div class="field">
-          <label>📱 Attach / Update Mobile Number for Password Reset</label>
+          <label>📱 ${bi("Attach / Update Mobile Number for Password Reset", "پاسورڈ ری سیٹ کے لیے موبائل نمبر محفوظ کریں")}</label>
           <input type="text" name="recoveryPhone" value="${esc(state.recoveryPhone)}" placeholder="+9665XXXXXXXX">
         </div>
-        <button type="submit" class="submit-btn" style="background:linear-gradient(135deg,#2563eb,#1d4ed8); color:#fff;">💾 Save Gmail &amp; Mobile</button>
+        <button type="submit" class="submit-btn" style="background:linear-gradient(135deg,#2563eb,#1d4ed8); color:#fff;">💾 ${bi("Save Gmail & Mobile", "جی میل اور موبائل محفوظ کریں")}</button>
       </form>
       <hr style="border:none; border-top:1.5px solid #cbd5e1; margin:14px 0;">
       <form id="changeAdminPinForm">
         <div class="field">
-          <label>🔑 Change Owner Password / PIN (Current: ${esc(state.adminPin)})</label>
-          <input type="text" name="newPin" placeholder="New Password or PIN" required>
+          <label>🔑 ${bi(`Change Owner Password / PIN (Current: ${state.adminPin})`, `اونر پاسورڈ / پن تبدیل کریں (موجودہ: ${state.adminPin})`)}</label>
+          <input type="text" name="newPin" placeholder="${esc(bi("New Password or PIN", "نیا پاسورڈ یا پن"))}" required>
         </div>
-        <button type="submit" class="submit-btn" style="background:linear-gradient(135deg,#7c3aed,#6d28d9); color:#fde047;">🔄 Update Owner Password / PIN</button>
+        <button type="submit" class="submit-btn" style="background:linear-gradient(135deg,#7c3aed,#6d28d9); color:#fde047;">🔄 ${bi("Update Owner Password / PIN", "اونر پاسورڈ / پن اپڈیٹ کریں")}</button>
       </form>
     `;
   }
@@ -1837,50 +1855,50 @@
     const hasPhone = Boolean(state.recoveryPhone);
     const contactStatus = (hasEmail || hasPhone)
       ? `<div style="background:#ecfdf5; border:1.5px solid #34d399; border-radius:12px; padding:11px; margin-bottom:12px; font-size:13px; font-weight:800; color:#047857;">
-          ✅ اٹیچ شدہ ریکوری رابطہ موجود ہے:
+          ✅ ${bi("Attached recovery contact found:", "اٹیچ شدہ ریکوری رابطہ موجود ہے:")}
           ${hasEmail ? `<br>📧 Gmail: <strong style="color:#1d4ed8;">${esc(state.recoveryEmail)}</strong>` : ""}
           ${hasPhone ? `<br>📱 Mobile: <strong style="color:#6d28d9;">${esc(state.recoveryPhone)}</strong>` : ""}
         </div>`
       : `<div style="background:#fffbeb; border:1.5px solid #fbbf24; border-radius:12px; padding:11px; margin-bottom:12px; font-size:13px; font-weight:800; color:#b45309;">
-          ⚠️ ابھی کوئی جی میل یا موبائل نمبر اٹیچ نہیں ہے۔ ریکوری کوڈ <strong style="color:#1d4ed8;">${esc(EMERGENCY_RECOVERY_CODE)}</strong> لگا کر نیا پاسورڈ / پن سیٹ کر سکتے ہیں۔
+          ⚠️ ${bi(`No Gmail or mobile attached yet. Use recovery code ${EMERGENCY_RECOVERY_CODE} to set a new password/PIN.`, `ابھی کوئی جی میل یا موبائل نمبر اٹیچ نہیں ہے۔ ریکوری کوڈ ${EMERGENCY_RECOVERY_CODE} لگا کر نیا پاسورڈ / پن سیٹ کر سکتے ہیں۔`)}
         </div>`;
 
-    openModal("📧📱 Password / PIN Recovery", `
+    openModal(`📧📱 ${bi("Password / PIN Recovery", "پاسورڈ / پن ریکوری")}`, `
       ${contactStatus}
       <div style="background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:12px; margin-bottom:14px;">
         <div class="field" style="margin-bottom:8px;">
-          <label>✉️ Firebase جی میل پر ری سیٹ لنک بھیجیں</label>
+          <label>✉️ ${bi("Send Firebase Reset Link to Gmail", "Firebase جی میل پر ری سیٹ لنک بھیجیں")}</label>
           <input type="email" id="resetGmailInput" value="${esc(state.recoveryEmail)}" placeholder="example@gmail.com">
         </div>
         <button type="button" class="submit-btn" style="background:linear-gradient(135deg,#2563eb,#1d4ed8); color:#fff; margin-top:0;" data-action="send-gmail-reset">
-          ✉️ جی میل پر ری سیٹ لنک بھیجیں
+          ✉️ ${bi("Send Reset Link to Gmail", "جی میل پر ری سیٹ لنک بھیجیں")}
         </button>
       </div>
       <form id="resetPasswordForm">
         <div class="field">
-          <label>🔐 کس اکاؤنٹ کا پاسورڈ / پن بدلنا ہے؟</label>
+          <label>🔐 ${bi("Which account password / PIN to reset?", "کس اکاؤنٹ کا پاسورڈ / پن بدلنا ہے؟")}</label>
           <select name="accountType" required>
-            <option value="ADMIN">👑 Super Admin / Owner</option>
+            <option value="ADMIN">👑 ${bi("Super Admin / Owner", "سپر ایڈمن / اونر")}</option>
             ${state.users.map(u => `<option value="USER:${esc(u.id)}">👤 ${esc(u.name)} (${esc(u.branch)})</option>`).join("")}
           </select>
         </div>
         <div class="field">
-          <label>📧📱 جی میل، موبائل نمبر یا ریکوری کوڈ (${esc(EMERGENCY_RECOVERY_CODE)})</label>
+          <label>📧📱 ${bi(`Gmail, Mobile or Recovery Code (${EMERGENCY_RECOVERY_CODE})`, `جی میل، موبائل نمبر یا ریکوری کوڈ (${EMERGENCY_RECOVERY_CODE})`)}</label>
           <input type="text" name="verifyInput" placeholder="Gmail / Mobile or ${esc(EMERGENCY_RECOVERY_CODE)}" required>
         </div>
         <div class="field">
-          <label>🔑 نیا پاسورڈ یا پن کوڈ</label>
-          <input type="text" name="newPassword" placeholder="Enter new password or PIN" required>
+          <label>🔑 ${bi("New Password or PIN", "نیا پاسورڈ یا پن کوڈ")}</label>
+          <input type="text" name="newPassword" placeholder="${esc(bi("Enter new password or PIN", "نیا پاسورڈ یا پن لکھیں"))}" required>
         </div>
         <div class="field">
-          <label>📧 جی میل محفوظ کریں (Optional)</label>
+          <label>📧 ${bi("Save Gmail (Optional)", "جی میل محفوظ کریں (اختیاری)")}</label>
           <input type="email" name="attachEmail" value="${esc(state.recoveryEmail)}" placeholder="example@gmail.com">
         </div>
         <div class="field">
-          <label>📱 موبائل نمبر محفوظ کریں (Optional)</label>
+          <label>📱 ${bi("Save Mobile Number (Optional)", "موبائل نمبر محفوظ کریں (اختیاری)")}</label>
           <input type="text" name="attachPhone" value="${esc(state.recoveryPhone)}" placeholder="+9665XXXXXXXX">
         </div>
-        <button type="submit" class="submit-btn">🔄 پاسورڈ / پن ریسیٹ کریں</button>
+        <button type="submit" class="submit-btn">🔄 ${bi("Reset Password / PIN", "پاسورڈ / پن ریسیٹ کریں")}</button>
       </form>
     `);
   }
@@ -1890,17 +1908,19 @@
     const linkInfo = getSharedLinkBranchInfo();
 
     if (linkInfo && linkInfo.branch) {
-      sel.innerHTML = `<option value="SINGLE_BRANCH:${esc(linkInfo.branch)}">🏬 ${esc(linkInfo.branch)} (Locked Branch)</option>`;
+      sel.innerHTML = `<option value="SINGLE_BRANCH:${esc(linkInfo.branch)}">🏬 ${esc(linkInfo.branch)} (${esc(bi("Locked Branch", "برانچ لاک"))})</option>`;
       sel.value = `SINGLE_BRANCH:${linkInfo.branch}`;
       sel.disabled = true;
     } else {
-      let opts = `<option value="ADMIN">👑 Super Admin / Owner (All Branches)</option>`;
+      let opts = `<option value="ADMIN">👑 ${esc(bi("Super Admin / Owner (All Branches)", "سپر ایڈمن / اونر (تمام برانچز)"))}</option>`;
       state.branches.forEach(bName => {
-        opts += `<option value="SINGLE_BRANCH:${esc(bName)}">🏬 Single Branch Only — ${esc(bName)}</option>`;
+        opts += `<option value="SINGLE_BRANCH:${esc(bName)}">🏬 ${esc(bi("Single Branch Only", "صرف ایک برانچ"))} — ${esc(bName)}</option>`;
       });
       sel.innerHTML = opts;
       sel.disabled = false;
     }
+
+    applyLanguageLabels();
 
     if (session) {
       document.getElementById("loginScreen").classList.add("hidden");
@@ -1919,13 +1939,13 @@
     const badge = document.getElementById("activeRoleBadge");
     const lockedBranch = allowedBranch();
     if (owner && !lockedBranch) {
-      badge.textContent = "OWNER";
+      badge.textContent = state.lang === "ur" ? "اونر" : "OWNER";
       badge.style.background = "#fde047";
     } else if (lockedBranch) {
-      badge.textContent = lockedBranch.toUpperCase() + " ONLY";
+      badge.textContent = lockedBranch.toUpperCase();
       badge.style.background = "#a7f3d0";
     } else if (session) {
-      badge.textContent = "USER";
+      badge.textContent = state.lang === "ur" ? "یوزر" : "USER";
       badge.style.background = "#a7f3d0";
     }
   }
@@ -1944,9 +1964,9 @@
         document.getElementById("loginScreen").classList.add("hidden");
         applyPermissions();
         renderAll();
-        showToast("Welcome Owner");
+        showToast(bi("Welcome Owner", "خوش آمدید اونر"));
       } else {
-        showToast("پاسورڈ یا پن کوڈ غلط ہے!");
+        showToast(bi("Incorrect password or PIN!", "پاسورڈ یا پن کوڈ غلط ہے!"));
       }
     } else if (userVal.startsWith("SINGLE_BRANCH:")) {
       const bName = (linkInfo && linkInfo.branch) ? linkInfo.branch : userVal.slice("SINGLE_BRANCH:".length);
@@ -1967,9 +1987,9 @@
         document.getElementById("loginScreen").classList.add("hidden");
         applyPermissions();
         renderAll();
-        showToast(`Welcome — ${bName}`);
+        showToast(`${bi("Welcome", "خوش آمدید")} — ${bName}`);
       } else {
-        showToast("پاسورڈ یا پن کوڈ غلط ہے!");
+        showToast(bi("Incorrect password or PIN!", "پاسورڈ یا پن کوڈ غلط ہے!"));
       }
     }
   });
@@ -1998,7 +2018,7 @@
     }
     sel.disabled = false;
     const desired = sel.dataset.userSelected ? sel.value : loadSavedBranchFilter();
-    sel.innerHTML = `<option value="ALL">🏬 All Branches (تمام برانچز)</option>` +
+    sel.innerHTML = `<option value="ALL">🏬 ${esc(bi("All Branches", "تمام برانچز"))}</option>` +
       state.branches.map(b => `<option value="${esc(b)}">🏬 ${esc(b)}</option>`).join("");
     if (desired && (state.branches.includes(desired) || desired === "ALL")) sel.value = desired;
     else sel.value = "ALL";
@@ -2017,7 +2037,7 @@
     }
     sel.disabled = false;
     const current = sel.value || "ALL";
-    sel.innerHTML = `<option value="ALL">🏬 All Branches</option>` +
+    sel.innerHTML = `<option value="ALL">🏬 ${esc(bi("All Branches", "تمام برانچز"))}</option>` +
       state.branches.map(b => `<option value="${esc(b)}">🏬 ${esc(b)}</option>`).join("");
     if (current && (state.branches.includes(current) || current === "ALL")) sel.value = current;
     else sel.value = "ALL";
@@ -2030,14 +2050,17 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "abtn custom-pill";
-      btn.style.background = opt.flow === "in"
+      const flow = opt.flow || "out";
+      btn.style.background = flow === "in"
         ? "linear-gradient(135deg, #0d9488, #0f766e)"
-        : "linear-gradient(135deg, #be123c, #9f1239)";
+        : flow === "payment"
+        ? "linear-gradient(135deg, #be123c, #9f1239)"
+        : "linear-gradient(135deg, #6d28d9, #5b21b6)";
       btn.dataset.action = "open-entry";
       btn.dataset.type = "custom";
       btn.dataset.customName = opt.name;
-      btn.dataset.customFlow = opt.flow;
-      const ico = opt.flow === "in" ? "📥" : "📤";
+      btn.dataset.customFlow = flow;
+      const ico = flow === "in" ? "📥" : flow === "payment" ? "💸" : "⚡";
       btn.innerHTML = `<span class="abtn-ico">${ico}</span> + ${esc(opt.name)}`;
       bar.appendChild(btn);
     });
@@ -2050,7 +2073,9 @@
     const today = todayStr();
 
     document.getElementById("dashHeading").textContent =
-      branchVal === "ALL" ? "📊 Main Dashboard (All Branches)" : `🏬 Branch Dashboard — ${branchVal}`;
+      branchVal === "ALL"
+        ? `📊 ${bi("Main Dashboard", "مین ڈیش بورڈ")}`
+        : `🏬 ${bi("Branch Dashboard", "برانچ ڈیش بورڈ")} — ${branchVal}`;
 
     const filtered = branchVal === "ALL"
       ? state.entries
@@ -2089,9 +2114,9 @@
 
     document.getElementById("valDailySale").textContent = fmt(dailySale);
     document.getElementById("valTotalSale").textContent = fmt(totalSale);
-    document.getElementById("subTotalSale").textContent = `${saleCount} entries`;
+    document.getElementById("subTotalSale").textContent = `${saleCount} ${bi("entries", "انٹریز")}`;
     document.getElementById("valTotalPurchase").textContent = fmt(totalPurchase);
-    document.getElementById("subTotalPurchase").textContent = `${purchaseCount} entries`;
+    document.getElementById("subTotalPurchase").textContent = `${purchaseCount} ${bi("entries", "انٹریز")}`;
     document.getElementById("valProfit").textContent = fmt(profit);
     document.getElementById("valCapital").textContent = fmt(totalCapital + totalReceiveIn);
     document.getElementById("valExpenses").textContent = fmt(totalExpense + totalPaymentOut + customOut);
@@ -2123,7 +2148,7 @@
         <td style="color:#0f766e; font-weight:800;">${fmt(bPur)}</td>
         <td style="color:#b45309; font-weight:800;">${fmt(bExp + bPay + bCOut)}</td>
         <td style="font-weight:900; color:${bProf >= 0 ? '#047857' : '#dc2626'};">${fmt(bProf)}</td>
-        <td><button type="button" class="stmt-mini-btn" data-action="open-branch-statement" data-branch="${esc(bName)}">📄 Statement</button></td>
+        <td><button type="button" class="stmt-mini-btn" data-action="open-branch-statement" data-branch="${esc(bName)}">📄 ${esc(bi("Statement", "اسٹیٹمنٹ"))}</button></td>
       </tr>`;
     }).join("");
 
@@ -2161,7 +2186,7 @@
     const tbody = document.getElementById(targetId);
     const allowDel = canDeleteAny();
     if (!list.length) {
-      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#6d28d9; font-weight:800; padding:18px;">No entries yet.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#6d28d9; font-weight:800; padding:18px;">${esc(bi("No entries yet.", "ابھی کوئی انٹری موجود نہیں ہے۔"))}</td></tr>`;
       return;
     }
     tbody.innerHTML = list.map(e => {
@@ -2177,7 +2202,15 @@
         : e.type === "receive" ? "📥"
         : e.type === "expense" ? "🧾"
         : e.type === "capital" ? "💰" : "⚡";
-      const label = e.customName ? e.customName : e.type === "receive" ? "RECEIVED" : e.type.toUpperCase();
+      const typeMap = {
+        sale: bi("SALE", "سیل"),
+        purchase: bi("PURCHASE", "خریداری"),
+        payment: bi("PAYMENT", "پیمنٹ"),
+        receive: bi("RECEIVED", "وصولی"),
+        expense: bi("EXPENSE", "خرچہ"),
+        capital: bi("CAPITAL", "سرمایہ / آمد")
+      };
+      const label = e.customName ? e.customName : (typeMap[e.type] || e.type.toUpperCase());
       const amtColor = (e.type === "sale" || e.type === "capital" || e.type === "receive") ? "#047857" : e.type === "payment" ? "#be123c" : e.type === "purchase" ? "#1d4ed8" : "#b45309";
       const partyBtn = e.party
         ? `<button type="button" class="person-link" data-action="open-party-statement" data-party="${esc(e.party)}" data-branch="${esc(e.branch)}">🤝 ${esc(e.party)}</button>`
@@ -2192,8 +2225,8 @@
         <td><strong style="color:${amtColor}; font-weight:900;">${fmt(e.amount)}</strong></td>
         <td>
           <div style="display:flex; gap:5px; flex-wrap:wrap;">
-            ${allowDel ? `<button type="button" class="edit-btn" data-action="open-edit-entry" data-id="${esc(e.id)}">✏️ Edit</button>` : ""}
-            ${allowDel ? `<button type="button" class="del-btn" data-action="ask-delete-entry" data-id="${esc(e.id)}">🗑️ Delete</button>` : `<span style="color:#94a3b8; font-size:11px;">🔒 No Delete</span>`}
+            ${allowDel ? `<button type="button" class="edit-btn" data-action="open-edit-entry" data-id="${esc(e.id)}">✏️ ${esc(bi("Edit", "ایڈٹ"))}</button>` : ""}
+            ${allowDel ? `<button type="button" class="del-btn" data-action="ask-delete-entry" data-id="${esc(e.id)}">🗑️ ${esc(bi("Delete", "ڈیلیٹ"))}</button>` : `<span style="color:#94a3b8; font-size:11px;">🔒</span>`}
           </div>
         </td>
       </tr>`;
@@ -2223,9 +2256,9 @@
 
     if (!list.length) {
       const msg = (q || chosenBranch !== "ALL" || filterMode !== "ALL")
-        ? "No matching supplier or account found."
-        : 'No supplier or party added yet. Use "+ Add Supplier" above.';
-      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#0f766e; font-weight:800; padding:18px;">${msg}</td></tr>`;
+        ? bi("No matching supplier or account found.", "کوئی سپلائر یا کھاتہ نہیں ملا۔")
+        : bi("No supplier or party added yet. Use '+ Add Supplier' above.", "ابھی کوئی سپلائر یا پارٹی ایڈ نہیں ہوئی۔ اوپر '+ Add Supplier' استعمال کریں۔");
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#0f766e; font-weight:800; padding:18px;">${esc(msg)}</td></tr>`;
       return;
     }
 
@@ -2259,8 +2292,8 @@
     if (!list.length) {
       return `
         <div style="text-align:center; padding:18px;">
-          <p style="font-size:16px; font-weight:800; color:#b45309; margin-bottom:14px;">پہلے کوئی سپلائر رجسٹر کریں، پھر پیمنٹ پیج پر ان کے نام آئیں گے۔</p>
-          <button type="button" class="submit-btn" data-action="open-add-supplier-modal">🤝 + Add Supplier Now</button>
+          <p style="font-size:16px; font-weight:800; color:#b45309; margin-bottom:14px;">${esc(bi("Register a supplier first so their name appears here.", "پہلے کوئی سپلائر رجسٹر کریں، پھر پیمنٹ پیج پر ان کے نام آئیں گے۔"))}</p>
+          <button type="button" class="submit-btn" data-action="open-add-supplier-modal">🤝 ${esc(bi("+ Add Supplier Now", "+ ابھی سپلائر ایڈ کریں"))}</button>
         </div>
       `;
     }
@@ -2270,45 +2303,45 @@
 
     const optionsHtml = list.map(sp => {
       const sStats = getSupplierAccountStats(sp);
-      return `<option value="${esc(sp.id)}" ${sp.id === chosen.id ? "selected" : ""}>🤝 ${esc(sp.name)} (${esc(sp.branch)}) — Balance: ${formatNetBalance(sStats.netOursMinusTheirs)}</option>`;
+      return `<option value="${esc(sp.id)}" ${sp.id === chosen.id ? "selected" : ""}>🤝 ${esc(sp.name)} (${esc(sp.branch)}) — ${esc(bi("Balance", "بیلنس"))}: ${formatNetBalance(sStats.netOursMinusTheirs)}</option>`;
     }).join("");
 
     return `
       <form id="supplierPayForm">
         <div class="field">
-          <label>🤝 Select Registered Supplier</label>
+          <label>🤝 ${esc(bi("Select Registered Supplier", "رجسٹرڈ سپلائر منتخب کریں"))}</label>
           <select id="paySupplierSelect" name="supplierId" required>${optionsHtml}</select>
         </div>
 
         <div id="paySupplierSummaryBox" class="tenure-banner" style="margin-bottom:16px; font-size:16px;">
-          🏬 Branch: <strong>${esc(chosen.branch)}</strong> •
-          📥 اس نے دیا: <strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong> •
-          💸 ہم نے دیا: <strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong> •
-          ⚖️ باقی بیلنس: <strong style="color:${st.netOursMinusTheirs >= 0 ? '#047857' : '#dc2626'};">${formatNetBalance(st.netOursMinusTheirs)}</strong>
+          🏬 ${esc(bi("Branch", "برانچ"))}: <strong>${esc(chosen.branch)}</strong> •
+          📥 ${esc(bi("Given In", "اس نے دیا"))}: <strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong> •
+          💸 ${esc(bi("Given Out", "ہم نے دیا"))}: <strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong> •
+          ⚖️ ${esc(bi("Balance", "باقی بیلنس"))}: <strong style="color:${st.netOursMinusTheirs >= 0 ? '#047857' : '#dc2626'};">${formatNetBalance(st.netOursMinusTheirs)}</strong>
         </div>
 
         <div class="field">
-          <label>📅 Payment Date</label>
+          <label>📅 ${esc(bi("Payment Date", "ادائیگی کی تاریخ"))}</label>
           <input type="date" name="date" value="${todayStr()}" required>
         </div>
 
         <div class="field">
-          <label>🧾 Receipt / Cheque #</label>
+          <label>🧾 ${esc(bi("Receipt / Cheque #", "رسید / چیک نمبر"))}</label>
           <input type="text" name="refNo" placeholder="e.g. CHQ-104 / RCP-55">
         </div>
 
         <div class="field">
-          <label>💵 Amount Paid in SAR</label>
+          <label>💵 ${esc(bi("Amount Paid in SAR", "دی گئی رقم"))}</label>
           <input type="number" step="0.01" min="0.01" name="amount" placeholder="0.00" required>
         </div>
 
         <div class="field">
-          <label>📝 Payment Note</label>
+          <label>📝 ${esc(bi("Payment Note", "تفصیل / نوٹ"))}</label>
           <input type="text" name="note" placeholder="e.g. Cash / Bank Transfer / Cheque">
         </div>
 
         <button type="submit" class="submit-btn" style="background:linear-gradient(135deg,#be123c,#e11d48); color:#fde047;">
-          💸 Save Payment
+          💸 ${esc(bi("Save Payment", "پیمنٹ محفوظ کریں"))}
         </button>
       </form>
     `;
@@ -2321,8 +2354,8 @@
     if (!list.length) {
       return `
         <div style="text-align:center; padding:18px;">
-          <p style="font-size:16px; font-weight:800; color:#0f766e; margin-bottom:14px;">پہلے کوئی کسٹمر یا سپلائر رجسٹر کریں، پھر وصولی کے لیے اس کا کھاتہ منتخب کریں۔</p>
-          <button type="button" class="submit-btn" data-action="open-add-supplier-modal">🤝 + Add Party / Supplier Now</button>
+          <p style="font-size:16px; font-weight:800; color:#0f766e; margin-bottom:14px;">${esc(bi("Register a party or supplier first to record collection.", "پہلے کوئی کسٹمر یا سپلائر رجسٹر کریں، پھر وصولی کے لیے اس کا کھاتہ منتخب کریں۔"))}</p>
+          <button type="button" class="submit-btn" data-action="open-add-supplier-modal">🤝 ${esc(bi("+ Add Party / Supplier Now", "+ ابھی اکاؤنٹ ایڈ کریں"))}</button>
         </div>
       `;
     }
@@ -2332,45 +2365,45 @@
 
     const optionsHtml = list.map(sp => {
       const sStats = getSupplierAccountStats(sp);
-      return `<option value="${esc(sp.id)}" ${sp.id === chosen.id ? "selected" : ""}>🤝 ${esc(sp.name)} (${esc(sp.branch)}) — Balance: ${formatNetBalance(sStats.netOursMinusTheirs)}</option>`;
+      return `<option value="${esc(sp.id)}" ${sp.id === chosen.id ? "selected" : ""}>🤝 ${esc(sp.name)} (${esc(sp.branch)}) — ${esc(bi("Balance", "بیلنس"))}: ${formatNetBalance(sStats.netOursMinusTheirs)}</option>`;
     }).join("");
 
     return `
       <form id="partyReceiveForm">
         <div class="field">
-          <label>🤝 Select Party / Supplier</label>
+          <label>🤝 ${esc(bi("Select Party / Supplier", "پارٹی یا سپلائر منتخب کریں"))}</label>
           <select id="recPartySelect" name="supplierId" required>${optionsHtml}</select>
         </div>
 
         <div id="recPartySummaryBox" class="tenure-banner" style="margin-bottom:16px; font-size:16px;">
-          🏬 Branch: <strong>${esc(chosen.branch)}</strong> •
-          📥 اس نے دیا: <strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong> •
-          💸 ہم نے دیا: <strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong> •
-          ⚖️ باقی بیلنس: <strong style="color:${st.netOursMinusTheirs >= 0 ? '#047857' : '#dc2626'};">${formatNetBalance(st.netOursMinusTheirs)}</strong>
+          🏬 ${esc(bi("Branch", "برانچ"))}: <strong>${esc(chosen.branch)}</strong> •
+          📥 ${esc(bi("Given In", "اس نے دیا"))}: <strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong> •
+          💸 ${esc(bi("Given Out", "ہم نے دیا"))}: <strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong> •
+          ⚖️ ${esc(bi("Balance", "باقی بیلنس"))}: <strong style="color:${st.netOursMinusTheirs >= 0 ? '#047857' : '#dc2626'};">${formatNetBalance(st.netOursMinusTheirs)}</strong>
         </div>
 
         <div class="field">
-          <label>📅 Collection Date</label>
+          <label>📅 ${esc(bi("Collection Date", "وصولی کی تاریخ"))}</label>
           <input type="date" name="date" value="${todayStr()}" required>
         </div>
 
         <div class="field">
-          <label>🧾 Receipt / Cheque #</label>
+          <label>🧾 ${esc(bi("Receipt / Cheque #", "رسید / چیک نمبر"))}</label>
           <input type="text" name="refNo" placeholder="e.g. RCP-209 / CHQ-88">
         </div>
 
         <div class="field">
-          <label>💵 Amount Received in SAR</label>
+          <label>💵 ${esc(bi("Amount Received in SAR", "وصول شدہ رقم"))}</label>
           <input type="number" step="0.01" min="0.01" name="amount" placeholder="0.00" required>
         </div>
 
         <div class="field">
-          <label>📝 Collection Note</label>
+          <label>📝 ${esc(bi("Collection Note", "تفصیل / نوٹ"))}</label>
           <input type="text" name="note" placeholder="e.g. Cash / Bank Transfer / Cheque">
         </div>
 
         <button type="submit" class="submit-btn" style="background:linear-gradient(135deg,#0f766e,#059669); color:#fde047;">
-          📥 Save Receipt
+          📥 ${esc(bi("Save Receipt", "وصولی محفوظ کریں"))}
         </button>
       </form>
     `;
@@ -2396,48 +2429,48 @@
       ? bEntries.slice().reverse().map(e => `
           <tr>
             <td style="color:#0369a1; font-weight:800;">${esc(e.date)}</td>
-            <td style="color:#6d28d9; font-weight:900;">${esc(e.customName || (e.type === "receive" ? "RECEIVED" : e.type.toUpperCase()))}</td>
+            <td style="color:#6d28d9; font-weight:900;">${esc(e.customName || (e.type === "receive" ? bi("RECEIVED", "وصولی") : e.type.toUpperCase()))}</td>
             <td style="color:#047857; font-weight:800;">${esc(e.party || "-")}</td>
             <td style="color:#6d28d9; font-weight:800;">${esc(e.refNo || "-")}</td>
             <td style="color:#334155;">${esc(e.desc || "-")}</td>
             <td><strong style="color:#b45309; font-weight:900;">${fmt(e.amount)}</strong></td>
           </tr>
         `).join("")
-      : `<tr><td colspan="6" style="text-align:center; color:#6d28d9; font-weight:800; padding:12px;">Is branch ki koi entry darj nahi hai.</td></tr>`;
+      : `<tr><td colspan="6" style="text-align:center; color:#6d28d9; font-weight:800; padding:12px;">${esc(bi("No entries recorded for this branch.", "اس برانچ کی کوئی انٹری درج نہیں ہے۔"))}</td></tr>`;
 
     return `
       <div class="stmt-toolbar no-print-in-stmt">
-        <button type="button" class="stmt-print-btn" data-action="print-branch-statement" data-branch="${esc(branchName)}">🖨️ Print Statement</button>
+        <button type="button" class="stmt-print-btn" data-action="print-branch-statement" data-branch="${esc(branchName)}">🖨️ ${esc(bi("Print Statement", "پرنٹ اسٹیٹمنٹ"))}</button>
       </div>
       ${buildStatementTopGreenBanner()}
       <div class="stmt-header">
         <div>
-          <h4>🏬 ${esc(branchName)} — Branch Statement</h4>
-          <p>👷‍♂️ Staff: ${bStaff.length} • 📋 Entries: ${bEntries.length}</p>
+          <h4>🏬 ${esc(branchName)} — ${esc(bi("Branch Statement", "برانچ اسٹیٹمنٹ"))}</h4>
+          <p>👷‍♂️ ${esc(bi("Staff", "اسٹاف"))}: ${bStaff.length} • 📋 ${esc(bi("Entries", "انٹریز"))}: ${bEntries.length}</p>
         </div>
       </div>
       <div class="stmt-grid">
-        <div class="stmt-box c-green"><small>📈 کل سیل (Total Sale)</small><strong style="color:#047857;">${fmt(sale)}</strong></div>
-        <div class="stmt-box c-blue"><small>🛒 کل خریداری (Purchase)</small><strong style="color:#1d4ed8;">${fmt(purchase)}</strong></div>
-        <div class="stmt-box c-teal"><small>📥 وصولی (Collected In)</small><strong style="color:#0f766e;">${fmt(receiveIn)}</strong></div>
-        <div class="stmt-box c-amber"><small>🧾 خرچہ + پیمنٹ (Expenses &amp; Paid)</small><strong style="color:#b45309;">${fmt(expense + paymentOut + cOut)}</strong></div>
+        <div class="stmt-box c-green"><small>📈 ${esc(bi("Total Sale", "کل سیل"))}</small><strong style="color:#047857;">${fmt(sale)}</strong></div>
+        <div class="stmt-box c-blue"><small>🛒 ${esc(bi("Total Purchase", "کل خریداری"))}</small><strong style="color:#1d4ed8;">${fmt(purchase)}</strong></div>
+        <div class="stmt-box c-teal"><small>📥 ${esc(bi("Collected In", "کل وصولی"))}</small><strong style="color:#0f766e;">${fmt(receiveIn)}</strong></div>
+        <div class="stmt-box c-amber"><small>🧾 ${esc(bi("Expenses & Paid", "خرچہ + پیمنٹ"))}</small><strong style="color:#b45309;">${fmt(expense + paymentOut + cOut)}</strong></div>
       </div>
       <div class="stmt-box c-purple" style="margin-bottom:14px;">
-        <small>💎 منافع / نقصان (Profit / Loss)</small>
+        <small>💎 ${esc(bi("Profit / Loss", "منافع / نقصان"))}</small>
         <strong style="color:${profit >= 0 ? '#047857' : '#dc2626'};">${fmt(profit)}</strong>
       </div>
       <div style="margin-bottom:0;">
-        <span class="stmt-section-title">📋 ${esc(branchName)} — مکمل تفصیل (Branch Ledger)</span>
+        <span class="stmt-section-title">📋 ${esc(branchName)} — ${esc(bi("Branch Ledger", "مکمل تفصیل"))}</span>
         <div class="table-wrap">
           <table style="min-width:480px;">
             <thead>
               <tr>
-                <th>📅 DATE</th>
-                <th>🏷️ TYPE</th>
-                <th>👤 WHO / PARTY</th>
-                <th>🧾 RECEIPT / CHEQUE #</th>
-                <th>📝 DESC</th>
-                <th>💵 AMOUNT</th>
+                <th>📅 ${esc(bi("DATE", "تاریخ"))}</th>
+                <th>🏷️ ${esc(bi("TYPE", "قسم"))}</th>
+                <th>👤 ${esc(bi("WHO / PARTY", "نام / پارٹی"))}</th>
+                <th>🧾 ${esc(bi("RECEIPT / CHEQUE #", "رسید / چیک #"))}</th>
+                <th>📝 ${esc(bi("DESC", "تفصیل"))}</th>
+                <th>💵 ${esc(bi("AMOUNT", "رقم"))}</th>
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
@@ -2457,13 +2490,13 @@
           const typeLabel = e.customName
             ? e.customName
             : e.type === "sale"
-            ? "ہم نے دیا (SALE)"
+            ? bi("SALE (Given Out)", "ہم نے دیا (سیل)")
             : e.type === "payment"
-            ? "ہم نے دیا (PAYMENT)"
+            ? bi("PAYMENT (Given Out)", "ہم نے دیا (پیمنٹ)")
             : e.type === "purchase"
-            ? "اس نے دیا (PURCHASE)"
+            ? bi("PURCHASE (Given In)", "اس نے دیا (خرید)")
             : e.type === "receive"
-            ? "اس نے دیا (RECEIVED)"
+            ? bi("RECEIVED (Given In)", "اس نے دیا (وصولی)")
             : e.type.toUpperCase();
           return `
             <tr>
@@ -2475,48 +2508,48 @@
               <td class="no-print-in-stmt">
                 ${allowEditDel
                   ? `<div style="display:flex; gap:5px;">
-                      <button type="button" class="edit-btn" data-action="open-edit-entry" data-id="${esc(e.id)}" data-rparty="${esc(partyName)}" data-rbranch="${esc(branchName || "")}">✏️ Edit</button>
-                      <button type="button" class="del-btn" data-action="ask-delete-entry" data-id="${esc(e.id)}" data-rparty="${esc(partyName)}" data-rbranch="${esc(branchName || "")}">🗑️ Delete</button>
+                      <button type="button" class="edit-btn" data-action="open-edit-entry" data-id="${esc(e.id)}" data-rparty="${esc(partyName)}" data-rbranch="${esc(branchName || "")}">✏️ ${esc(bi("Edit", "ایڈٹ"))}</button>
+                      <button type="button" class="del-btn" data-action="ask-delete-entry" data-id="${esc(e.id)}" data-rparty="${esc(partyName)}" data-rbranch="${esc(branchName || "")}">🗑️ ${esc(bi("Delete", "ڈیلیٹ"))}</button>
                     </div>`
                   : `<span style="color:#94a3b8; font-size:11px;">🔒</span>`}
               </td>
             </tr>
           `;
         }).join("")
-      : `<tr><td colspan="6" style="text-align:center; color:#6d28d9; font-weight:800; padding:12px;">Koi record nahi mila.</td></tr>`;
+      : `<tr><td colspan="6" style="text-align:center; color:#6d28d9; font-weight:800; padding:12px;">${esc(bi("No record found.", "کوئی ریکارڈ نہیں ملا۔"))}</td></tr>`;
 
     const isPositiveBalance = st.netOursMinusTheirs >= 0;
     const balBarClass = isPositiveBalance ? "bal-ours-green" : "bal-theirs-red";
 
     return `
       <div class="stmt-toolbar no-print-in-stmt">
-        <button type="button" class="stmt-print-btn" data-action="print-party-statement" data-party="${esc(partyName)}" data-branch="${esc(branchName)}">🖨️ Print Statement</button>
+        <button type="button" class="stmt-print-btn" data-action="print-party-statement" data-party="${esc(partyName)}" data-branch="${esc(branchName)}">🖨️ ${esc(bi("Print Statement", "پرنٹ اسٹیٹمنٹ"))}</button>
       </div>
       ${buildStatementTopGreenBanner()}
       <div class="stmt-header">
         <div>
-          <h4>🤝 ${esc(partyName)} — Account Statement</h4>
-          <p>🏬 Branch: ${esc(branchName || "All")} • 📋 Transactions: ${matches.length}</p>
+          <h4>🤝 ${esc(partyName)} — ${esc(bi("Account Statement", "کھاتہ اسٹیٹمنٹ"))}</h4>
+          <p>🏬 ${esc(bi("Branch", "برانچ"))}: ${esc(branchName || bi("All", "تمام"))} • 📋 ${esc(bi("Transactions", "انٹریز"))}: ${matches.length}</p>
         </div>
       </div>
       <div class="stmt-grid">
-        <div class="stmt-box c-teal"><small>📥 اس نے دیا (Given In)</small><strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong></div>
-        <div class="stmt-box c-blue"><small>💸 ہم نے دیا (Given Out)</small><strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong></div>
+        <div class="stmt-box c-teal"><small>📥 ${esc(bi("Given In", "اس نے دیا"))}</small><strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong></div>
+        <div class="stmt-box c-blue"><small>💸 ${esc(bi("Given Out", "ہم نے دیا"))}</small><strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong></div>
       </div>
       <div class="balance-full-bar ${balBarClass}">
-        <span class="bal-label">⚖️ باقی بیلنس (Receivable / Remaining Balance)</span>
+        <span class="bal-label">⚖️ ${esc(bi("Remaining Balance", "باقی بیلنس"))}</span>
         <span class="bal-amount">${formatNetBalance(st.netOursMinusTheirs)}</span>
       </div>
       <div class="table-wrap">
         <table style="min-width:500px;">
           <thead>
             <tr>
-              <th>📅 DATE</th>
-              <th>🏷️ TYPE</th>
-              <th>🧾 RECEIPT / CHEQUE #</th>
-              <th>📝 DESC</th>
-              <th>💵 AMOUNT</th>
-              <th class="no-print-in-stmt">⚙️ ACTION</th>
+              <th>📅 ${esc(bi("DATE", "تاریخ"))}</th>
+              <th>🏷️ ${esc(bi("TYPE", "قسم"))}</th>
+              <th>🧾 ${esc(bi("RECEIPT / CHEQUE #", "رسید / چیک #"))}</th>
+              <th>📝 ${esc(bi("DESC", "تفصیل"))}</th>
+              <th>💵 ${esc(bi("AMOUNT", "رقم"))}</th>
+              <th class="no-print-in-stmt">⚙️ ${esc(bi("ACTION", "عمل"))}</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
@@ -2537,11 +2570,11 @@
     }
 
     document.getElementById("staffPageTitle").textContent = locked
-      ? `👥 ${locked} — Staff List (اسٹاف لسٹ)`
-      : "👥 Staff Directory by Branch (ہر برانچ کی الگ اور ترتیب وار لسٹ)";
+      ? `👥 ${locked} — ${bi("Staff List", "اسٹاف لسٹ")}`
+      : `👥 ${bi("Staff Directory by Branch", "برانچ کے مطابق اسٹاف لسٹ")}`;
 
     if (!orderedBranches.length) {
-      container.innerHTML = `<div class="panel"><p style="text-align:center; color:#6d28d9; font-weight:800; padding:18px;">No branches found.</p></div>`;
+      container.innerHTML = `<div class="panel"><p style="text-align:center; color:#6d28d9; font-weight:800; padding:18px;">${esc(bi("No branches found.", "کوئی برانچ موجود نہیں۔"))}</p></div>`;
       return;
     }
 
@@ -2553,9 +2586,9 @@
           <div class="branch-group-card">
             <div class="branch-group-head">
               <div class="branch-group-title">🏬 ${bIndex + 1}. ${esc(bName)}</div>
-              <span class="branch-count-pill">0 Staff</span>
+              <span class="branch-count-pill">0 ${esc(bi("Staff", "اسٹاف"))}</span>
             </div>
-            <p style="text-align:center; color:#6d28d9; font-weight:800; padding:14px; font-size:12px;">Is branch mein abhi koi staff add nahi hua.</p>
+            <p style="text-align:center; color:#6d28d9; font-weight:800; padding:14px; font-size:12px;">${esc(bi("No staff added in this branch yet.", "اس برانچ میں ابھی کوئی اسٹاف ایڈ نہیں ہوا۔"))}</p>
           </div>
         `;
       }
@@ -2572,34 +2605,34 @@
                   👷‍♂️ ${esc(s.name)} 📄
                 </button>
               </td>
-              <td style="color:#0f766e; font-weight:800;">🛠️ ${esc(s.role || "Worker")}</td>
-              <td style="color:#1d4ed8; font-weight:900;">${fmt(earned)} <span style="color:#475569; font-size:10px;">(${fmt(s.salary)}/mo)</span></td>
-              <td style="color:#b45309; font-weight:900;">${lDays} دِن</td>
+              <td style="color:#0f766e; font-weight:800;">🛠️ ${esc(s.role || bi("Worker", "ورکر"))}</td>
+              <td style="color:#1d4ed8; font-weight:900;">${fmt(earned)} <span style="color:#475569; font-size:10px;">(${fmt(s.salary)}/${esc(bi("mo", "ماہ"))})</span></td>
+              <td style="color:#b45309; font-weight:900;">${lDays} ${esc(bi("days", "دِن"))}</td>
               <td style="color:#6d28d9; font-weight:900;">${fmt(s.taken)}</td>
               <td style="color:${rem >= 0 ? '#047857' : '#dc2626'}; font-weight:900;">${fmt(rem)}</td>
-              <td>${canDeleteAny() ? `<button type="button" class="del-btn" data-action="ask-delete-staff" data-id="${esc(s.id)}">🗑️ Delete</button>` : `<span style="color:#94a3b8; font-size:11px;">🔒 No Delete</span>`}</td>
+              <td>${canDeleteAny() ? `<button type="button" class="del-btn" data-action="ask-delete-staff" data-id="${esc(s.id)}">🗑️ ${esc(bi("Delete", "ڈیلیٹ"))}</button>` : `<span style="color:#94a3b8; font-size:11px;">🔒</span>`}</td>
             </tr>`;
           }).join("")
-        : `<tr><td colspan="8" style="text-align:center; color:#6d28d9; font-weight:800; padding:14px;">No staff in ${esc(bName)}.</td></tr>`;
+        : `<tr><td colspan="8" style="text-align:center; color:#6d28d9; font-weight:800; padding:14px;">${esc(bi(`No staff in ${bName}.`, `${bName} میں کوئی اسٹاف نہیں۔`))}</td></tr>`;
 
       return `
         <div class="branch-group-card">
           <div class="branch-group-head">
             <div class="branch-group-title">🏬 ${bIndex + 1}. ${esc(bName)}</div>
-            <span class="branch-count-pill">👥 ${branchPeople.length} Staff</span>
+            <span class="branch-count-pill">👥 ${branchPeople.length} ${esc(bi("Staff", "اسٹاف"))}</span>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>#</th>
-                  <th>👷‍♂️ NAME</th>
-                  <th>🛠️ ROLE</th>
-                  <th>💼 TOTAL SALARY</th>
-                  <th>🏖️ LEAVES</th>
-                  <th>💸 TAKEN</th>
-                  <th>💵 REMAINING</th>
-                  <th>⚙️ ACTION</th>
+                  <th>👷‍♂️ ${esc(bi("NAME", "نام"))}</th>
+                  <th>🛠️ ${esc(bi("ROLE", "کام"))}</th>
+                  <th>💼 ${esc(bi("TOTAL SALARY", "کل تنخواہ"))}</th>
+                  <th>🏖️ ${esc(bi("LEAVES", "چھٹیاں"))}</th>
+                  <th>💸 ${esc(bi("TAKEN", "لیا ہوا"))}</th>
+                  <th>💵 ${esc(bi("REMAINING", "باقی"))}</th>
+                  <th>⚙️ ${esc(bi("ACTION", "عمل"))}</th>
                 </tr>
               </thead>
               <tbody>${rowsHtml}</tbody>
@@ -2612,7 +2645,7 @@
 
   function buildStaffStatementHtml(staffId) {
     const person = state.staff.find(s => s.id === staffId);
-    if (!person) return `<p style="font-size:13px; color:#dc2626;">Staff record not found.</p>`;
+    if (!person) return `<p style="font-size:13px; color:#dc2626;">${esc(bi("Staff record not found.", "اسٹاف ریکارڈ نہیں ملا۔"))}</p>`;
 
     const monthlySalary = Number(person.salary) || 0;
     const tenure = getStaffTenureInfo(person);
@@ -2636,85 +2669,85 @@
           return `
             <tr>
               <td style="color:#0369a1; font-weight:800;">${esc(l.date || "-")}</td>
-              <td style="color:#b45309; font-weight:900;">${esc(l.days)} دِن</td>
-              <td style="color:#334155;">${esc(l.reason || "چھٹی")}</td>
+              <td style="color:#b45309; font-weight:900;">${esc(l.days)} ${esc(bi("days", "دِن"))}</td>
+              <td style="color:#334155;">${esc(l.reason || bi("Leave", "چھٹی"))}</td>
               <td style="color:#dc2626; font-weight:900;">-${fmt(cutAmt)}</td>
               <td class="no-print-in-stmt">${canDeleteAny() ? `<button type="button" class="del-btn" data-action="remove-staff-leave" data-sid="${esc(person.id)}" data-lidx="${leaveLogs.length - 1 - idx}">✕</button>` : `<span style="color:#94a3b8; font-size:10px;">🔒</span>`}</td>
             </tr>
           `;
         }).join("")
-      : `<tr><td colspan="5" style="text-align:center; color:#b45309; font-weight:800; padding:10px;">کوئی چھٹی ایڈ نہیں ہوئی۔</td></tr>`;
+      : `<tr><td colspan="5" style="text-align:center; color:#b45309; font-weight:800; padding:10px;">${esc(bi("No leaves added.", "کوئی چھٹی ایڈ نہیں ہوئی۔"))}</td></tr>`;
 
     const rowsHtml = personEntries.length
       ? personEntries.slice().reverse().map(e => `
           <tr>
             <td style="color:#0369a1; font-weight:800;">${esc(e.date)}</td>
-            <td style="color:#1e293b;">${esc(e.desc || "Staff Taken / Advance")}</td>
+            <td style="color:#1e293b;">${esc(e.desc || bi("Staff Taken / Advance", "اسٹاف لیا ہوا / ایڈوانس"))}</td>
             <td><strong style="color:#6d28d9; font-weight:900;">${fmt(e.amount)}</strong></td>
           </tr>
         `).join("")
-      : `<tr><td colspan="3" style="text-align:center; color:#6d28d9; font-weight:800; padding:12px;">${esc(person.name)} ke naam ki koi rakam darj nahi hai.</td></tr>`;
+      : `<tr><td colspan="3" style="text-align:center; color:#6d28d9; font-weight:800; padding:12px;">${esc(bi(`No taken record for ${person.name}.`, `${person.name} کے نام کی کوئی رقم درج نہیں ہے۔`))}</td></tr>`;
 
     return `
       <div class="stmt-toolbar no-print-in-stmt">
-        <button type="button" class="stmt-print-btn" data-action="print-staff-statement" data-sid="${esc(person.id)}">🖨️ Print Statement</button>
+        <button type="button" class="stmt-print-btn" data-action="print-staff-statement" data-sid="${esc(person.id)}">🖨️ ${esc(bi("Print Statement", "پرنٹ اسٹیٹمنٹ"))}</button>
       </div>
       ${buildStatementTopGreenBanner()}
       <div class="stmt-header">
         <div>
           <h4>👷‍♂️ ${esc(person.name)}</h4>
-          <p>🏬 Branch: ${esc(person.branch)} • 🛠️ Role: ${esc(person.role || "Worker")} • 💼 ماہانہ: ${fmt(monthlySalary)}</p>
+          <p>🏬 ${esc(bi("Branch", "برانچ"))}: ${esc(person.branch)} • 🛠️ ${esc(bi("Role", "کام"))}: ${esc(person.role || bi("Worker", "ورکر"))} • 💼 ${esc(bi("Monthly Salary", "ماہانہ تنخواہ"))}: ${fmt(monthlySalary)}</p>
         </div>
       </div>
       <div class="tenure-banner">📅 ${esc(tenure.summaryText)}</div>
       <div class="stmt-grid">
-        <div class="stmt-box c-blue"><small>💼 کل بنی تنخواہ (Total Earned)</small><strong style="color:#1d4ed8;">${fmt(earnedSalary)}</strong></div>
-        <div class="stmt-box c-purple"><small>💸 کتنے لیے (Taken / Advance)</small><strong style="color:#6d28d9;">${fmt(taken)}</strong></div>
-        <div class="stmt-box c-amber"><small>🏖️ کل چھٹیاں (Total Leaves)</small><strong style="color:#b45309;">${leaveDays} دِن</strong></div>
-        <div class="stmt-box c-red"><small>✂️ چھٹی کی کٹوتی (Leave Cut)</small><strong style="color:#dc2626;">-${fmt(leaveCut)}</strong></div>
+        <div class="stmt-box c-blue"><small>💼 ${esc(bi("Total Earned Salary", "کل بنی تنخواہ"))}</small><strong style="color:#1d4ed8;">${fmt(earnedSalary)}</strong></div>
+        <div class="stmt-box c-purple"><small>💸 ${esc(bi("Taken / Advance", "کتنے لیے"))}</small><strong style="color:#6d28d9;">${fmt(taken)}</strong></div>
+        <div class="stmt-box c-amber"><small>🏖️ ${esc(bi("Total Leaves", "کل چھٹیاں"))}</small><strong style="color:#b45309;">${leaveDays} ${esc(bi("days", "دِن"))}</strong></div>
+        <div class="stmt-box c-red"><small>✂️ ${esc(bi("Leave Deduction", "چھٹی کی کٹوتی"))}</small><strong style="color:#dc2626;">-${fmt(leaveCut)}</strong></div>
       </div>
       <div class="stmt-box c-green" style="margin-bottom:14px;">
-        <small>💵 باقی کتنے ہیں (Remaining)</small>
+        <small>💵 ${esc(bi("Remaining Balance", "باقی کتنے ہیں"))}</small>
         <strong style="font-size:28px; color:${remaining >= 0 ? '#047857' : '#dc2626'};">${fmt(remaining)}</strong>
       </div>
       <div class="dates-card no-print-in-stmt">
         <div class="dates-grid">
           <div class="field" style="margin-bottom:0;">
-            <label style="color:#047857;">🟢 کب کام شروع کیا (Start Date)</label>
+            <label style="color:#047857;">🟢 ${esc(bi("Start Date", "شروع کی تاریخ"))}</label>
             <input type="date" id="stmtStartDate" value="${esc(startDateVal)}">
           </div>
           <div class="field" style="margin-bottom:0;">
-            <label style="color:#b91c1c;">🔴 کب کام ختم کیا (End Date)</label>
+            <label style="color:#b91c1c;">🔴 ${esc(bi("End Date", "ختم ہونے کی تاریخ"))}</label>
             <input type="date" id="stmtEndDate" value="${esc(endDateVal)}">
           </div>
         </div>
-        <button type="button" class="save-dates-btn" data-action="save-staff-dates" data-sid="${esc(person.id)}">💾 تاریخ محفوظ کریں اور کل حساب نکالیں</button>
+        <button type="button" class="save-dates-btn" data-action="save-staff-dates" data-sid="${esc(person.id)}">💾 ${esc(bi("Save Dates & Calculate", "تاریخ محفوظ کریں اور کل حساب نکالیں"))}</button>
       </div>
       <div class="leave-card">
-        <div class="no-print-in-stmt" style="font-size:15px; font-weight:900; color:#b45309; margin-bottom:10px;">🏖️ چھٹی ایڈ کریں</div>
+        <div class="no-print-in-stmt" style="font-size:15px; font-weight:900; color:#b45309; margin-bottom:10px;">🏖️ ${esc(bi("Add Leave", "چھٹی ایڈ کریں"))}</div>
         <div class="dates-grid no-print-in-stmt">
           <div class="field" style="margin-bottom:0;">
-            <label style="color:#b45309;">🔢 چھٹیوں کی تعداد (Days)</label>
+            <label style="color:#b45309;">🔢 ${esc(bi("Leave Days", "چھٹیوں کی تعداد"))}</label>
             <input type="number" step="0.5" min="0.5" id="leaveDaysInput" placeholder="e.g. 2">
           </div>
           <div class="field" style="margin-bottom:0;">
-            <label style="color:#0369a1;">📅 تاریخ (Date)</label>
+            <label style="color:#0369a1;">📅 ${esc(bi("Date", "تاریخ"))}</label>
             <input type="date" id="leaveDateInput" value="${todayStr()}">
           </div>
         </div>
         <div class="field no-print-in-stmt" style="margin-top:10px; margin-bottom:0;">
-          <label style="color:#6d28d9;">📝 وجہ / تفصیل (Note)</label>
+          <label style="color:#6d28d9;">📝 ${esc(bi("Reason / Note", "وجہ / تفصیل"))}</label>
           <input type="text" id="leaveReasonInput" placeholder="e.g. Personal Leave / Sick">
         </div>
-        <button type="button" class="leave-btn no-print-in-stmt" data-action="add-staff-leave" data-sid="${esc(person.id)}">➕ چھٹی ایڈ کریں اور رقم کاٹیں</button>
+        <button type="button" class="leave-btn no-print-in-stmt" data-action="add-staff-leave" data-sid="${esc(person.id)}">➕ ${esc(bi("Add Leave & Deduct", "چھٹی ایڈ کریں اور رقم کاٹیں"))}</button>
         <div class="table-wrap" style="margin-top:12px;">
           <table style="min-width:360px;">
             <thead>
               <tr>
-                <th>📅 DATE</th>
-                <th>🏖️ DAYS</th>
-                <th>📝 NOTE</th>
-                <th>✂️ CUT</th>
+                <th>📅 ${esc(bi("DATE", "تاریخ"))}</th>
+                <th>🏖️ ${esc(bi("DAYS", "دِن"))}</th>
+                <th>📝 ${esc(bi("NOTE", "تفصیل"))}</th>
+                <th>✂️ ${esc(bi("CUT", "کٹوتی"))}</th>
                 <th class="no-print-in-stmt">✕</th>
               </tr>
             </thead>
@@ -2723,14 +2756,14 @@
         </div>
       </div>
       <div style="margin-bottom:0;">
-        <span class="stmt-section-title">📋 ${esc(person.name)} — لی گئی رقوم کی تفصیل</span>
+        <span class="stmt-section-title">📋 ${esc(person.name)} — ${esc(bi("Taken History", "لی گئی رقوم کی تفصیل"))}</span>
         <div class="table-wrap">
           <table style="min-width:340px;">
             <thead>
               <tr>
-                <th>📅 DATE</th>
-                <th>📝 DETAILS</th>
-                <th>💵 AMOUNT</th>
+                <th>📅 ${esc(bi("DATE", "تاریخ"))}</th>
+                <th>📝 ${esc(bi("DETAILS", "تفصیل"))}</th>
+                <th>💵 ${esc(bi("AMOUNT", "رقم"))}</th>
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
@@ -2742,32 +2775,154 @@
 
   function applyLanguageLabels() {
     const mode = state.lang;
-    const btn = document.getElementById("langBtn");
-    if (mode === "en") {
-      btn.innerHTML = `<span class="abtn-ico">🌐</span> English`;
-      document.getElementById("lblDailySale").textContent = "🗓️ DAILY SALE";
-      document.getElementById("lblTotalSale").textContent = "📈 TOTAL SALE";
-      document.getElementById("lblTotalPurchase").textContent = "🛒 TOTAL PURCHASE";
-      document.getElementById("lblProfit").textContent = "💎 PROFIT / LOSS";
-      document.getElementById("lblCapital").textContent = "💰 CAPITAL / RECEIVED";
-      document.getElementById("lblExpenses").textContent = "🧾 TOTAL EXPENSES";
-    } else if (mode === "ur") {
-      btn.innerHTML = `<span class="abtn-ico">🌐</span> اردو`;
-      document.getElementById("lblDailySale").textContent = "🗓️ آج کی سیل";
-      document.getElementById("lblTotalSale").textContent = "📈 کل سیل";
-      document.getElementById("lblTotalPurchase").textContent = "🛒 کل خریداری";
-      document.getElementById("lblProfit").textContent = "💎 منافع / نقصان";
-      document.getElementById("lblCapital").textContent = "💰 لگایا / آیا ہوا پیسہ";
-      document.getElementById("lblExpenses").textContent = "🧾 کل خرچہ";
-    } else {
-      btn.innerHTML = `<span class="abtn-ico">🌐</span> EN / اردو`;
-      document.getElementById("lblDailySale").textContent = "🗓️ DAILY SALE (آج کی سیل)";
-      document.getElementById("lblTotalSale").textContent = "📈 TOTAL SALE (کل سیل)";
-      document.getElementById("lblTotalPurchase").textContent = "🛒 TOTAL PURCHASE (کل خریداری)";
-      document.getElementById("lblProfit").textContent = "💎 PROFIT / LOSS (منافع / نقصان)";
-      document.getElementById("lblCapital").textContent = "💰 CAPITAL / RECEIVED (لگایا / آیا ہوا پیسہ)";
-      document.getElementById("lblExpenses").textContent = "🧾 TOTAL EXPENSES (کل خرچہ)";
+    const isEnOnly = mode === "en";
+    const isUrOnly = mode === "ur";
+
+    document.documentElement.lang = isUrOnly ? "ur" : "en";
+
+    const brandEn = document.getElementById("brandTitleEn");
+    const subBrand = document.getElementById("subBrand");
+    if (brandEn) brandEn.style.display = isUrOnly ? "none" : "inline";
+    if (subBrand) subBrand.style.display = isEnOnly ? "none" : "block";
+
+    const loginEn = document.getElementById("loginTitleEn");
+    const loginUr = document.getElementById("loginTitleUr");
+    if (loginEn) loginEn.style.display = isUrOnly ? "none" : "block";
+    if (loginUr) loginUr.style.display = isEnOnly ? "none" : "block";
+
+    document.getElementById("lblLoginAccount").textContent = `🔐 ${bi("Select Account / Branch", "اکاؤنٹ یا برانچ منتخب کریں")}`;
+    document.getElementById("lblLoginPin").textContent = `🔑 ${bi("Enter Password / PIN", "پاسورڈ یا پن کوڈ درج کریں")}`;
+    document.getElementById("btnUnlock").textContent = `🔓 ${bi("Unlock Dashboard", "لاگ اِن کریں")}`;
+    document.getElementById("btnForgotLink").textContent = `📧📱 ${bi("Forgot Password / PIN or Attach Gmail / Mobile?", "پاسورڈ / پن بھول گئے یا جی میل / موبائل نمبر اٹیچ کریں؟")}`;
+
+    document.getElementById("navLblHome").textContent = bi("Home", "ہوم");
+    document.getElementById("navLblSuppliers").textContent = bi("Suppliers", "سپلائرز");
+    document.getElementById("navLblStaff").textContent = bi("Staff", "اسٹاف");
+    document.getElementById("navLblEntries").textContent = bi("Entries", "انٹریز");
+    document.getElementById("navLblExplore").textContent = bi("Explore", "ایکسپلور");
+
+    document.getElementById("actLblCapital").textContent = bi("+ Capital / Received", "+ سرمایہ / وصولی");
+    document.getElementById("actLblSale").textContent = bi("+ New Sale", "+ نئی سیل");
+    document.getElementById("actLblPurchase").textContent = bi("+ Purchase (Supplier)", "+ خریداری (سپلائر)");
+    document.getElementById("actLblReceive").textContent = bi("Receive", "وصولی");
+    document.getElementById("actLblPay").textContent = bi("Pay Supplier", "پیمنٹ سپلائر");
+    document.getElementById("actLblExpense").textContent = bi("+ Expense (Who / Where)", "+ خرچہ (کس کو / کہاں)");
+    document.getElementById("actLblAddSup").textContent = bi("+ Add Supplier", "+ سپلائر ایڈ کریں");
+    document.getElementById("actLblAddStaff").textContent = bi("+ Add Staff", "+ اسٹاف ایڈ کریں");
+    document.getElementById("actLblTaken").textContent = bi("+ Staff Taken", "+ اسٹاف لیا ہوا");
+    document.getElementById("actLblInvoice").textContent = bi("Invoice / Letterhead", "انوائس / لیٹر ہیڈ");
+    document.getElementById("actLblAdmins").textContent = bi("Branch Admins", "برانچ ایڈمنز");
+    document.getElementById("actLblBranches").textContent = bi("+ Branches", "+ برانچز");
+    document.getElementById("actLblCustom").textContent = bi("+ Custom Option", "+ کسٹم آپشن");
+    document.getElementById("actLblLang").textContent = isEnOnly ? "English" : (isUrOnly ? "اردو" : "EN / اردو");
+    document.getElementById("actLblLock").textContent = bi("Lock", "لاک کریں");
+
+    document.getElementById("lblDailySale").textContent = `🗓️ ${bi("DAILY SALE", "آج کی سیل")}`;
+    document.getElementById("lblTotalSale").textContent = `📈 ${bi("TOTAL SALE", "کل سیل")}`;
+    document.getElementById("lblTotalPurchase").textContent = `🛒 ${bi("TOTAL PURCHASE", "کل خریداری")}`;
+    document.getElementById("lblProfit").textContent = `💎 ${bi("PROFIT / LOSS", "منافع / نقصان")}`;
+    document.getElementById("lblCapital").textContent = `💰 ${bi("CAPITAL / RECEIVED", "لگایا / آیا ہوا پیسہ")}`;
+    document.getElementById("lblExpenses").textContent = `🧾 ${bi("TOTAL EXPENSES", "کل خرچہ")}`;
+    document.getElementById("lblNetCash").textContent = `🏦 ${bi("NET CASH POSITION", "نیٹ کیش پوزیشن")}`;
+
+    document.getElementById("subDailySale").textContent = bi("Today", "آج");
+    document.getElementById("subProfit").textContent = bi("Sales - (Purchases + Expenses + Custom Out)", "سیل - (خریداری + خرچہ + کسٹم آؤٹ)");
+
+    document.getElementById("lblBranchSummary").textContent = `🏬 ${bi("Branches Summary", "برانچ کا حساب")}`;
+    document.getElementById("branchSummaryHeadRow").innerHTML = `
+      <th>🏬 ${esc(bi("BRANCH", "برانچ"))}</th>
+      <th>🗓️ ${esc(bi("DAILY SALE", "آج کی سیل"))}</th>
+      <th>📈 ${esc(bi("TOTAL SALE", "کل سیل"))}</th>
+      <th>🛒 ${esc(bi("PURCHASES", "خریداری"))}</th>
+      <th>🧾 ${esc(bi("EXPENSES", "خرچہ"))}</th>
+      <th>💎 ${esc(bi("PROFIT / LOSS", "منافع / نقصان"))}</th>
+      <th>📄 ${esc(bi("STATEMENT", "اسٹیٹمنٹ"))}</th>
+    `;
+
+    document.getElementById("lblSupSummaryTitle").textContent = `🤝 ${bi("Suppliers & Accounts Totals", "سپلائرز اور کھاتوں کا مجموعہ")}`;
+    document.getElementById("btnOpenSuppliersFromHome").textContent = `🤝 ${bi("Open Suppliers & Pay/Receive →", "سپلائرز اور پیمنٹ / وصولی →")}`;
+    document.getElementById("lblSupCount").textContent = `🤝 ${bi("Registered Accounts", "رجسٹرڈ کھاتے")}`;
+    document.getElementById("lblSupCredit").textContent = `📈 ${bi("Sale Credit", "وصول طلب سیل")}`;
+    document.getElementById("lblSupDue").textContent = `🛒 ${bi("Purchase Due", "واجب الادا خرید")}`;
+    document.getElementById("lblSupCollected").textContent = `📥 ${bi("Total Collected", "کل وصولی")}`;
+
+    document.getElementById("lblStaffTotals").textContent = `👷‍♂️ ${bi("Staff Totals", "اسٹاف کا مجموعی حساب")}`;
+    document.getElementById("btnOpenStaffFromHome").textContent = `👥 ${bi("View Individual Staff →", "انفرادی اسٹاف دیکھیں →")}`;
+    document.getElementById("lblStCount").textContent = `👷‍♂️ ${bi("Staff Count", "کل اسٹاف")}`;
+    document.getElementById("lblStSalary").textContent = `💼 ${bi("Total Earned Salary", "کل بنی تنخواہ")}`;
+    document.getElementById("lblStTaken").textContent = `💸 ${bi("Total Taken", "کل لیا ہوا")}`;
+    document.getElementById("lblStRemain").textContent = `💵 ${bi("Total Remaining", "کل باقی")}`;
+
+    document.getElementById("supPageTitle").textContent = `🤝 ${bi("Suppliers & Party Accounts", "سپلائرز اور پارٹی کھاتے")}`;
+    document.getElementById("supPageSub").textContent = bi("Tap any name to open their full statement", "مکمل اسٹیٹمنٹ دیکھنے کے لیے کسی بھی نام پر کلک کریں");
+    document.getElementById("supBtnReceive").textContent = bi("Receive", "وصولی");
+    document.getElementById("supBtnPay").textContent = bi("Pay Supplier", "پیمنٹ سپلائر");
+    document.getElementById("supBtnAdd").textContent = bi("+ Add Supplier", "+ سپلائر ایڈ کریں");
+    document.getElementById("supListHeading").textContent = `📋 ${bi("Registered Supplier & Party Accounts", "رجسٹرڈ سپلائرز اور پارٹی کھاتے")}`;
+    document.getElementById("supplierSearchInput").placeholder = `🔍 ${bi("Search name, phone or note...", "نام، فون یا نوٹ تلاش کریں...")}`;
+
+    const balSel = document.getElementById("supplierBalanceFilter");
+    if (balSel) {
+      const curBal = balSel.value;
+      balSel.innerHTML = `
+        <option value="ALL">⚖️ ${esc(bi("All Accounts", "تمام کھاتے"))}</option>
+        <option value="SALE_CREDIT_ONLY">📈 ${esc(bi("Receivable (> 0)", "وصول طلب (> 0)"))}</option>
+        <option value="DUE_ONLY">🔴 ${esc(bi("Non-Zero Balance", "غیر صفر بیلنس"))}</option>
+      `;
+      balSel.value = curBal;
     }
+
+    document.getElementById("suppliersTableHeadRow").innerHTML = `
+      <th>#</th>
+      <th>🤝 ${esc(bi("NAME / COMPANY", "نام / کمپنی"))}</th>
+      <th>🏬 ${esc(bi("BRANCH", "برانچ"))}</th>
+      <th>📥 ${esc(bi("GIVEN IN", "اس نے دیا"))}</th>
+      <th>💸 ${esc(bi("GIVEN OUT", "ہم نے دیا"))}</th>
+      <th>⚖️ ${esc(bi("BALANCE", "باقی بیلنس"))}</th>
+      <th>🗑️</th>
+    `;
+
+    document.getElementById("staffPageSub").textContent = bi("Tap any person's name to open their full tenure statement", "مکمل اسٹیٹمنٹ دیکھنے کے لیے کسی بھی نام پر کلک کریں");
+    document.getElementById("staffBtnAdd").textContent = bi("+ Add Staff", "+ اسٹاف ایڈ کریں");
+    document.getElementById("staffBtnTaken").textContent = bi("+ Staff Taken", "+ اسٹاف لیا ہوا");
+
+    document.getElementById("entriesHeading").textContent = `🧾 ${bi("All Ledger Entries", "مکمل کھاتہ")}`;
+    const typeSel = document.getElementById("typeFilter");
+    if (typeSel) {
+      const curType = typeSel.value;
+      typeSel.innerHTML = `
+        <option value="ALL">${esc(bi("All Types", "تمام اقسام"))}</option>
+        <option value="sale">📈 ${esc(bi("Sales", "سیل"))}</option>
+        <option value="purchase">🛒 ${esc(bi("Purchases", "خریداری"))}</option>
+        <option value="receive">📥 ${esc(bi("Party Receipts", "پارٹی وصولی"))}</option>
+        <option value="payment">💸 ${esc(bi("Supplier Payments", "سپلائر پیمنٹ"))}</option>
+        <option value="expense">🧾 ${esc(bi("Expenses", "خرچہ"))}</option>
+        <option value="capital">💰 ${esc(bi("Capital / Received", "سرمایہ / وصولی"))}</option>
+        <option value="custom">⚡ ${esc(bi("Custom Options", "کسٹم آپشنز"))}</option>
+      `;
+      typeSel.value = curType;
+    }
+
+    document.getElementById("entriesTableHeadRow").innerHTML = `
+      <th>📅 ${esc(bi("DATE", "تاریخ"))}</th>
+      <th>🏬 ${esc(bi("BRANCH", "برانچ"))}</th>
+      <th>🏷️ ${esc(bi("TYPE / OPTION", "قسم / آپشن"))}</th>
+      <th>👤 ${esc(bi("WHO / COMPANY", "نام / کمپنی"))}</th>
+      <th>🧾 ${esc(bi("RECEIPT / CHEQUE #", "رسید / چیک #"))}</th>
+      <th>📝 ${esc(bi("DESCRIPTION", "تفصیل"))}</th>
+      <th>💵 ${esc(bi("AMOUNT (SAR)", "رقم (SAR)"))}</th>
+      <th>⚙️ ${esc(bi("ACTION", "عمل"))}</th>
+    `;
+
+    document.getElementById("exploreHeading").textContent = `🧭 ${bi("Explore Reports, CSV Export & Backup", "رپورٹس، CSV ایکسپورٹ اور بیک اپ")}`;
+    document.getElementById("exploreDesc").textContent = bi("Export visible branch accounts to Excel (CSV) or manage cloud sync and backups.", "برانچ کا کھاتہ ایکسل (CSV) میں ایکسپورٹ کریں یا کلاؤڈ سنک اور بیک اپ سنبھالیں۔");
+    document.getElementById("btnExpCsv").textContent = bi("Download CSV (Excel)", "CSV ڈاؤن لوڈ کریں (Excel)");
+    document.getElementById("btnExpJson").textContent = bi("Full Backup (.JSON)", "مکمل بیک اپ (.JSON)");
+    document.getElementById("btnCloudPush").textContent = bi("Push Local to Cloud", "لوکل ڈیٹا کلاؤڈ پر بھیجیں");
+    document.getElementById("btnResetAll").textContent = bi("Clear All Data", "تمام ڈیٹا صاف کریں");
+    document.getElementById("lblRestoreJson").textContent = `📥 ${bi("Restore Backup from JSON File (Owner Only)", "JSON فائل سے بیک اپ بحال کریں (صرف اونر)")}`;
+
+    applyPermissions();
   }
 
   function openModal(title, html, hideHeaderTitle) {
@@ -2795,7 +2950,7 @@
     if (!staffSel) return;
     const list = state.staff.filter(s => s.branch === branchName);
     if (!list.length) {
-      staffSel.innerHTML = `<option value="">Is branch mein koi staff nahi hai</option>`;
+      staffSel.innerHTML = `<option value="">${esc(bi("No staff in this branch", "اس برانچ میں کوئی اسٹاف نہیں ہے"))}</option>`;
       staffSel.disabled = true;
     } else {
       staffSel.disabled = false;
@@ -2820,20 +2975,20 @@
       const box = document.getElementById("paySupplierSummaryBox");
       if (sp && box) {
         const st = getSupplierAccountStats(sp);
-        box.innerHTML = `🏬 Branch: <strong>${esc(sp.branch)}</strong> •
-          📥 اس نے دیا: <strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong> •
-          💸 ہم نے دیا: <strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong> •
-          ⚖️ باقی بیلنس: <strong style="color:${st.netOursMinusTheirs >= 0 ? '#047857' : '#dc2626'};">${formatNetBalance(st.netOursMinusTheirs)}</strong>`;
+        box.innerHTML = `🏬 ${esc(bi("Branch", "برانچ"))}: <strong>${esc(sp.branch)}</strong> •
+          📥 ${esc(bi("Given In", "اس نے دیا"))}: <strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong> •
+          💸 ${esc(bi("Given Out", "ہم نے دیا"))}: <strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong> •
+          ⚖️ ${esc(bi("Balance", "باقی بیلنس"))}: <strong style="color:${st.netOursMinusTheirs >= 0 ? '#047857' : '#dc2626'};">${formatNetBalance(st.netOursMinusTheirs)}</strong>`;
       }
     } else if (ev.target && ev.target.id === "recPartySelect") {
       const sp = state.suppliers.find(item => item.id === ev.target.value);
       const box = document.getElementById("recPartySummaryBox");
       if (sp && box) {
         const st = getSupplierAccountStats(sp);
-        box.innerHTML = `🏬 Branch: <strong>${esc(sp.branch)}</strong> •
-          📥 اس نے دیا: <strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong> •
-          💸 ہم نے دیا: <strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong> •
-          ⚖️ باقی بیلنس: <strong style="color:${st.netOursMinusTheirs >= 0 ? '#047857' : '#dc2626'};">${formatNetBalance(st.netOursMinusTheirs)}</strong>`;
+        box.innerHTML = `🏬 ${esc(bi("Branch", "برانچ"))}: <strong>${esc(sp.branch)}</strong> •
+          📥 ${esc(bi("Given In", "اس نے دیا"))}: <strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong> •
+          💸 ${esc(bi("Given Out", "ہم نے دیا"))}: <strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong> •
+          ⚖️ ${esc(bi("Balance", "باقی بیلنس"))}: <strong style="color:${st.netOursMinusTheirs >= 0 ? '#047857' : '#dc2626'};">${formatNetBalance(st.netOursMinusTheirs)}</strong>`;
       }
     }
   });
@@ -2867,56 +3022,56 @@
       const uid = btn.dataset.uid;
       const inp = document.getElementById("branchPinInput_" + uid);
       const nextPin = inp ? String(inp.value || "").trim() : "";
-      if (!nextPin) { showToast("نیا پاسورڈ یا پن کوڈ درج کریں!"); return; }
+      if (!nextPin) { showToast(bi("Enter new password or PIN!", "نیا پاسورڈ یا پن کوڈ درج کریں!")); return; }
       const targetUser = state.users.find(u => u.id === uid);
       if (targetUser) {
         targetUser.pin = nextPin;
         saveState();
         document.getElementById("modalBody").innerHTML = buildBranchAdminsModalHtml();
-        showToast(`${targetUser.branch} ایڈمن کا پاسورڈ/پن اپڈیٹ ہو گیا!`);
+        showToast(bi(`${targetUser.branch} admin PIN updated!`, `${targetUser.branch} ایڈمن کا پاسورڈ/پن اپڈیٹ ہو گیا!`));
       }
     } else if (action === "close-modal") {
       closeModal();
     } else if (action === "open-add-supplier-modal") {
-      openModal("🤝 Register New Supplier / Account", `
+      openModal(`🤝 ${bi("Register New Supplier / Account", "نیا سپلائر / کھاتہ رجسٹر کریں")}`, `
         <form id="addSupplierForm">
           <div class="field">
-            <label>🤝 Supplier / Customer / Company Name</label>
+            <label>🤝 ${esc(bi("Supplier / Customer / Company Name", "سپلائر / کسٹمر / کمپنی کا نام"))}</label>
             <input type="text" name="name" placeholder="e.g. Al-Madinah Dates Supplier" required>
           </div>
           <div class="field">
-            <label>🏬 Select Branch</label>
+            <label>🏬 ${esc(bi("Select Branch", "برانچ منتخب کریں"))}</label>
             <select name="branch" required>${branchOptionsHtml()}</select>
           </div>
           <div class="field">
-            <label>📱 Phone (Optional)</label>
+            <label>📱 ${esc(bi("Phone (Optional)", "فون نمبر (اختیاری)"))}</label>
             <input type="text" name="phone" placeholder="+9665XXXXXXXX">
           </div>
           <div class="field">
-            <label>📝 Note (Optional)</label>
+            <label>📝 ${esc(bi("Note (Optional)", "تفصیل / نوٹ (اختیاری)"))}</label>
             <input type="text" name="note" placeholder="e.g. Ajwa & Sukkari wholesale">
           </div>
-          <button type="submit" class="submit-btn">💾 Save Account</button>
+          <button type="submit" class="submit-btn">💾 ${esc(bi("Save Account", "کھاتہ محفوظ کریں"))}</button>
         </form>
       `);
     } else if (action === "open-supplier-pay-modal") {
       const preId = btn.dataset.supid || "";
-      openModal("💸 Pay Registered Supplier", buildSupplierPayModalHtml(preId));
+      openModal(`💸 ${bi("Pay Registered Supplier", "سپلائر کو پیمنٹ کریں")}`, buildSupplierPayModalHtml(preId));
     } else if (action === "open-party-receive-modal") {
       const preId = btn.dataset.supid || "";
-      openModal("📥 Receive from Party / Supplier", buildPartyReceiveModalHtml(preId));
+      openModal(`📥 ${bi("Receive from Party / Supplier", "پارٹی / سپلائر سے وصولی")}`, buildPartyReceiveModalHtml(preId));
     } else if (action === "ask-delete-supplier" && canDeleteAny()) {
       const id = btn.dataset.id;
       const sp = state.suppliers.find(s => s.id === id);
-      const info = sp ? `Supplier Account: ${sp.name} (${sp.branch})` : "Supplier Account";
-      openDeleteConfirm("🗑️ Confirm Remove Supplier", info, "confirm-delete-supplier", id);
+      const info = sp ? `${bi("Supplier Account", "سپلائر کھاتہ")}: ${sp.name} (${sp.branch})` : bi("Supplier Account", "سپلائر کھاتہ");
+      openDeleteConfirm(`🗑️ ${bi("Confirm Remove Supplier", "سپلائر ہٹانے کی تصدیق")}`, info, "confirm-delete-supplier", id);
     } else if (action === "confirm-delete-supplier" && canDeleteAny()) {
       const id = btn.dataset.target;
       state.suppliers = state.suppliers.filter(s => s.id !== id);
       saveState();
       renderAll();
       closeModal();
-      showToast("Supplier account removed");
+      showToast(bi("Supplier account removed", "سپلائر کھاتہ ہٹا دیا گیا"));
     } else if (action === "print-staff-statement") {
       triggerStatementPrint(buildStaffStatementHtml(btn.dataset.sid));
     } else if (action === "print-branch-statement") {
@@ -2939,14 +3094,14 @@
       const daysVal = parseFloat((document.getElementById("leaveDaysInput") || {}).value);
       const dateVal = (document.getElementById("leaveDateInput") || {}).value || todayStr();
       const reasonVal = ((document.getElementById("leaveReasonInput") || {}).value || "").trim();
-      if (!daysVal || daysVal <= 0) { showToast("چھٹیوں کے دن لکھیں!"); return; }
+      if (!daysVal || daysVal <= 0) { showToast(bi("Enter leave days!", "چھٹیوں کے دن لکھیں!")); return; }
       if (!Array.isArray(person.leaveLogs)) person.leaveLogs = [];
-      person.leaveLogs.push({ date: dateVal, days: daysVal, reason: reasonVal || "چھٹی" });
+      person.leaveLogs.push({ date: dateVal, days: daysVal, reason: reasonVal || bi("Leave", "چھٹی") });
       person.leaveDays = getStaffLeaveDays(person);
       saveState();
       renderAll();
       document.getElementById("modalBody").innerHTML = buildStaffStatementHtml(sid);
-      showToast(`${daysVal} چھٹی ایڈ اور کٹوتی ٹوٹل میں منفی ہو گئی!`);
+      showToast(bi(`${daysVal} leave added & deducted!`, `${daysVal} چھٹی ایڈ اور کٹوتی ٹوٹل میں منفی ہو گئی!`));
     } else if (action === "remove-staff-leave" && canDeleteAny()) {
       const sid = btn.dataset.sid;
       const lidx = Number(btn.dataset.lidx);
@@ -2957,7 +3112,7 @@
       saveState();
       renderAll();
       document.getElementById("modalBody").innerHTML = buildStaffStatementHtml(sid);
-      showToast("چھٹی ہٹا دی گئی");
+      showToast(bi("Leave removed", "چھٹی ہٹا دی گئی"));
     } else if (action === "save-staff-dates") {
       const sid = btn.dataset.sid;
       const person = state.staff.find(s => s.id === sid);
@@ -2968,15 +3123,15 @@
         saveState();
         renderAll();
         document.getElementById("modalBody").innerHTML = buildStaffStatementHtml(sid);
-        showToast("مدت محفوظ اور کل حساب اپڈیٹ ہو گیا!");
+        showToast(bi("Dates saved & updated!", "مدت محفوظ اور کل حساب اپڈیٹ ہو گیا!"));
       }
     } else if (action === "logout") {
-      lockScreen("Locked");
+      lockScreen(bi("Locked", "لاک ہو گیا"));
     } else if (action === "toggle-lang") {
       state.lang = state.lang === "both" ? "ur" : state.lang === "ur" ? "en" : "both";
       saveState();
-      applyLanguageLabels();
-      showToast("Language updated");
+      renderAll();
+      showToast(state.lang === "en" ? "English" : state.lang === "ur" ? "اردو" : "EN / اردو");
     } else if (action === "switch-view") {
       const target = btn.dataset.view;
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
@@ -2990,133 +3145,133 @@
       const customName = btn.dataset.customName || "";
       const customFlow = btn.dataset.customFlow || "out";
       const titles = {
-        capital: "💰 Add Capital / Received",
-        sale: "📈 Add New Sale",
-        purchase: "🛒 Add Purchase (Supplier)",
-        expense: "🧾 Add Expense",
-        custom: `⚡ Add ${customName}`
+        capital: `💰 ${bi("Add Capital / Received", "سرمایہ / وصولی شامل کریں")}`,
+        sale: `📈 ${bi("Add New Sale", "نئی سیل شامل کریں")}`,
+        purchase: `🛒 ${bi("Add Purchase (Supplier)", "نئی خریداری (سپلائر)")}`,
+        expense: `🧾 ${bi("Add Expense", "خرچہ شامل کریں")}`,
+        custom: `⚡ ${bi("Add", "شامل کریں")} ${customName}`
       };
       const supDatalist = state.suppliers.map(sp => `<option value="${esc(sp.name)}"></option>`).join("");
       const supPickerOptions = state.suppliers.length
-        ? `<option value="">-- Select Pre-Added Supplier / Account (Optional) --</option>` +
+        ? `<option value="">-- ${esc(bi("Select Pre-Added Supplier / Account (Optional)", "پہلے سے موجود سپلائر / کھاتہ منتخب کریں (اختیاری)"))} --</option>` +
           state.suppliers.map(sp => `<option value="${esc(sp.name)}">🤝 ${esc(sp.name)} (${esc(sp.branch)})</option>`).join("")
         : "";
       const supPickerHtml = supPickerOptions
         ? `<div class="field">
-            <label>📋 Pre-Added Supplier / Account</label>
+            <label>📋 ${esc(bi("Pre-Added Supplier / Account", "موجودہ سپلائر / کھاتہ"))}</label>
             <select id="entryPartyPickerSelect">${supPickerOptions}</select>
           </div>`
         : "";
 
-      openModal(titles[type] || "📝 New Entry", `
+      openModal(titles[type] || `📝 ${bi("New Entry", "نئی انٹری")}`, `
         <form id="entryForm">
           <input type="hidden" name="type" value="${esc(type)}">
           <input type="hidden" name="customName" value="${esc(customName)}">
           <input type="hidden" name="flow" value="${esc(customFlow)}">
           <div class="field">
-            <label>🏬 Branch</label>
+            <label>🏬 ${esc(bi("Branch", "برانچ"))}</label>
             <select name="branch" required>${branchOptionsHtml()}</select>
           </div>
           <div class="field">
-            <label>📅 Date</label>
+            <label>📅 ${esc(bi("Date", "تاریخ"))}</label>
             <input type="date" name="date" value="${todayStr()}" required>
           </div>
           ${supPickerHtml}
           <div class="field">
-            <label>🤝 Who / Supplier / Company</label>
+            <label>🤝 ${esc(bi("Who / Supplier / Company", "کس سے / سپلائر / کمپنی"))}</label>
             <input type="text" id="entryPartyInput" name="party" list="registeredSuppliersList" placeholder="e.g. Supplier Name or Customer" required>
             <datalist id="registeredSuppliersList">${supDatalist}</datalist>
           </div>
           <div class="field">
-            <label>🧾 Receipt / Cheque #</label>
+            <label>🧾 ${esc(bi("Receipt / Cheque #", "رسید / چیک نمبر"))}</label>
             <input type="text" name="refNo" placeholder="e.g. RCP-101 / CHQ-402">
           </div>
           <div class="field">
-            <label>📝 Description / Where</label>
+            <label>📝 ${esc(bi("Description / Where", "تفصیل / کہاں"))}</label>
             <input type="text" name="desc" placeholder="e.g. Ajwa Dates 50 Boxes / Fertilizer">
           </div>
           <div class="field">
-            <label>💵 Amount in SAR</label>
+            <label>💵 ${esc(bi("Amount in SAR", "رقم (SAR)"))}</label>
             <input type="number" step="0.01" min="0.01" name="amount" placeholder="0.00" required>
           </div>
-          <button type="submit" class="submit-btn">💾 Save Entry</button>
+          <button type="submit" class="submit-btn">💾 ${esc(bi("Save Entry", "انٹری محفوظ کریں"))}</button>
         </form>
       `);
     } else if (action === "open-access-modal" && isOwner()) {
-      openModal("🔐 Branch Admins & Recovery Contact", buildBranchAdminsModalHtml());
+      openModal(`🔐 ${bi("Branch Admins & Recovery Contact", "برانچ ایڈمنز اور ریکوری رابطہ")}`, buildBranchAdminsModalHtml());
     } else if (action === "copy-user-link") {
       const uid = btn.dataset.uid;
       const base = window.location.origin + window.location.pathname;
       const shareUrl = `${base}?user=${encodeURIComponent(uid)}`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(shareUrl).then(() => showToast("Locked branch link copied!")).catch(() => prompt("Copy this link:", shareUrl));
+        navigator.clipboard.writeText(shareUrl).then(() => showToast(bi("Locked branch link copied!", "برانچ لاک لنک کاپی ہو گیا!"))).catch(() => prompt("Copy this link:", shareUrl));
       } else {
         prompt("Copy this link:", shareUrl);
       }
     } else if (action === "ask-delete-user" && isOwner()) {
       const uid = btn.dataset.uid;
       const targetUser = state.users.find(u => u.id === uid);
-      const uLabel = targetUser ? `Branch Admin: ${targetUser.name} (${targetUser.branch})` : "Branch Admin";
-      openDeleteConfirm("🗑️ Confirm Remove Admin", uLabel, "confirm-delete-user", uid);
+      const uLabel = targetUser ? `${bi("Branch Admin", "برانچ ایڈمن")}: ${targetUser.name} (${targetUser.branch})` : bi("Branch Admin", "برانچ ایڈمن");
+      openDeleteConfirm(`🗑️ ${bi("Confirm Remove Admin", "ایڈمن ہٹانے کی تصدیق")}`, uLabel, "confirm-delete-user", uid);
     } else if (action === "confirm-delete-user" && isOwner()) {
       state.users = state.users.filter(u => u.id !== btn.dataset.target);
       saveState();
       closeModal();
-      showToast("Branch admin removed");
+      showToast(bi("Branch admin removed", "برانچ ایڈمن ہٹا دیا گیا"));
     } else if (action === "open-staff-modal") {
-      openModal("👷‍♂️ Add New Staff (نیا اسٹاف شامل کریں)", `
+      openModal(`👷‍♂️ ${bi("Add New Staff", "نیا اسٹاف شامل کریں")}`, `
         <form id="staffForm">
           <div class="field">
-            <label>👷‍♂️ Staff Name (نام)</label>
+            <label>👷‍♂️ ${esc(bi("Staff Name", "اسٹاف کا نام"))}</label>
             <input type="text" name="name" placeholder="e.g. Ahmad Ali" required>
           </div>
           <div class="field">
-            <label>🏬 Branch (برانچ)</label>
+            <label>🏬 ${esc(bi("Branch", "برانچ"))}</label>
             <select name="branch" required>${branchOptionsHtml()}</select>
           </div>
           <div class="field">
-            <label>🛠️ Role / Work (کام)</label>
+            <label>🛠️ ${esc(bi("Role / Work", "کام / عہدہ"))}</label>
             <input type="text" name="role" placeholder="e.g. Orchard Worker / Driver">
           </div>
           <div class="field">
-            <label>💼 Monthly Salary in SAR (ماہانہ تنخواہ)</label>
+            <label>💼 ${esc(bi("Monthly Salary in SAR", "ماہانہ تنخواہ (SAR)"))}</label>
             <input type="number" step="0.01" min="0" name="salary" placeholder="1500.00" required>
           </div>
           <div class="field">
-            <label>🟢 کب کام شروع کیا (Start Date)</label>
+            <label>🟢 ${esc(bi("Start Date", "کام شروع کرنے کی تاریخ"))}</label>
             <input type="date" name="startDate" value="${todayStr()}">
           </div>
-          <button type="submit" class="submit-btn">💾 Save Staff</button>
+          <button type="submit" class="submit-btn">💾 ${esc(bi("Save Staff", "اسٹاف محفوظ کریں"))}</button>
         </form>
       `);
     } else if (action === "open-taken-modal") {
       const locked = allowedBranch();
       const visibleStaff = locked ? state.staff.filter(s => s.branch === locked) : state.staff;
-      if (!visibleStaff.length) { showToast("Please add a staff member first!"); return; }
+      if (!visibleStaff.length) { showToast(bi("Please add a staff member first!", "پہلے کوئی اسٹاف ایڈ کریں!")); return; }
       const initialBranch = locked || state.branches[0] || (visibleStaff[0] && visibleStaff[0].branch) || "";
-      openModal("💳 Staff Taken / Advance (اسٹاف ایڈوانس)", `
+      openModal(`💳 ${bi("Staff Taken / Advance", "اسٹاف لیا ہوا / ایڈوانس")}`, `
         <form id="takenForm">
           <div class="field">
-            <label>🏬 پہلے برانچ منتخب کریں (Select Branch First)</label>
+            <label>🏬 ${esc(bi("Select Branch First", "پہلے برانچ منتخب کریں"))}</label>
             <select id="takenBranchSelect" name="branch" required>${branchOptionsHtml(initialBranch)}</select>
           </div>
           <div class="field">
-            <label>👷‍♂️ ملازم منتخب کریں (Select Staff)</label>
+            <label>👷‍♂️ ${esc(bi("Select Staff", "ملازم منتخب کریں"))}</label>
             <select id="takenStaffSelect" name="staffId" required></select>
           </div>
           <div class="field">
-            <label>📅 Date (تاریخ)</label>
+            <label>📅 ${esc(bi("Date", "تاریخ"))}</label>
             <input type="date" name="date" value="${todayStr()}" required>
           </div>
           <div class="field">
-            <label>💵 Amount Taken in SAR (دی گئی رقم)</label>
+            <label>💵 ${esc(bi("Amount Taken in SAR", "دی گئی رقم (SAR)"))}</label>
             <input type="number" step="0.01" min="0.01" name="amount" placeholder="200.00" required>
           </div>
           <div class="field">
-            <label>📝 Note (تفصیل)</label>
+            <label>📝 ${esc(bi("Note", "تفصیل"))}</label>
             <input type="text" name="note" placeholder="e.g. Cash Advance">
           </div>
-          <button type="submit" class="submit-btn">💾 Record Staff Taken</button>
+          <button type="submit" class="submit-btn">💾 ${esc(bi("Record Staff Taken", "ایڈوانس محفوظ کریں"))}</button>
         </form>
       `);
       refreshTakenStaffDropdown(initialBranch);
@@ -3127,23 +3282,23 @@
           ${state.branches.length > 1 ? `<button type="button" class="del-btn" data-action="ask-remove-branch" data-idx="${i}">✕</button>` : ""}
         </div>
       `).join("");
-      openModal("🏬 Add / Rename Branches (برانچ مینجمنٹ)", `
+      openModal(`🏬 ${bi("Add / Rename Branches", "برانچ مینجمنٹ")}`, `
         <div class="field">
-          <label>🏬 Existing Branches (نام تبدیل کریں)</label>
+          <label>🏬 ${esc(bi("Existing Branches", "موجودہ برانچز (نام تبدیل کریں)"))}</label>
           ${listHtml}
-          <button type="button" id="saveRenamesBtn" class="submit-btn" style="background:linear-gradient(135deg,#2563eb,#1d4ed8); color:#fff; margin-bottom:14px;">🔄 Update Branch Names</button>
+          <button type="button" id="saveRenamesBtn" class="submit-btn" style="background:linear-gradient(135deg,#2563eb,#1d4ed8); color:#fff; margin-bottom:14px;">🔄 ${esc(bi("Update Branch Names", "برانچ نام اپڈیٹ کریں"))}</button>
         </div>
         <form id="addBranchForm">
           <div class="field">
-            <label>➕ Add New Branch (نئی برانچ شامل کریں)</label>
+            <label>➕ ${esc(bi("Add New Branch", "نئی برانچ شامل کریں"))}</label>
             <input type="text" name="newBranch" placeholder="e.g. Qassim Dates Store" required>
           </div>
-          <button type="submit" class="submit-btn">➕ Add Branch</button>
+          <button type="submit" class="submit-btn">➕ ${esc(bi("Add Branch", "برانچ شامل کریں"))}</button>
         </form>
       `);
     } else if (action === "ask-remove-branch" && isOwner()) {
       const idx = Number(btn.dataset.idx);
-      openDeleteConfirm("🗑️ Confirm Remove Branch", `Branch: ${state.branches[idx] || "Branch"}`, "confirm-remove-branch", idx);
+      openDeleteConfirm(`🗑️ ${bi("Confirm Remove Branch", "برانچ ہٹانے کی تصدیق")}`, `${bi("Branch", "برانچ")}: ${state.branches[idx] || "Branch"}`, "confirm-remove-branch", idx);
     } else if (action === "confirm-remove-branch" && isOwner()) {
       const idx = Number(btn.dataset.target);
       const removedName = state.branches[idx];
@@ -3152,22 +3307,26 @@
       saveState();
       renderAll();
       closeModal();
-      showToast("Branch removed");
+      showToast(bi("Branch removed", "برانچ ہٹا دی گئی"));
     } else if (action === "open-custom-modal" && isOwner()) {
-      openModal("⚡ New Custom Option (نیا کسٹم بٹن)", `
+      openModal(`⚡ ${bi("New Custom Option", "نیا کسٹم آپشن")}`, `
         <form id="customOptForm">
           <div class="field">
-            <label>🏷️ Option Name (مثلاً Daily Wages / Market Deal)</label>
-            <input type="text" name="name" placeholder="e.g. Daily Wages" required>
+            <label>🏷️ ${esc(bi("Option Name", "آپشن کا نام (مثلاً Daily Wages / Supplier Advance)"))}</label>
+            <input type="text" name="name" placeholder="e.g. Daily Wages / Supplier Advance" required>
           </div>
           <div class="field">
-            <label>📊 Account Effect (حساب میں اثر)</label>
+            <label>📊 ${esc(bi("Account Effect", "حساب میں اثر"))}</label>
             <select name="flow">
-              <option value="out">📤 Expense / Outflow (خرچہ / رقم نکلنا)</option>
-              <option value="in">📥 Income / Inflow (آمدنی / رقم آنا)</option>
+              <option value="out">📤 ${esc(bi("Expense / Outflow", "خرچہ / رقم نکلنا"))}</option>
+              <option value="in">📥 ${esc(bi("Income / Inflow", "آمدنی / رقم آنا"))}</option>
+              <option value="payment">💸 ${esc(bi("Supplier Payment", "سپلائر پیمنٹ"))}</option>
+              <option value="receive">🤝 ${esc(bi("Party Receipt", "پارٹی / کسٹمر وصولی"))}</option>
+              <option value="sale_credit">📈 ${esc(bi("Sale Credit", "ادھار سیل"))}</option>
+              <option value="purchase_credit">🛒 ${esc(bi("Purchase Credit", "ادھار خریداری"))}</option>
             </select>
           </div>
-          <button type="submit" class="submit-btn">➕ Create Custom Button</button>
+          <button type="submit" class="submit-btn">➕ ${esc(bi("Create Custom Button", "کسٹم بٹن بنائیں"))}</button>
         </form>
       `);
     } else if (action === "ask-delete-entry") {
@@ -3176,8 +3335,8 @@
       const entry = state.entries.find(e => e.id === id);
       const info = entry
         ? `${entry.customName || entry.type.toUpperCase()} — ${fmt(entry.amount)} | ${entry.party || "-"} (${entry.branch})`
-        : "Ledger Entry";
-      openDeleteConfirm("🗑️ Confirm Delete Entry", info, "confirm-delete-entry", id, btn.dataset.rparty, btn.dataset.rbranch);
+        : bi("Ledger Entry", "انٹری");
+      openDeleteConfirm(`🗑️ ${bi("Confirm Delete Entry", "انٹری ڈیلیٹ کرنے کی تصدیق")}`, info, "confirm-delete-entry", id, btn.dataset.rparty, btn.dataset.rbranch);
     } else if (action === "confirm-delete-entry") {
       if (!canDeleteAny()) return;
       const rParty = btn.dataset.rparty || "";
@@ -3190,26 +3349,26 @@
       } else {
         closeModal();
       }
-      showToast("Entry deleted");
+      showToast(bi("Entry deleted", "انٹری ڈیلیٹ ہو گئی"));
     } else if (action === "ask-delete-staff" && canDeleteAny()) {
       const id = btn.dataset.id;
       const person = state.staff.find(s => s.id === id);
-      openDeleteConfirm("🗑️ Confirm Delete Staff", person ? `Staff: ${person.name} (${person.branch})` : "Staff Member", "confirm-delete-staff", id);
+      openDeleteConfirm(`🗑️ ${bi("Confirm Delete Staff", "اسٹاف ڈیلیٹ کرنے کی تصدیق")}`, person ? `${bi("Staff", "اسٹاف")}: ${person.name} (${person.branch})` : bi("Staff Member", "اسٹاف"), "confirm-delete-staff", id);
     } else if (action === "confirm-delete-staff" && canDeleteAny()) {
       state.staff = state.staff.filter(s => s.id !== btn.dataset.target);
       saveState();
       renderAll();
       closeModal();
-      showToast("Staff removed");
+      showToast(bi("Staff removed", "اسٹاف ہٹا دیا گیا"));
     } else if (action === "ask-reset-data" && isOwner()) {
-      openDeleteConfirm("🗑️ Confirm Clear All Data", "All entries, staff, suppliers, custom buttons, and branch admins will be erased!", "confirm-reset-data", "ALL");
+      openDeleteConfirm(`🗑️ ${bi("Confirm Clear All Data", "تمام ڈیٹا صاف کرنے کی تصدیق")}`, bi("All entries, staff, suppliers, custom buttons, and branch admins will be erased!", "تمام انٹریز، اسٹاف، سپلائرز، کسٹم بٹنز اور برانچ ایڈمنز ختم ہو جائیں گے!"), "confirm-reset-data", "ALL");
     } else if (action === "confirm-reset-data" && isOwner()) {
       state = JSON.parse(JSON.stringify(defaultState));
       saveBranchFilter("ALL");
       saveState();
       renderAll();
       closeModal();
-      showToast("All data cleared");
+      showToast(bi("All data cleared", "تمام ڈیٹا صاف ہو گیا"));
     } else if (action === "export-csv") {
       const locked = allowedBranch();
       const exportList = locked ? state.entries.filter(e => e.branch === locked) : state.entries;
@@ -3220,8 +3379,8 @@
     } else if (action === "export-json" && isOwner()) {
       downloadFile(JSON.stringify(state, null, 2), `JMMT-Backup-${todayStr()}.json`, "application/json");
     } else if (action === "force-cloud-push" && isOwner()) {
-      if (dbRef) { saveState(); showToast("Synced to Cloud!"); }
-      else showToast("Cloud sync not configured");
+      if (dbRef) { saveState(); showToast(bi("Synced to Cloud!", "کلاؤڈ پر سنک ہو گیا!")); }
+      else showToast(bi("Cloud sync not configured", "کلاؤڈ سنک دستیاب نہیں"));
     }
   });
 
@@ -3249,7 +3408,7 @@
         } else {
           closeModal();
         }
-        showToast("Entry updated!");
+        showToast(bi("Entry updated!", "انٹری اپڈیٹ ہو گئی!"));
       }
     } else if (form.id === "addSupplierForm") {
       const name = String(fd.get("name") || "").trim();
@@ -3261,7 +3420,7 @@
       saveState();
       renderAll();
       closeModal();
-      showToast(`Account "${name}" saved!`);
+      showToast(bi(`Account "${name}" saved!`, `کھاتہ "${name}" محفوظ ہو گیا!`));
     } else if (form.id === "supplierPayForm") {
       const supId = fd.get("supplierId");
       const sp = state.suppliers.find(item => item.id === supId);
@@ -3269,7 +3428,7 @@
       const dateVal = fd.get("date") || todayStr();
       const refVal = String(fd.get("refNo") || "").trim();
       const noteVal = String(fd.get("note") || "").trim();
-      if (!sp || amt <= 0) { showToast("Select supplier and enter valid amount!"); return; }
+      if (!sp || amt <= 0) { showToast(bi("Select supplier and enter valid amount!", "سپلائر اور درست رقم درج کریں!")); return; }
 
       state.entries.push({
         id: "e_" + Date.now(),
@@ -3284,7 +3443,7 @@
       saveState();
       renderAll();
       closeModal();
-      showToast(`Payment ${fmt(amt)} saved for ${sp.name}`);
+      showToast(bi(`Payment ${fmt(amt)} saved for ${sp.name}`, `${sp.name} کے لیے ${fmt(amt)} پیمنٹ محفوظ ہو گئی`));
     } else if (form.id === "partyReceiveForm") {
       const supId = fd.get("supplierId");
       const sp = state.suppliers.find(item => item.id === supId);
@@ -3292,7 +3451,7 @@
       const dateVal = fd.get("date") || todayStr();
       const refVal = String(fd.get("refNo") || "").trim();
       const noteVal = String(fd.get("note") || "").trim();
-      if (!sp || amt <= 0) { showToast("Select party and enter valid amount!"); return; }
+      if (!sp || amt <= 0) { showToast(bi("Select party and enter valid amount!", "پارٹی اور درست رقم درج کریں!")); return; }
 
       state.entries.push({
         id: "e_" + Date.now(),
@@ -3307,7 +3466,7 @@
       saveState();
       renderAll();
       closeModal();
-      showToast(`Receipt ${fmt(amt)} saved for ${sp.name}`);
+      showToast(bi(`Receipt ${fmt(amt)} saved for ${sp.name}`, `${sp.name} سے ${fmt(amt)} وصولی محفوظ ہو گئی`));
     } else if (form.id === "resetPasswordForm") {
       const accountType = String(fd.get("accountType") || "ADMIN");
       const verifyRaw = String(fd.get("verifyInput") || "").trim();
@@ -3322,10 +3481,10 @@
       const matchesRecoveryCode = verifyRaw === EMERGENCY_RECOVERY_CODE;
 
       if (!matchesAttached && !matchesRecoveryCode) {
-        showToast("جی میل، موبائل نمبر یا ریکوری کوڈ درست نہیں ہے!");
+        showToast(bi("Invalid Gmail, mobile or recovery code!", "جی میل، موبائل نمبر یا ریکوری کوڈ درست نہیں ہے!"));
         return;
       }
-      if (!newPassword) { showToast("نیا پاسورڈ یا پن کوڈ درج کریں!"); return; }
+      if (!newPassword) { showToast(bi("Enter new password or PIN!", "نیا پاسورڈ یا پن کوڈ درج کریں!")); return; }
 
       if (attachEmail) state.recoveryEmail = attachEmail;
       if (attachPhone) state.recoveryPhone = attachPhone;
@@ -3341,26 +3500,31 @@
       saveState();
       initAuthUI();
       closeModal();
-      showToast("نیا پاسورڈ / پن محفوظ ہو گیا!");
+      showToast(bi("New password / PIN saved!", "نیا پاسورڈ / پن محفوظ ہو گیا!"));
     } else if (form.id === "saveRecoveryContactForm" && isOwner()) {
       state.recoveryEmail = String(fd.get("recoveryEmail") || "").trim();
       state.recoveryPhone = String(fd.get("recoveryPhone") || "").trim();
       saveState();
       closeModal();
-      showToast("جی میل اور موبائل نمبر محفوظ ہو گیا!");
+      showToast(bi("Gmail & mobile saved!", "جی میل اور موبائل نمبر محفوظ ہو گیا!"));
     } else if (form.id === "entryForm") {
       const chosenBranch = allowedBranch() || fd.get("branch");
       const partyName = String(fd.get("party") || "").trim();
       const refVal = String(fd.get("refNo") || "").trim();
       const entryType = fd.get("type");
-      if (partyName && (entryType === "purchase" || entryType === "sale" || entryType === "capital" || entryType === "receive")) {
+      const flowVal = fd.get("flow");
+      const mappedType = entryType === "custom"
+        ? (flowVal === "payment" ? "payment" : flowVal === "receive" ? "receive" : flowVal === "sale_credit" ? "sale" : flowVal === "purchase_credit" ? "purchase" : "custom")
+        : entryType;
+
+      if (partyName && (mappedType === "purchase" || mappedType === "sale" || mappedType === "capital" || mappedType === "receive" || mappedType === "payment")) {
         registerOrFindSupplier(partyName, chosenBranch, "", "");
       }
       state.entries.push({
         id: "e_" + Date.now(),
-        type: entryType,
-        customName: fd.get("customName"),
-        flow: fd.get("flow"),
+        type: mappedType,
+        customName: entryType === "custom" ? fd.get("customName") : "",
+        flow: flowVal,
         branch: chosenBranch,
         date: fd.get("date"),
         party: partyName,
@@ -3371,7 +3535,7 @@
       saveState();
       renderAll();
       closeModal();
-      showToast("Entry saved!");
+      showToast(bi("Entry saved!", "انٹری محفوظ ہو گئی!"));
     } else if (form.id === "createUserForm" && isOwner()) {
       state.users.push({
         id: "u_" + Date.now(),
@@ -3382,14 +3546,14 @@
       });
       saveState();
       document.getElementById("modalBody").innerHTML = buildBranchAdminsModalHtml();
-      showToast("Branch admin created!");
+      showToast(bi("Branch admin created!", "برانچ ایڈمن بن گیا!"));
     } else if (form.id === "changeAdminPinForm" && isOwner()) {
       const np = String(fd.get("newPin") || "").trim();
       if (np) {
         state.adminPin = np;
         saveState();
         closeModal();
-        showToast("Owner Password / PIN updated!");
+        showToast(bi("Owner Password / PIN updated!", "اونر پاسورڈ / پن اپڈیٹ ہو گیا!"));
       }
     } else if (form.id === "staffForm") {
       const chosenBranch = allowedBranch() || fd.get("branch");
@@ -3408,13 +3572,13 @@
       saveState();
       renderAll();
       closeModal();
-      showToast("Staff added!");
+      showToast(bi("Staff added!", "اسٹاف شامل ہو گیا!"));
     } else if (form.id === "takenForm") {
       const sId = fd.get("staffId");
       const amt = parseFloat(fd.get("amount")) || 0;
       const person = state.staff.find(s => s.id === sId);
       const locked = allowedBranch();
-      if (!person) { showToast("ملازم منتخب کریں!"); return; }
+      if (!person) { showToast(bi("Select staff!", "ملازم منتخب کریں!")); return; }
       if (!locked || person.branch === locked) {
         person.taken = (Number(person.taken) || 0) + amt;
         state.entries.push({
@@ -3429,7 +3593,7 @@
         saveState();
         renderAll();
         closeModal();
-        showToast("Staff advance recorded!");
+        showToast(bi("Staff advance recorded!", "اسٹاف ایڈوانس محفوظ ہو گیا!"));
       }
     } else if (form.id === "addBranchForm" && isOwner()) {
       const name = String(fd.get("newBranch") || "").trim();
@@ -3438,7 +3602,7 @@
         saveState();
         renderAll();
         closeModal();
-        showToast("Branch added!");
+        showToast(bi("Branch added!", "برانچ شامل ہو گئی!"));
       }
     } else if (form.id === "customOptForm" && isOwner()) {
       const name = String(fd.get("name") || "").trim();
@@ -3447,7 +3611,7 @@
         saveState();
         renderAll();
         closeModal();
-        showToast("Custom option created!");
+        showToast(bi("Custom option created!", "کسٹم بٹن بن گیا!"));
       }
     }
   });
@@ -3472,7 +3636,7 @@
       saveState();
       renderAll();
       closeModal();
-      showToast("Branch names updated!");
+      showToast(bi("Branch names updated!", "برانچ نام اپڈیٹ ہو گئے!"));
     }
   });
 
@@ -3499,10 +3663,10 @@
           syncSuppliersFromEntries(false);
           saveState();
           renderAll();
-          showToast("Backup restored successfully!");
+          showToast(bi("Backup restored successfully!", "بیک اپ کامیابی سے بحال ہو گیا!"));
         }
       } catch (err) {
-        showToast("Invalid backup file");
+        showToast(bi("Invalid backup file", "غلط بیک اپ فائل"));
       }
     };
     reader.readAsText(file);
