@@ -338,8 +338,8 @@
 
   .person-link {
     background: linear-gradient(135deg, #ecfdf5, #d1fae5); color: #047857; border: 1.5px solid #34d399;
-    border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 900;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 900;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
     transition: background 0.15s, transform 0.1s;
   }
   .person-link:hover { background: #a7f3d0; }
@@ -351,20 +351,6 @@
     cursor: pointer; display: inline-flex; align-items: center; gap: 3px;
   }
   .stmt-mini-btn:hover { background: #bfdbfe; }
-
-  .pay-mini-btn {
-    background: linear-gradient(135deg, #ffe4e6, #fecdd3); color: #be123c; border: 1.5px solid #fda4af;
-    border-radius: 7px; padding: 4px 9px; font-size: 11px; font-weight: 900;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 3px;
-  }
-  .pay-mini-btn:hover { background: #fda4af; color: #881337; }
-
-  .rec-mini-btn {
-    background: linear-gradient(135deg, #ccfbf1, #99f6e4); color: #0f766e; border: 1.5px solid #5eead4;
-    border-radius: 7px; padding: 4px 9px; font-size: 11px; font-weight: 900;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 3px;
-  }
-  .rec-mini-btn:hover { background: #5eead4; color: #134e4a; }
 
   .del-btn { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
   .copy-btn { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
@@ -438,14 +424,48 @@
     font-weight: 900;
   }
 
-  .stmt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 16px; }
+  .stmt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 14px; }
   .stmt-box { border: 2px solid #cbd5e1; border-radius: 16px; padding: 18px; background: #ffffff; box-shadow: 0 3px 10px rgba(15,23,42,0.05); }
-  .stmt-box.c-green { background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%); border-color: #34d399; }
+  .stmt-box.c-green { background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%); border-color: #10b981; }
   .stmt-box.c-blue { background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%); border-color: #60a5fa; }
   .stmt-box.c-amber { background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%); border-color: #fbbf24; }
   .stmt-box.c-purple { background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%); border-color: #a78bfa; }
-  .stmt-box.c-red { background: linear-gradient(180deg, #ffffff 0%, #fef2f2 100%); border-color: #f87171; }
+  .stmt-box.c-red { background: linear-gradient(180deg, #ffffff 0%, #fef2f2 100%); border-color: #ef4444; }
   .stmt-box.c-teal { background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%); border-color: #2dd4bf; }
+
+  /* Full-width Balance Strip (Green if we have receivable, Red if payable to him) */
+  .balance-full-bar {
+    width: 100%;
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 4px 14px rgba(15,23,42,0.08);
+  }
+  .balance-full-bar.bal-ours-green {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    border: 2.5px solid #065f46;
+    color: #ffffff;
+  }
+  .balance-full-bar.bal-theirs-red {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    border: 2.5px solid #991b1b;
+    color: #ffffff;
+  }
+  .balance-full-bar .bal-label {
+    font-size: 20px;
+    font-weight: 900;
+    color: #fde047;
+  }
+  .balance-full-bar .bal-amount {
+    font-size: 30px;
+    font-weight: 900;
+    color: #ffffff;
+  }
 
   .stmt-box small { display: block; font-size: 17px; font-weight: 900; margin-bottom: 8px; }
   .stmt-box.c-green small { color: #047857; }
@@ -525,16 +545,23 @@
   .print-watermark-layer { display: none; }
 
   @media print {
-    @page { margin: 8mm; }
+    @page { size: A4 portrait; margin: 6mm; }
+    html, body {
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #ffffff !important;
+    }
     body.printing-statement > :not(#statementPrintArea) { display: none !important; }
     #statementPrintArea {
       display: block !important;
       position: relative;
-      padding: 8px;
+      width: 100% !important;
+      max-width: 100% !important;
+      padding: 4mm 6mm !important;
       background: #ffffff !important;
       color: #0f172a !important;
-      max-width: 720px;
-      margin: 0 auto;
+      margin: 0 !important;
     }
     .print-watermark-layer {
       display: block !important;
@@ -546,42 +573,60 @@
     }
     .print-watermark-grid {
       position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
+      top: -45%;
+      left: -45%;
+      width: 195%;
+      height: 195%;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 20px 14px;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px 5px;
       transform: rotate(-28deg);
       align-items: center;
       justify-items: center;
     }
     .print-watermark-item {
-      font-size: 13px;
+      font-size: 11px;
       font-weight: 800;
       color: rgba(4, 57, 39, 0.16) !important;
       white-space: nowrap;
       user-select: none;
-      letter-spacing: 0.2px;
-      line-height: 1.25;
+      letter-spacing: 0.1px;
+      line-height: 1.1;
     }
     .stmt-content-layer {
       position: relative;
       z-index: 2;
+      width: 100% !important;
     }
     #statementPrintArea .no-print-in-stmt { display: none !important; }
-    #statementPrintArea .table-wrap { overflow: visible !important; }
-    #statementPrintArea table { min-width: 100% !important; width: 100% !important; }
+    #statementPrintArea .table-wrap { overflow: visible !important; width: 100% !important; }
+    #statementPrintArea table { min-width: 100% !important; width: 100% !important; table-layout: auto !important; font-size: 13px !important; }
+    #statementPrintArea th, #statementPrintArea td { padding: 8px 6px !important; font-size: 13px !important; }
     #statementPrintArea .stmt-top-green-banner {
       background: linear-gradient(135deg, #043927 0%, #059669 100%) !important;
       color: #ffffff !important;
       border: 2px solid #047857 !important;
+      padding: 12px 16px !important;
     }
     #statementPrintArea .stmt-header {
       background: linear-gradient(135deg, #facc15 0%, #fde047 100%) !important;
       color: #043927 !important;
       border: 2px solid #eab308 !important;
+      padding: 12px 16px !important;
+    }
+    #statementPrintArea .stmt-grid { gap: 10px !important; }
+    #statementPrintArea .stmt-box { padding: 12px 14px !important; }
+    #statementPrintArea .balance-full-bar.bal-ours-green {
+      background: #047857 !important;
+      color: #ffffff !important;
+      border: 2px solid #065f46 !important;
+      padding: 14px 18px !important;
+    }
+    #statementPrintArea .balance-full-bar.bal-theirs-red {
+      background: #dc2626 !important;
+      color: #ffffff !important;
+      border: 2px solid #991b1b !important;
+      padding: 14px 18px !important;
     }
   }
 </style>
@@ -778,12 +823,12 @@
   <section id="view-suppliers" class="view">
     <div class="staff-page-banner">
       <div>
-        <h3>🤝 Suppliers &amp; Party Accounts (سپلائرز / کھاتہ دار اکاؤنٹس)</h3>
-        <p>اس سے کتنا لیا، اس نے کتنا دیا، ہم نے اس کو کتنا دیا اور باقی بیلنس (+ / -) کا مکمل حساب</p>
+        <h3>🤝 Suppliers &amp; Party Accounts</h3>
+        <p>Tap any name to open their full statement</p>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
-        <button type="button" class="abtn bg-emerald" data-action="open-party-receive-modal"><span class="abtn-ico">📥</span> Receive (وصولی)</button>
-        <button type="button" class="abtn bg-rose" data-action="open-supplier-pay-modal"><span class="abtn-ico">💸</span> Pay Supplier (پیمنٹ)</button>
+        <button type="button" class="abtn bg-emerald" data-action="open-party-receive-modal"><span class="abtn-ico">📥</span> Receive</button>
+        <button type="button" class="abtn bg-rose" data-action="open-supplier-pay-modal"><span class="abtn-ico">💸</span> Pay Supplier</button>
         <button type="button" class="abtn bg-teal" data-action="open-add-supplier-modal"><span class="abtn-ico">🤝</span> + Add Supplier</button>
       </div>
     </div>
@@ -795,7 +840,7 @@
           <input type="search" id="supplierSearchInput" class="search-input" placeholder="🔍 Search name, phone or note..." aria-label="Search suppliers">
           <select id="supplierBalanceFilter" class="branch-select" aria-label="Filter suppliers by balance due">
             <option value="ALL">⚖️ All Accounts</option>
-            <option value="SALE_CREDIT_ONLY">📈 Sale Credit / Receivable (&gt; 0)</option>
+            <option value="SALE_CREDIT_ONLY">📈 Receivable (&gt; 0)</option>
             <option value="DUE_ONLY">🔴 Non-Zero Balance</option>
           </select>
           <select id="supplierBranchFilter" class="branch-select" aria-label="Filter suppliers by branch"></select>
@@ -808,11 +853,10 @@
               <th>#</th>
               <th>🤝 NAME / COMPANY</th>
               <th>🏬 BRANCH</th>
-              <th>🛒 اس سے لیا</th>
-              <th>📥 اس نے دیا</th>
-              <th>💸 ہم نے دیا</th>
-              <th>⚖️ باقی بیلنس</th>
-              <th>⚡ ACTIONS</th>
+              <th>📥 اس نے دیا (GIVEN BY HIM)</th>
+              <th>💸 ہم نے دیا (GIVEN TO HIM)</th>
+              <th>⚖️ باقی بیلنس (BALANCE)</th>
+              <th>🗑️</th>
             </tr>
           </thead>
           <tbody id="suppliersTableBody"></tbody>
@@ -846,7 +890,7 @@
           <option value="ALL">All Types</option>
           <option value="sale">📈 Sales</option>
           <option value="purchase">🛒 Purchases</option>
-          <option value="receive">📥 Party Receipts (وصولی)</option>
+          <option value="receive">📥 Party Receipts</option>
           <option value="payment">💸 Supplier Payments</option>
           <option value="expense">🧾 Expenses</option>
           <option value="capital">💰 Capital / Received</option>
@@ -923,7 +967,7 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  const APP_VERSION = "jmmt_v23_2026_12_07_party_3box_cheque_dense_wm";
+  const APP_VERSION = "jmmt_v24_2026_12_07_clean_party_a4_tight_wm";
   const SEEN_VERSION_KEY = "jmmt_seen_app_version_v1";
   const RELOAD_GUARD_KEY = "jmmt_reload_guard_ver";
 
@@ -1327,9 +1371,8 @@
       String(e.party || "").trim().toLowerCase() === String(supplier.name || "").trim().toLowerCase() &&
       (!supplier.branch || e.branch === supplier.branch)
     );
-    let takenFromParty = 0; // اس سے کتنا لیا (Purchase)
-    let givenByParty = 0;   // اس نے کتنا دیا (Receive / Capital / Custom In)
-    let givenToParty = 0;   // ہم نے اس کو کتنا دیا (Sale / Payment / Custom Out)
+    let givenByParty = 0;   // اس نے کتنا دیا (Receive / Capital / Purchase / Custom In)
+    let givenToParty = 0;   // ہم نے کتنا دیا (Sale / Payment / Custom Out)
 
     let purchaseIn = 0;
     let saleGivenOut = 0;
@@ -1340,7 +1383,7 @@
       const a = Number(e.amount) || 0;
       if (e.type === "purchase") {
         purchaseIn += a;
-        takenFromParty += a;
+        givenByParty += a;
       } else if (e.type === "sale") {
         saleGivenOut += a;
         givenToParty += a;
@@ -1358,28 +1401,27 @@
     const saleReceived = Math.min(saleGivenOut, receivedIn);
     const saleCreditReceivable = Math.max(0, saleGivenOut - receivedIn);
     const purchaseDuePayable = Math.max(0, purchaseIn - paidOut);
-    // باقی بیلنس (منفی یا جمع میں): لیا ہوا / اس کا دیا ہوا - ہم نے اس کو دیا ہوا
-    const signedBalance = (takenFromParty + givenByParty) - givenToParty;
-    const balanceDue = signedBalance;
+
+    // نت بیلنس: مثبت (+) کا مطلب ہمارے پیسے اس کے پاس بچ گئے (ہم نے زیادہ دیا)،
+    // منفی (-) کا مطلب اس کے پیسے ہمارے پاس بچ گئے (اس نے زیادہ دیا)
+    const netOursMinusTheirs = givenToParty - givenByParty;
 
     return {
       matches,
-      takenFromParty,
       givenByParty,
       givenToParty,
-      signedBalance,
+      netOursMinusTheirs,
       purchaseIn,
       saleGivenOut,
       paidOut,
       receivedIn,
       saleReceived,
       saleCreditReceivable,
-      purchaseDuePayable,
-      balanceDue
+      purchaseDuePayable
     };
   }
 
-  function formatSignedAmount(num) {
+  function formatNetBalance(num) {
     const n = Number(num) || 0;
     const absStr = "SAR " + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     if (n > 0) return "+" + absStr;
@@ -1531,7 +1573,7 @@
   }
 
   function buildDiagonalPrintWatermarkHtml() {
-    const items = Array.from({ length: 90 }, () =>
+    const items = Array.from({ length: 240 }, () =>
       `<div class="print-watermark-item">🌴 جام محمد مراد ٹریڈنگ</div>`
     ).join("");
     return `
@@ -1981,10 +2023,10 @@
         : e.type === "receive" ? "📥"
         : e.type === "expense" ? "🧾"
         : e.type === "capital" ? "💰" : "⚡";
-      const label = e.customName ? e.customName : e.type === "receive" ? "RECEIVED (وصولی)" : e.type.toUpperCase();
+      const label = e.customName ? e.customName : e.type === "receive" ? "RECEIVED" : e.type.toUpperCase();
       const amtColor = (e.type === "sale" || e.type === "capital" || e.type === "receive") ? "#047857" : e.type === "payment" ? "#be123c" : e.type === "purchase" ? "#1d4ed8" : "#b45309";
       const partyBtn = e.party
-        ? `<button type="button" class="stmt-mini-btn" data-action="open-party-statement" data-party="${esc(e.party)}" data-branch="${esc(e.branch)}">🤝 ${esc(e.party)} 📄</button>`
+        ? `<button type="button" class="person-link" data-action="open-party-statement" data-party="${esc(e.party)}" data-branch="${esc(e.branch)}">🤝 ${esc(e.party)}</button>`
         : "-";
       return `<tr>
         <td style="color:#0369a1; font-weight:800;">${esc(e.date)}</td>
@@ -2013,8 +2055,8 @@
     const list = state.suppliers.filter(sp => {
       if (chosenBranch !== "ALL" && sp.branch !== chosenBranch) return false;
       const st = getSupplierAccountStats(sp);
-      if (filterMode === "SALE_CREDIT_ONLY" && !(st.saleCreditReceivable > 0)) return false;
-      if (filterMode === "DUE_ONLY" && !(Math.abs(st.signedBalance) > 0)) return false;
+      if (filterMode === "SALE_CREDIT_ONLY" && !(st.netOursMinusTheirs > 0)) return false;
+      if (filterMode === "DUE_ONLY" && !(Math.abs(st.netOursMinusTheirs) > 0)) return false;
       if (!q) return true;
       const hay = `${sp.name || ""} ${sp.phone || ""} ${sp.note || ""} ${sp.branch || ""}`.toLowerCase();
       return hay.includes(q);
@@ -2022,32 +2064,29 @@
 
     if (!list.length) {
       const msg = (q || chosenBranch !== "ALL" || filterMode !== "ALL")
-        ? "کوئی ملتا جلتا سپلائر/اکاؤنٹ نہیں ملا۔ فلٹر یا سرچ تبدیل کریں۔"
-        : 'ابھی کوئی سپلائر/پارٹی رجسٹر نہیں ہوئی۔ "+ Add Supplier" یا "+ Purchase" سے شامل کریں۔';
-      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#0f766e; font-weight:800; padding:18px;">${msg}</td></tr>`;
+        ? "No matching supplier or account found."
+        : 'No supplier or party added yet. Use "+ Add Supplier" above.';
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#0f766e; font-weight:800; padding:18px;">${msg}</td></tr>`;
       return;
     }
 
     tbody.innerHTML = list.map((sp, idx) => {
       const st = getSupplierAccountStats(sp);
+      const balColor = st.netOursMinusTheirs >= 0 ? "#047857" : "#dc2626";
       return `<tr>
         <td style="color:#1d4ed8; font-weight:900;">${idx + 1}</td>
         <td>
           <button type="button" class="person-link" data-action="open-party-statement" data-party="${esc(sp.name)}" data-branch="${esc(sp.branch)}">
-            🤝 ${esc(sp.name)} 📄
+            🤝 ${esc(sp.name)}
           </button>
           ${sp.phone ? `<div style="font-size:11px; color:#475569; margin-top:2px;">📱 ${esc(sp.phone)}</div>` : ""}
           ${sp.note ? `<div style="font-size:11px; color:#64748b; margin-top:1px;">📝 ${esc(sp.note)}</div>` : ""}
         </td>
         <td style="color:#047857; font-weight:800;">🏬 ${esc(sp.branch)}</td>
-        <td style="color:#1d4ed8; font-weight:900;">${fmt(st.takenFromParty)}</td>
         <td style="color:#0f766e; font-weight:900;">${fmt(st.givenByParty)}</td>
-        <td style="color:#be123c; font-weight:900;">${fmt(st.givenToParty)}</td>
-        <td style="color:${st.signedBalance < 0 ? '#b91c1c' : '#047857'}; font-weight:900;">${formatSignedAmount(st.signedBalance)}</td>
-        <td style="display:flex; flex-wrap:wrap; gap:5px;">
-          <button type="button" class="rec-mini-btn" data-action="open-party-receive-modal" data-supid="${esc(sp.id)}">📥 وصولی</button>
-          <button type="button" class="pay-mini-btn" data-action="open-supplier-pay-modal" data-supid="${esc(sp.id)}">💸 پیمنٹ</button>
-          <button type="button" class="stmt-mini-btn" data-action="open-party-statement" data-party="${esc(sp.name)}" data-branch="${esc(sp.branch)}">📄 کھاتہ</button>
+        <td style="color:#1d4ed8; font-weight:900;">${fmt(st.givenToParty)}</td>
+        <td style="color:${balColor}; font-weight:900;">${formatNetBalance(st.netOursMinusTheirs)}</td>
+        <td>
           ${canDeleteAny() ? `<button type="button" class="del-btn" data-action="ask-delete-supplier" data-id="${esc(sp.id)}">✕</button>` : ""}
         </td>
       </tr>`;
@@ -2072,46 +2111,45 @@
 
     const optionsHtml = list.map(sp => {
       const sStats = getSupplierAccountStats(sp);
-      return `<option value="${esc(sp.id)}" ${sp.id === chosen.id ? "selected" : ""}>🤝 ${esc(sp.name)} (${esc(sp.branch)}) — بیلنس: ${formatSignedAmount(sStats.signedBalance)}</option>`;
+      return `<option value="${esc(sp.id)}" ${sp.id === chosen.id ? "selected" : ""}>🤝 ${esc(sp.name)} (${esc(sp.branch)}) — Balance: ${formatNetBalance(sStats.netOursMinusTheirs)}</option>`;
     }).join("");
 
     return `
       <form id="supplierPayForm">
         <div class="field">
-          <label>🤝 رجسٹرڈ سپلائر منتخب کریں (Select Registered Supplier)</label>
+          <label>🤝 Select Registered Supplier</label>
           <select id="paySupplierSelect" name="supplierId" required>${optionsHtml}</select>
         </div>
 
         <div id="paySupplierSummaryBox" class="tenure-banner" style="margin-bottom:16px; font-size:16px;">
-          🏬 برانچ: <strong>${esc(chosen.branch)}</strong> •
-          🛒 اس سے لیا: <strong style="color:#1d4ed8;">${fmt(st.takenFromParty)}</strong> •
+          🏬 Branch: <strong>${esc(chosen.branch)}</strong> •
           📥 اس نے دیا: <strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong> •
-          💸 ہم نے دیا: <strong style="color:#be123c;">${fmt(st.givenToParty)}</strong> •
-          ⚖️ باقی بیلنس: <strong style="color:${st.signedBalance < 0 ? '#b91c1c' : '#047857'};">${formatSignedAmount(st.signedBalance)}</strong>
+          💸 ہم نے دیا: <strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong> •
+          ⚖️ باقی بیلنس: <strong style="color:${st.netOursMinusTheirs >= 0 ? '#047857' : '#dc2626'};">${formatNetBalance(st.netOursMinusTheirs)}</strong>
         </div>
 
         <div class="field">
-          <label>📅 پیمنٹ کی تاریخ (Payment Date)</label>
+          <label>📅 Payment Date</label>
           <input type="date" name="date" value="${todayStr()}" required>
         </div>
 
         <div class="field">
-          <label>🧾 ریسیٹ / چیک نمبر (Receipt / Cheque #)</label>
+          <label>🧾 Receipt / Cheque #</label>
           <input type="text" name="refNo" placeholder="e.g. CHQ-104 / RCP-55">
         </div>
 
         <div class="field">
-          <label>💵 کتنے پیسے دیے؟ (Amount Paid in SAR)</label>
+          <label>💵 Amount Paid in SAR</label>
           <input type="number" step="0.01" min="0.01" name="amount" placeholder="0.00" required>
         </div>
 
         <div class="field">
-          <label>📝 تفصیل / نوٹ (Payment Note)</label>
+          <label>📝 Payment Note</label>
           <input type="text" name="note" placeholder="e.g. Cash / Bank Transfer / Cheque">
         </div>
 
         <button type="submit" class="submit-btn" style="background:linear-gradient(135deg,#be123c,#e11d48); color:#fde047;">
-          💸 پیمنٹ محفوظ اور کھاتے میں اپڈیٹ کریں (Save Payment)
+          💸 Save Payment
         </button>
       </form>
     `;
@@ -2135,46 +2173,45 @@
 
     const optionsHtml = list.map(sp => {
       const sStats = getSupplierAccountStats(sp);
-      return `<option value="${esc(sp.id)}" ${sp.id === chosen.id ? "selected" : ""}>🤝 ${esc(sp.name)} (${esc(sp.branch)}) — بیلنس: ${formatSignedAmount(sStats.signedBalance)}</option>`;
+      return `<option value="${esc(sp.id)}" ${sp.id === chosen.id ? "selected" : ""}>🤝 ${esc(sp.name)} (${esc(sp.branch)}) — Balance: ${formatNetBalance(sStats.netOursMinusTheirs)}</option>`;
     }).join("");
 
     return `
       <form id="partyReceiveForm">
         <div class="field">
-          <label>🤝 کسٹمر یا سپلائر منتخب کریں (Select Party / Supplier)</label>
+          <label>🤝 Select Party / Supplier</label>
           <select id="recPartySelect" name="supplierId" required>${optionsHtml}</select>
         </div>
 
         <div id="recPartySummaryBox" class="tenure-banner" style="margin-bottom:16px; font-size:16px;">
-          🏬 برانچ: <strong>${esc(chosen.branch)}</strong> •
-          🛒 اس سے لیا: <strong style="color:#1d4ed8;">${fmt(st.takenFromParty)}</strong> •
+          🏬 Branch: <strong>${esc(chosen.branch)}</strong> •
           📥 اس نے دیا: <strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong> •
-          💸 ہم نے دیا: <strong style="color:#be123c;">${fmt(st.givenToParty)}</strong> •
-          ⚖️ باقی بیلنس: <strong style="color:${st.signedBalance < 0 ? '#b91c1c' : '#047857'};">${formatSignedAmount(st.signedBalance)}</strong>
+          💸 ہم نے دیا: <strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong> •
+          ⚖️ باقی بیلنس: <strong style="color:${st.netOursMinusTheirs >= 0 ? '#047857' : '#dc2626'};">${formatNetBalance(st.netOursMinusTheirs)}</strong>
         </div>
 
         <div class="field">
-          <label>📅 وصولی کی تاریخ (Collection Date)</label>
+          <label>📅 Collection Date</label>
           <input type="date" name="date" value="${todayStr()}" required>
         </div>
 
         <div class="field">
-          <label>🧾 ریسیٹ / چیک نمبر (Receipt / Cheque #)</label>
+          <label>🧾 Receipt / Cheque #</label>
           <input type="text" name="refNo" placeholder="e.g. RCP-209 / CHQ-88">
         </div>
 
         <div class="field">
-          <label>💵 کتنے پیسے وصول ہوئے؟ (Amount Received in SAR)</label>
+          <label>💵 Amount Received in SAR</label>
           <input type="number" step="0.01" min="0.01" name="amount" placeholder="0.00" required>
         </div>
 
         <div class="field">
-          <label>📝 تفصیل / نوٹ (Collection Note)</label>
-          <input type="text" name="note" placeholder="e.g. Sale credit collected / Cash / Cheque">
+          <label>📝 Collection Note</label>
+          <input type="text" name="note" placeholder="e.g. Cash / Bank Transfer / Cheque">
         </div>
 
         <button type="submit" class="submit-btn" style="background:linear-gradient(135deg,#0f766e,#059669); color:#fde047;">
-          📥 وصولی محفوظ اور کھاتے میں جمع کریں (Save Receipt)
+          📥 Save Receipt
         </button>
       </form>
     `;
@@ -2260,13 +2297,13 @@
           const typeLabel = e.customName
             ? e.customName
             : e.type === "sale"
-            ? "ہم نے دیا / SALE"
+            ? "ہم نے دیا (SALE)"
             : e.type === "payment"
-            ? "ہم نے دیا / PAYMENT"
+            ? "ہم نے دیا (PAYMENT)"
             : e.type === "purchase"
-            ? "اس سے لیا / PURCHASE"
+            ? "اس نے دیا (PURCHASE)"
             : e.type === "receive"
-            ? "اس نے دیا / RECEIVED"
+            ? "اس نے دیا (RECEIVED)"
             : e.type.toUpperCase();
           return `
             <tr>
@@ -2280,7 +2317,12 @@
         }).join("")
       : `<tr><td colspan="5" style="text-align:center; color:#6d28d9; font-weight:800; padding:12px;">Koi record nahi mila.</td></tr>`;
 
-    const balColor = st.signedBalance < 0 ? "#b91c1c" : "#047857";
+    // اگر ہمارے پیسے بچ جائیں (netOursMinusTheirs >= 0) تو گرین، اگر اس کے بچ جائیں (< 0) تو ریڈ
+    const isOursRemaining = st.netOursMinusTheirs >= 0;
+    const balBarClass = isOursRemaining ? "bal-ours-green" : "bal-theirs-red";
+    const balStatusText = isOursRemaining
+      ? "⚖️ باقی بیلنس — ہمارے وصول طلب (Receivable)"
+      : "⚖️ باقی بیلنس — اس کے واجب الادا (Payable)";
 
     return `
       <div class="stmt-toolbar no-print-in-stmt">
@@ -2294,10 +2336,12 @@
         </div>
       </div>
       <div class="stmt-grid">
-        <div class="stmt-box c-blue"><small>🛒 اس سے کتنا لیا (Taken from Him)</small><strong style="color:#1d4ed8;">${fmt(st.takenFromParty)}</strong></div>
         <div class="stmt-box c-teal"><small>📥 اس نے کتنا دیا (Given by Him)</small><strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong></div>
-        <div class="stmt-box c-amber"><small>💸 ہم نے اس کو کتنا دیا (Given to Him)</small><strong style="color:#b45309;">${fmt(st.givenToParty)}</strong></div>
-        <div class="stmt-box c-purple"><small>⚖️ باقی بیلنس منفی / جمع (Balance)</small><strong style="color:${balColor};">${formatSignedAmount(st.signedBalance)}</strong></div>
+        <div class="stmt-box c-blue"><small>💸 ہم نے کتنا دیا (Given to Him)</small><strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong></div>
+      </div>
+      <div class="balance-full-bar ${balBarClass}">
+        <span class="bal-label">${balStatusText}</span>
+        <span class="bal-amount">${formatNetBalance(st.netOursMinusTheirs)}</span>
       </div>
       <div class="table-wrap">
         <table style="min-width:460px;">
@@ -2611,22 +2655,20 @@
       const box = document.getElementById("paySupplierSummaryBox");
       if (sp && box) {
         const st = getSupplierAccountStats(sp);
-        box.innerHTML = `🏬 برانچ: <strong>${esc(sp.branch)}</strong> •
-          🛒 اس سے لیا: <strong style="color:#1d4ed8;">${fmt(st.takenFromParty)}</strong> •
+        box.innerHTML = `🏬 Branch: <strong>${esc(sp.branch)}</strong> •
           📥 اس نے دیا: <strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong> •
-          💸 ہم نے دیا: <strong style="color:#be123c;">${fmt(st.givenToParty)}</strong> •
-          ⚖️ باقی بیلنس: <strong style="color:${st.signedBalance < 0 ? '#b91c1c' : '#047857'};">${formatSignedAmount(st.signedBalance)}</strong>`;
+          💸 ہم نے دیا: <strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong> •
+          ⚖️ باقی بیلنس: <strong style="color:${st.netOursMinusTheirs >= 0 ? '#047857' : '#dc2626'};">${formatNetBalance(st.netOursMinusTheirs)}</strong>`;
       }
     } else if (ev.target && ev.target.id === "recPartySelect") {
       const sp = state.suppliers.find(item => item.id === ev.target.value);
       const box = document.getElementById("recPartySummaryBox");
       if (sp && box) {
         const st = getSupplierAccountStats(sp);
-        box.innerHTML = `🏬 برانچ: <strong>${esc(sp.branch)}</strong> •
-          🛒 اس سے لیا: <strong style="color:#1d4ed8;">${fmt(st.takenFromParty)}</strong> •
+        box.innerHTML = `🏬 Branch: <strong>${esc(sp.branch)}</strong> •
           📥 اس نے دیا: <strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong> •
-          💸 ہم نے دیا: <strong style="color:#be123c;">${fmt(st.givenToParty)}</strong> •
-          ⚖️ باقی بیلنس: <strong style="color:${st.signedBalance < 0 ? '#b91c1c' : '#047857'};">${formatSignedAmount(st.signedBalance)}</strong>`;
+          💸 ہم نے دیا: <strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong> •
+          ⚖️ باقی بیلنس: <strong style="color:${st.netOursMinusTheirs >= 0 ? '#047857' : '#dc2626'};">${formatNetBalance(st.netOursMinusTheirs)}</strong>`;
       }
     }
   });
@@ -2667,33 +2709,33 @@
     } else if (action === "close-modal") {
       closeModal();
     } else if (action === "open-add-supplier-modal") {
-      openModal("🤝 Register New Supplier / Account (نیا سپلائر اکاؤنٹ)", `
+      openModal("🤝 Register New Supplier / Account", `
         <form id="addSupplierForm">
           <div class="field">
-            <label>🤝 سپلائر / کسٹمر / کمپنی کا نام</label>
+            <label>🤝 Supplier / Customer / Company Name</label>
             <input type="text" name="name" placeholder="e.g. Al-Madinah Dates Supplier" required>
           </div>
           <div class="field">
-            <label>🏬 برانچ منتخب کریں (Select Branch)</label>
+            <label>🏬 Select Branch</label>
             <select name="branch" required>${branchOptionsHtml()}</select>
           </div>
           <div class="field">
-            <label>📱 فون نمبر (Phone — Optional)</label>
+            <label>📱 Phone (Optional)</label>
             <input type="text" name="phone" placeholder="+9665XXXXXXXX">
           </div>
           <div class="field">
-            <label>📝 نوٹ (Note — Optional)</label>
+            <label>📝 Note (Optional)</label>
             <input type="text" name="note" placeholder="e.g. Ajwa & Sukkari wholesale">
           </div>
-          <button type="submit" class="submit-btn">💾 اکاؤنٹ بنائیں (Save Account)</button>
+          <button type="submit" class="submit-btn">💾 Save Account</button>
         </form>
       `);
     } else if (action === "open-supplier-pay-modal") {
       const preId = btn.dataset.supid || "";
-      openModal("💸 Pay Registered Supplier (سپلائر کو پیمنٹ دیں)", buildSupplierPayModalHtml(preId));
+      openModal("💸 Pay Registered Supplier", buildSupplierPayModalHtml(preId));
     } else if (action === "open-party-receive-modal") {
       const preId = btn.dataset.supid || "";
-      openModal("📥 Receive from Party / Supplier (وصولی ریکارڈ کریں)", buildPartyReceiveModalHtml(preId));
+      openModal("📥 Receive from Party / Supplier", buildPartyReceiveModalHtml(preId));
     } else if (action === "ask-delete-supplier" && canDeleteAny()) {
       const id = btn.dataset.id;
       const sp = state.suppliers.find(s => s.id === id);
@@ -2777,20 +2819,20 @@
       const customName = btn.dataset.customName || "";
       const customFlow = btn.dataset.customFlow || "out";
       const titles = {
-        capital: "💰 Add Capital / Received (آیا ہوا پیسہ)",
-        sale: "📈 Add New Sale / Give Goods (نئی سیل / مال دینا)",
-        purchase: "🛒 Add Purchase / Supplier (خریداری)",
-        expense: "🧾 Add Expense (خرچہ)",
+        capital: "💰 Add Capital / Received",
+        sale: "📈 Add New Sale",
+        purchase: "🛒 Add Purchase (Supplier)",
+        expense: "🧾 Add Expense",
         custom: `⚡ Add ${customName}`
       };
       const supDatalist = state.suppliers.map(sp => `<option value="${esc(sp.name)}"></option>`).join("");
       const supPickerOptions = state.suppliers.length
-        ? `<option value="">-- پہلے سے ایڈ سپلائر / اکاؤنٹ چنیں (Optional) --</option>` +
+        ? `<option value="">-- Select Pre-Added Supplier / Account (Optional) --</option>` +
           state.suppliers.map(sp => `<option value="${esc(sp.name)}">🤝 ${esc(sp.name)} (${esc(sp.branch)})</option>`).join("")
         : "";
       const supPickerHtml = supPickerOptions
         ? `<div class="field">
-            <label>📋 پہلے سے رجسٹرڈ نام منتخب کریں (Pre-Added Supplier / Account)</label>
+            <label>📋 Pre-Added Supplier / Account</label>
             <select id="entryPartyPickerSelect">${supPickerOptions}</select>
           </div>`
         : "";
@@ -2801,32 +2843,32 @@
           <input type="hidden" name="customName" value="${esc(customName)}">
           <input type="hidden" name="flow" value="${esc(customFlow)}">
           <div class="field">
-            <label>🏬 Branch (برانچ)</label>
+            <label>🏬 Branch</label>
             <select name="branch" required>${branchOptionsHtml()}</select>
           </div>
           <div class="field">
-            <label>📅 Date (تاریخ)</label>
+            <label>📅 Date</label>
             <input type="date" name="date" value="${todayStr()}" required>
           </div>
           ${supPickerHtml}
           <div class="field">
-            <label>🤝 Who / Supplier / Company (نام / سپلائر — خودکار اکاؤنٹ بنے گا)</label>
+            <label>🤝 Who / Supplier / Company</label>
             <input type="text" id="entryPartyInput" name="party" list="registeredSuppliersList" placeholder="e.g. Supplier Name or Customer" required>
             <datalist id="registeredSuppliersList">${supDatalist}</datalist>
           </div>
           <div class="field">
-            <label>🧾 ریسیٹ / چیک نمبر (Receipt / Cheque #)</label>
+            <label>🧾 Receipt / Cheque #</label>
             <input type="text" name="refNo" placeholder="e.g. RCP-101 / CHQ-402">
           </div>
           <div class="field">
-            <label>📝 Description / Where (تفصیل)</label>
+            <label>📝 Description / Where</label>
             <input type="text" name="desc" placeholder="e.g. Ajwa Dates 50 Boxes / Fertilizer">
           </div>
           <div class="field">
-            <label>💵 Amount in SAR (رقم سعودی ریال)</label>
+            <label>💵 Amount in SAR</label>
             <input type="number" step="0.01" min="0.01" name="amount" placeholder="0.00" required>
           </div>
-          <button type="submit" class="submit-btn">💾 Save Entry (محفوظ کریں)</button>
+          <button type="submit" class="submit-btn">💾 Save Entry</button>
         </form>
       `);
     } else if (action === "open-access-modal" && isOwner()) {
@@ -3022,7 +3064,7 @@
       saveState();
       renderAll();
       closeModal();
-      showToast(`اکاؤنٹ "${name}" رجسٹر ہو گیا!`);
+      showToast(`Account "${name}" saved!`);
     } else if (form.id === "supplierPayForm") {
       const supId = fd.get("supplierId");
       const sp = state.suppliers.find(item => item.id === supId);
@@ -3030,7 +3072,7 @@
       const dateVal = fd.get("date") || todayStr();
       const refVal = String(fd.get("refNo") || "").trim();
       const noteVal = String(fd.get("note") || "").trim();
-      if (!sp || amt <= 0) { showToast("سپلائر اور رقم درست درج کریں!"); return; }
+      if (!sp || amt <= 0) { showToast("Select supplier and enter valid amount!"); return; }
 
       state.entries.push({
         id: "e_" + Date.now(),
@@ -3045,7 +3087,7 @@
       saveState();
       renderAll();
       closeModal();
-      showToast(`${sp.name} کو ${fmt(amt)} پیمنٹ ریکارڈ ہو گئی!`);
+      showToast(`Payment ${fmt(amt)} saved for ${sp.name}`);
     } else if (form.id === "partyReceiveForm") {
       const supId = fd.get("supplierId");
       const sp = state.suppliers.find(item => item.id === supId);
@@ -3053,7 +3095,7 @@
       const dateVal = fd.get("date") || todayStr();
       const refVal = String(fd.get("refNo") || "").trim();
       const noteVal = String(fd.get("note") || "").trim();
-      if (!sp || amt <= 0) { showToast("پارٹی/سپلائر اور رقم درست درج کریں!"); return; }
+      if (!sp || amt <= 0) { showToast("Select party and enter valid amount!"); return; }
 
       state.entries.push({
         id: "e_" + Date.now(),
@@ -3068,7 +3110,7 @@
       saveState();
       renderAll();
       closeModal();
-      showToast(`${sp.name} سے ${fmt(amt)} وصولی کھاتے میں جمع ہو گئی!`);
+      showToast(`Receipt ${fmt(amt)} saved for ${sp.name}`);
     } else if (form.id === "resetPasswordForm") {
       const accountType = String(fd.get("accountType") || "ADMIN");
       const verifyRaw = String(fd.get("verifyInput") || "").trim();
