@@ -399,6 +399,89 @@
     padding: 6px 11px; border-radius: 8px; white-space: nowrap;
   }
 
+  /* Blank Letterhead / Invoice Page Styling */
+  .blank-lh-banner {
+    background: linear-gradient(135deg, #022418 0%, #047857 55%, #059669 100%);
+    color: #ffffff;
+    border: 3px solid #043927;
+    border-radius: 18px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 6px 16px rgba(4,57,39,0.2);
+  }
+  .blank-lh-logo-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .blank-lh-logo-box {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.16);
+    border: 2px solid #fde047;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    flex-shrink: 0;
+  }
+  .blank-lh-title-en {
+    font-size: 28px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.15;
+  }
+  .blank-lh-title-ur {
+    font-size: 26px;
+    font-weight: 900;
+    color: #fde047;
+    margin-top: 4px;
+    line-height: 1.25;
+  }
+  .blank-lh-date-box {
+    background: #ffffff;
+    color: #047857;
+    border: 2px solid #047857;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 15px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+  .blank-lh-clean-sheet {
+    position: relative;
+    min-height: 540px;
+    background: #ffffff;
+    border: 2px dashed #94a3b8;
+    border-radius: 16px;
+    padding: 20px;
+    overflow: hidden;
+  }
+  .blank-lh-sheet-wm-grid {
+    position: absolute;
+    inset: -20%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px 18px;
+    transform: rotate(-25deg);
+    align-items: center;
+    justify-items: center;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .blank-lh-sheet-wm-item {
+    font-size: 16px;
+    font-weight: 900;
+    color: rgba(4, 120, 87, 0.12);
+    white-space: nowrap;
+    user-select: none;
+  }
+
   .stmt-header {
     background: linear-gradient(135deg, #facc15 0%, #fde047 100%);
     color: #043927;
@@ -434,7 +517,6 @@
   .stmt-box.c-red { background: linear-gradient(180deg, #ffffff 0%, #fef2f2 100%); border-color: #ef4444; }
   .stmt-box.c-teal { background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%); border-color: #2dd4bf; }
 
-  /* Full-width Balance Strip (Green if >= 0, Red if < 0) */
   .balance-full-bar {
     width: 100%;
     border-radius: 16px;
@@ -604,6 +686,11 @@
       width: 100% !important;
     }
     #statementPrintArea .no-print-in-stmt { display: none !important; }
+    #statementPrintArea .blank-lh-clean-sheet {
+      border: none !important;
+      min-height: 225mm !important;
+      background: transparent !important;
+    }
     #statementPrintArea .table-wrap { overflow: visible !important; width: 100% !important; }
     #statementPrintArea table { min-width: 100% !important; width: 100% !important; table-layout: auto !important; font-size: 13px !important; }
     #statementPrintArea th, #statementPrintArea td { padding: 8px 6px !important; font-size: 13px !important; }
@@ -612,6 +699,11 @@
       color: #ffffff !important;
       border: 2px solid #047857 !important;
       padding: 12px 16px !important;
+    }
+    #statementPrintArea .blank-lh-banner {
+      background: linear-gradient(135deg, #022418 0%, #047857 55%, #059669 100%) !important;
+      color: #ffffff !important;
+      border: 3px solid #043927 !important;
     }
     #statementPrintArea .stmt-header {
       background: linear-gradient(135deg, #facc15 0%, #fde047 100%) !important;
@@ -715,6 +807,7 @@
     <button type="button" class="abtn bg-teal" data-action="open-add-supplier-modal"><span class="abtn-ico">🤝</span> + Add Supplier</button>
     <button type="button" class="abtn bg-slate" data-action="open-staff-modal"><span class="abtn-ico">👷‍♂️</span> + Add Staff</button>
     <button type="button" class="abtn bg-purple" data-action="open-taken-modal"><span class="abtn-ico">💳</span> + Staff Taken</button>
+    <button type="button" class="abtn bg-green" data-action="open-blank-invoice-modal"><span class="abtn-ico">📄</span> Invoice / Letterhead</button>
     <button type="button" class="abtn bg-purple admin-only" data-action="open-access-modal"><span class="abtn-ico">🔐</span> Branch Admins</button>
     <button type="button" class="abtn bg-green admin-only" data-action="open-branch-modal"><span class="abtn-ico">🏬</span> + Branches</button>
     <button type="button" class="abtn bg-teal admin-only" data-action="open-custom-modal"><span class="abtn-ico">⚡</span> + Custom Option</button>
@@ -972,7 +1065,7 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  const APP_VERSION = "jmmt_v25_2026_12_07_party_edit_del_bal_a4_wm";
+  const APP_VERSION = "jmmt_v26_2026_12_07_blank_letterhead_invoice";
   const SEEN_VERSION_KEY = "jmmt_seen_app_version_v1";
   const RELOAD_GUARD_KEY = "jmmt_reload_guard_ver";
 
@@ -1376,8 +1469,8 @@
       String(e.party || "").trim().toLowerCase() === String(supplier.name || "").trim().toLowerCase() &&
       (!supplier.branch || e.branch === supplier.branch)
     );
-    let givenByParty = 0;   // اس نے دیا (Given In)
-    let givenToParty = 0;   // ہم نے دیا (Given Out)
+    let givenByParty = 0;
+    let givenToParty = 0;
 
     let purchaseIn = 0;
     let saleGivenOut = 0;
@@ -1568,6 +1661,31 @@
           <div class="stmt-top-brand-ur">جام محمد مراد ٹریڈنگ</div>
         </div>
         <div class="stmt-top-date">📅 Date: ${esc(todayStr())}</div>
+      </div>
+    `;
+  }
+
+  function buildBlankLetterheadHtml() {
+    const sheetWatermarks = Array.from({ length: 24 }, () =>
+      `<div class="blank-lh-sheet-wm-item">🌴 جام محمد مراد ٹریڈنگ</div>`
+    ).join("");
+
+    return `
+      <div class="stmt-toolbar no-print-in-stmt">
+        <button type="button" class="stmt-print-btn" data-action="print-blank-invoice">🖨️ Print Letterhead / Invoice</button>
+      </div>
+      <div class="blank-lh-banner">
+        <div class="blank-lh-logo-row">
+          <div class="blank-lh-logo-box">🌴</div>
+          <div>
+            <div class="blank-lh-title-en">Jam Muhammad Murad Trading</div>
+            <div class="blank-lh-title-ur">جام محمد مراد ٹریڈنگ</div>
+          </div>
+        </div>
+        <div class="blank-lh-date-box">📅 Date: ${esc(todayStr())}</div>
+      </div>
+      <div class="blank-lh-clean-sheet">
+        <div class="blank-lh-sheet-wm-grid" aria-hidden="true">${sheetWatermarks}</div>
       </div>
     `;
   }
@@ -2735,7 +2853,11 @@
 
     const action = btn.dataset.action;
 
-    if (action === "open-forgot-password") {
+    if (action === "open-blank-invoice-modal") {
+      openModal("", buildBlankLetterheadHtml(), true);
+    } else if (action === "print-blank-invoice") {
+      triggerStatementPrint(buildBlankLetterheadHtml());
+    } else if (action === "open-forgot-password") {
       openForgotPasswordModal();
     } else if (action === "send-gmail-reset") {
       const emailInp = document.getElementById("resetGmailInput");
