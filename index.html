@@ -550,6 +550,38 @@
     color: #ffffff;
   }
 
+  /* Single-Line Print Total Row inside Statement Table */
+  tfoot tr.stmt-single-total-row {
+    background: #ecfdf5;
+    border-top: 2.5px solid #047857;
+    border-bottom: 2.5px solid #047857;
+  }
+  tfoot tr.stmt-single-total-row td {
+    padding: 13px 8px;
+    font-weight: 900;
+    border-top: 2.5px solid #047857;
+    border-bottom: 2.5px solid #047857;
+  }
+  .stmt-tot-sub {
+    display: block;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #475569;
+    margin-bottom: 2px;
+  }
+  .stmt-net-plus {
+    color: #047857;
+    font-weight: 900;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  .stmt-net-minus {
+    color: #dc2626;
+    font-weight: 900;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+
   .stmt-box small { display: block; font-size: 17px; font-weight: 900; margin-bottom: 8px; }
   .stmt-box.c-green small { color: #047857; }
   .stmt-box.c-blue small { color: #1d4ed8; }
@@ -724,6 +756,19 @@
       color: #ffffff !important;
       border: 2px solid #991b1b !important;
       padding: 14px 18px !important;
+    }
+    #statementPrintArea tfoot tr.stmt-single-total-row {
+      background: #ecfdf5 !important;
+      border-top: 2.5px solid #047857 !important;
+      border-bottom: 2.5px solid #047857 !important;
+    }
+    #statementPrintArea tfoot tr.stmt-single-total-row td {
+      padding: 10px 6px !important;
+      font-size: 14px !important;
+    }
+    #statementPrintArea .stmt-net-plus,
+    #statementPrintArea .stmt-net-minus {
+      font-size: 16px !important;
     }
   }
 </style>
@@ -1065,7 +1110,7 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  const APP_VERSION = "jmmt_v28_2026_12_07_staff_stmt_preserved";
+  const APP_VERSION = "jmmt_v29_2026_12_08_clean_single_total_print";
   const SEEN_VERSION_KEY = "jmmt_seen_app_version_v1";
   const RELOAD_GUARD_KEY = "jmmt_reload_guard_ver";
 
@@ -2414,8 +2459,14 @@
     const bStaff = state.staff.filter(s => s.branch === branchName);
 
     let sale = 0, purchase = 0, expense = 0, paymentOut = 0, receiveIn = 0, cIn = 0, cOut = 0;
+    let totalReceivedCol = 0, totalPaidCol = 0;
+
     bEntries.forEach(e => {
       const a = Number(e.amount) || 0;
+      const isRec = (e.type === "sale" || e.type === "receive" || e.type === "capital" || (e.type === "custom" && e.flow === "in"));
+      if (isRec) totalReceivedCol += a;
+      else totalPaidCol += a;
+
       if (e.type === "sale") sale += a;
       else if (e.type === "purchase") purchase += a;
       else if (e.type === "expense") expense += a;
@@ -2424,18 +2475,25 @@
       else if (e.type === "custom") { if (e.flow === "in") cIn += a; else cOut += a; }
     });
     const profit = (sale + cIn) - (purchase + expense + cOut);
+    const netBranchFlow = totalReceivedCol - totalPaidCol;
 
     const rowsHtml = bEntries.length
-      ? bEntries.slice().reverse().map(e => `
-          <tr>
-            <td style="color:#0369a1; font-weight:800;">${esc(e.date)}</td>
-            <td style="color:#6d28d9; font-weight:900;">${esc(e.customName || (e.type === "receive" ? bi("RECEIVED", "وصولی") : e.type.toUpperCase()))}</td>
-            <td style="color:#047857; font-weight:800;">${esc(e.party || "-")}</td>
-            <td style="color:#6d28d9; font-weight:800;">${esc(e.refNo || "-")}</td>
-            <td style="color:#334155;">${esc(e.desc || "-")}</td>
-            <td><strong style="color:#b45309; font-weight:900;">${fmt(e.amount)}</strong></td>
-          </tr>
-        `).join("")
+      ? bEntries.slice().reverse().map(e => {
+          const a = Number(e.amount) || 0;
+          const isRec = (e.type === "sale" || e.type === "receive" || e.type === "capital" || (e.type === "custom" && e.flow === "in"));
+          const recAmt = isRec ? a : 0;
+          const paidAmt = isRec ? 0 : a;
+          return `
+            <tr>
+              <td style="color:#0369a1; font-weight:800;">${esc(e.date)}</td>
+              <td style="color:#6d28d9; font-weight:900;">${esc(e.customName || (e.type === "receive" ? bi("RECEIVED", "وصولی") : e.type.toUpperCase()))}</td>
+              <td style="color:#047857; font-weight:800;">${esc(e.party || "-")}</td>
+              <td style="color:#334155;">${esc(e.desc || "-")}</td>
+              <td style="color:#0f766e; font-weight:900;">${recAmt > 0 ? fmt(recAmt) : "-"}</td>
+              <td style="color:#be123c; font-weight:900;">${paidAmt > 0 ? fmt(paidAmt) : "-"}</td>
+            </tr>
+          `;
+        }).join("")
       : `<tr><td colspan="6" style="text-align:center; color:#6d28d9; font-weight:800; padding:12px;">${esc(bi("No entries recorded for this branch.", "اس برانچ کی کوئی انٹری درج نہیں ہے۔"))}</td></tr>`;
 
     return `
@@ -2449,18 +2507,18 @@
           <p>👷‍♂️ ${esc(bi("Staff", "اسٹاف"))}: ${bStaff.length} • 📋 ${esc(bi("Entries", "انٹریز"))}: ${bEntries.length}</p>
         </div>
       </div>
-      <div class="stmt-grid">
+      <div class="stmt-grid no-print-in-stmt">
         <div class="stmt-box c-green"><small>📈 ${esc(bi("Total Sale", "کل سیل"))}</small><strong style="color:#047857;">${fmt(sale)}</strong></div>
         <div class="stmt-box c-blue"><small>🛒 ${esc(bi("Total Purchase", "کل خریداری"))}</small><strong style="color:#1d4ed8;">${fmt(purchase)}</strong></div>
         <div class="stmt-box c-teal"><small>📥 ${esc(bi("Collected In", "کل وصولی"))}</small><strong style="color:#0f766e;">${fmt(receiveIn)}</strong></div>
         <div class="stmt-box c-amber"><small>🧾 ${esc(bi("Expenses & Paid", "خرچہ + پیمنٹ"))}</small><strong style="color:#b45309;">${fmt(expense + paymentOut + cOut)}</strong></div>
       </div>
-      <div class="stmt-box c-purple" style="margin-bottom:14px;">
+      <div class="stmt-box c-purple no-print-in-stmt" style="margin-bottom:14px;">
         <small>💎 ${esc(bi("Profit / Loss", "منافع / نقصان"))}</small>
         <strong style="color:${profit >= 0 ? '#047857' : '#dc2626'};">${fmt(profit)}</strong>
       </div>
       <div style="margin-bottom:0;">
-        <span class="stmt-section-title">📋 ${esc(branchName)} — ${esc(bi("Branch Ledger", "مکمل تفصیل"))}</span>
+        <span class="stmt-section-title no-print-in-stmt">📋 ${esc(branchName)} — ${esc(bi("Branch Ledger", "مکمل تفصیل"))}</span>
         <div class="table-wrap">
           <table style="min-width:480px;">
             <thead>
@@ -2468,12 +2526,31 @@
                 <th>📅 ${esc(bi("DATE", "تاریخ"))}</th>
                 <th>🏷️ ${esc(bi("TYPE", "قسم"))}</th>
                 <th>👤 ${esc(bi("WHO / PARTY", "نام / پارٹی"))}</th>
-                <th>🧾 ${esc(bi("RECEIPT / CHEQUE #", "رسید / چیک #"))}</th>
                 <th>📝 ${esc(bi("DESC", "تفصیل"))}</th>
-                <th>💵 ${esc(bi("AMOUNT", "رقم"))}</th>
+                <th>📥 ${esc(bi("RECEIVED", "وصول شدہ"))}</th>
+                <th>💸 ${esc(bi("PAID", "ادا شدہ"))}</th>
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
+            <tfoot>
+              <tr class="stmt-single-total-row">
+                <td colspan="3" style="text-align:left; color:#043927; font-size:14px;">
+                  📊 ${esc(bi("TOTAL SUMMARY", "مجموعی حساب"))}
+                </td>
+                <td style="color:#0f766e; font-size:13px;">
+                  <span class="stmt-tot-sub">📥 ${esc(bi("RECEIVED", "وصول شدہ"))}</span>
+                  ${fmt(totalReceivedCol)}
+                </td>
+                <td style="color:#be123c; font-size:13px;">
+                  <span class="stmt-tot-sub">💸 ${esc(bi("PAID", "ادا شدہ"))}</span>
+                  ${fmt(totalPaidCol)}
+                </td>
+                <td>
+                  <span class="stmt-tot-sub">⚖️ ${esc(bi("NET (+/-)", "باقی (+/-)"))}</span>
+                  <span class="${netBranchFlow >= 0 ? 'stmt-net-plus' : 'stmt-net-minus'}">${formatNetBalance(netBranchFlow)}</span>
+                </td>
+              </tr>
+            </tfoot>
           </table>
         </div>
       </div>
@@ -2487,16 +2564,20 @@
 
     const rowsHtml = matches.length
       ? matches.slice().reverse().map(e => {
+          const a = Number(e.amount) || 0;
+          const isReceivedFromParty = (e.type === "purchase" || e.type === "receive" || e.type === "capital" || (e.type === "custom" && e.flow === "in"));
+          const recAmt = isReceivedFromParty ? a : 0;
+          const paidAmt = isReceivedFromParty ? 0 : a;
           const typeLabel = e.customName
             ? e.customName
             : e.type === "sale"
-            ? bi("SALE (Given Out)", "ہم نے دیا (سیل)")
+            ? bi("SALE", "سیل")
             : e.type === "payment"
-            ? bi("PAYMENT (Given Out)", "ہم نے دیا (پیمنٹ)")
+            ? bi("PAYMENT", "پیمنٹ")
             : e.type === "purchase"
-            ? bi("PURCHASE (Given In)", "اس نے دیا (خرید)")
+            ? bi("PURCHASE", "خریداری")
             : e.type === "receive"
-            ? bi("RECEIVED (Given In)", "اس نے دیا (وصولی)")
+            ? bi("RECEIVED", "وصولی")
             : e.type.toUpperCase();
           return `
             <tr>
@@ -2504,7 +2585,8 @@
               <td style="color:#6d28d9; font-weight:900;">${esc(typeLabel)}</td>
               <td style="color:#0f766e; font-weight:900;">${esc(e.refNo || "-")}</td>
               <td style="color:#334155;">${esc(e.desc || "-")}</td>
-              <td><strong style="color:#b45309; font-weight:900;">${fmt(e.amount)}</strong></td>
+              <td style="color:#0f766e; font-weight:900;">${recAmt > 0 ? fmt(recAmt) : "-"}</td>
+              <td style="color:#1d4ed8; font-weight:900;">${paidAmt > 0 ? fmt(paidAmt) : "-"}</td>
               <td class="no-print-in-stmt">
                 ${allowEditDel
                   ? `<div style="display:flex; gap:5px;">
@@ -2516,10 +2598,11 @@
             </tr>
           `;
         }).join("")
-      : `<tr><td colspan="6" style="text-align:center; color:#6d28d9; font-weight:800; padding:12px;">${esc(bi("No record found.", "کوئی ریکارڈ نہیں ملا۔"))}</td></tr>`;
+      : `<tr><td colspan="7" style="text-align:center; color:#6d28d9; font-weight:800; padding:12px;">${esc(bi("No record found.", "کوئی ریکارڈ نہیں ملا۔"))}</td></tr>`;
 
     const isPositiveBalance = st.netOursMinusTheirs >= 0;
     const balBarClass = isPositiveBalance ? "bal-ours-green" : "bal-theirs-red";
+    const netSignClass = isPositiveBalance ? "stmt-net-plus" : "stmt-net-minus";
 
     return `
       <div class="stmt-toolbar no-print-in-stmt">
@@ -2532,27 +2615,52 @@
           <p>🏬 ${esc(bi("Branch", "برانچ"))}: ${esc(branchName || bi("All", "تمام"))} • 📋 ${esc(bi("Transactions", "انٹریز"))}: ${matches.length}</p>
         </div>
       </div>
-      <div class="stmt-grid">
+
+      <!-- اسکرین پر پہلے کی طرح دکھنے والے باکسز (پرنٹ پر غائب ہو جائیں گے) -->
+      <div class="stmt-grid no-print-in-stmt">
         <div class="stmt-box c-teal"><small>📥 ${esc(bi("Given In", "اس نے دیا"))}</small><strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong></div>
         <div class="stmt-box c-blue"><small>💸 ${esc(bi("Given Out", "ہم نے دیا"))}</small><strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong></div>
       </div>
-      <div class="balance-full-bar ${balBarClass}">
+      <div class="balance-full-bar ${balBarClass} no-print-in-stmt">
         <span class="bal-label">⚖️ ${esc(bi("Remaining Balance", "باقی بیلنس"))}</span>
         <span class="bal-amount">${formatNetBalance(st.netOursMinusTheirs)}</span>
       </div>
+
+      <!-- تمام انٹریز اور نیچے ایک ہی لائن میں ٹوٹل (Received | Paid | آخر میں + یا -) -->
       <div class="table-wrap">
         <table style="min-width:500px;">
           <thead>
             <tr>
               <th>📅 ${esc(bi("DATE", "تاریخ"))}</th>
               <th>🏷️ ${esc(bi("TYPE", "قسم"))}</th>
-              <th>🧾 ${esc(bi("RECEIPT / CHEQUE #", "رسید / چیک #"))}</th>
+              <th>🧾 ${esc(bi("RECEIPT #", "رسید #"))}</th>
               <th>📝 ${esc(bi("DESC", "تفصیل"))}</th>
-              <th>💵 ${esc(bi("AMOUNT", "رقم"))}</th>
+              <th>📥 ${esc(bi("RECEIVED", "وصول شدہ"))}</th>
+              <th>💸 ${esc(bi("PAID", "ادا شدہ"))}</th>
               <th class="no-print-in-stmt">⚙️ ${esc(bi("ACTION", "عمل"))}</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
+          <tfoot>
+            <tr class="stmt-single-total-row">
+              <td colspan="3" style="text-align:left; color:#043927; font-size:14px;">
+                📊 ${esc(bi("TOTAL", "ٹوٹل"))}
+              </td>
+              <td style="color:#0f766e; font-size:13px;">
+                <span class="stmt-tot-sub">📥 ${esc(bi("RECEIVED", "وصول شدہ"))}</span>
+                ${fmt(st.givenByParty)}
+              </td>
+              <td style="color:#1d4ed8; font-size:13px;">
+                <span class="stmt-tot-sub">💸 ${esc(bi("PAID", "ادا شدہ"))}</span>
+                ${fmt(st.givenToParty)}
+              </td>
+              <td>
+                <span class="stmt-tot-sub">⚖️ ${esc(bi("BALANCE (+/-)", "بیلنس (+/-)"))}</span>
+                <span class="${netSignClass}">${formatNetBalance(st.netOursMinusTheirs)}</span>
+              </td>
+              <td class="no-print-in-stmt"></td>
+            </tr>
+          </tfoot>
         </table>
       </div>
     `;
@@ -2700,13 +2808,13 @@
         </div>
       </div>
       <div class="tenure-banner">📅 ${esc(tenure.summaryText)}</div>
-      <div class="stmt-grid">
+      <div class="stmt-grid no-print-in-stmt">
         <div class="stmt-box c-blue"><small>💼 ${esc(bi("Total Earned Salary", "کل بنی تنخواہ"))}</small><strong style="color:#1d4ed8;">${fmt(earnedSalary)}</strong></div>
         <div class="stmt-box c-purple"><small>💸 ${esc(bi("Taken / Advance", "کتنے لیے"))}</small><strong style="color:#6d28d9;">${fmt(taken)}</strong></div>
         <div class="stmt-box c-amber"><small>🏖️ ${esc(bi("Total Leaves", "کل چھٹیاں"))}</small><strong style="color:#b45309;">${leaveDays} ${esc(bi("days", "دِن"))}</strong></div>
         <div class="stmt-box c-red"><small>✂️ ${esc(bi("Leave Deduction", "چھٹی کی کٹوتی"))}</small><strong style="color:#dc2626;">-${fmt(leaveCut)}</strong></div>
       </div>
-      <div class="stmt-box c-green" style="margin-bottom:14px;">
+      <div class="stmt-box c-green no-print-in-stmt" style="margin-bottom:14px;">
         <small>💵 ${esc(bi("Remaining Balance", "باقی کتنے ہیں"))}</small>
         <strong style="font-size:28px; color:${remaining >= 0 ? '#047857' : '#dc2626'};">${fmt(remaining)}</strong>
       </div>
@@ -2767,6 +2875,22 @@
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
+            <tfoot>
+              <tr class="stmt-single-total-row">
+                <td style="text-align:left; color:#043927; font-size:13px;">
+                  <span class="stmt-tot-sub">📥 ${esc(bi("RECEIVED / SALARY", "وصول شدہ / تنخواہ"))}</span>
+                  <span style="color:#047857;">${fmt(earnedSalary)}</span>
+                </td>
+                <td style="color:#6d28d9; font-size:13px;">
+                  <span class="stmt-tot-sub">💸 ${esc(bi("PAID (TAKEN + CUT)", "ادا شدہ + کٹوتی"))}</span>
+                  ${fmt(taken + leaveCut)}
+                </td>
+                <td>
+                  <span class="stmt-tot-sub">⚖️ ${esc(bi("NET (+/-)", "باقی (+/-)"))}</span>
+                  <span class="${remaining >= 0 ? 'stmt-net-plus' : 'stmt-net-minus'}">${formatNetBalance(remaining)}</span>
+                </td>
+              </tr>
+            </tfoot>
           </table>
         </div>
       </div>
