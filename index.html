@@ -352,6 +352,7 @@
   }
   .stmt-mini-btn:hover { background: #bfdbfe; }
 
+  .edit-btn { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
   .del-btn { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
   .copy-btn { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
   .upd-pin-btn { background: #047857; color: #fff; border: none; border-radius: 7px; padding: 7px 11px; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; }
@@ -433,7 +434,7 @@
   .stmt-box.c-red { background: linear-gradient(180deg, #ffffff 0%, #fef2f2 100%); border-color: #ef4444; }
   .stmt-box.c-teal { background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%); border-color: #2dd4bf; }
 
-  /* Full-width Balance Strip (Green if we have receivable, Red if payable to him) */
+  /* Full-width Balance Strip (Green if >= 0, Red if < 0) */
   .balance-full-bar {
     width: 100%;
     border-radius: 16px;
@@ -529,7 +530,7 @@
   .modal th { font-size: 16px; padding: 14px 10px; color: #1d4ed8; background: #eff6ff; border-bottom: 2px solid #93c5fd; }
   .modal td { font-size: 19px; padding: 15px 10px; font-weight: 800; color: #0f172a; }
   .modal .rename-branch-inp { padding: 16px 18px !important; font-size: 22px !important; border-radius: 12px !important; border: 2px solid #94a3b8 !important; font-weight: 700; }
-  .modal .del-btn, .modal .copy-btn, .modal .upd-pin-btn { padding: 12px 16px; font-size: 18px; border-radius: 10px; }
+  .modal .edit-btn, .modal .del-btn, .modal .copy-btn, .modal .upd-pin-btn { padding: 10px 14px; font-size: 16px; border-radius: 10px; }
   .save-dates-btn, .leave-btn { padding: 18px; font-size: 21px; border-radius: 14px; font-weight: 900; }
 
   .toast {
@@ -578,20 +579,24 @@
       width: 195%;
       height: 195%;
       display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      gap: 6px 5px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 18px 14px;
       transform: rotate(-28deg);
       align-items: center;
       justify-items: center;
     }
     .print-watermark-item {
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 800;
-      color: rgba(4, 57, 39, 0.16) !important;
+      color: rgba(4, 57, 39, 0.14) !important;
       white-space: nowrap;
       user-select: none;
-      letter-spacing: 0.1px;
-      line-height: 1.1;
+      letter-spacing: 0.2px;
+      line-height: 1.25;
+    }
+    .print-watermark-palm {
+      opacity: 0.35;
+      filter: grayscale(100%) brightness(1.3);
     }
     .stmt-content-layer {
       position: relative;
@@ -853,8 +858,8 @@
               <th>#</th>
               <th>🤝 NAME / COMPANY</th>
               <th>🏬 BRANCH</th>
-              <th>📥 اس نے دیا (GIVEN BY HIM)</th>
-              <th>💸 ہم نے دیا (GIVEN TO HIM)</th>
+              <th>📥 اس نے دیا (GIVEN IN)</th>
+              <th>💸 ہم نے دیا (GIVEN OUT)</th>
               <th>⚖️ باقی بیلنس (BALANCE)</th>
               <th>🗑️</th>
             </tr>
@@ -967,7 +972,7 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  const APP_VERSION = "jmmt_v24_2026_12_07_clean_party_a4_tight_wm";
+  const APP_VERSION = "jmmt_v25_2026_12_07_party_edit_del_bal_a4_wm";
   const SEEN_VERSION_KEY = "jmmt_seen_app_version_v1";
   const RELOAD_GUARD_KEY = "jmmt_reload_guard_ver";
 
@@ -1371,8 +1376,8 @@
       String(e.party || "").trim().toLowerCase() === String(supplier.name || "").trim().toLowerCase() &&
       (!supplier.branch || e.branch === supplier.branch)
     );
-    let givenByParty = 0;   // اس نے کتنا دیا (Receive / Capital / Purchase / Custom In)
-    let givenToParty = 0;   // ہم نے کتنا دیا (Sale / Payment / Custom Out)
+    let givenByParty = 0;   // اس نے دیا (Given In)
+    let givenToParty = 0;   // ہم نے دیا (Given Out)
 
     let purchaseIn = 0;
     let saleGivenOut = 0;
@@ -1398,12 +1403,8 @@
       }
     });
 
-    const saleReceived = Math.min(saleGivenOut, receivedIn);
     const saleCreditReceivable = Math.max(0, saleGivenOut - receivedIn);
     const purchaseDuePayable = Math.max(0, purchaseIn - paidOut);
-
-    // نت بیلنس: مثبت (+) کا مطلب ہمارے پیسے اس کے پاس بچ گئے (ہم نے زیادہ دیا)،
-    // منفی (-) کا مطلب اس کے پیسے ہمارے پاس بچ گئے (اس نے زیادہ دیا)
     const netOursMinusTheirs = givenToParty - givenByParty;
 
     return {
@@ -1415,7 +1416,6 @@
       saleGivenOut,
       paidOut,
       receivedIn,
-      saleReceived,
       saleCreditReceivable,
       purchaseDuePayable
     };
@@ -1573,8 +1573,8 @@
   }
 
   function buildDiagonalPrintWatermarkHtml() {
-    const items = Array.from({ length: 240 }, () =>
-      `<div class="print-watermark-item">🌴 جام محمد مراد ٹریڈنگ</div>`
+    const items = Array.from({ length: 120 }, () =>
+      `<div class="print-watermark-item"><span class="print-watermark-palm">🌴</span> جام محمد مراد ٹریڈنگ</div>`
     ).join("");
     return `
       <div class="print-watermark-layer" aria-hidden="true">
@@ -1597,7 +1597,10 @@
     }, 600);
   }
 
-  function openDeleteConfirm(title, detailText, confirmAction, targetIdOrIdx) {
+  function openDeleteConfirm(title, detailText, confirmAction, targetIdOrIdx, returnParty, returnBranch) {
+    const extraAttrs = (returnParty !== undefined && returnBranch !== undefined)
+      ? ` data-rparty="${esc(returnParty)}" data-rbranch="${esc(returnBranch)}"`
+      : "";
     openModal(title, `
       <div class="confirm-box">
         <p>⚠️ کیا آپ واقعی یہ ڈیلیٹ کرنا چاہتے ہیں؟</p>
@@ -1605,9 +1608,42 @@
         <div class="confirm-detail">${esc(detailText)}</div>
         <div class="confirm-actions">
           <button type="button" class="btn-cancel-del" data-action="close-modal">✕ نہیں، کینسل (Cancel)</button>
-          <button type="button" class="btn-yes-del" data-action="${esc(confirmAction)}" data-target="${esc(String(targetIdOrIdx))}">🗑️ ہاں، ڈیلیٹ کریں (Yes, Delete)</button>
+          <button type="button" class="btn-yes-del" data-action="${esc(confirmAction)}" data-target="${esc(String(targetIdOrIdx))}"${extraAttrs}>🗑️ ہاں، ڈیلیٹ کریں (Yes, Delete)</button>
         </div>
       </div>
+    `);
+  }
+
+  function openEditEntryModal(entryId, returnParty, returnBranch) {
+    const entry = state.entries.find(e => e.id === entryId);
+    if (!entry) return;
+    openModal("✏️ Edit Entry (انٹری میں تبدیلی)", `
+      <form id="editEntryForm">
+        <input type="hidden" name="entryId" value="${esc(entry.id)}">
+        <input type="hidden" name="returnParty" value="${esc(returnParty || "")}">
+        <input type="hidden" name="returnBranch" value="${esc(returnBranch || "")}">
+        <div class="field">
+          <label>📅 Date (تاریخ)</label>
+          <input type="date" name="date" value="${esc(entry.date || todayStr())}" required>
+        </div>
+        <div class="field">
+          <label>🤝 Party / Name</label>
+          <input type="text" name="party" value="${esc(entry.party || "")}" required>
+        </div>
+        <div class="field">
+          <label>🧾 Receipt / Cheque #</label>
+          <input type="text" name="refNo" value="${esc(entry.refNo || "")}">
+        </div>
+        <div class="field">
+          <label>📝 Description (تفصیل)</label>
+          <input type="text" name="desc" value="${esc(entry.desc || "")}">
+        </div>
+        <div class="field">
+          <label>💵 Amount in SAR (رقم)</label>
+          <input type="number" step="0.01" min="0.01" name="amount" value="${esc(String(Number(entry.amount) || 0))}" required>
+        </div>
+        <button type="submit" class="submit-btn">💾 Save Changes</button>
+      </form>
     `);
   }
 
@@ -2036,7 +2072,12 @@
         <td style="color:#6d28d9; font-weight:900;">${esc(e.refNo || "-")}</td>
         <td style="color:#334155;">${esc(e.desc || "-")}</td>
         <td><strong style="color:${amtColor}; font-weight:900;">${fmt(e.amount)}</strong></td>
-        <td>${allowDel ? `<button type="button" class="del-btn" data-action="ask-delete-entry" data-id="${esc(e.id)}">🗑️ Delete</button>` : `<span style="color:#94a3b8; font-size:11px;">🔒 No Delete</span>`}</td>
+        <td>
+          <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            ${allowDel ? `<button type="button" class="edit-btn" data-action="open-edit-entry" data-id="${esc(e.id)}">✏️ Edit</button>` : ""}
+            ${allowDel ? `<button type="button" class="del-btn" data-action="ask-delete-entry" data-id="${esc(e.id)}">🗑️ Delete</button>` : `<span style="color:#94a3b8; font-size:11px;">🔒 No Delete</span>`}
+          </div>
+        </td>
       </tr>`;
     }).join("");
   }
@@ -2291,6 +2332,7 @@
   function buildPartyStatementHtml(partyName, branchName) {
     const st = getSupplierAccountStats({ name: partyName, branch: branchName });
     const matches = st.matches;
+    const allowEditDel = canDeleteAny();
 
     const rowsHtml = matches.length
       ? matches.slice().reverse().map(e => {
@@ -2312,17 +2354,21 @@
               <td style="color:#0f766e; font-weight:900;">${esc(e.refNo || "-")}</td>
               <td style="color:#334155;">${esc(e.desc || "-")}</td>
               <td><strong style="color:#b45309; font-weight:900;">${fmt(e.amount)}</strong></td>
+              <td class="no-print-in-stmt">
+                ${allowEditDel
+                  ? `<div style="display:flex; gap:5px;">
+                      <button type="button" class="edit-btn" data-action="open-edit-entry" data-id="${esc(e.id)}" data-rparty="${esc(partyName)}" data-rbranch="${esc(branchName || "")}">✏️ Edit</button>
+                      <button type="button" class="del-btn" data-action="ask-delete-entry" data-id="${esc(e.id)}" data-rparty="${esc(partyName)}" data-rbranch="${esc(branchName || "")}">🗑️ Delete</button>
+                    </div>`
+                  : `<span style="color:#94a3b8; font-size:11px;">🔒</span>`}
+              </td>
             </tr>
           `;
         }).join("")
-      : `<tr><td colspan="5" style="text-align:center; color:#6d28d9; font-weight:800; padding:12px;">Koi record nahi mila.</td></tr>`;
+      : `<tr><td colspan="6" style="text-align:center; color:#6d28d9; font-weight:800; padding:12px;">Koi record nahi mila.</td></tr>`;
 
-    // اگر ہمارے پیسے بچ جائیں (netOursMinusTheirs >= 0) تو گرین، اگر اس کے بچ جائیں (< 0) تو ریڈ
-    const isOursRemaining = st.netOursMinusTheirs >= 0;
-    const balBarClass = isOursRemaining ? "bal-ours-green" : "bal-theirs-red";
-    const balStatusText = isOursRemaining
-      ? "⚖️ باقی بیلنس — ہمارے وصول طلب (Receivable)"
-      : "⚖️ باقی بیلنس — اس کے واجب الادا (Payable)";
+    const isPositiveBalance = st.netOursMinusTheirs >= 0;
+    const balBarClass = isPositiveBalance ? "bal-ours-green" : "bal-theirs-red";
 
     return `
       <div class="stmt-toolbar no-print-in-stmt">
@@ -2336,15 +2382,15 @@
         </div>
       </div>
       <div class="stmt-grid">
-        <div class="stmt-box c-teal"><small>📥 اس نے کتنا دیا (Given by Him)</small><strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong></div>
-        <div class="stmt-box c-blue"><small>💸 ہم نے کتنا دیا (Given to Him)</small><strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong></div>
+        <div class="stmt-box c-teal"><small>📥 اس نے دیا (Given In)</small><strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong></div>
+        <div class="stmt-box c-blue"><small>💸 ہم نے دیا (Given Out)</small><strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong></div>
       </div>
       <div class="balance-full-bar ${balBarClass}">
-        <span class="bal-label">${balStatusText}</span>
+        <span class="bal-label">⚖️ باقی بیلنس (Receivable / Remaining Balance)</span>
         <span class="bal-amount">${formatNetBalance(st.netOursMinusTheirs)}</span>
       </div>
       <div class="table-wrap">
-        <table style="min-width:460px;">
+        <table style="min-width:500px;">
           <thead>
             <tr>
               <th>📅 DATE</th>
@@ -2352,6 +2398,7 @@
               <th>🧾 RECEIPT / CHEQUE #</th>
               <th>📝 DESC</th>
               <th>💵 AMOUNT</th>
+              <th class="no-print-in-stmt">⚙️ ACTION</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
@@ -2760,6 +2807,8 @@
       openModal("", buildBranchStatementHtml(btn.dataset.branch || ""), true);
     } else if (action === "open-party-statement") {
       openModal("", buildPartyStatementHtml(btn.dataset.party || "", btn.dataset.branch || ""), true);
+    } else if (action === "open-edit-entry" && canDeleteAny()) {
+      openEditEntryModal(btn.dataset.id, btn.dataset.rparty || "", btn.dataset.rbranch || "");
     } else if (action === "add-staff-leave") {
       const sid = btn.dataset.sid;
       const person = state.staff.find(s => s.id === sid);
@@ -3006,13 +3055,19 @@
       const info = entry
         ? `${entry.customName || entry.type.toUpperCase()} — ${fmt(entry.amount)} | ${entry.party || "-"} (${entry.branch})`
         : "Ledger Entry";
-      openDeleteConfirm("🗑️ Confirm Delete Entry", info, "confirm-delete-entry", id);
+      openDeleteConfirm("🗑️ Confirm Delete Entry", info, "confirm-delete-entry", id, btn.dataset.rparty, btn.dataset.rbranch);
     } else if (action === "confirm-delete-entry") {
       if (!canDeleteAny()) return;
+      const rParty = btn.dataset.rparty || "";
+      const rBranch = btn.dataset.rbranch || "";
       state.entries = state.entries.filter(e => e.id !== btn.dataset.target);
       saveState();
       renderAll();
-      closeModal();
+      if (rParty) {
+        openModal("", buildPartyStatementHtml(rParty, rBranch), true);
+      } else {
+        closeModal();
+      }
       showToast("Entry deleted");
     } else if (action === "ask-delete-staff" && canDeleteAny()) {
       const id = btn.dataset.id;
@@ -3054,7 +3109,27 @@
     ev.preventDefault();
     const fd = new FormData(form);
 
-    if (form.id === "addSupplierForm") {
+    if (form.id === "editEntryForm" && canDeleteAny()) {
+      const eid = fd.get("entryId");
+      const entry = state.entries.find(e => e.id === eid);
+      const rParty = String(fd.get("returnParty") || "");
+      const rBranch = String(fd.get("returnBranch") || "");
+      if (entry) {
+        entry.date = fd.get("date") || entry.date;
+        entry.party = String(fd.get("party") || "").trim();
+        entry.refNo = String(fd.get("refNo") || "").trim();
+        entry.desc = String(fd.get("desc") || "").trim();
+        entry.amount = parseFloat(fd.get("amount")) || 0;
+        saveState();
+        renderAll();
+        if (rParty) {
+          openModal("", buildPartyStatementHtml(entry.party || rParty, rBranch || entry.branch), true);
+        } else {
+          closeModal();
+        }
+        showToast("Entry updated!");
+      }
+    } else if (form.id === "addSupplierForm") {
       const name = String(fd.get("name") || "").trim();
       const branch = allowedBranch() || fd.get("branch");
       const phone = String(fd.get("phone") || "").trim();
