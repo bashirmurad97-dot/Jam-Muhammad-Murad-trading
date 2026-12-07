@@ -483,7 +483,7 @@
     overflow: hidden;
   }
 
-  /* Centered Watermark Grid & Items (Matching English, Urdu & Palm Color) */
+  /* Centered Watermark Grid & Items (Palm Icon Left of Text) */
   .blank-lh-sheet-wm-grid {
     position: absolute;
     inset: -35%;
@@ -499,11 +499,11 @@
   }
   .blank-lh-sheet-wm-item {
     display: inline-flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
     justify-content: center;
     text-align: center;
-    gap: 4px;
+    gap: 8px;
     font-size: 13px;
     font-weight: 900;
     color: var(--wm-color);
@@ -512,7 +512,7 @@
     line-height: 1.3;
   }
   .blank-lh-wm-palm {
-    font-size: 18px;
+    font-size: 20px;
     line-height: 1;
     color: var(--wm-color);
     filter: grayscale(100%) opacity(0.55);
@@ -775,11 +775,11 @@
     }
     .print-watermark-item {
       display: inline-flex;
-      flex-direction: column;
+      flex-direction: row;
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 4px;
+      gap: 8px;
       font-size: 13px;
       font-weight: 900;
       color: var(--wm-color) !important;
@@ -788,7 +788,7 @@
       line-height: 1.3;
     }
     .print-watermark-palm {
-      font-size: 18px;
+      font-size: 20px;
       line-height: 1;
       color: var(--wm-color) !important;
       filter: grayscale(100%) opacity(0.55) !important;
@@ -1251,13 +1251,12 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  const APP_VERSION = "jmmt_v34_2026_12_08_palm_icon_left_both_places";
+  const APP_VERSION = "jmmt_v36_2026_12_08_keep_session_on_refresh";
   const SEEN_VERSION_KEY = "jmmt_seen_app_version_v1";
   const RELOAD_GUARD_KEY = "jmmt_reload_guard_ver";
 
   const EMERGENCY_RECOVERY_CODE = "JMMT-RESET-2026";
   const PALM_EMOJI = "🌴";
-  const BACKGROUND_LOCK_MS = 60000;
 
   const PALM_ICON_SVG = `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
@@ -1294,7 +1293,6 @@
   let versionRef = null;
   let isApplyingRemote = false;
   let isAutoUpdating = false;
-  let backgroundLockTimer = null;
 
   function bi(en, ur) {
     if (state.lang === "en") return en;
@@ -1334,6 +1332,9 @@
     try {
       sessionStorage.setItem(RELOAD_GUARD_KEY, remoteVersion);
       localStorage.setItem(SEEN_VERSION_KEY, remoteVersion);
+      if (session) {
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      }
     } catch (e) {}
 
     const finishReload = () => {
@@ -1389,7 +1390,7 @@
 
   function loadSavedBranchFilter() {
     try {
-      const saved = sessionStorage.getItem(SELECTED_BRANCH_KEY);
+      const saved = sessionStorage.getItem(SELECTED_BRANCH_KEY) || localStorage.getItem(SELECTED_BRANCH_KEY);
       return saved ? saved : "ALL";
     } catch (e) {
       return "ALL";
@@ -1399,14 +1400,11 @@
   function saveBranchFilter(val) {
     try {
       sessionStorage.setItem(SELECTED_BRANCH_KEY, val || "ALL");
+      localStorage.setItem(SELECTED_BRANCH_KEY, val || "ALL");
     } catch (e) {}
   }
 
   function clearHiddenStamp() {
-    if (backgroundLockTimer) {
-      clearTimeout(backgroundLockTimer);
-      backgroundLockTimer = null;
-    }
     try { sessionStorage.removeItem(HIDDEN_AT_KEY); } catch (e) {}
   }
 
@@ -1417,61 +1415,6 @@
     initAuthUI();
     if (reasonMsg) showToast(reasonMsg);
   }
-
-  function startBackgroundOneMinuteTimer() {
-    if (!session) return;
-    if (backgroundLockTimer) clearTimeout(backgroundLockTimer);
-    backgroundLockTimer = setTimeout(() => {
-      if (session && document.hidden) lockScreen(bi("Locked", "لاک ہو گیا"));
-    }, BACKGROUND_LOCK_MS);
-  }
-
-  document.addEventListener("visibilitychange", () => {
-    if (!session) return;
-    if (document.hidden) {
-      try { sessionStorage.setItem(HIDDEN_AT_KEY, String(Date.now())); } catch (e) {}
-      startBackgroundOneMinuteTimer();
-    } else {
-      let hiddenAt = 0;
-      try { hiddenAt = Number(sessionStorage.getItem(HIDDEN_AT_KEY) || "0"); } catch (e) {}
-      clearHiddenStamp();
-      if (hiddenAt > 0 && (Date.now() - hiddenAt) >= BACKGROUND_LOCK_MS) {
-        lockScreen(bi("Locked", "لاک ہو گیا"));
-      }
-    }
-  });
-
-  window.addEventListener("blur", () => {
-    if (!session) return;
-    if (!document.hidden) {
-      let existing = 0;
-      try { existing = Number(sessionStorage.getItem(HIDDEN_AT_KEY) || "0"); } catch (e) {}
-      if (!existing) {
-        try { sessionStorage.setItem(HIDDEN_AT_KEY, String(Date.now())); } catch (e) {}
-        startBackgroundOneMinuteTimer();
-      }
-    }
-  });
-
-  window.addEventListener("focus", () => {
-    if (!session) return;
-    let hiddenAt = 0;
-    try { hiddenAt = Number(sessionStorage.getItem(HIDDEN_AT_KEY) || "0"); } catch (e) {}
-    if (hiddenAt > 0 && (Date.now() - hiddenAt) >= BACKGROUND_LOCK_MS) {
-      lockScreen(bi("Locked", "لاک ہو گیا"));
-    } else if (!document.hidden) {
-      clearHiddenStamp();
-    }
-  });
-
-  window.addEventListener("pagehide", () => {
-    if (!session) return;
-    let existing = 0;
-    try { existing = Number(sessionStorage.getItem(HIDDEN_AT_KEY) || "0"); } catch (e) {}
-    if (!existing) {
-      try { sessionStorage.setItem(HIDDEN_AT_KEY, String(Date.now())); } catch (e) {}
-    }
-  });
 
   function createPngIconDataUrl(size) {
     try {
@@ -1733,15 +1676,10 @@
 
   function loadSession() {
     try {
-      const raw = sessionStorage.getItem(SESSION_KEY);
+      const raw = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY);
       if (!raw) return null;
-      const hiddenAt = Number(sessionStorage.getItem(HIDDEN_AT_KEY) || "0");
-      if (hiddenAt > 0 && (Date.now() - hiddenAt) >= BACKGROUND_LOCK_MS) {
-        sessionStorage.removeItem(SESSION_KEY);
-        sessionStorage.removeItem(HIDDEN_AT_KEY);
-        return null;
-      }
-      return JSON.parse(raw);
+      const parsed = JSON.parse(raw);
+      return (parsed && typeof parsed === "object" && parsed.role) ? parsed : null;
     } catch (e) {
       return null;
     }
@@ -1754,8 +1692,14 @@
       localStorage.removeItem("jmmt_active_session_v9");
       localStorage.removeItem("jmmt_active_session_v7");
       localStorage.removeItem("jmmt_active_session_v6");
-      if (obj) sessionStorage.setItem(SESSION_KEY, JSON.stringify(obj));
-      else sessionStorage.removeItem(SESSION_KEY);
+      if (obj) {
+        const serialized = JSON.stringify(obj);
+        sessionStorage.setItem(SESSION_KEY, serialized);
+        localStorage.setItem(SESSION_KEY, serialized);
+      } else {
+        sessionStorage.removeItem(SESSION_KEY);
+        localStorage.removeItem(SESSION_KEY);
+      }
     } catch (e) {}
   }
 
@@ -1920,7 +1864,6 @@
           <div>
             <div class="blank-lh-title-en">Jam Muhammad Murad Trading</div>
             <div class="blank-lh-sub-row">
-              <span class="blank-lh-palm-inline">🌴</span>
               <span class="blank-lh-title-ur">جام محمد مراد ٹریڈنگ</span>
             </div>
           </div>
