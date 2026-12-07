@@ -836,9 +836,10 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  /* Increment APP_VERSION whenever you update index.html on GitHub to auto-refresh all branch users */
-  const APP_VERSION = "jmmt_v14_2026_12_07";
+  /* Increment APP_VERSION whenever you update index.html on GitHub */
+  const APP_VERSION = "jmmt_v15_2026_12_07";
   const SEEN_VERSION_KEY = "jmmt_seen_app_version_v1";
+  const RELOAD_GUARD_KEY = "jmmt_reload_guard_ver";
 
   const EMERGENCY_RECOVERY_CODE = "JMMT-RESET-2026";
   const PALM_EMOJI = "🌴";
@@ -880,39 +881,50 @@
   let backgroundLockTimer = null;
 
   function applyAutoUpdateIfNeeded(remoteVersion) {
-    if (!remoteVersion || isAutoUpdating) return false;
-    let lastSeen = "";
-    try { lastSeen = localStorage.getItem(SEEN_VERSION_KEY) || ""; } catch (e) {}
-
-    if (remoteVersion !== APP_VERSION || (lastSeen && lastSeen !== remoteVersion && remoteVersion === APP_VERSION)) {
-      isAutoUpdating = true;
-      showToast("Updating");
-      try { localStorage.setItem(SEEN_VERSION_KEY, remoteVersion); } catch (e) {}
-
-      const clearCachesAndReload = () => {
-        if ("caches" in window && typeof caches.keys === "function") {
-          caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).finally(() => {
-            if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
-              navigator.serviceWorker.getRegistrations().then(regs => {
-                Promise.all(regs.map(r => r.unregister())).finally(() => {
-                  window.location.reload();
-                });
-              }).catch(() => window.location.reload());
-            } else {
-              window.location.reload();
-            }
-          });
-        } else {
-          window.location.reload();
-        }
-      };
-
-      setTimeout(clearCachesAndReload, 900);
-      return true;
+    if (!remoteVersion || typeof remoteVersion !== "string" || isAutoUpdating) return false;
+    if (remoteVersion === APP_VERSION) {
+      try {
+        localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION);
+        sessionStorage.removeItem(RELOAD_GUARD_KEY);
+      } catch (e) {}
+      return false;
     }
 
-    try { localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION); } catch (e) {}
-    return false;
+    let alreadyTried = "";
+    try { alreadyTried = sessionStorage.getItem(RELOAD_GUARD_KEY) || ""; } catch (e) {}
+    if (alreadyTried === remoteVersion) {
+      return false;
+    }
+
+    isAutoUpdating = true;
+    showToast("اپڈیٹ ہو رہا ہے...");
+    try {
+      sessionStorage.setItem(RELOAD_GUARD_KEY, remoteVersion);
+      localStorage.setItem(SEEN_VERSION_KEY, remoteVersion);
+    } catch (e) {}
+
+    const finishReload = () => {
+      window.location.replace(window.location.pathname + window.location.search);
+    };
+
+    if ("caches" in window && typeof caches.keys === "function") {
+      caches.keys()
+        .then(keys => Promise.all(keys.map(k => caches.delete(k))))
+        .catch(() => {})
+        .finally(() => {
+          if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+            navigator.serviceWorker.getRegistrations()
+              .then(regs => Promise.all(regs.map(r => r.unregister())))
+              .catch(() => {})
+              .finally(finishReload);
+          } else {
+            finishReload();
+          }
+        });
+    } else {
+      setTimeout(finishReload, 400);
+    }
+    return true;
   }
 
   function getSharedLinkUser() {
@@ -1078,6 +1090,8 @@
           const remoteVer = vSnap.val();
           if (remoteVer && remoteVer !== APP_VERSION) {
             applyAutoUpdateIfNeeded(remoteVer);
+          } else if (!remoteVer && session) {
+            dbRef.child("appVersion").set(APP_VERSION).catch(() => {});
           }
         });
 
@@ -1085,8 +1099,7 @@
           const remote = snapshot.val();
           if (remote && typeof remote === "object") {
             if (remote.appVersion && remote.appVersion !== APP_VERSION) {
-              applyAutoUpdateIfNeeded(remote.appVersion);
-              return;
+              if (applyAutoUpdateIfNeeded(remote.appVersion)) return;
             }
             isApplyingRemote = true;
             state = {
@@ -1102,16 +1115,14 @@
               appVersion: APP_VERSION,
               updatedAt: remote.updatedAt || Date.now()
             };
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
             isApplyingRemote = false;
             if (!session) initAuthUI();
             else renderAll();
-          } else {
-            if (dbRef) {
-              dbRef.child("appVersion").set(APP_VERSION).catch(() => {});
-              if (state.entries.length || state.users.length || state.staff.length) {
-                dbRef.set({ ...state, appVersion: APP_VERSION });
-              }
+          } else if (dbRef) {
+            dbRef.child("appVersion").set(APP_VERSION).catch(() => {});
+            if (state.entries.length || state.users.length || state.staff.length) {
+              dbRef.set({ ...state, appVersion: APP_VERSION }).catch(() => {});
             }
           }
         });
