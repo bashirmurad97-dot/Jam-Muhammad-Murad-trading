@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=1024, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#043927">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -30,6 +30,7 @@
     --muted: #475569;
     --border: #cbd5e1;
     --danger: #dc2626;
+    --wm-color: rgba(4, 120, 87, 0.14);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { background: linear-gradient(180deg, #e8f5ee 0%, #f1f7fb 55%, #fef9ec 100%); color: var(--text); padding-bottom: 32px; line-height: 1.45; }
@@ -481,6 +482,8 @@
     padding: 18px;
     overflow: hidden;
   }
+
+  /* Centered Watermark Grid & Items (Matching English, Urdu & Palm Color) */
   .blank-lh-sheet-wm-grid {
     position: absolute;
     inset: -35%;
@@ -496,11 +499,14 @@
   }
   .blank-lh-sheet-wm-item {
     display: inline-flex;
+    flex-direction: column;
     align-items: center;
-    gap: 8px;
+    justify-content: center;
+    text-align: center;
+    gap: 4px;
     font-size: 13px;
     font-weight: 900;
-    color: rgba(4, 120, 87, 0.14);
+    color: var(--wm-color);
     white-space: nowrap;
     user-select: none;
     line-height: 1.3;
@@ -508,25 +514,31 @@
   .blank-lh-wm-palm {
     font-size: 18px;
     line-height: 1;
-    color: rgba(4, 120, 87, 0.14);
+    color: var(--wm-color);
+    filter: grayscale(100%) opacity(0.55);
     flex-shrink: 0;
   }
   .blank-lh-wm-text-stack {
     display: inline-flex;
     flex-direction: column;
-    text-align: left;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
   }
   .blank-lh-wm-en {
     display: block;
     font-weight: 900;
-    color: rgba(4, 120, 87, 0.14);
+    color: var(--wm-color);
+    text-align: center;
   }
   .blank-lh-wm-ur {
     display: block;
     font-weight: 900;
     margin-top: 1px;
-    color: rgba(4, 120, 87, 0.14);
+    color: var(--wm-color);
+    text-align: center;
   }
+
   .blank-lh-editor {
     position: relative;
     z-index: 2;
@@ -763,14 +775,32 @@
     }
     .print-watermark-item {
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
       font-size: 13px;
       font-weight: 900;
-      color: rgba(4, 120, 87, 0.14) !important;
+      color: var(--wm-color) !important;
       white-space: nowrap;
       user-select: none;
       line-height: 1.3;
+    }
+    .print-watermark-palm {
+      font-size: 18px;
+      line-height: 1;
+      color: var(--wm-color) !important;
+      filter: grayscale(100%) opacity(0.55) !important;
+      flex-shrink: 0;
+    }
+    .print-watermark-text-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--wm-color) !important;
     }
     .stmt-content-layer {
       position: relative;
@@ -798,12 +828,15 @@
     }
     #statementPrintArea .blank-lh-sheet-wm-item {
       font-size: 13px !important;
-      color: rgba(4, 120, 87, 0.14) !important;
+      color: var(--wm-color) !important;
     }
-    #statementPrintArea .blank-lh-wm-palm,
+    #statementPrintArea .blank-lh-wm-palm {
+      color: var(--wm-color) !important;
+      filter: grayscale(100%) opacity(0.55) !important;
+    }
     #statementPrintArea .blank-lh-wm-en,
     #statementPrintArea .blank-lh-wm-ur {
-      color: rgba(4, 120, 87, 0.14) !important;
+      color: var(--wm-color) !important;
     }
     #statementPrintArea .blank-lh-editor {
       display: none !important;
@@ -1218,7 +1251,7 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  const APP_VERSION = "jmmt_v32_2026_12_08_diagonal_palm_wm_dmy_date_clean_print";
+  const APP_VERSION = "jmmt_v33_2026_12_08_centered_wm_same_palm_color_print";
   const SEEN_VERSION_KEY = "jmmt_seen_app_version_v1";
   const RELOAD_GUARD_KEY = "jmmt_reload_guard_ver";
 
@@ -1226,7 +1259,6 @@
   const PALM_EMOJI = "🌴";
   const BACKGROUND_LOCK_MS = 60000;
 
-  // Palm tree icon rendered in same lychee/gold color (#fde047)
   const PALM_ICON_SVG = `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
       <rect width="120" height="120" rx="26" fill="#043927"/>
@@ -1851,13 +1883,31 @@
     `;
   }
 
+  function buildWatermarkItemHtml(itemClass, palmClass, stackClass, enClass, urClass) {
+    return `
+      <div class="${itemClass}">
+        <span class="${palmClass}">🌴</span>
+        <span class="${stackClass}">
+          <span class="${enClass}">Jam Muhammad Murad Trading</span>
+          <span class="${urClass}">جام محمد مراد ٹریڈنگ</span>
+        </span>
+      </div>
+    `;
+  }
+
   function buildBlankLetterheadHtml(customNoteOverride) {
     const noteText = typeof customNoteOverride === "string"
       ? customNoteOverride
       : (typeof state.letterheadNote === "string" ? state.letterheadNote : "");
 
     const sheetWatermarks = Array.from({ length: 36 }, () =>
-      `<div class="blank-lh-sheet-wm-item"><span class="blank-lh-wm-palm">🌴</span><span class="blank-lh-wm-text-stack"><span class="blank-lh-wm-en">Jam Muhammad Murad Trading</span><span class="blank-lh-wm-ur">جام محمد مراد ٹریڈنگ</span></span></div>`
+      buildWatermarkItemHtml(
+        "blank-lh-sheet-wm-item",
+        "blank-lh-wm-palm",
+        "blank-lh-wm-text-stack",
+        "blank-lh-wm-en",
+        "blank-lh-wm-ur"
+      )
     ).join("");
 
     return `
@@ -1887,7 +1937,13 @@
 
   function buildStraightPrintWatermarkHtml() {
     const items = Array.from({ length: 36 }, () =>
-      `<div class="print-watermark-item"><span style="font-size:18px; line-height:1; color:rgba(4,120,87,0.14);">🌴</span><span style="display:inline-flex; flex-direction:column; text-align:left;"><span style="display:block;">Jam Muhammad Murad Trading</span><span style="display:block; margin-top:1px;">جام محمد مراد ٹریڈنگ</span></span></div>`
+      buildWatermarkItemHtml(
+        "print-watermark-item",
+        "print-watermark-palm",
+        "print-watermark-text-stack",
+        "",
+        ""
+      )
     ).join("");
     return `
       <div class="print-watermark-layer" aria-hidden="true">
