@@ -409,22 +409,23 @@
     color: #fde047;
     border: 3px solid #043927;
     border-radius: 18px;
-    padding: 18px 22px;
+    padding: 16px 20px;
     margin-bottom: 14px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     box-shadow: 0 6px 16px rgba(4,57,39,0.2);
   }
   .blank-lh-logo-row {
     display: flex;
     align-items: center;
     gap: 14px;
+    min-width: 0;
   }
   .blank-lh-logo-box {
-    width: 64px;
-    height: 64px;
+    width: 62px;
+    height: 62px;
     border-radius: 16px;
     background: rgba(255,255,255,0.14);
     border: 2px solid #fde047;
@@ -432,31 +433,44 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 38px;
+    font-size: 36px;
     flex-shrink: 0;
   }
   .blank-lh-title-en {
-    font-size: 28px;
+    font-size: 24px;
     font-weight: 900;
     color: #fde047;
     line-height: 1.15;
+    white-space: nowrap;
+  }
+  .blank-lh-sub-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+  }
+  .blank-lh-palm-inline {
+    font-size: 22px;
+    line-height: 1;
+    flex-shrink: 0;
   }
   .blank-lh-title-ur {
-    font-size: 26px;
+    font-size: 23px;
     font-weight: 900;
     color: #fde047;
-    margin-top: 4px;
     line-height: 1.25;
+    white-space: nowrap;
   }
   .blank-lh-date-box {
     background: #fde047;
     color: #043927;
     border: 2px solid #eab308;
     border-radius: 12px;
-    padding: 10px 14px;
-    font-size: 15px;
+    padding: 9px 14px;
+    font-size: 14px;
     font-weight: 900;
     white-space: nowrap;
+    flex-shrink: 0;
   }
   .blank-lh-clean-sheet {
     position: relative;
@@ -469,24 +483,32 @@
   }
   .blank-lh-sheet-wm-grid {
     position: absolute;
-    inset: -30%;
+    inset: 0;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 22px 16px;
-    transform: rotate(-25deg);
+    gap: 20px 14px;
     align-items: center;
     justify-items: center;
     pointer-events: none;
     z-index: 1;
   }
   .blank-lh-sheet-wm-item {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 900;
-    color: rgba(4, 120, 87, 0.13);
+    color: rgba(4, 120, 87, 0.14);
     white-space: nowrap;
     user-select: none;
     text-align: center;
-    line-height: 1.3;
+    line-height: 1.35;
+  }
+  .blank-lh-wm-en {
+    display: block;
+    font-weight: 900;
+  }
+  .blank-lh-wm-ur {
+    display: block;
+    font-weight: 900;
+    margin-top: 1px;
   }
   .blank-lh-editor {
     position: relative;
@@ -713,30 +735,21 @@
     }
     .print-watermark-grid {
       position: absolute;
-      top: -45%;
-      left: -45%;
-      width: 195%;
-      height: 195%;
+      inset: 0;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 20px 14px;
-      transform: rotate(-28deg);
       align-items: center;
       justify-items: center;
     }
     .print-watermark-item {
-      font-size: 12px;
-      font-weight: 800;
-      color: rgba(4, 57, 39, 0.14) !important;
+      font-size: 13px;
+      font-weight: 900;
+      color: rgba(4, 120, 87, 0.14) !important;
       white-space: nowrap;
       user-select: none;
-      letter-spacing: 0.2px;
-      line-height: 1.3;
+      line-height: 1.35;
       text-align: center;
-    }
-    .print-watermark-palm {
-      opacity: 0.45;
-      filter: grayscale(100%) brightness(1.2);
     }
     .stmt-content-layer {
       position: relative;
@@ -745,9 +758,20 @@
     }
     #statementPrintArea .no-print-in-stmt { display: none !important; }
     #statementPrintArea .blank-lh-clean-sheet {
-      border: 1.5px solid #cbd5e1 !important;
+      border: 2px dashed #0d9488 !important;
       min-height: 225mm !important;
-      background: transparent !important;
+      background: #ffffff !important;
+    }
+    #statementPrintArea .blank-lh-sheet-wm-grid {
+      display: grid !important;
+      inset: 0 !important;
+      grid-template-columns: repeat(4, 1fr) !important;
+      gap: 20px 14px !important;
+      transform: none !important;
+    }
+    #statementPrintArea .blank-lh-sheet-wm-item {
+      font-size: 13px !important;
+      color: rgba(4, 120, 87, 0.14) !important;
     }
     #statementPrintArea .blank-lh-editor {
       display: none !important;
@@ -758,7 +782,7 @@
       z-index: 3;
       white-space: pre-wrap;
       word-break: break-word;
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 700;
       color: #0f172a;
       line-height: 1.65;
@@ -777,6 +801,15 @@
       background: linear-gradient(135deg, #022418 0%, #047857 55%, #059669 100%) !important;
       color: #fde047 !important;
       border: 3px solid #043927 !important;
+      padding: 16px 20px !important;
+    }
+    #statementPrintArea .blank-lh-title-en {
+      font-size: 23px !important;
+      white-space: nowrap !important;
+    }
+    #statementPrintArea .blank-lh-title-ur {
+      font-size: 22px !important;
+      white-space: nowrap !important;
     }
     #statementPrintArea .stmt-header {
       background: linear-gradient(135deg, #facc15 0%, #fde047 100%) !important;
@@ -1151,7 +1184,7 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  const APP_VERSION = "jmmt_v30_2026_12_08_lychee_bilingual_wm_editable_pad";
+  const APP_VERSION = "jmmt_v31_2026_12_08_letterhead_singleline_en_top_ur_bottom_wm";
   const SEEN_VERSION_KEY = "jmmt_seen_app_version_v1";
   const RELOAD_GUARD_KEY = "jmmt_reload_guard_ver";
 
@@ -1763,10 +1796,10 @@
     return `
       <div class="stmt-top-green-banner">
         <div>
-          ${showEn ? `<div class="stmt-top-brand-en">🌴 Jam Muhammad Murad Trading</div>` : ""}
-          ${showUr ? `<div class="stmt-top-brand-ur" ${!showEn ? 'style="margin-top:0; font-size:24px;"' : ''}>🌴 جام محمد مراد ٹریڈنگ</div>` : ""}
+          ${showEn ? `<div class="stmt-top-brand-en">Jam Muhammad Murad Trading</div>` : ""}
+          ${showUr ? `<div class="stmt-top-brand-ur" ${!showEn ? 'style="margin-top:0; font-size:24px;"' : ''}><span style="margin-right:6px;">🌴</span>جام محمد مراد ٹریڈنگ</div>` : ""}
         </div>
-        <div class="stmt-top-date">📅 ${bi("Date", "تاریخ")}: ${esc(todayStr())}</div>
+        <div class="stmt-top-date">Date: ${esc(todayStr())}</div>
       </div>
     `;
   }
@@ -1777,7 +1810,7 @@
       : (typeof state.letterheadNote === "string" ? state.letterheadNote : "");
 
     const sheetWatermarks = Array.from({ length: 24 }, () =>
-      `<div class="blank-lh-sheet-wm-item">🌴 جام محمد مراد ٹریڈنگ<br>Jam Muhammad Murad Trading</div>`
+      `<div class="blank-lh-sheet-wm-item"><span class="blank-lh-wm-en">Jam Muhammad Murad Trading</span><span class="blank-lh-wm-ur">جام محمد مراد ٹریڈنگ</span></div>`
     ).join("");
 
     return `
@@ -1789,10 +1822,13 @@
           <div class="blank-lh-logo-box">🌴</div>
           <div>
             <div class="blank-lh-title-en">Jam Muhammad Murad Trading</div>
-            <div class="blank-lh-title-ur">جام محمد مراد ٹریڈنگ</div>
+            <div class="blank-lh-sub-row">
+              <span class="blank-lh-palm-inline">🌴</span>
+              <span class="blank-lh-title-ur">جام محمد مراد ٹریڈنگ</span>
+            </div>
           </div>
         </div>
-        <div class="blank-lh-date-box">📅 ${bi("Date", "تاریخ")}: ${esc(todayStr())}</div>
+        <div class="blank-lh-date-box">Date: ${esc(todayStr())}</div>
       </div>
       <div class="blank-lh-clean-sheet">
         <div class="blank-lh-sheet-wm-grid" aria-hidden="true">${sheetWatermarks}</div>
@@ -1802,9 +1838,9 @@
     `;
   }
 
-  function buildDiagonalPrintWatermarkHtml() {
-    const items = Array.from({ length: 80 }, () =>
-      `<div class="print-watermark-item"><span class="print-watermark-palm">🌴</span> جام محمد مراد ٹریڈنگ • Jam Muhammad Murad Trading</div>`
+  function buildStraightPrintWatermarkHtml() {
+    const items = Array.from({ length: 32 }, () =>
+      `<div class="print-watermark-item"><span style="display:block;">Jam Muhammad Murad Trading</span><span style="display:block; margin-top:1px;">جام محمد مراد ٹریڈنگ</span></div>`
     ).join("");
     return `
       <div class="print-watermark-layer" aria-hidden="true">
@@ -1815,8 +1851,9 @@
 
   function triggerStatementPrint(htmlContent) {
     const printArea = document.getElementById("statementPrintArea");
+    const isBlankInvoicePrint = htmlContent.includes("blank-lh-clean-sheet");
     printArea.innerHTML = `
-      ${buildDiagonalPrintWatermarkHtml()}
+      ${isBlankInvoicePrint ? "" : buildStraightPrintWatermarkHtml()}
       <div class="stmt-content-layer">${htmlContent}</div>
     `;
     document.body.classList.add("printing-statement");
@@ -2664,7 +2701,6 @@
         </div>
       </div>
 
-      <!-- اسکرین پر پہلے کی طرح دکھنے والے باکسز (پرنٹ پر غائب ہو جائیں گے) -->
       <div class="stmt-grid no-print-in-stmt">
         <div class="stmt-box c-teal"><small>📥 ${esc(bi("Given In", "اس نے دیا"))}</small><strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong></div>
         <div class="stmt-box c-blue"><small>💸 ${esc(bi("Given Out", "ہم نے دیا"))}</small><strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong></div>
@@ -2674,7 +2710,6 @@
         <span class="bal-amount">${formatNetBalance(st.netOursMinusTheirs)}</span>
       </div>
 
-      <!-- تمام انٹریز اور نیچے ایک ہی لائن میں ٹوٹل (Received | Paid | آخر میں + یا -) -->
       <div class="table-wrap">
         <table style="min-width:500px;">
           <thead>
