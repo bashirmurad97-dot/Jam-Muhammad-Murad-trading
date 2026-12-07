@@ -594,22 +594,7 @@
 
 <main class="container">
 
-  <!-- Sequenced Action & Admin Controls Bar -->
-  <div class="action-bar" id="actionBar">
-    <button type="button" class="abtn bg-blue" data-action="open-entry" data-type="capital"><span class="abtn-ico">💰</span> + Capital / Received</button>
-    <button type="button" class="abtn bg-green" data-action="open-entry" data-type="sale"><span class="abtn-ico">📈</span> + New Sale</button>
-    <button type="button" class="abtn bg-sky" data-action="open-entry" data-type="purchase"><span class="abtn-ico">🛒</span> + Purchase (Company)</button>
-    <button type="button" class="abtn bg-amber" data-action="open-entry" data-type="expense"><span class="abtn-ico">🧾</span> + Expense (Who / Where)</button>
-    <button type="button" class="abtn bg-slate" data-action="open-staff-modal"><span class="abtn-ico">👷‍♂️</span> + Add Staff</button>
-    <button type="button" class="abtn bg-purple" data-action="open-taken-modal"><span class="abtn-ico">💸</span> + Staff Taken</button>
-    <button type="button" class="abtn bg-purple admin-only" data-action="open-access-modal"><span class="abtn-ico">🔐</span> Branch Admins</button>
-    <button type="button" class="abtn bg-green admin-only" data-action="open-branch-modal"><span class="abtn-ico">🏬</span> + Branches</button>
-    <button type="button" class="abtn bg-teal admin-only" data-action="open-custom-modal"><span class="abtn-ico">⚡</span> + Custom Option</button>
-    <button type="button" class="abtn bg-gold" data-action="toggle-lang" id="langBtn"><span class="abtn-ico">🌐</span> EN / اردو</button>
-    <button type="button" class="abtn bg-dark" data-action="logout"><span class="abtn-ico">🔒</span> Lock</button>
-  </div>
-
-  <!-- Section Switcher Bar: Home, Staff, Entries, Explore -->
+  <!-- Four Section Buttons Moved Up in Exact Same Size & Design -->
   <nav class="bottom-nav-bar" aria-label="Section Navigation">
     <button type="button" class="top-nav-btn nav-home active" data-action="switch-view" data-view="overview">
       <span class="top-nav-label">Home</span><span class="top-nav-ico ico-home">🏡</span>
@@ -624,6 +609,21 @@
       <span class="top-nav-label">Explore</span><span class="top-nav-ico ico-explore">🧭</span>
     </button>
   </nav>
+
+  <!-- Sequenced Full-Width Action & Admin Grid Bar Below -->
+  <div class="action-bar" id="actionBar">
+    <button type="button" class="abtn bg-blue" data-action="open-entry" data-type="capital"><span class="abtn-ico">💰</span> + Capital / Received</button>
+    <button type="button" class="abtn bg-green" data-action="open-entry" data-type="sale"><span class="abtn-ico">📈</span> + New Sale</button>
+    <button type="button" class="abtn bg-sky" data-action="open-entry" data-type="purchase"><span class="abtn-ico">🛒</span> + Purchase (Company)</button>
+    <button type="button" class="abtn bg-amber" data-action="open-entry" data-type="expense"><span class="abtn-ico">🧾</span> + Expense (Who / Where)</button>
+    <button type="button" class="abtn bg-slate" data-action="open-staff-modal"><span class="abtn-ico">👷‍♂️</span> + Add Staff</button>
+    <button type="button" class="abtn bg-purple" data-action="open-taken-modal"><span class="abtn-ico">💸</span> + Staff Taken</button>
+    <button type="button" class="abtn bg-purple admin-only" data-action="open-access-modal"><span class="abtn-ico">🔐</span> Branch Admins</button>
+    <button type="button" class="abtn bg-green admin-only" data-action="open-branch-modal"><span class="abtn-ico">🏬</span> + Branches</button>
+    <button type="button" class="abtn bg-teal admin-only" data-action="open-custom-modal"><span class="abtn-ico">⚡</span> + Custom Option</button>
+    <button type="button" class="abtn bg-gold" data-action="toggle-lang" id="langBtn"><span class="abtn-ico">🌐</span> EN / اردو</button>
+    <button type="button" class="abtn bg-dark" data-action="logout"><span class="abtn-ico">🔒</span> Lock</button>
+  </div>
 
   <!-- VIEW 1: HOME -->
   <section id="view-overview" class="view active">
@@ -837,7 +837,7 @@
   };
 
   /* Increment APP_VERSION whenever you update index.html on GitHub to auto-refresh all branch users */
-  const APP_VERSION = "jmmt_v13_2026_12_06";
+  const APP_VERSION = "jmmt_v14_2026_12_07";
   const SEEN_VERSION_KEY = "jmmt_seen_app_version_v1";
 
   const EMERGENCY_RECOVERY_CODE = "JMMT-RESET-2026";
