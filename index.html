@@ -22,6 +22,7 @@
     --mid-green: #0b5e42;
     --light-green: #e7f5ef;
     --gold: #d97706;
+    --lychee: #fde047;
     --blue: #2563eb;
     --purple: #7c3aed;
     --slate: #1e293b;
@@ -42,15 +43,15 @@
   .login-card {
     background: #fff; width: 96%; max-width: 920px; border-radius: 32px;
     padding: 42px 38px 38px; box-shadow: 0 28px 60px rgba(0,0,0,0.42); text-align: center;
-    border: 4px solid #fde047; margin-top: 10px;
+    border: 4px solid var(--lychee); margin-top: 10px;
   }
   .login-logo {
     width: 116px; height: 116px; border-radius: 28px; background: linear-gradient(135deg, #043927, #0b5e42);
-    color: #fde047; display: inline-flex; align-items: center; justify-content: center; font-size: 64px; margin-bottom: 18px;
-    box-shadow: 0 10px 24px rgba(4,57,39,0.28);
+    color: var(--lychee); display: inline-flex; align-items: center; justify-content: center; font-size: 64px; margin-bottom: 18px;
+    box-shadow: 0 10px 24px rgba(4,57,39,0.28); border: 2px solid var(--lychee);
   }
   .login-card h2 { font-size: 40px; font-weight: 900; color: #047857; line-height: 1.25; }
-  .login-card p { font-size: 36px; color: #d97706; font-weight: 900; margin-top: 10px; margin-bottom: 30px; line-height: 1.35; }
+  .login-card p { font-size: 36px; color: #b45309; font-weight: 900; margin-top: 10px; margin-bottom: 30px; line-height: 1.35; }
   .login-card .field { text-align: left; margin-bottom: 24px; }
   .login-card .field label { font-size: 23px; font-weight: 900; margin-bottom: 10px; color: #1d4ed8; }
   .login-card .field input,
@@ -74,31 +75,34 @@
     top: 0;
     z-index: 50;
     box-shadow: 0 6px 22px rgba(4,57,39,0.3);
-    border-bottom: 3px solid #f59e0b;
+    border-bottom: 3px solid var(--lychee);
   }
   .topbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
   .brand { display: flex; align-items: center; gap: 16px; width: 100%; }
+
+  /* Same Lychee Color for Palm Tree Logo Icon & Words */
   .brand-icon {
     width: 78px; height: 78px; border-radius: 20px;
-    background: linear-gradient(135deg, rgba(253,224,71,0.22), rgba(255,255,255,0.14));
-    border: 2px solid rgba(253,224,71,0.75);
+    background: linear-gradient(135deg, rgba(253,224,71,0.22), rgba(255,255,255,0.12));
+    border: 2px solid var(--lychee);
+    color: var(--lychee);
     display: flex; align-items: center; justify-content: center;
     font-size: 44px; flex-shrink: 0; box-shadow: 0 5px 14px rgba(0,0,0,0.26);
   }
   .brand-text-wrap { flex: 1; min-width: 0; }
   .brand h1 {
     font-size: 34px; font-weight: 900; letter-spacing: 0.3px; line-height: 1.18;
-    color: #ffffff; text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+    color: var(--lychee); text-shadow: 0 2px 8px rgba(0,0,0,0.35);
   }
   .brand-urdu-line {
     display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px;
   }
   .brand p {
-    font-size: 30px; color: #fde047; font-weight: 900; line-height: 1.3;
+    font-size: 30px; color: var(--lychee); font-weight: 900; line-height: 1.3;
     text-shadow: 0 2px 8px rgba(0,0,0,0.32);
   }
   .role-pill {
-    display: inline-block; background: #fde047; color: #111827; font-size: 11px;
+    display: inline-block; background: var(--lychee); color: #043927; font-size: 11px;
     font-weight: 900; padding: 2px 8px; border-radius: 99px; margin-left: 6px; vertical-align: middle;
   }
   .sync-pill {
@@ -381,7 +385,7 @@
 
   .stmt-top-green-banner {
     background: linear-gradient(135deg, #043927 0%, #059669 100%);
-    color: #ffffff;
+    color: #fde047;
     border: 2px solid #047857;
     border-radius: 16px;
     padding: 14px 18px;
@@ -391,7 +395,7 @@
     align-items: center;
     gap: 12px;
   }
-  .stmt-top-brand-en { font-size: 22px; font-weight: 900; color: #ffffff; line-height: 1.2; }
+  .stmt-top-brand-en { font-size: 22px; font-weight: 900; color: #fde047; line-height: 1.2; }
   .stmt-top-brand-ur { font-size: 19px; font-weight: 900; color: #fde047; margin-top: 3px; }
   .stmt-top-date {
     font-size: 12px; font-weight: 900; color: #043927;
@@ -399,10 +403,10 @@
     padding: 6px 11px; border-radius: 8px; white-space: nowrap;
   }
 
-  /* Blank Letterhead / Invoice Page Styling */
+  /* Blank Letterhead / Editable Pad Styling */
   .blank-lh-banner {
     background: linear-gradient(135deg, #022418 0%, #047857 55%, #059669 100%);
-    color: #ffffff;
+    color: #fde047;
     border: 3px solid #043927;
     border-radius: 18px;
     padding: 18px 22px;
@@ -422,8 +426,9 @@
     width: 64px;
     height: 64px;
     border-radius: 16px;
-    background: rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.14);
     border: 2px solid #fde047;
+    color: #fde047;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -433,7 +438,7 @@
   .blank-lh-title-en {
     font-size: 28px;
     font-weight: 900;
-    color: #ffffff;
+    color: #fde047;
     line-height: 1.15;
   }
   .blank-lh-title-ur {
@@ -444,9 +449,9 @@
     line-height: 1.25;
   }
   .blank-lh-date-box {
-    background: #ffffff;
-    color: #047857;
-    border: 2px solid #047857;
+    background: #fde047;
+    color: #043927;
+    border: 2px solid #eab308;
     border-radius: 12px;
     padding: 10px 14px;
     font-size: 15px;
@@ -457,17 +462,17 @@
     position: relative;
     min-height: 540px;
     background: #ffffff;
-    border: 2px dashed #94a3b8;
+    border: 2px dashed #0d9488;
     border-radius: 16px;
-    padding: 20px;
+    padding: 18px;
     overflow: hidden;
   }
   .blank-lh-sheet-wm-grid {
     position: absolute;
-    inset: -20%;
+    inset: -30%;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 24px 18px;
+    gap: 22px 16px;
     transform: rotate(-25deg);
     align-items: center;
     justify-items: center;
@@ -475,11 +480,31 @@
     z-index: 1;
   }
   .blank-lh-sheet-wm-item {
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 900;
-    color: rgba(4, 120, 87, 0.12);
+    color: rgba(4, 120, 87, 0.13);
     white-space: nowrap;
     user-select: none;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .blank-lh-editor {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-height: 500px;
+    background: transparent;
+    border: none;
+    outline: none;
+    resize: vertical;
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.65;
+    padding: 6px 8px;
+  }
+  .blank-lh-print-text {
+    display: none;
   }
 
   .stmt-header {
@@ -693,24 +718,25 @@
       width: 195%;
       height: 195%;
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 18px 14px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px 14px;
       transform: rotate(-28deg);
       align-items: center;
       justify-items: center;
     }
     .print-watermark-item {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       color: rgba(4, 57, 39, 0.14) !important;
       white-space: nowrap;
       user-select: none;
       letter-spacing: 0.2px;
-      line-height: 1.25;
+      line-height: 1.3;
+      text-align: center;
     }
     .print-watermark-palm {
-      opacity: 0.35;
-      filter: grayscale(100%) brightness(1.3);
+      opacity: 0.45;
+      filter: grayscale(100%) brightness(1.2);
     }
     .stmt-content-layer {
       position: relative;
@@ -719,22 +745,37 @@
     }
     #statementPrintArea .no-print-in-stmt { display: none !important; }
     #statementPrintArea .blank-lh-clean-sheet {
-      border: none !important;
+      border: 1.5px solid #cbd5e1 !important;
       min-height: 225mm !important;
       background: transparent !important;
+    }
+    #statementPrintArea .blank-lh-editor {
+      display: none !important;
+    }
+    #statementPrintArea .blank-lh-print-text {
+      display: block !important;
+      position: relative;
+      z-index: 3;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 19px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.65;
+      padding: 6px 8px;
     }
     #statementPrintArea .table-wrap { overflow: visible !important; width: 100% !important; }
     #statementPrintArea table { min-width: 100% !important; width: 100% !important; table-layout: auto !important; font-size: 13px !important; }
     #statementPrintArea th, #statementPrintArea td { padding: 8px 6px !important; font-size: 13px !important; }
     #statementPrintArea .stmt-top-green-banner {
       background: linear-gradient(135deg, #043927 0%, #059669 100%) !important;
-      color: #ffffff !important;
+      color: #fde047 !important;
       border: 2px solid #047857 !important;
       padding: 12px 16px !important;
     }
     #statementPrintArea .blank-lh-banner {
       background: linear-gradient(135deg, #022418 0%, #047857 55%, #059669 100%) !important;
-      color: #ffffff !important;
+      color: #fde047 !important;
       border: 3px solid #043927 !important;
     }
     #statementPrintArea .stmt-header {
@@ -1110,7 +1151,7 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  const APP_VERSION = "jmmt_v29_2026_12_08_clean_single_total_print";
+  const APP_VERSION = "jmmt_v30_2026_12_08_lychee_bilingual_wm_editable_pad";
   const SEEN_VERSION_KEY = "jmmt_seen_app_version_v1";
   const RELOAD_GUARD_KEY = "jmmt_reload_guard_ver";
 
@@ -1118,10 +1159,11 @@
   const PALM_EMOJI = "🌴";
   const BACKGROUND_LOCK_MS = 60000;
 
+  // Palm tree icon rendered in same lychee/gold color (#fde047)
   const PALM_ICON_SVG = `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
       <rect width="120" height="120" rx="26" fill="#043927"/>
-      <text x="60" y="82" font-size="68" text-anchor="middle" dominant-baseline="middle">${PALM_EMOJI}</text>
+      <text x="60" y="82" font-size="68" fill="#fde047" text-anchor="middle" dominant-baseline="middle">${PALM_EMOJI}</text>
     </svg>
   `;
 
@@ -1142,6 +1184,7 @@
     suppliers: [],
     entries: [],
     staff: [],
+    letterheadNote: "",
     appVersion: APP_VERSION,
     updatedAt: 0
   };
@@ -1327,6 +1370,7 @@
       if (!ctx) return "";
       ctx.fillStyle = "#043927";
       ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = "#fde047";
       ctx.font = `${Math.round(size * 0.58)}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -1387,6 +1431,7 @@
               suppliers: Array.isArray(remote.suppliers) ? remote.suppliers : [],
               entries: Array.isArray(remote.entries) ? remote.entries : [],
               staff: Array.isArray(remote.staff) ? remote.staff : [],
+              letterheadNote: typeof remote.letterheadNote === "string" ? remote.letterheadNote : (state.letterheadNote || ""),
               appVersion: APP_VERSION,
               updatedAt: remote.updatedAt || Date.now()
             };
@@ -1444,6 +1489,7 @@
         suppliers: Array.isArray(parsed.suppliers) ? parsed.suppliers : [],
         entries: Array.isArray(parsed.entries) ? parsed.entries : [],
         staff: Array.isArray(parsed.staff) ? parsed.staff : [],
+        letterheadNote: typeof parsed.letterheadNote === "string" ? parsed.letterheadNote : "",
         appVersion: APP_VERSION,
         updatedAt: parsed.updatedAt || 0
       };
@@ -1725,12 +1771,13 @@
     `;
   }
 
-  function buildBlankLetterheadHtml() {
-    const showEn = state.lang !== "ur";
-    const showUr = state.lang !== "en";
-    const wmText = showUr && !showEn ? "🌴 جام محمد مراد ٹریڈنگ" : (showEn && !showUr ? "🌴 Jam Muhammad Murad Trading" : "🌴 جام محمد مراد ٹریڈنگ");
+  function buildBlankLetterheadHtml(customNoteOverride) {
+    const noteText = typeof customNoteOverride === "string"
+      ? customNoteOverride
+      : (typeof state.letterheadNote === "string" ? state.letterheadNote : "");
+
     const sheetWatermarks = Array.from({ length: 24 }, () =>
-      `<div class="blank-lh-sheet-wm-item">${esc(wmText)}</div>`
+      `<div class="blank-lh-sheet-wm-item">🌴 جام محمد مراد ٹریڈنگ<br>Jam Muhammad Murad Trading</div>`
     ).join("");
 
     return `
@@ -1741,22 +1788,23 @@
         <div class="blank-lh-logo-row">
           <div class="blank-lh-logo-box">🌴</div>
           <div>
-            ${showEn ? `<div class="blank-lh-title-en">Jam Muhammad Murad Trading</div>` : ""}
-            ${showUr ? `<div class="blank-lh-title-ur" ${!showEn ? 'style="margin-top:0; font-size:28px;"' : ''}>جام محمد مراد ٹریڈنگ</div>` : ""}
+            <div class="blank-lh-title-en">Jam Muhammad Murad Trading</div>
+            <div class="blank-lh-title-ur">جام محمد مراد ٹریڈنگ</div>
           </div>
         </div>
         <div class="blank-lh-date-box">📅 ${bi("Date", "تاریخ")}: ${esc(todayStr())}</div>
       </div>
       <div class="blank-lh-clean-sheet">
         <div class="blank-lh-sheet-wm-grid" aria-hidden="true">${sheetWatermarks}</div>
+        <textarea id="blankLetterheadEditor" class="blank-lh-editor" placeholder="${esc(bi("Type or paste anything here (Invoice details, notes, letter)...", "یہاں کچھ بھی لکھیں یا پیسٹ کریں (انوائس، تفصیل یا خط)..."))}">${esc(noteText)}</textarea>
+        <div class="blank-lh-print-text">${esc(noteText)}</div>
       </div>
     `;
   }
 
   function buildDiagonalPrintWatermarkHtml() {
-    const wmLabel = state.lang === "en" ? "Jam Muhammad Murad Trading" : "جام محمد مراد ٹریڈنگ";
-    const items = Array.from({ length: 120 }, () =>
-      `<div class="print-watermark-item"><span class="print-watermark-palm">🌴</span> ${esc(wmLabel)}</div>`
+    const items = Array.from({ length: 80 }, () =>
+      `<div class="print-watermark-item"><span class="print-watermark-palm">🌴</span> جام محمد مراد ٹریڈنگ • Jam Muhammad Murad Trading</div>`
     ).join("");
     return `
       <div class="print-watermark-layer" aria-hidden="true">
@@ -3120,6 +3168,11 @@
   document.addEventListener("input", function(ev) {
     if (ev.target && ev.target.id === "supplierSearchInput") {
       renderSuppliersTable();
+    } else if (ev.target && ev.target.id === "blankLetterheadEditor") {
+      state.letterheadNote = ev.target.value;
+      const printDiv = document.querySelector("#modalBody .blank-lh-print-text");
+      if (printDiv) printDiv.textContent = ev.target.value;
+      saveState();
     }
   });
 
@@ -3135,7 +3188,12 @@
     if (action === "open-blank-invoice-modal") {
       openModal("", buildBlankLetterheadHtml(), true);
     } else if (action === "print-blank-invoice") {
-      triggerStatementPrint(buildBlankLetterheadHtml());
+      const editorEl = document.getElementById("blankLetterheadEditor");
+      if (editorEl) {
+        state.letterheadNote = editorEl.value;
+        saveState();
+      }
+      triggerStatementPrint(buildBlankLetterheadHtml(state.letterheadNote));
     } else if (action === "open-forgot-password") {
       openForgotPasswordModal();
     } else if (action === "send-gmail-reset") {
@@ -3784,6 +3842,7 @@
         if (imported && Array.isArray(imported.branches)) {
           state = imported;
           if (!Array.isArray(state.suppliers)) state.suppliers = [];
+          if (typeof state.letterheadNote !== "string") state.letterheadNote = "";
           syncSuppliersFromEntries(false);
           saveState();
           renderAll();
