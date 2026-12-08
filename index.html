@@ -1172,7 +1172,7 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  const APP_VERSION = "jmmt_v41_2026_12_08_locked_dropdown_fix";
+  const APP_VERSION = "jmmt_v42_2026_12_08_pin_ready";
   const SEEN_VERSION_KEY = "jmmt_seen_app_version_v1";
   const RELOAD_GUARD_KEY = "jmmt_reload_guard_ver";
 
@@ -3960,108 +3960,115 @@
       closeModal();
       showToast(tr("Entry saved!", "انٹری محفوظ ہو گئی!", "تم حفظ القيد!"));
     } else if (form.id === "createUserForm" && isOwner()) {
-      state.users.push({
-        id: "u_" + Date.now(),
-        name: String(fd.get("name") || "").trim(),
-        branch: fd.get("branch"),
-        pin: String(fd.get("pin") || "").trim(),
-        canDelete: true
-      });
+      const name = String(fd.get("name") || "").trim();
+      const branch = fd.get("branch");
+      const pin = String(fd.get("pin") || "").trim();
+      if (!name || !pin) return;
+      state.users.push({ id: "u_" + Date.now(), name, branch, pin, canDelete: true });
       saveState();
+      renderAll();
       document.getElementById("modalBody").innerHTML = buildBranchAdminsModalHtml();
-      showToast(tr("Branch admin created!", "برانچ ایڈمن بن گیا!", "تم إنشاء مدير الفرع!"));
+      showToast(tr(`${branch} admin created!`, `${branch} کا برانچ ایڈمن بن گیا!`, `تم إنشاء مدير فرع ${branch}!`));
     } else if (form.id === "changeAdminPinForm" && isOwner()) {
-      const np = String(fd.get("newPin") || "").trim();
-      if (np) {
-        state.adminPin = np;
-        saveState();
-        closeModal();
-        showToast(tr("Owner password / PIN updated!", "اونر پاسورڈ / پن اپڈیٹ ہو گیا!", "تم تحديث كلمة مرور المالك!"));
-      }
+      const newPin = String(fd.get("newPin") || "").trim();
+      if (!newPin) return;
+      state.adminPin = newPin;
+      saveState();
+      closeModal();
+      showToast(tr("Owner password / PIN updated!", "اونر کا پاسورڈ / پن اپڈیٹ ہو گیا!", "تم تحديث كلمة مرور المالك!"));
     } else if (form.id === "staffForm") {
-      const chosenBranch = allowedBranch() || fd.get("branch");
+      const sDate = fd.get("startDate") || todayStr();
       state.staff.push({
-        id: "s_" + Date.now(),
+        id: "st_" + Date.now(),
         name: String(fd.get("name") || "").trim(),
-        branch: chosenBranch,
-        role: String(fd.get("role") || "").trim(),
+        branch: allowedBranch() || fd.get("branch"),
+        role: String(fd.get("role") || "Worker").trim(),
         salary: parseFloat(fd.get("salary")) || 0,
-        startDate: fd.get("startDate") || todayStr(),
-        endDate: "",
+        taken: 0,
         leaveDays: 0,
         leaveLogs: [],
-        taken: 0
+        startDate: sDate,
+        endDate: ""
       });
       saveState();
       renderAll();
       closeModal();
-      showToast(tr("Staff added!", "اسٹاف شامل ہو گیا!", "تمت إضافة الموظف!"));
+      showToast(tr("Staff member added!", "اسٹاف ممبر شامل ہو گیا!", "تمت إضافة الموظف!"));
     } else if (form.id === "takenForm") {
-      const sid = fd.get("staffId");
+      const staffId = fd.get("staffId");
       const amt = parseFloat(fd.get("amount")) || 0;
+      const note = String(fd.get("note") || "Advance").trim();
       const dateVal = fd.get("date") || todayStr();
-      const person = state.staff.find(s => s.id === sid);
+      const person = state.staff.find(s => s.id === staffId);
       const locked = allowedBranch();
-      if (person && (!locked || person.branch === locked)) {
-        person.taken = (Number(person.taken) || 0) + amt;
-        state.entries.push({
-          id: "e_" + Date.now(),
-          type: "expense",
-          branch: person.branch,
-          date: dateVal,
-          party: person.name,
-          refNo: "",
-          desc: "Staff Taken: " + (fd.get("note") || "Advance"),
-          amount: amt
-        });
-        saveState();
-        renderAll();
-        closeModal();
-        showToast(tr(`Recorded ${fmt(amt)} for ${person.name}`, `${person.name} کے لیے ${fmt(amt)} ریکارڈ ہو گیا`, `تم تسجيل ${fmt(amt)} لـ ${person.name}`));
-      }
+      if (!person || (locked && person.branch !== locked)) { showToast(tr("Select a valid staff member in branch!", "برانچ کا درست اسٹاف منتخب کریں!", "اختر موظفاً صحيحاً في الفرع!")); return; }
+      person.taken = (Number(person.taken) || 0) + amt;
+      state.entries.push({
+        id: "e_" + Date.now(),
+        type: "expense",
+        branch: person.branch,
+        date: dateVal,
+        party: person.name,
+        desc: "Staff Taken: " + note,
+        amount: amt
+      });
+      saveState();
+      renderAll();
+      closeModal();
+      showToast(tr(`${fmt(amt)} recorded for ${person.name}`, `${person.name} کے لیے ${fmt(amt)} درج ہو گیا`, `تم تسجيل ${fmt(amt)} لـ ${person.name}`));
     } else if (form.id === "addBranchForm" && isOwner()) {
-      const nb = String(fd.get("newBranch") || "").trim();
+      const newName = String(fd.get("newBranch") || "").trim();
+      if (!newName) return;
       state.branches = ensureValidBranches(state.branches);
-      if (nb && !state.branches.includes(nb)) {
-        state.branches.push(nb);
+      if (!state.branches.includes(newName)) {
+        state.branches.push(newName);
         saveState();
         renderAll();
         closeModal();
-        showToast(tr("Branch added!", "برانچ شامل ہو گئی!", "تمت إضافة الفرع!"));
+        showToast(tr(`Branch "${newName}" added!`, `برانچ "${newName}" شامل ہو گئی!`, `تمت إضافة الفرع "${newName}"!`));
+      } else {
+        showToast(tr("Branch already exists", "یہ برانچ پہلے سے موجود ہے", "الفرع موجود بالفعل"));
       }
     } else if (form.id === "customOptForm" && isOwner()) {
-      const name = String(fd.get("name") || "").trim();
-      const flow = fd.get("flow");
-      if (name) {
-        state.customOptions.push({ name, flow });
-        saveState();
-        renderAll();
-        closeModal();
-        showToast(tr("Custom button added!", "کسٹم بٹن شامل ہو گیا!", "تمت إضافة الزر المخصص!"));
-      }
+      const optName = String(fd.get("name") || "").trim();
+      const optFlow = fd.get("flow") || "out";
+      if (!optName) return;
+      state.customOptions.push({ id: "c_" + Date.now(), name: optName, flow: optFlow });
+      saveState();
+      renderAll();
+      closeModal();
+      showToast(tr(`Button "${optName}" added!`, `"${optName}" بٹن بن گیا!`, `تم إنشاء الزر "${optName}"!`));
     }
   });
 
   document.addEventListener("click", function(ev) {
     if (ev.target && ev.target.id === "saveRenamesBtn" && isOwner()) {
-      state.branches = ensureValidBranches(state.branches);
-      const inputs = document.querySelectorAll(".rename-branch-inp");
-      inputs.forEach(inp => {
-        const idx = Number(inp.dataset.idx);
-        const oldName = state.branches[idx];
-        const newName = inp.value.trim();
-        if (newName && oldName !== newName) {
-          state.branches[idx] = newName;
-          state.entries.forEach(e => { if (e.branch === oldName) e.branch = newName; });
-          state.staff.forEach(s => { if (s.branch === oldName) s.branch = newName; });
-          state.suppliers.forEach(sp => { if (sp.branch === oldName) sp.branch = newName; });
-          state.users.forEach(u => { if (u.branch === oldName) u.branch = newName; });
+      const inputs = Array.from(document.querySelectorAll(".rename-branch-inp"));
+      const oldBranches = ensureValidBranches(state.branches);
+      const updatedBranches = [];
+      const renameMap = {};
+
+      inputs.forEach((inp, idx) => {
+        const cleanVal = String(inp.value || "").trim();
+        const fallback = oldBranches[idx] || `Branch ${idx + 1}`;
+        const finalName = cleanVal || fallback;
+        if (!updatedBranches.includes(finalName)) updatedBranches.push(finalName);
+        if (oldBranches[idx] && oldBranches[idx] !== finalName) {
+          renameMap[oldBranches[idx]] = finalName;
         }
       });
+
+      state.branches = ensureValidBranches(updatedBranches);
+      state.entries.forEach(e => { if (renameMap[e.branch]) e.branch = renameMap[e.branch]; });
+      state.staff.forEach(s => { if (renameMap[s.branch]) s.branch = renameMap[s.branch]; });
+      state.suppliers.forEach(sp => { if (renameMap[sp.branch]) sp.branch = renameMap[sp.branch]; });
+      state.users.forEach(u => { if (renameMap[u.branch]) u.branch = renameMap[u.branch]; });
+      if (renameMap[loadSavedBranchFilter()]) saveBranchFilter(renameMap[loadSavedBranchFilter()]);
+
       saveState();
       renderAll();
       closeModal();
-      showToast(tr("Branch names updated!", "برانچ نام اپڈیٹ ہو گئے!", "تم تحديث أسماء الفروع!"));
+      showToast(tr("Branch names updated!", "برانچ کے نام اپڈیٹ ہو گئے!", "تم تحديث أسماء الفروع!"));
     }
   });
 
@@ -4070,6 +4077,7 @@
     saveBranchFilter(this.value);
     renderKPIsAndTables();
   });
+
   document.getElementById("typeFilter").addEventListener("change", renderKPIsAndTables);
 
   document.getElementById("importFile").addEventListener("change", function(ev) {
@@ -4079,18 +4087,26 @@
     const reader = new FileReader();
     reader.onload = function(e) {
       try {
-        const parsed = JSON.parse(e.target.result);
-        if (parsed && Array.isArray(parsed.entries)) {
+        const imported = JSON.parse(e.target.result);
+        if (imported && typeof imported === "object") {
+          const normEntries = Array.isArray(imported.entries)
+            ? imported.entries.map(en => ({ ...en, type: normalizeEntryType(en.type) }))
+            : [];
           state = {
-            ...defaultState,
-            ...parsed,
-            lang: normalizeLang(state.lang || parsed.lang || "en"),
-            branches: ensureValidBranches(parsed.branches),
-            suppliers: Array.isArray(parsed.suppliers) ? parsed.suppliers : [],
-            buttonConfig: (parsed.buttonConfig && typeof parsed.buttonConfig === "object") ? parsed.buttonConfig : {},
-            letterheadNote: typeof parsed.letterheadNote === "string" ? parsed.letterheadNote : "",
-            entries: parsed.entries.map(en => ({ ...en, type: normalizeEntryType(en.type) })),
-            appVersion: APP_VERSION
+            lang: normalizeLang(imported.lang || "en"),
+            adminPin: imported.adminPin || "1234",
+            recoveryEmail: imported.recoveryEmail || "",
+            recoveryPhone: imported.recoveryPhone || "",
+            branches: ensureValidBranches(imported.branches),
+            users: Array.isArray(imported.users) ? imported.users : [],
+            customOptions: Array.isArray(imported.customOptions) ? imported.customOptions : [],
+            buttonConfig: (imported.buttonConfig && typeof imported.buttonConfig === "object") ? imported.buttonConfig : {},
+            suppliers: Array.isArray(imported.suppliers) ? imported.suppliers : [],
+            entries: normEntries,
+            staff: Array.isArray(imported.staff) ? imported.staff : [],
+            letterheadNote: typeof imported.letterheadNote === "string" ? imported.letterheadNote : "",
+            appVersion: APP_VERSION,
+            updatedAt: Date.now()
           };
           syncSuppliersFromEntries(false);
           saveState();
@@ -4105,32 +4121,20 @@
   });
 
   function downloadFile(content, filename, mime) {
-    const blob = new Blob([content], { type: mime });
+    const blob = new Blob(["\uFEFF" + content], { type: mime });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    a.href = url; a.download = filename; a.click();
     URL.revokeObjectURL(url);
   }
 
-  function setupMobileAppIcon() {
+  function setupAppIconAndManifest() {
     try {
       const png192 = createPngIconDataUrl(192);
       const png512 = createPngIconDataUrl(512);
-      const svgUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(PALM_ICON_SVG);
-      const iconHref = png192 || svgUrl;
-
-      let iconLink = document.querySelector('link[rel="icon"]');
-      if (!iconLink) {
-        iconLink = document.createElement("link");
-        iconLink.rel = "icon";
-        document.head.appendChild(iconLink);
-      }
-      iconLink.type = png192 ? "image/png" : "image/svg+xml";
-      iconLink.href = iconHref;
+      const fallbackSvg = "data:image/svg+xml," + encodeURIComponent(PALM_ICON_SVG.trim());
+      const icon192 = png192 || fallbackSvg;
+      const icon512 = png512 || fallbackSvg;
 
       let appleLink = document.querySelector('link[rel="apple-touch-icon"]');
       if (!appleLink) {
@@ -4138,33 +4142,46 @@
         appleLink.rel = "apple-touch-icon";
         document.head.appendChild(appleLink);
       }
-      appleLink.href = iconHref;
+      appleLink.href = icon192;
 
-      const manifest = {
+      let favLink = document.querySelector('link[rel="icon"]');
+      if (!favLink) {
+        favLink = document.createElement("link");
+        favLink.rel = "icon";
+        document.head.appendChild(favLink);
+      }
+      favLink.type = png192 ? "image/png" : "image/svg+xml";
+      favLink.href = icon192;
+
+      const manifestObj = {
         name: "Jam Muhammad Murad Trading",
         short_name: "JMM Trading",
-        start_url: window.location.href,
+        start_url: window.location.pathname || "./",
         display: "standalone",
         background_color: "#043927",
         theme_color: "#043927",
         icons: [
-          { src: png192 || svgUrl, sizes: "192x192", type: png192 ? "image/png" : "image/svg+xml", purpose: "any maskable" },
-          { src: png512 || svgUrl, sizes: "512x512", type: png512 ? "image/png" : "image/svg+xml", purpose: "any maskable" }
+          { src: icon192, sizes: "192x192", type: png192 ? "image/png" : "image/svg+xml", purpose: "any maskable" },
+          { src: icon512, sizes: "512x512", type: png512 ? "image/png" : "image/svg+xml", purpose: "any maskable" }
         ]
       };
-      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-      const manifestLink = document.createElement("link");
-      manifestLink.rel = "manifest";
-      manifestLink.href = URL.createObjectURL(manifestBlob);
-      document.head.appendChild(manifestLink);
+      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+      const manifestUrl = URL.createObjectURL(manifestBlob);
+      let manLink = document.querySelector('link[rel="manifest"]');
+      if (!manLink) {
+        manLink = document.createElement("link");
+        manLink.rel = "manifest";
+        document.head.appendChild(manLink);
+      }
+      manLink.href = manifestUrl;
     } catch (e) {}
   }
 
-  setupMobileAppIcon();
-  setupBackExitGuard();
+  setupAppIconAndManifest();
   syncSuppliersFromEntries(false);
-  initFirebase();
   initAuthUI();
+  setupBackExitGuard();
+  initFirebase();
 })();
 </script>
 </body>
