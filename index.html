@@ -416,45 +416,6 @@
     box-shadow: 0 4px 12px rgba(37,99,235,0.28);
   }
 
-  /* Statement Top Description Input & Rendered Display */
-  .stmt-top-desc-box {
-    background: #f0fdf4;
-    border: 2px solid #34d399;
-    border-radius: 14px;
-    padding: 12px 16px;
-    margin-bottom: 14px;
-  }
-  .stmt-top-desc-lbl {
-    display: block;
-    font-size: 14px;
-    font-weight: 900;
-    color: #047857;
-    margin-bottom: 6px;
-  }
-  .stmt-top-desc-input {
-    width: 100%;
-    padding: 11px 14px;
-    border: 2px solid #6ee7b7;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: 700;
-    color: #0f172a;
-    background: #ffffff;
-  }
-  .stmt-desc-rendered {
-    background: #f8fafc;
-    border: 2px solid #94a3b8;
-    border-left: 5px solid #047857;
-    border-radius: 12px;
-    padding: 12px 16px;
-    margin-bottom: 14px;
-    font-size: 16px;
-    font-weight: 800;
-    color: #0f172a;
-    white-space: pre-wrap;
-    word-break: break-word;
-  }
-
   /* Fixed Green Top Banner inside Statement & Letterhead */
   .stmt-top-green-banner {
     background: linear-gradient(115deg, #022418 0%, #043927 48%, #09583d 100%);
@@ -616,13 +577,15 @@
   .stmt-box.c-red { background: linear-gradient(180deg, #ffffff 0%, #fef2f2 100%); border-color: #ef4444; }
   .stmt-box.c-teal { background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%); border-color: #2dd4bf; }
 
+  /* Bold & Larger TOTAL & BALANCE Rows */
   tfoot tr.stmt-total-row {
     background: #f8fafc;
     border-top: 2.5px solid #047857;
   }
   tfoot tr.stmt-total-row td {
-    padding: 12px 8px;
-    font-weight: 900;
+    padding: 13px 8px;
+    font-weight: 900 !important;
+    font-size: 18px !important;
     border-top: 2.5px solid #047857;
     white-space: nowrap;
   }
@@ -632,22 +595,35 @@
     border-bottom: 2.5px solid #047857;
   }
   tfoot tr.stmt-balance-row td {
-    padding: 12px 8px;
-    font-weight: 900;
+    padding: 14px 8px;
+    font-weight: 900 !important;
+    font-size: 18px !important;
     border-top: 1.5px dashed #047857;
     border-bottom: 2.5px solid #047857;
     white-space: nowrap;
   }
   .stmt-net-plus {
     color: #047857 !important;
-    font-weight: 900;
-    font-size: 16px;
+    font-weight: 900 !important;
+    font-size: 20px !important;
     white-space: nowrap;
   }
   .stmt-net-minus {
     color: #dc2626 !important;
-    font-weight: 900;
-    font-size: 16px;
+    font-weight: 900 !important;
+    font-size: 20px !important;
+    white-space: nowrap;
+  }
+  .stmt-summary-num-plus {
+    color: #047857 !important;
+    font-weight: 900 !important;
+    font-size: 19px !important;
+    white-space: nowrap;
+  }
+  .stmt-summary-num-minus {
+    color: #dc2626 !important;
+    font-weight: 900 !important;
+    font-size: 19px !important;
     white-space: nowrap;
   }
 
@@ -801,14 +777,6 @@
       width: 100% !important;
     }
     #statementPrintArea .no-print-in-stmt { display: none !important; }
-    #statementPrintArea .stmt-desc-rendered {
-      display: block !important;
-      background: #f8fafc !important;
-      border: 1.5px solid #94a3b8 !important;
-      border-left: 4px solid #047857 !important;
-      padding: 10px 14px !important;
-      margin-bottom: 10px !important;
-    }
     #statementPrintArea .blank-lh-clean-sheet {
       border: none !important;
       border-radius: 0 !important;
@@ -875,20 +843,23 @@
     #statementPrintArea .stmt-box { padding: 12px 14px !important; margin-bottom: 10px !important; }
     #statementPrintArea .stmt-box small { font-size: 14px !important; margin-bottom: 4px !important; }
     #statementPrintArea .stmt-box strong { font-size: 20px !important; }
-    #statementPrintArea tfoot tr.stmt-total-row,
-    #statementPrintArea tfoot tr.stmt-balance-row {
-      padding: 9px 6px !important;
-      font-size: 14px !important;
+    #statementPrintArea tfoot tr.stmt-total-row td,
+    #statementPrintArea tfoot tr.stmt-balance-row td {
+      padding: 10px 6px !important;
+      font-size: 17px !important;
+      font-weight: 900 !important;
     }
-    #statementPrintArea .val-plus,
+    #statementPrintArea .stmt-summary-num-plus,
     #statementPrintArea .stmt-net-plus {
       color: #047857 !important;
-      font-size: 16px !important;
+      font-size: 19px !important;
+      font-weight: 900 !important;
     }
-    #statementPrintArea .val-minus,
+    #statementPrintArea .stmt-summary-num-minus,
     #statementPrintArea .stmt-net-minus {
       color: #dc2626 !important;
-      font-size: 16px !important;
+      font-size: 19px !important;
+      font-weight: 900 !important;
     }
   }
 </style>
@@ -984,7 +955,7 @@
     <button type="button" class="abtn bg-dark" data-btn-key="act_lock" data-action="logout"><span class="abtn-ico">🔒</span> <span id="actLblLock">Lock</span></button>
   </div>
 
-  <!-- VIEW 1: HOME (Clean KPIs Only — No Branches Table or Bottom Extra Sections) -->
+  <!-- VIEW 1: HOME -->
   <section id="view-overview" class="view active">
     <div class="dash-head">
       <div class="dash-title">
@@ -1116,14 +1087,14 @@
         <table>
           <thead>
             <tr id="entriesTableHeadRow">
-              <th>📅 DATE</th>
-              <th>🏬 BRANCH</th>
-              <th>🏷️ TYPE / OPTION</th>
-              <th>👤 WHO / COMPANY</th>
-              <th>🧾 RECEIPT / CHEQUE #</th>
-              <th>📝 DESCRIPTION</th>
-              <th>💵 AMOUNT (SAR)</th>
-              <th>⚙️ ACTION</th>
+              <th>DATE</th>
+              <th>BRANCH</th>
+              <th>TYPE / OPTION</th>
+              <th>DESCRIPTION</th>
+              <th>WHO / COMPANY</th>
+              <th>RECEIPT / CHEQUE #</th>
+              <th>AMOUNT (SAR)</th>
+              <th>ACTION</th>
             </tr>
           </thead>
           <tbody id="allEntriesBody"></tbody>
@@ -1182,7 +1153,7 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  const APP_VERSION = "jmmt_v46_2026_12_09_stmt_top_desc_total_balance_rows";
+  const APP_VERSION = "jmmt_v47_2026_12_09_stmt_desc_after_type_rtl_print_no_hdr_icons_bold_totals";
   const SEEN_VERSION_KEY = "jmmt_seen_app_version_v1";
   const RELOAD_GUARD_KEY = "jmmt_reload_guard_ver";
 
@@ -1235,7 +1206,6 @@
     entries: [],
     staff: [],
     letterheadNote: "",
-    statementNote: "",
     appVersion: APP_VERSION,
     updatedAt: 0
   };
@@ -1779,7 +1749,6 @@
               entries: normEntries,
               staff: Array.isArray(remote.staff) ? remote.staff : [],
               letterheadNote: typeof remote.letterheadNote === "string" ? remote.letterheadNote : (state.letterheadNote || ""),
-              statementNote: typeof remote.statementNote === "string" ? remote.statementNote : (state.statementNote || ""),
               appVersion: APP_VERSION,
               updatedAt: remote.updatedAt || Date.now()
             };
@@ -1842,7 +1811,6 @@
         entries: normEntries,
         staff: Array.isArray(parsed.staff) ? parsed.staff : [],
         letterheadNote: typeof parsed.letterheadNote === "string" ? parsed.letterheadNote : "",
-        statementNote: typeof parsed.statementNote === "string" ? parsed.statementNote : "",
         appVersion: APP_VERSION,
         updatedAt: parsed.updatedAt || 0
       };
@@ -2133,26 +2101,6 @@
     `;
   }
 
-  function getStatementNoteText() {
-    return typeof state.statementNote === "string" ? state.statementNote : "";
-  }
-
-  function buildStatementDescriptionBlock(noteOverride) {
-    const noteText = typeof noteOverride === "string" ? noteOverride : getStatementNoteText();
-    const trimmed = noteText.trim();
-    const renderedHtml = trimmed
-      ? `<div class="stmt-desc-rendered" id="stmtDescRenderedBox">📝 ${esc(noteText)}</div>`
-      : `<div class="stmt-desc-rendered" id="stmtDescRenderedBox" style="display:none;"></div>`;
-
-    return `
-      <div class="stmt-top-desc-box no-print-in-stmt">
-        <label class="stmt-top-desc-lbl" for="stmtTopDescInput">📝 ${esc(tr("Description / Note (Shown in Statement & Print)", "ڈسکرپشن / نوٹ (اسٹیٹمنٹ اور پرنٹ میں نیچے شو ہوگا)"))}</label>
-        <input type="text" id="stmtTopDescInput" class="stmt-top-desc-input" value="${esc(noteText)}" placeholder="${esc(tr("Type description or note here...", "یہاں ڈسکرپشن یا نوٹ لکھیں..."))}">
-      </div>
-      ${renderedHtml}
-    `;
-  }
-
   function buildWatermarkItemHtml(itemClass, palmClass, stackClass, enClass, urClass) {
     return `
       <div class="${itemClass}">
@@ -2265,7 +2213,7 @@
           <input type="text" name="refNo" value="${esc(entry.refNo || "")}">
         </div>
         <div class="field">
-          <label>📝 ${tr("Description", "تفصیل")}</label>
+          <label>📝 ${tr("Description", "تفصیل / ڈسکرپشن")}</label>
           <input type="text" name="desc" value="${esc(entry.desc || "")}">
         </div>
         <div class="field">
@@ -2679,9 +2627,9 @@
         <td style="color:#0369a1; font-weight:800;">${esc(formatDMY(e.date))}</td>
         <td style="color:#047857; font-weight:800;">${esc(e.branch)}</td>
         <td><span class="badge ${badgeClass}">${badgeIco} ${esc(label)}</span></td>
+        <td style="color:#334155;">${esc(e.desc || "-")}</td>
         <td>${partyBtn}</td>
         <td style="color:#6d28d9; font-weight:900;">${esc(e.refNo || "-")}</td>
-        <td style="color:#334155;">${esc(e.desc || "-")}</td>
         <td><strong style="color:${amtColor}; font-weight:900;">${fmt(e.amount)}</strong></td>
         <td>
           <div style="display:flex; gap:5px; flex-wrap:wrap;">
@@ -2796,8 +2744,8 @@
         </div>
 
         <div class="field">
-          <label>📝 ${esc(tr("Payment Note", "تفصیل / نوٹ"))}</label>
-          <input type="text" name="note" placeholder="Cash / Bank Transfer">
+          <label>📝 ${esc(tr("Description / Payment Note", "ڈسکرپشن / پیمنٹ نوٹ"))}</label>
+          <input type="text" name="note" placeholder="${esc(tr("Cash / Bank Transfer / Details", "کیش / ٹرانسفر / تفصیل"))}">
         </div>
 
         <button type="submit" class="submit-btn" style="background:linear-gradient(135deg,#be123c,#e11d48); color:#fde047;">
@@ -2807,7 +2755,7 @@
     `;
   }
 
-  function buildBranchStatementHtml(branchName, noteOverride) {
+  function buildBranchStatementHtml(branchName) {
     const bEntries = state.entries.filter(e => e.branch === branchName);
     const bStaff = state.staff.filter(s => s.branch === branchName);
 
@@ -2837,18 +2785,33 @@
           const isRec = (t === "sale" || t === "receive" || (t === "custom" && e.flow === "in"));
           const recAmt = isRec ? a : 0;
           const paidAmt = isRec ? 0 : a;
+          const typeStr = e.customName || (t === "receive" ? tr("RECEIVE", "وصولی") : t.toUpperCase());
+          const descStr = e.desc || "-";
+          const dateStr = formatDMY(e.date);
+          const recCell = `<td style="color:#047857; font-weight:900;">${recAmt > 0 ? "+" + formatAmountNoCurrency(recAmt) : "-"}</td>`;
+          const paidCell = `<td style="color:#dc2626; font-weight:900;">${paidAmt > 0 ? "-" + formatAmountNoCurrency(paidAmt) : "-"}</td>`;
+          const descCell = `<td style="color:#334155;">${esc(descStr)}</td>`;
+          const typeCell = `<td style="color:#6d28d9; font-weight:900;">${esc(typeStr)}</td>`;
+          const dateCell = `<td style="color:#0369a1; font-weight:800;">${esc(dateStr)}</td>`;
+
           return `
-            <tr>
-              <td style="color:#0369a1; font-weight:800;">${esc(formatDMY(e.date))}</td>
-              <td style="color:#6d28d9; font-weight:900;">${esc(e.customName || (t === "receive" ? tr("RECEIVE", "وصولی") : t.toUpperCase()))}</td>
-              <td style="color:#047857; font-weight:800;">${esc(e.party || "-")}</td>
-              <td style="color:#334155;">${esc(e.desc || "-")}</td>
-              <td style="color:#047857; font-weight:900;">${recAmt > 0 ? "+" + formatAmountNoCurrency(recAmt) : "-"}</td>
-              <td style="color:#dc2626; font-weight:900;">${paidAmt > 0 ? "-" + formatAmountNoCurrency(paidAmt) : "-"}</td>
+            <tr class="stmt-row-screen">
+              ${dateCell}
+              ${typeCell}
+              ${descCell}
+              ${recCell}
+              ${paidCell}
+            </tr>
+            <tr class="stmt-row-print" style="display:none;">
+              ${paidCell}
+              ${recCell}
+              ${descCell}
+              ${typeCell}
+              ${dateCell}
             </tr>
           `;
         }).join("")
-      : `<tr><td colspan="6" style="text-align:center; color:#6d28d9; font-weight:800; padding:12px;">${esc(tr("No entries recorded for this branch.", "اس برانچ کی کوئی انٹری درج نہیں ہے۔"))}</td></tr>`;
+      : `<tr><td colspan="5" style="text-align:center; color:#6d28d9; font-weight:800; padding:12px;">${esc(tr("No entries recorded for this branch.", "اس برانچ کی کوئی انٹری درج نہیں ہے۔"))}</td></tr>`;
 
     return `
       <div class="stmt-toolbar no-print-in-stmt">
@@ -2861,29 +2824,47 @@
           <p>👷‍♂️ ${esc(tr("Staff", "اسٹاف"))}: ${bStaff.length} • 📋 ${esc(tr("Entries", "انٹریز"))}: ${bEntries.length}</p>
         </div>
       </div>
-      ${buildStatementDescriptionBlock(noteOverride)}
       <div class="table-wrap">
         <table style="min-width:480px;">
-          <thead>
+          <thead class="stmt-thead-screen">
             <tr>
-              <th>📅 ${esc(tr("DATE", "تاریخ"))}</th>
-              <th>🏷️ ${esc(tr("TYPE", "قسم"))}</th>
-              <th>👤 ${esc(tr("WHO / PARTY", "نام / پارٹی"))}</th>
-              <th>📝 ${esc(tr("DESC", "تفصیل"))}</th>
-              <th>📥 ${esc(tr("RECEIVED (+)", "وصول شدہ (+)"))}</th>
-              <th>💸 ${esc(tr("PAID (-)", "ادا شدہ (-)"))}</th>
+              <th>${esc(tr("DATE", "تاریخ"))}</th>
+              <th>${esc(tr("TYPE", "قسم"))}</th>
+              <th>${esc(tr("DESCRIPTION", "ڈسکرپشن"))}</th>
+              <th>${esc(tr("RECEIVED (+)", "وصول شدہ (+)"))}</th>
+              <th>${esc(tr("PAID (-)", "ادا شدہ (-)"))}</th>
+            </tr>
+          </thead>
+          <thead class="stmt-thead-print" style="display:none;">
+            <tr>
+              <th>${esc(tr("PAID (-)", "ادا شدہ (-)"))}</th>
+              <th>${esc(tr("RECEIVED (+)", "وصول شدہ (+)"))}</th>
+              <th>${esc(tr("DESCRIPTION", "ڈسکرپشن"))}</th>
+              <th>${esc(tr("TYPE", "قسم"))}</th>
+              <th>${esc(tr("DATE", "تاریخ"))}</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
-          <tfoot>
+          <tfoot class="stmt-tfoot-screen">
             <tr class="stmt-total-row">
-              <td colspan="4" style="text-align:left; color:#043927;">${esc(tr("TOTAL", "ٹوٹل"))}</td>
-              <td class="val-plus">+${formatAmountNoCurrency(totalReceivedCol)}</td>
-              <td class="val-minus">-${formatAmountNoCurrency(totalPaidCol)}</td>
+              <td colspan="3" style="text-align:left; color:#043927;">${esc(tr("TOTAL", "ٹوٹل"))}</td>
+              <td class="stmt-summary-num-plus">+${formatAmountNoCurrency(totalReceivedCol)}</td>
+              <td class="stmt-summary-num-minus">-${formatAmountNoCurrency(totalPaidCol)}</td>
             </tr>
             <tr class="stmt-balance-row">
-              <td colspan="5" style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
+              <td colspan="4" style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
               <td><span class="${profit >= 0 ? 'stmt-net-plus' : 'stmt-net-minus'}">${formatSignedPlainBalance(profit)}</span></td>
+            </tr>
+          </tfoot>
+          <tfoot class="stmt-tfoot-print" style="display:none;">
+            <tr class="stmt-total-row">
+              <td class="stmt-summary-num-minus">-${formatAmountNoCurrency(totalPaidCol)}</td>
+              <td class="stmt-summary-num-plus">+${formatAmountNoCurrency(totalReceivedCol)}</td>
+              <td colspan="3" style="text-align:right; color:#043927;">${esc(tr("TOTAL", "ٹوٹل"))}</td>
+            </tr>
+            <tr class="stmt-balance-row">
+              <td><span class="${profit >= 0 ? 'stmt-net-plus' : 'stmt-net-minus'}">${formatSignedPlainBalance(profit)}</span></td>
+              <td colspan="4" style="text-align:right; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
             </tr>
           </tfoot>
         </table>
@@ -2891,7 +2872,7 @@
     `;
   }
 
-  function buildPartyStatementHtml(partyName, branchName, noteOverride) {
+  function buildPartyStatementHtml(partyName, branchName) {
     const st = getSupplierAccountStats({ name: partyName, branch: branchName });
     const matches = st.matches;
     const allowEditDel = canDeleteAny();
@@ -2914,24 +2895,42 @@
             : t === "receive"
             ? tr("RECEIVE", "وصولی")
             : t.toUpperCase();
+          const descStr = e.desc || "-";
+          const dateStr = formatDMY(e.date);
+
+          const recCell = `<td style="color:#047857; font-weight:900;">${recAmt > 0 ? "+" + formatAmountNoCurrency(recAmt) : "-"}</td>`;
+          const paidCell = `<td style="color:#dc2626; font-weight:900;">${paidAmt > 0 ? "-" + formatAmountNoCurrency(paidAmt) : "-"}</td>`;
+          const descCell = `<td style="color:#334155;">${esc(descStr)}</td>`;
+          const typeCell = `<td style="color:#6d28d9; font-weight:900;">${esc(typeLabel)}</td>`;
+          const dateCell = `<td style="color:#0369a1; font-weight:800;">${esc(dateStr)}</td>`;
+          const actCell = `<td class="no-print-in-stmt">
+            ${allowEditDel
+              ? `<div style="display:flex; gap:5px;">
+                  <button type="button" class="edit-btn" data-action="open-edit-entry" data-id="${esc(e.id)}" data-rparty="${esc(partyName)}" data-rbranch="${esc(branchName || "")}">✏️ ${esc(tr("Edit", "ایڈٹ"))}</button>
+                  <button type="button" class="del-btn" data-action="ask-delete-entry" data-id="${esc(e.id)}" data-rparty="${esc(partyName)}" data-rbranch="${esc(branchName || "")}">🗑️ ${esc(tr("Delete", "ڈیلیٹ"))}</button>
+                </div>`
+              : `<span style="color:#94a3b8; font-size:11px;">🔒</span>`}
+          </td>`;
+
           return `
-            <tr>
-              <td style="color:#0369a1; font-weight:800;">${esc(formatDMY(e.date))}</td>
-              <td style="color:#6d28d9; font-weight:900;">${esc(typeLabel)}</td>
-              <td style="color:#047857; font-weight:900;">${recAmt > 0 ? "+" + formatAmountNoCurrency(recAmt) : "-"}</td>
-              <td style="color:#dc2626; font-weight:900;">${paidAmt > 0 ? "-" + formatAmountNoCurrency(paidAmt) : "-"}</td>
-              <td class="no-print-in-stmt">
-                ${allowEditDel
-                  ? `<div style="display:flex; gap:5px;">
-                      <button type="button" class="edit-btn" data-action="open-edit-entry" data-id="${esc(e.id)}" data-rparty="${esc(partyName)}" data-rbranch="${esc(branchName || "")}">✏️ ${esc(tr("Edit", "ایڈٹ"))}</button>
-                      <button type="button" class="del-btn" data-action="ask-delete-entry" data-id="${esc(e.id)}" data-rparty="${esc(partyName)}" data-rbranch="${esc(branchName || "")}">🗑️ ${esc(tr("Delete", "ڈیلیٹ"))}</button>
-                    </div>`
-                  : `<span style="color:#94a3b8; font-size:11px;">🔒</span>`}
-              </td>
+            <tr class="stmt-row-screen">
+              ${dateCell}
+              ${typeCell}
+              ${descCell}
+              ${recCell}
+              ${paidCell}
+              ${actCell}
+            </tr>
+            <tr class="stmt-row-print" style="display:none;">
+              ${paidCell}
+              ${recCell}
+              ${descCell}
+              ${typeCell}
+              ${dateCell}
             </tr>
           `;
         }).join("")
-      : `<tr><td colspan="5" style="text-align:center; color:#6d28d9; font-weight:800; padding:12px;">${esc(tr("No record found.", "کوئی ریکارڈ نہیں ملا۔"))}</td></tr>`;
+      : `<tr><td colspan="6" style="text-align:center; color:#6d28d9; font-weight:800; padding:12px;">${esc(tr("No record found.", "کوئی ریکارڈ نہیں ملا۔"))}</td></tr>`;
 
     const netSignClass = st.netOursMinusTheirs >= 0 ? "stmt-net-plus" : "stmt-net-minus";
 
@@ -2946,31 +2945,51 @@
           <p>🏬 ${esc(tr("Branch", "برانچ"))}: ${esc(branchName || tr("All", "تمام"))} • 📋 ${esc(tr("Transactions", "انٹریز"))}: ${matches.length}</p>
         </div>
       </div>
-      ${buildStatementDescriptionBlock(noteOverride)}
 
       <div class="table-wrap">
-        <table style="min-width:420px;">
-          <thead>
+        <table style="min-width:460px;">
+          <thead class="stmt-thead-screen">
             <tr>
-              <th>📅 ${esc(tr("DATE", "تاریخ"))}</th>
-              <th>🏷️ ${esc(tr("TYPE", "قسم"))}</th>
-              <th>📥 ${esc(tr("RECEIVED (+)", "وصول شدہ (+)"))}</th>
-              <th>💸 ${esc(tr("PAID (-)", "ادا شدہ (-)"))}</th>
-              <th class="no-print-in-stmt">⚙️ ${esc(tr("ACTION", "عمل"))}</th>
+              <th>${esc(tr("DATE", "تاریخ"))}</th>
+              <th>${esc(tr("TYPE", "قسم"))}</th>
+              <th>${esc(tr("DESCRIPTION", "ڈسکرپشن"))}</th>
+              <th>${esc(tr("RECEIVED (+)", "وصول شدہ (+)"))}</th>
+              <th>${esc(tr("PAID (-)", "ادا شدہ (-)"))}</th>
+              <th class="no-print-in-stmt">${esc(tr("ACTION", "عمل"))}</th>
+            </tr>
+          </thead>
+          <thead class="stmt-thead-print" style="display:none;">
+            <tr>
+              <th>${esc(tr("PAID (-)", "ادا شدہ (-)"))}</th>
+              <th>${esc(tr("RECEIVED (+)", "وصول شدہ (+)"))}</th>
+              <th>${esc(tr("DESCRIPTION", "ڈسکرپشن"))}</th>
+              <th>${esc(tr("TYPE", "قسم"))}</th>
+              <th>${esc(tr("DATE", "تاریخ"))}</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
-          <tfoot>
+          <tfoot class="stmt-tfoot-screen">
             <tr class="stmt-total-row">
-              <td colspan="2" style="text-align:left; color:#043927;">${esc(tr("TOTAL", "ٹوٹل"))}</td>
-              <td class="val-plus">+${formatAmountNoCurrency(st.givenByParty)}</td>
-              <td class="val-minus">-${formatAmountNoCurrency(st.givenToParty)}</td>
+              <td colspan="3" style="text-align:left; color:#043927;">${esc(tr("TOTAL", "ٹوٹل"))}</td>
+              <td class="stmt-summary-num-plus">+${formatAmountNoCurrency(st.givenByParty)}</td>
+              <td class="stmt-summary-num-minus">-${formatAmountNoCurrency(st.givenToParty)}</td>
               <td class="no-print-in-stmt"></td>
             </tr>
             <tr class="stmt-balance-row">
-              <td colspan="3" style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
+              <td colspan="4" style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
               <td><span class="${netSignClass}">${formatSignedPlainBalance(st.netOursMinusTheirs)}</span></td>
               <td class="no-print-in-stmt"></td>
+            </tr>
+          </tfoot>
+          <tfoot class="stmt-tfoot-print" style="display:none;">
+            <tr class="stmt-total-row">
+              <td class="stmt-summary-num-minus">-${formatAmountNoCurrency(st.givenToParty)}</td>
+              <td class="stmt-summary-num-plus">+${formatAmountNoCurrency(st.givenByParty)}</td>
+              <td colspan="3" style="text-align:right; color:#043927;">${esc(tr("TOTAL", "ٹوٹل"))}</td>
+            </tr>
+            <tr class="stmt-balance-row">
+              <td><span class="${netSignClass}">${formatSignedPlainBalance(st.netOursMinusTheirs)}</span></td>
+              <td colspan="4" style="text-align:right; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
             </tr>
           </tfoot>
         </table>
@@ -3059,7 +3078,7 @@
     }).join("");
   }
 
-  function buildStaffStatementHtml(staffId, noteOverride) {
+  function buildStaffStatementHtml(staffId) {
     const person = state.staff.find(s => s.id === staffId);
     if (!person) return `<p style="font-size:13px; color:#dc2626;">${esc(tr("Staff record not found.", "اسٹاف ریکارڈ نہیں ملا۔"))}</p>`;
 
@@ -3115,7 +3134,6 @@
           <p>🏬 ${esc(tr("Branch", "برانچ"))}: ${esc(person.branch)} • 🛠️ ${esc(tr("Role", "کام"))}: ${esc(person.role || tr("Worker", "ورکر"))} • 💼 ${esc(tr("Monthly Salary", "ماہانہ تنخواہ"))}: ${fmt(monthlySalary)}</p>
         </div>
       </div>
-      ${buildStatementDescriptionBlock(noteOverride)}
       <div class="tenure-banner">📅 ${esc(tenure.summaryText)}</div>
       <div class="stmt-grid">
         <div class="stmt-box c-blue"><small>💼 ${esc(tr("Total Earned Salary", "کل بنی تنخواہ"))}</small><strong style="color:#047857;">+${fmt(earnedSalary)}</strong></div>
@@ -3161,10 +3179,10 @@
           <table style="min-width:360px;">
             <thead>
               <tr>
-                <th>📅 ${esc(tr("DATE", "تاریخ"))}</th>
-                <th>🏖️ ${esc(tr("DAYS", "دِن"))}</th>
-                <th>📝 ${esc(tr("NOTE", "تفصیل"))}</th>
-                <th>✂️ ${esc(tr("CUT (-)", "کٹوتی (-)"))}</th>
+                <th>${esc(tr("DATE", "تاریخ"))}</th>
+                <th>${esc(tr("DAYS", "دِن"))}</th>
+                <th>${esc(tr("DESCRIPTION", "ڈسکرپشن"))}</th>
+                <th>${esc(tr("CUT (-)", "کٹوتی (-)"))}</th>
                 <th class="no-print-in-stmt">✕</th>
               </tr>
             </thead>
@@ -3178,16 +3196,16 @@
           <table style="min-width:340px;">
             <thead>
               <tr>
-                <th>📅 ${esc(tr("DATE", "تاریخ"))}</th>
-                <th>📝 ${esc(tr("DETAILS", "تفصیل"))}</th>
-                <th>💵 ${esc(tr("AMOUNT (-)", "رقم (-)"))}</th>
+                <th>${esc(tr("DATE", "تاریخ"))}</th>
+                <th>${esc(tr("DESCRIPTION", "ڈسکرپشن"))}</th>
+                <th>${esc(tr("AMOUNT (-)", "رقم (-)"))}</th>
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
             <tfoot>
               <tr class="stmt-total-row">
                 <td colspan="2" style="text-align:left; color:#043927;">${esc(tr("TOTAL", "ٹوٹل"))}</td>
-                <td class="val-minus">-${formatAmountNoCurrency(taken + leaveCut)}</td>
+                <td class="stmt-summary-num-minus">-${formatAmountNoCurrency(taken + leaveCut)}</td>
               </tr>
               <tr class="stmt-balance-row">
                 <td colspan="2" style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
@@ -3272,14 +3290,14 @@
     }
 
     document.getElementById("entriesTableHeadRow").innerHTML = `
-      <th>📅 ${esc(tr("DATE", "تاریخ"))}</th>
-      <th>🏬 ${esc(tr("BRANCH", "برانچ"))}</th>
-      <th>🏷️ ${esc(tr("TYPE / OPTION", "قسم / آپشن"))}</th>
-      <th>👤 ${esc(tr("WHO / COMPANY", "نام / کمپنی"))}</th>
-      <th>🧾 ${esc(tr("RECEIPT / CHEQUE #", "رسید / چیک #"))}</th>
-      <th>📝 ${esc(tr("DESCRIPTION", "تفصیل"))}</th>
-      <th>💵 ${esc(tr("AMOUNT (SAR)", "رقم (SAR)"))}</th>
-      <th>⚙️ ${esc(tr("ACTION", "عمل"))}</th>
+      <th>${esc(tr("DATE", "تاریخ"))}</th>
+      <th>${esc(tr("BRANCH", "برانچ"))}</th>
+      <th>${esc(tr("TYPE / OPTION", "قسم / آپشن"))}</th>
+      <th>${esc(tr("DESCRIPTION", "ڈسکرپشن"))}</th>
+      <th>${esc(tr("WHO / COMPANY", "نام / کمپنی"))}</th>
+      <th>${esc(tr("RECEIPT / CHEQUE #", "رسید / چیک #"))}</th>
+      <th>${esc(tr("AMOUNT (SAR)", "رقم (SAR)"))}</th>
+      <th>${esc(tr("ACTION", "عمل"))}</th>
     `;
 
     document.getElementById("exploreHeading").textContent = `🧭 ${tr("Explore Reports, CSV Export & Backup", "رپورٹس، CSV ایکسپورٹ اور بیک اپ")}`;
@@ -3359,20 +3377,6 @@
       state.letterheadNote = ev.target.value;
       const printDiv = document.querySelector("#modalBody .blank-lh-print-text");
       if (printDiv) printDiv.textContent = ev.target.value;
-      saveState();
-    } else if (ev.target && ev.target.id === "stmtTopDescInput") {
-      state.statementNote = ev.target.value;
-      const renderedBox = document.getElementById("stmtDescRenderedBox");
-      if (renderedBox) {
-        const trimmed = ev.target.value.trim();
-        if (trimmed) {
-          renderedBox.textContent = "📝 " + ev.target.value;
-          renderedBox.style.display = "block";
-        } else {
-          renderedBox.textContent = "";
-          renderedBox.style.display = "none";
-        }
-      }
       saveState();
     }
   });
@@ -3484,7 +3488,7 @@
             <input type="text" name="phone" placeholder="+9665XXXXXXXX">
           </div>
           <div class="field">
-            <label>📝 ${esc(tr("Note (Optional)", "تفصیل / نوٹ (اختیاری)"))}</label>
+            <label>📝 ${esc(tr("Description / Note (Optional)", "ڈسکرپشن / نوٹ (اختیاری)"))}</label>
             <input type="text" name="note" placeholder="Wholesale">
           </div>
           <button type="submit" class="submit-btn">💾 ${esc(tr("Save Account", "کھاتہ محفوظ کریں"))}</button>
@@ -3506,17 +3510,11 @@
       closeModal();
       showToast(tr("Supplier account removed", "سپلائر کھاتہ ہٹا دیا گیا"));
     } else if (action === "print-staff-statement") {
-      const descInp = document.getElementById("stmtTopDescInput");
-      if (descInp) { state.statementNote = descInp.value; saveState(); }
-      triggerStatementPrint(buildStaffStatementHtml(btn.dataset.sid, state.statementNote));
+      triggerStatementPrint(buildStaffStatementHtml(btn.dataset.sid));
     } else if (action === "print-branch-statement") {
-      const descInp = document.getElementById("stmtTopDescInput");
-      if (descInp) { state.statementNote = descInp.value; saveState(); }
-      triggerStatementPrint(buildBranchStatementHtml(btn.dataset.branch || "", state.statementNote));
+      triggerStatementPrint(buildBranchStatementHtml(btn.dataset.branch || ""));
     } else if (action === "print-party-statement") {
-      const descInp = document.getElementById("stmtTopDescInput");
-      if (descInp) { state.statementNote = descInp.value; saveState(); }
-      triggerStatementPrint(buildPartyStatementHtml(btn.dataset.party || "", btn.dataset.branch || "", state.statementNote));
+      triggerStatementPrint(buildPartyStatementHtml(btn.dataset.party || "", btn.dataset.branch || ""));
     } else if (action === "open-staff-statement") {
       openModal("", buildStaffStatementHtml(btn.dataset.sid), true);
     } else if (action === "open-branch-statement") {
@@ -3626,8 +3624,8 @@
             <input type="text" name="refNo" placeholder="RCP-101">
           </div>
           <div class="field">
-            <label>📝 ${esc(tr("Description / Where", "تفصیل / کہاں"))}</label>
-            <input type="text" name="desc" placeholder="Details">
+            <label>📝 ${esc(tr("Description / Where", "ڈسکرپشن / تفصیل"))}</label>
+            <input type="text" name="desc" placeholder="${esc(tr("Description / Details", "ڈسکرپشن / تفصیل لکھیں"))}">
           </div>
           <div class="field">
             <label>💵 ${esc(tr("Amount in SAR", "رقم (SAR)"))}</label>
@@ -3708,7 +3706,7 @@
             <input type="number" step="0.01" min="0.01" name="amount" placeholder="200.00" required>
           </div>
           <div class="field">
-            <label>📝 ${esc(tr("Note", "تفصیل"))}</label>
+            <label>📝 ${esc(tr("Description / Note", "ڈسکرپشن / تفصیل"))}</label>
             <input type="text" name="note" placeholder="Advance">
           </div>
           <button type="submit" class="submit-btn">💾 ${esc(tr("Record Staff Taken", "ایڈوانس محفوظ کریں"))}</button>
@@ -3814,8 +3812,8 @@
     } else if (action === "export-csv") {
       const locked = allowedBranch();
       const exportList = locked ? state.entries.filter(e => e.branch === locked) : state.entries;
-      const rows = [["Date", "Branch", "Type", "Party/Source", "Receipt/Cheque #", "Description", "Amount (SAR)"]];
-      exportList.forEach(e => rows.push([formatDMY(e.date), e.branch, e.customName || normalizeEntryType(e.type), e.party, e.refNo || "", e.desc, e.amount]));
+      const rows = [["Date", "Branch", "Type", "Description", "Party/Source", "Receipt/Cheque #", "Amount (SAR)"]];
+      exportList.forEach(e => rows.push([formatDMY(e.date), e.branch, e.customName || normalizeEntryType(e.type), e.desc, e.party, e.refNo || "", e.amount]));
       const csv = rows.map(r => r.map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(",")).join("\n");
       downloadFile(csv, `Jam-Murad-Trading-${formatDMY(todayStr()).replace(/\//g, "-")}.csv`, "text/csv;charset=utf-8;");
     } else if (action === "export-json" && isOwner()) {
@@ -3879,7 +3877,7 @@
         date: dateVal,
         party: sp.name,
         refNo: refVal,
-        desc: "Supplier Payment: " + (noteVal || "Paid"),
+        desc: noteVal || "Supplier Payment",
         amount: amt
       });
       saveState();
@@ -4100,7 +4098,6 @@
             entries: normEntries,
             staff: Array.isArray(imported.staff) ? imported.staff : [],
             letterheadNote: typeof imported.letterheadNote === "string" ? imported.letterheadNote : "",
-            statementNote: typeof imported.statementNote === "string" ? imported.statementNote : "",
             appVersion: APP_VERSION
           };
           syncSuppliersFromEntries(false);
