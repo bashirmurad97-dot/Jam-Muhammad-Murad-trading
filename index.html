@@ -149,6 +149,7 @@
     transition: transform 0.12s, box-shadow 0.12s;
     text-align: left;
   }
+  .abtn.hidden-btn { display: none !important; }
   .abtn:active { transform: scale(0.97); }
   .abtn-ico { font-size: 20px; line-height: 1; flex-shrink: 0; }
   .bg-blue { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
@@ -185,6 +186,7 @@
     transition: transform 0.14s, box-shadow 0.14s;
     min-height: 60px;
   }
+  .top-nav-btn.hidden-btn { display: none !important; }
   .top-nav-btn:active { transform: scale(0.96); }
   .top-nav-label {
     text-align: left;
@@ -368,6 +370,18 @@
   .del-btn { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
   .copy-btn { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
   .upd-pin-btn { background: #047857; color: #fff; border: none; border-radius: 7px; padding: 7px 11px; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+
+  .btn-mgr-card {
+    border: 1.5px solid #cbd5e1; border-radius: 13px; padding: 12px; margin-bottom: 10px;
+    background: #f8fafc; display: flex; flex-direction: column; gap: 8px;
+  }
+  .btn-mgr-card.is-removed { background: #fef2f2; border-color: #fca5a5; opacity: 0.85; }
+  .btn-mgr-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .btn-mgr-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .btn-mgr-inp {
+    flex: 1; min-width: 180px; padding: 10px 12px !important; font-size: 16px !important;
+    border: 1.5px solid #94a3b8 !important; border-radius: 9px !important; font-weight: 700 !important;
+  }
 
   .sbox { padding: 11px; border-radius: 12px; background: #eff6ff; border: 1.5px solid #93c5fd; }
   .sbox.gold-box { background: #fffbeb; border-color: #fcd34d; }
@@ -923,40 +937,40 @@
 
   <!-- Section Switcher Bar -->
   <nav class="bottom-nav-bar" aria-label="Section Navigation">
-    <button type="button" class="top-nav-btn nav-home active" data-action="switch-view" data-view="overview">
+    <button type="button" class="top-nav-btn nav-home active" data-btn-key="nav_home" data-action="switch-view" data-view="overview">
       <span class="top-nav-label" id="navLblHome">Home</span><span class="top-nav-ico ico-home">🏡</span>
     </button>
-    <button type="button" class="top-nav-btn nav-suppliers" data-action="switch-view" data-view="suppliers">
+    <button type="button" class="top-nav-btn nav-suppliers" data-btn-key="nav_suppliers" data-action="switch-view" data-view="suppliers">
       <span class="top-nav-label" id="navLblSuppliers">Suppliers</span><span class="top-nav-ico ico-suppliers">🤝</span>
     </button>
-    <button type="button" class="top-nav-btn nav-staff" data-action="switch-view" data-view="staff">
+    <button type="button" class="top-nav-btn nav-staff" data-btn-key="nav_staff" data-action="switch-view" data-view="staff">
       <span class="top-nav-label" id="navLblStaff">Staff</span><span class="top-nav-ico ico-staff">👥</span>
     </button>
-    <button type="button" class="top-nav-btn nav-entries" data-action="switch-view" data-view="entries">
+    <button type="button" class="top-nav-btn nav-entries" data-btn-key="nav_entries" data-action="switch-view" data-view="entries">
       <span class="top-nav-label" id="navLblEntries">Entries</span><span class="top-nav-ico ico-entries">🧾</span>
     </button>
-    <button type="button" class="top-nav-btn nav-explore" data-action="switch-view" data-view="export">
+    <button type="button" class="top-nav-btn nav-explore" data-btn-key="nav_explore" data-action="switch-view" data-view="export">
       <span class="top-nav-label" id="navLblExplore">Explore</span><span class="top-nav-ico ico-explore">🧭</span>
     </button>
   </nav>
 
   <!-- Sequenced Full-Width Action & Admin Grid Bar Below -->
   <div class="action-bar" id="actionBar">
-    <button type="button" class="abtn bg-blue" data-action="open-entry" data-type="capital"><span class="abtn-ico">💰</span> <span id="actLblCapital">+ Capital / Received</span></button>
-    <button type="button" class="abtn bg-green" data-action="open-entry" data-type="sale"><span class="abtn-ico">📈</span> <span id="actLblSale">+ New Sale</span></button>
-    <button type="button" class="abtn bg-sky" data-action="open-entry" data-type="purchase"><span class="abtn-ico">🛒</span> <span id="actLblPurchase">+ Purchase (Supplier)</span></button>
-    <button type="button" class="abtn bg-emerald" data-action="open-party-receive-modal"><span class="abtn-ico">📥</span> <span id="actLblReceive">Receive (وصولی)</span></button>
-    <button type="button" class="abtn bg-rose" data-action="open-supplier-pay-modal"><span class="abtn-ico">💸</span> <span id="actLblPay">Pay Supplier (پیمنٹ)</span></button>
-    <button type="button" class="abtn bg-amber" data-action="open-entry" data-type="expense"><span class="abtn-ico">🧾</span> <span id="actLblExpense">+ Expense (Who / Where)</span></button>
-    <button type="button" class="abtn bg-teal" data-action="open-add-supplier-modal"><span class="abtn-ico">🤝</span> <span id="actLblAddSup">+ Add Supplier</span></button>
-    <button type="button" class="abtn bg-slate" data-action="open-staff-modal"><span class="abtn-ico">👷‍♂️</span> <span id="actLblAddStaff">+ Add Staff</span></button>
-    <button type="button" class="abtn bg-purple" data-action="open-taken-modal"><span class="abtn-ico">💳</span> <span id="actLblTaken">+ Staff Taken</span></button>
-    <button type="button" class="abtn bg-green" data-action="open-blank-invoice-modal"><span class="abtn-ico">📄</span> <span id="actLblInvoice">Invoice / Letterhead</span></button>
-    <button type="button" class="abtn bg-purple admin-only" data-action="open-access-modal"><span class="abtn-ico">🔐</span> <span id="actLblAdmins">Branch Admins</span></button>
-    <button type="button" class="abtn bg-green admin-only" data-action="open-branch-modal"><span class="abtn-ico">🏬</span> <span id="actLblBranches">+ Branches</span></button>
-    <button type="button" class="abtn bg-teal admin-only" data-action="open-custom-modal"><span class="abtn-ico">⚡</span> <span id="actLblCustom">+ Custom Option</span></button>
-    <button type="button" class="abtn bg-gold" data-action="toggle-lang" id="langBtn"><span class="abtn-ico">🌐</span> <span id="actLblLang">EN / اردو</span></button>
-    <button type="button" class="abtn bg-dark" data-action="logout"><span class="abtn-ico">🔒</span> <span id="actLblLock">Lock</span></button>
+    <button type="button" class="abtn bg-emerald" data-btn-key="act_receive" data-action="open-entry" data-type="receive"><span class="abtn-ico">📥</span> <span id="actLblReceive">+ Receive</span></button>
+    <button type="button" class="abtn bg-green" data-btn-key="act_sale" data-action="open-entry" data-type="sale"><span class="abtn-ico">📈</span> <span id="actLblSale">+ New Sale</span></button>
+    <button type="button" class="abtn bg-sky" data-btn-key="act_purchase" data-action="open-entry" data-type="purchase"><span class="abtn-ico">🛒</span> <span id="actLblPurchase">+ Purchase (Supplier)</span></button>
+    <button type="button" class="abtn bg-rose" data-btn-key="act_pay" data-action="open-supplier-pay-modal"><span class="abtn-ico">💸</span> <span id="actLblPay">Pay Supplier (پیمنٹ)</span></button>
+    <button type="button" class="abtn bg-amber" data-btn-key="act_expense" data-action="open-entry" data-type="expense"><span class="abtn-ico">🧾</span> <span id="actLblExpense">+ Expense (Who / Where)</span></button>
+    <button type="button" class="abtn bg-teal" data-btn-key="act_add_sup" data-action="open-add-supplier-modal"><span class="abtn-ico">🤝</span> <span id="actLblAddSup">+ Add Supplier</span></button>
+    <button type="button" class="abtn bg-slate" data-btn-key="act_add_staff" data-action="open-staff-modal"><span class="abtn-ico">👷‍♂️</span> <span id="actLblAddStaff">+ Add Staff</span></button>
+    <button type="button" class="abtn bg-purple" data-btn-key="act_taken" data-action="open-taken-modal"><span class="abtn-ico">💳</span> <span id="actLblTaken">+ Staff Taken</span></button>
+    <button type="button" class="abtn bg-green" data-btn-key="act_invoice" data-action="open-blank-invoice-modal"><span class="abtn-ico">📄</span> <span id="actLblInvoice">Invoice / Letterhead</span></button>
+    <button type="button" class="abtn bg-purple admin-only" data-btn-key="act_admins" data-action="open-access-modal"><span class="abtn-ico">🔐</span> <span id="actLblAdmins">Branch Admins</span></button>
+    <button type="button" class="abtn bg-green admin-only" data-btn-key="act_branches" data-action="open-branch-modal"><span class="abtn-ico">🏬</span> <span id="actLblBranches">+ Branches</span></button>
+    <button type="button" class="abtn bg-teal admin-only" data-btn-key="act_custom" data-action="open-custom-modal"><span class="abtn-ico">⚡</span> <span id="actLblCustom">+ Custom Option</span></button>
+    <button type="button" class="abtn bg-blue admin-only" data-btn-key="act_btn_mgr" data-action="open-button-manager-modal"><span class="abtn-ico">⚙️</span> <span id="actLblBtnMgr">Edit / Reset Buttons</span></button>
+    <button type="button" class="abtn bg-gold" data-btn-key="act_lang" data-action="toggle-lang" id="langBtn"><span class="abtn-ico">🌐</span> <span id="actLblLang">EN / اردو</span></button>
+    <button type="button" class="abtn bg-dark" data-btn-key="act_lock" data-action="logout"><span class="abtn-ico">🔒</span> <span id="actLblLock">Lock</span></button>
   </div>
 
   <!-- VIEW 1: HOME -->
@@ -996,8 +1010,8 @@
 
     <div class="grid-3">
       <div class="kpi kpi-purple">
-        <span class="kpi-tag" id="lblCapital">💰 CAPITAL / RECEIVED (لگایا / آیا ہوا پیسہ)</span>
-        <div class="kpi-val" id="valCapital">SAR 0.00</div>
+        <span class="kpi-tag" id="lblReceive">📥 RECEIVED (آیا ہوا پیسہ / وصولی)</span>
+        <div class="kpi-val" id="valReceive">SAR 0.00</div>
       </div>
       <div class="kpi kpi-amber">
         <span class="kpi-tag" id="lblExpenses">🧾 TOTAL EXPENSES (کل خرچہ)</span>
@@ -1036,13 +1050,13 @@
     <div class="panel">
       <div class="panel-head">
         <h3 id="lblSupSummaryTitle">🤝 Suppliers &amp; Accounts Totals (سپلائرز اور کھاتوں کا مجموعہ)</h3>
-        <button type="button" class="link-btn" id="btnOpenSuppliersFromHome" data-action="switch-view" data-view="suppliers">🤝 Open Suppliers &amp; Pay/Receive →</button>
+        <button type="button" class="link-btn" id="btnOpenSuppliersFromHome" data-action="switch-view" data-view="suppliers">🤝 Open Suppliers &amp; Pay →</button>
       </div>
       <div class="grid-4">
         <div class="sbox"><small id="lblSupCount">🤝 Registered Accounts</small><strong id="supCount" style="color:#1d4ed8;">0</strong></div>
         <div class="sbox gold-box"><small id="lblSupCredit">📈 Sale Credit (وصول طلب سیل)</small><strong id="supSaleCredit" style="color:#047857;">SAR 0.00</strong></div>
         <div class="sbox rose"><small id="lblSupDue">🛒 Purchase Due (واجب الادا خرید)</small><strong id="supPurchaseDue" style="color:#dc2626;">SAR 0.00</strong></div>
-        <div class="sbox green"><small id="lblSupCollected">📥 Total Collected (کل وصولی)</small><strong id="supCollected" style="color:#0f766e;">SAR 0.00</strong></div>
+        <div class="sbox green"><small id="lblSupCollected">📥 Total Received (کل وصولی)</small><strong id="supCollected" style="color:#0f766e;">SAR 0.00</strong></div>
       </div>
     </div>
 
@@ -1069,7 +1083,7 @@
         <p id="supPageSub">Tap any name to open their full statement</p>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
-        <button type="button" class="abtn bg-emerald" data-action="open-party-receive-modal"><span class="abtn-ico">📥</span> <span id="supBtnReceive">Receive</span></button>
+        <button type="button" class="abtn bg-emerald" data-action="open-entry" data-type="receive"><span class="abtn-ico">📥</span> <span id="supBtnReceive">+ Receive</span></button>
         <button type="button" class="abtn bg-rose" data-action="open-supplier-pay-modal"><span class="abtn-ico">💸</span> <span id="supBtnPay">Pay Supplier</span></button>
         <button type="button" class="abtn bg-teal" data-action="open-add-supplier-modal"><span class="abtn-ico">🤝</span> <span id="supBtnAdd">+ Add Supplier</span></button>
       </div>
@@ -1132,10 +1146,9 @@
           <option value="ALL">All Types</option>
           <option value="sale">📈 Sales</option>
           <option value="purchase">🛒 Purchases</option>
-          <option value="receive">📥 Party Receipts</option>
+          <option value="receive">📥 Receive / وصولی</option>
           <option value="payment">💸 Supplier Payments</option>
           <option value="expense">🧾 Expenses</option>
-          <option value="capital">💰 Capital / Received</option>
           <option value="custom">⚡ Custom Options</option>
         </select>
       </div>
@@ -1209,7 +1222,7 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  const APP_VERSION = "jmmt_v38_2026_12_08_refresh_persist_30s_bg_lock_print_pl";
+  const APP_VERSION = "jmmt_v39_2026_12_08_receive_only_btn_customize_reset_remove";
   const SEEN_VERSION_KEY = "jmmt_seen_app_version_v1";
   const RELOAD_GUARD_KEY = "jmmt_reload_guard_ver";
 
@@ -1229,7 +1242,30 @@
   const HIDDEN_AT_KEY = "jmmt_hidden_at_ms";
   const SELECTED_BRANCH_KEY = "jmmt_selected_branch_v1";
   const LINK_LOCK_USER_KEY = "jmmt_link_locked_user_v1";
-  const BACKGROUND_LOCK_MS = 30 * 1000; // 30 seconds in background/minimized
+  const BACKGROUND_LOCK_MS = 30 * 1000;
+
+  const BUTTON_DEFAULTS = [
+    { key: "nav_home", group: "nav", icon: "🏡", en: "Home", ur: "ہوم" },
+    { key: "nav_suppliers", group: "nav", icon: "🤝", en: "Suppliers", ur: "سپلائرز" },
+    { key: "nav_staff", group: "nav", icon: "👥", en: "Staff", ur: "اسٹاف" },
+    { key: "nav_entries", group: "nav", icon: "🧾", en: "Entries", ur: "انٹریز" },
+    { key: "nav_explore", group: "nav", icon: "🧭", en: "Explore", ur: "ایکسپلور" },
+    { key: "act_receive", group: "action", icon: "📥", en: "+ Receive", ur: "+ وصولی" },
+    { key: "act_sale", group: "action", icon: "📈", en: "+ New Sale", ur: "+ نئی سیل" },
+    { key: "act_purchase", group: "action", icon: "🛒", en: "+ Purchase (Supplier)", ur: "+ خریداری (سپلائر)" },
+    { key: "act_pay", group: "action", icon: "💸", en: "Pay Supplier (پیمنٹ)", ur: "پیمنٹ سپلائر" },
+    { key: "act_expense", group: "action", icon: "🧾", en: "+ Expense (Who / Where)", ur: "+ خرچہ (کس کو / کہاں)" },
+    { key: "act_add_sup", group: "action", icon: "🤝", en: "+ Add Supplier", ur: "+ سپلائر ایڈ کریں" },
+    { key: "act_add_staff", group: "action", icon: "👷‍♂️", en: "+ Add Staff", ur: "+ اسٹاف ایڈ کریں" },
+    { key: "act_taken", group: "action", icon: "💳", en: "+ Staff Taken", ur: "+ اسٹاف لیا ہوا" },
+    { key: "act_invoice", group: "action", icon: "📄", en: "Invoice / Letterhead", ur: "انوائس / لیٹر ہیڈ" },
+    { key: "act_admins", group: "action", icon: "🔐", en: "Branch Admins", ur: "برانچ ایڈمنز" },
+    { key: "act_branches", group: "action", icon: "🏬", en: "+ Branches", ur: "+ برانچز" },
+    { key: "act_custom", group: "action", icon: "⚡", en: "+ Custom Option", ur: "+ کسٹم آپشن" },
+    { key: "act_btn_mgr", group: "action", icon: "⚙️", en: "Edit / Reset Buttons", ur: "بٹنز بدلیں / ری سیٹ" },
+    { key: "act_lang", group: "action", icon: "🌐", en: "EN / اردو", ur: "اردو" },
+    { key: "act_lock", group: "action", icon: "🔒", en: "Lock", ur: "لاک کریں" }
+  ];
 
   const defaultState = {
     lang: "both",
@@ -1239,6 +1275,7 @@
     branches: ["Wholesale Market", "Date Orchard"],
     users: [],
     customOptions: [],
+    buttonConfig: {},
     suppliers: [],
     entries: [],
     staff: [],
@@ -1256,6 +1293,119 @@
   let isAutoUpdating = false;
   let bgLockTimer = null;
   let isIntentionalReload = false;
+
+  function normalizeEntryType(typeVal) {
+    if (typeVal === "capital") return "receive";
+    return typeVal;
+  }
+
+  function getBtnSetting(key) {
+    const def = BUTTON_DEFAULTS.find(b => b.key === key) || { key, group: "action", icon: "🔘", en: key, ur: key };
+    const cfg = (state.buttonConfig && state.buttonConfig[key]) || {};
+    return {
+      key: def.key,
+      group: def.group,
+      defaultIcon: def.icon,
+      defaultEn: def.en,
+      defaultUr: def.ur,
+      icon: (cfg.icon !== undefined && String(cfg.icon).trim() !== "") ? String(cfg.icon).trim() : def.icon,
+      customLabel: (cfg.customLabel !== undefined) ? String(cfg.customLabel) : "",
+      removed: Boolean(cfg.removed)
+    };
+  }
+
+  function getBtnDisplayText(key) {
+    const s = getBtnSetting(key);
+    if (s.customLabel && s.customLabel.trim() !== "") return s.customLabel.trim();
+    if (key === "act_lang") {
+      return state.lang === "en" ? "English" : (state.lang === "ur" ? "اردو" : "EN / اردو");
+    }
+    return bi(s.defaultEn, s.defaultUr);
+  }
+
+  function applyButtonConfigToDOM() {
+    BUTTON_DEFAULTS.forEach(def => {
+      const s = getBtnSetting(def.key);
+      const el = document.querySelector(`[data-btn-key="${def.key}"]`);
+      if (!el) return;
+      el.classList.toggle("hidden-btn", s.removed);
+      const icoEl = el.querySelector(".abtn-ico, .top-nav-ico");
+      if (icoEl) icoEl.textContent = s.icon;
+    });
+
+    document.getElementById("navLblHome").textContent = getBtnDisplayText("nav_home");
+    document.getElementById("navLblSuppliers").textContent = getBtnDisplayText("nav_suppliers");
+    document.getElementById("navLblStaff").textContent = getBtnDisplayText("nav_staff");
+    document.getElementById("navLblEntries").textContent = getBtnDisplayText("nav_entries");
+    document.getElementById("navLblExplore").textContent = getBtnDisplayText("nav_explore");
+
+    document.getElementById("actLblReceive").textContent = getBtnDisplayText("act_receive");
+    document.getElementById("actLblSale").textContent = getBtnDisplayText("act_sale");
+    document.getElementById("actLblPurchase").textContent = getBtnDisplayText("act_purchase");
+    document.getElementById("actLblPay").textContent = getBtnDisplayText("act_pay");
+    document.getElementById("actLblExpense").textContent = getBtnDisplayText("act_expense");
+    document.getElementById("actLblAddSup").textContent = getBtnDisplayText("act_add_sup");
+    document.getElementById("actLblAddStaff").textContent = getBtnDisplayText("act_add_staff");
+    document.getElementById("actLblTaken").textContent = getBtnDisplayText("act_taken");
+    document.getElementById("actLblInvoice").textContent = getBtnDisplayText("act_invoice");
+    document.getElementById("actLblAdmins").textContent = getBtnDisplayText("act_admins");
+    document.getElementById("actLblBranches").textContent = getBtnDisplayText("act_branches");
+    document.getElementById("actLblCustom").textContent = getBtnDisplayText("act_custom");
+    document.getElementById("actLblBtnMgr").textContent = getBtnDisplayText("act_btn_mgr");
+    document.getElementById("actLblLang").textContent = getBtnDisplayText("act_lang");
+    document.getElementById("actLblLock").textContent = getBtnDisplayText("act_lock");
+
+    // If current active view was removed, jump to first non-removed nav view
+    const activeNavBtn = document.querySelector(`.top-nav-btn[data-view="${activeView}"]`);
+    if (activeNavBtn && activeNavBtn.classList.contains("hidden-btn")) {
+      const fallbackNav = Array.from(document.querySelectorAll(".top-nav-btn")).find(n => !n.classList.contains("hidden-btn"));
+      if (fallbackNav && fallbackNav.dataset.view) {
+        saveActiveView(fallbackNav.dataset.view);
+        applyActiveViewUI(false);
+      }
+    }
+  }
+
+  function buildButtonManagerModalHtml() {
+    const cardsHtml = BUTTON_DEFAULTS.map(def => {
+      const s = getBtnSetting(def.key);
+      const groupBadge = s.group === "nav" ? bi("Top Menu / Icon", "اوپر مینو / آئیکون") : bi("Action Button", "ایکشن بٹن");
+      const currentNameVal = s.customLabel || bi(s.defaultEn, s.defaultUr);
+      return `
+        <div class="btn-mgr-card ${s.removed ? "is-removed" : ""}" id="btnMgrCard_${esc(def.key)}">
+          <div class="btn-mgr-top">
+            <div>
+              <strong style="font-size:17px; color:#043927;">${esc(s.icon)} ${esc(bi(s.defaultEn, s.defaultUr))}</strong>
+              <span class="badge b-purchase" style="margin-left:6px;">${esc(groupBadge)}</span>
+              ${s.removed ? `<span class="badge b-payment" style="margin-left:4px;">${esc(bi("Removed", "ریموو شدہ"))}</span>` : ""}
+            </div>
+            <span style="font-size:12px; font-weight:800; color:#475569;">${esc(bi("Default", "اصل نام"))}: ${esc(bi(s.defaultEn, s.defaultUr))}</span>
+          </div>
+          <div class="btn-mgr-row">
+            <input type="text" class="btn-mgr-inp" id="btnIconInp_${esc(def.key)}" value="${esc(s.icon)}" style="max-width:74px; min-width:68px; text-align:center;" placeholder="Icon">
+            <input type="text" class="btn-mgr-inp" id="btnLabelInp_${esc(def.key)}" value="${esc(currentNameVal)}" placeholder="${esc(bi("Enter new button name", "بٹن کا نیا نام لکھیں"))}">
+            <button type="button" class="upd-pin-btn" data-action="save-single-button-cfg" data-bkey="${esc(def.key)}">💾 ${esc(bi("Save", "محفوظ کریں"))}</button>
+            <button type="button" class="copy-btn" data-action="reset-single-button-cfg" data-bkey="${esc(def.key)}">🔄 ${esc(bi("Reset", "ری سیٹ"))}</button>
+            <button type="button" class="del-btn" data-action="toggle-remove-button-cfg" data-bkey="${esc(def.key)}">
+              ${s.removed ? `♻️ ${esc(bi("Restore", "واپس لائیں"))}` : `🗑️ ${esc(bi("Remove", "ریموو"))}`}
+            </button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    return `
+      <div class="tenure-banner" style="font-size:16px; margin-bottom:14px;">
+        ⚙️ ${esc(bi("Change any button or top icon name/emoji, reset it to default, or remove/restore it anytime.", "کسی بھی بٹن یا اوپر والے آئیکون کا نام/آئیکون تبدیل کریں، ری سیٹ کریں، یا ریموو / واپس بحال کریں۔"))}
+      </div>
+      <div style="display:flex; gap:10px; margin-bottom:14px;">
+        <button type="button" class="submit-btn" style="margin-top:0; background:linear-gradient(135deg,#2563eb,#1d4ed8); color:#fff; font-size:18px; padding:14px;" data-action="reset-all-buttons-cfg">
+          🔄 ${esc(bi("Reset All Buttons to Default", "تمام بٹنز ری سیٹ کریں"))}
+        </button>
+      </div>
+      ${cardsHtml}
+    `;
+  }
 
   function bi(en, ur) {
     if (state.lang === "en") return en;
@@ -1469,7 +1619,6 @@
     if (reasonMsg) showToast(reasonMsg);
   }
 
-  // Distinguish Page Refresh from Tab Close / Full Back Exit
   window.addEventListener("beforeunload", function() {
     if (!session || isIntentionalReload) return;
     try {
@@ -1480,7 +1629,6 @@
     } catch (e) {}
   });
 
-  // Check if page just reloaded vs opened fresh after full back/close
   (function handleInitialNavigationLifecycle() {
     try {
       let navType = "";
@@ -1504,7 +1652,6 @@
     } catch (e) {}
   })();
 
-  // Push history state so mobile/browser Back button locks immediately instead of leaving unauthenticated state
   function setupBackExitGuard() {
     try {
       if (window.history && window.history.pushState) {
@@ -1518,7 +1665,6 @@
     } catch (e) {}
   }
 
-  // 30-second background lock when tab/app becomes hidden or minimized
   document.addEventListener("visibilitychange", function() {
     if (document.hidden) {
       markHiddenNow();
@@ -1594,6 +1740,9 @@
               if (applyAutoUpdateIfNeeded(remote.appVersion)) return;
             }
             isApplyingRemote = true;
+            const normEntries = Array.isArray(remote.entries)
+              ? remote.entries.map(en => ({ ...en, type: normalizeEntryType(en.type) }))
+              : [];
             state = {
               lang: state.lang || remote.lang || "both",
               adminPin: remote.adminPin || state.adminPin || "1234",
@@ -1602,8 +1751,9 @@
               branches: Array.isArray(remote.branches) && remote.branches.length ? remote.branches : [...defaultState.branches],
               users: Array.isArray(remote.users) ? remote.users : [],
               customOptions: Array.isArray(remote.customOptions) ? remote.customOptions : [],
+              buttonConfig: (remote.buttonConfig && typeof remote.buttonConfig === "object") ? remote.buttonConfig : (state.buttonConfig || {}),
               suppliers: Array.isArray(remote.suppliers) ? remote.suppliers : [],
-              entries: Array.isArray(remote.entries) ? remote.entries : [],
+              entries: normEntries,
               staff: Array.isArray(remote.staff) ? remote.staff : [],
               letterheadNote: typeof remote.letterheadNote === "string" ? remote.letterheadNote : (state.letterheadNote || ""),
               appVersion: APP_VERSION,
@@ -1652,6 +1802,9 @@
       const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("jmmt_erp_cloud_v6") || localStorage.getItem("jmmt_erp_cloud_v5") || localStorage.getItem("jmmt_erp_cloud_v4") || localStorage.getItem("jmmt_erp_cloud_v3") || localStorage.getItem("jmmt_erp_v2_auth") || localStorage.getItem("jmmt_erp_v1");
       if (!raw) return JSON.parse(JSON.stringify(defaultState));
       const parsed = JSON.parse(raw);
+      const normEntries = Array.isArray(parsed.entries)
+        ? parsed.entries.map(en => ({ ...en, type: normalizeEntryType(en.type) }))
+        : [];
       return {
         lang: parsed.lang || "both",
         adminPin: parsed.adminPin || "1234",
@@ -1660,8 +1813,9 @@
         branches: Array.isArray(parsed.branches) && parsed.branches.length ? parsed.branches : [...defaultState.branches],
         users: Array.isArray(parsed.users) ? parsed.users : [],
         customOptions: Array.isArray(parsed.customOptions) ? parsed.customOptions : [],
+        buttonConfig: (parsed.buttonConfig && typeof parsed.buttonConfig === "object") ? parsed.buttonConfig : {},
         suppliers: Array.isArray(parsed.suppliers) ? parsed.suppliers : [],
-        entries: Array.isArray(parsed.entries) ? parsed.entries : [],
+        entries: normEntries,
         staff: Array.isArray(parsed.staff) ? parsed.staff : [],
         letterheadNote: typeof parsed.letterheadNote === "string" ? parsed.letterheadNote : "",
         appVersion: APP_VERSION,
@@ -1715,7 +1869,7 @@
     let added = false;
     state.entries.forEach(e => {
       if (!e.party) return;
-      if (e.type === "purchase" || e.type === "sale" || e.type === "capital" || e.type === "payment" || e.type === "receive") {
+      if (e.type === "purchase" || e.type === "sale" || e.type === "payment" || e.type === "receive") {
         const exists = state.suppliers.some(sp =>
           String(sp.name || "").trim().toLowerCase() === String(e.party || "").trim().toLowerCase() &&
           sp.branch === e.branch
@@ -1759,7 +1913,7 @@
       } else if (e.type === "payment") {
         paidOut += a;
         givenToParty += a;
-      } else if (e.type === "receive" || e.type === "capital" || (e.type === "custom" && e.flow === "in")) {
+      } else if (e.type === "receive" || (e.type === "custom" && e.flow === "in")) {
         receivedIn += a;
         givenByParty += a;
       } else if (e.type === "custom" && e.flow === "out") {
@@ -2382,34 +2536,33 @@
 
     let dailySale = 0, totalSale = 0, saleCount = 0;
     let totalPurchase = 0, purchaseCount = 0;
-    let totalExpense = 0, totalPaymentOut = 0, totalReceiveIn = 0, totalCapital = 0;
+    let totalExpense = 0, totalPaymentOut = 0, totalReceiveIn = 0;
     let customIn = 0, customOut = 0;
 
     filtered.forEach(e => {
       const amt = Number(e.amount) || 0;
-      if (e.type === "sale") {
+      const t = normalizeEntryType(e.type);
+      if (t === "sale") {
         totalSale += amt;
         saleCount++;
         if (e.date === today) dailySale += amt;
-      } else if (e.type === "purchase") {
+      } else if (t === "purchase") {
         totalPurchase += amt;
         purchaseCount++;
-      } else if (e.type === "expense") {
+      } else if (t === "expense") {
         totalExpense += amt;
-      } else if (e.type === "payment") {
+      } else if (t === "payment") {
         totalPaymentOut += amt;
-      } else if (e.type === "receive") {
+      } else if (t === "receive") {
         totalReceiveIn += amt;
-      } else if (e.type === "capital") {
-        totalCapital += amt;
-      } else if (e.type === "custom") {
+      } else if (t === "custom") {
         if (e.flow === "in") customIn += amt;
         else customOut += amt;
       }
     });
 
     const profit = (totalSale + customIn) - (totalPurchase + totalExpense + customOut);
-    const netCash = (totalCapital + totalReceiveIn + totalSale + customIn) - (totalPurchase + totalPaymentOut + totalExpense + customOut);
+    const netCash = (totalReceiveIn + totalSale + customIn) - (totalPurchase + totalPaymentOut + totalExpense + customOut);
 
     const profitEl = document.getElementById("valProfit");
     profitEl.textContent = formatSignedSar(profit);
@@ -2424,7 +2577,7 @@
     document.getElementById("subTotalSale").textContent = `${saleCount} ${bi("entries", "انٹریز")}`;
     document.getElementById("valTotalPurchase").textContent = fmt(totalPurchase);
     document.getElementById("subTotalPurchase").textContent = `${purchaseCount} ${bi("entries", "انٹریز")}`;
-    document.getElementById("valCapital").textContent = fmt(totalCapital + totalReceiveIn);
+    document.getElementById("valReceive").textContent = fmt(totalReceiveIn);
     document.getElementById("valExpenses").textContent = fmt(totalExpense + totalPaymentOut + customOut);
 
     const visibleBranches = locked ? [locked] : (branchVal === "ALL" ? state.branches : [branchVal]);
@@ -2435,11 +2588,12 @@
       let bDaily = 0, bSale = 0, bPur = 0, bExp = 0, bPay = 0, bCIn = 0, bCOut = 0;
       bEntries.forEach(e => {
         const a = Number(e.amount) || 0;
-        if (e.type === "sale") { bSale += a; if (e.date === today) bDaily += a; }
-        else if (e.type === "purchase") bPur += a;
-        else if (e.type === "expense") bExp += a;
-        else if (e.type === "payment") bPay += a;
-        else if (e.type === "custom") { if (e.flow === "in") bCIn += a; else bCOut += a; }
+        const t = normalizeEntryType(e.type);
+        if (t === "sale") { bSale += a; if (e.date === today) bDaily += a; }
+        else if (t === "purchase") bPur += a;
+        else if (t === "expense") bExp += a;
+        else if (t === "payment") bPay += a;
+        else if (t === "custom") { if (e.flow === "in") bCIn += a; else bCOut += a; }
       });
       const bProf = (bSale + bCIn) - (bPur + bExp + bCOut);
       return `<tr>
@@ -2485,7 +2639,9 @@
     stRemEl.className = totalRem >= 0 ? "val-plus" : "val-minus";
 
     const typeVal = document.getElementById("typeFilter").value || "ALL";
-    const allList = typeVal === "ALL" ? filtered : filtered.filter(e => e.type === typeVal);
+    const allList = typeVal === "ALL"
+      ? filtered
+      : filtered.filter(e => normalizeEntryType(e.type) === typeVal);
     renderEntryRows(allList.slice().reverse(), "allEntriesBody");
   }
 
@@ -2497,28 +2653,26 @@
       return;
     }
     tbody.innerHTML = list.map(e => {
-      const badgeClass = e.type === "sale" ? "b-sale"
-        : e.type === "purchase" ? "b-purchase"
-        : e.type === "payment" ? "b-payment"
-        : e.type === "receive" ? "b-receive"
-        : e.type === "expense" ? "b-expense"
-        : e.type === "capital" ? "b-capital" : "b-custom";
-      const badgeIco = e.type === "sale" ? "📈"
-        : e.type === "purchase" ? "🛒"
-        : e.type === "payment" ? "💸"
-        : e.type === "receive" ? "📥"
-        : e.type === "expense" ? "🧾"
-        : e.type === "capital" ? "💰" : "⚡";
+      const t = normalizeEntryType(e.type);
+      const badgeClass = t === "sale" ? "b-sale"
+        : t === "purchase" ? "b-purchase"
+        : t === "payment" ? "b-payment"
+        : t === "receive" ? "b-receive"
+        : t === "expense" ? "b-expense" : "b-custom";
+      const badgeIco = t === "sale" ? "📈"
+        : t === "purchase" ? "🛒"
+        : t === "payment" ? "💸"
+        : t === "receive" ? "📥"
+        : t === "expense" ? "🧾" : "⚡";
       const typeMap = {
         sale: bi("SALE", "سیل"),
         purchase: bi("PURCHASE", "خریداری"),
         payment: bi("PAYMENT", "پیمنٹ"),
-        receive: bi("RECEIVED", "وصولی"),
-        expense: bi("EXPENSE", "خرچہ"),
-        capital: bi("CAPITAL", "سرمایہ / آمد")
+        receive: bi("RECEIVE", "وصولی"),
+        expense: bi("EXPENSE", "خرچہ")
       };
-      const label = e.customName ? e.customName : (typeMap[e.type] || e.type.toUpperCase());
-      const amtColor = (e.type === "sale" || e.type === "capital" || e.type === "receive") ? "#047857" : e.type === "payment" ? "#dc2626" : e.type === "purchase" ? "#1d4ed8" : "#b45309";
+      const label = e.customName ? e.customName : (typeMap[t] || t.toUpperCase());
+      const amtColor = (t === "sale" || t === "receive") ? "#047857" : t === "payment" ? "#dc2626" : t === "purchase" ? "#1d4ed8" : "#b45309";
       const partyBtn = e.party
         ? `<button type="button" class="person-link" data-action="open-party-statement" data-party="${esc(e.party)}" data-branch="${esc(e.branch)}">🤝 ${esc(e.party)}</button>`
         : "-";
@@ -2654,68 +2808,6 @@
     `;
   }
 
-  function buildPartyReceiveModalHtml(preselectedId) {
-    const locked = allowedBranch();
-    const list = locked ? state.suppliers.filter(sp => sp.branch === locked) : state.suppliers;
-
-    if (!list.length) {
-      return `
-        <div style="text-align:center; padding:18px;">
-          <p style="font-size:16px; font-weight:800; color:#0f766e; margin-bottom:14px;">${esc(bi("Register a party or supplier first to record collection.", "پہلے کوئی کسٹمر یا سپلائر رجسٹر کریں، پھر وصولی کے لیے اس کا کھاتہ منتخب کریں۔"))}</p>
-          <button type="button" class="submit-btn" data-action="open-add-supplier-modal">🤝 ${esc(bi("+ Add Party / Supplier Now", "+ ابھی اکاؤنٹ ایڈ کریں"))}</button>
-        </div>
-      `;
-    }
-
-    const chosen = list.find(sp => sp.id === preselectedId) || list[0];
-    const st = getSupplierAccountStats(chosen);
-
-    const optionsHtml = list.map(sp => {
-      const sStats = getSupplierAccountStats(sp);
-      return `<option value="${esc(sp.id)}" ${sp.id === chosen.id ? "selected" : ""}>🤝 ${esc(sp.name)} (${esc(sp.branch)}) — ${esc(bi("Balance", "بیلنس"))}: ${formatNetBalance(sStats.netOursMinusTheirs)}</option>`;
-    }).join("");
-
-    return `
-      <form id="partyReceiveForm">
-        <div class="field">
-          <label>🤝 ${esc(bi("Select Party / Supplier", "پارٹی یا سپلائر منتخب کریں"))}</label>
-          <select id="recPartySelect" name="supplierId" required>${optionsHtml}</select>
-        </div>
-
-        <div id="recPartySummaryBox" class="tenure-banner" style="margin-bottom:16px; font-size:16px;">
-          🏬 ${esc(bi("Branch", "برانچ"))}: <strong>${esc(chosen.branch)}</strong> •
-          📥 ${esc(bi("Given In", "اس نے دیا"))}: <strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong> •
-          💸 ${esc(bi("Given Out", "ہم نے دیا"))}: <strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong> •
-          ⚖️ ${esc(bi("Balance", "باقی بیلنس"))}: <strong class="${st.netOursMinusTheirs >= 0 ? 'val-plus' : 'val-minus'}">${formatNetBalance(st.netOursMinusTheirs)}</strong>
-        </div>
-
-        <div class="field">
-          <label>📅 ${esc(bi("Collection Date", "وصولی کی تاریخ"))}</label>
-          <input type="date" name="date" value="${todayStr()}" required>
-        </div>
-
-        <div class="field">
-          <label>🧾 ${esc(bi("Receipt / Cheque #", "رسید / چیک نمبر"))}</label>
-          <input type="text" name="refNo" placeholder="e.g. RCP-209 / CHQ-88">
-        </div>
-
-        <div class="field">
-          <label>💵 ${esc(bi("Amount Received in SAR", "وصول شدہ رقم"))}</label>
-          <input type="number" step="0.01" min="0.01" name="amount" placeholder="0.00" required>
-        </div>
-
-        <div class="field">
-          <label>📝 ${esc(bi("Collection Note", "تفصیل / نوٹ"))}</label>
-          <input type="text" name="note" placeholder="e.g. Cash / Bank Transfer / Cheque">
-        </div>
-
-        <button type="submit" class="submit-btn" style="background:linear-gradient(135deg,#0f766e,#059669); color:#fde047;">
-          📥 ${esc(bi("Save Receipt", "وصولی محفوظ کریں"))}
-        </button>
-      </form>
-    `;
-  }
-
   function buildBranchStatementHtml(branchName) {
     const bEntries = state.entries.filter(e => e.branch === branchName);
     const bStaff = state.staff.filter(s => s.branch === branchName);
@@ -2725,30 +2817,31 @@
 
     bEntries.forEach(e => {
       const a = Number(e.amount) || 0;
-      const isRec = (e.type === "sale" || e.type === "receive" || e.type === "capital" || (e.type === "custom" && e.flow === "in"));
+      const t = normalizeEntryType(e.type);
+      const isRec = (t === "sale" || t === "receive" || (t === "custom" && e.flow === "in"));
       if (isRec) totalReceivedCol += a;
       else totalPaidCol += a;
 
-      if (e.type === "sale") sale += a;
-      else if (e.type === "purchase") purchase += a;
-      else if (e.type === "expense") expense += a;
-      else if (e.type === "payment") paymentOut += a;
-      else if (e.type === "receive") receiveIn += a;
-      else if (e.type === "custom") { if (e.flow === "in") cIn += a; else cOut += a; }
+      if (t === "sale") sale += a;
+      else if (t === "purchase") purchase += a;
+      else if (t === "expense") expense += a;
+      else if (t === "payment") paymentOut += a;
+      else if (t === "receive") receiveIn += a;
+      else if (t === "custom") { if (e.flow === "in") cIn += a; else cOut += a; }
     });
     const profit = (sale + cIn) - (purchase + expense + cOut);
-    const netBranchFlow = totalReceivedCol - totalPaidCol;
 
     const rowsHtml = bEntries.length
       ? bEntries.slice().reverse().map(e => {
           const a = Number(e.amount) || 0;
-          const isRec = (e.type === "sale" || e.type === "receive" || e.type === "capital" || (e.type === "custom" && e.flow === "in"));
+          const t = normalizeEntryType(e.type);
+          const isRec = (t === "sale" || t === "receive" || (t === "custom" && e.flow === "in"));
           const recAmt = isRec ? a : 0;
           const paidAmt = isRec ? 0 : a;
           return `
             <tr>
               <td style="color:#0369a1; font-weight:800;">${esc(formatDMY(e.date))}</td>
-              <td style="color:#6d28d9; font-weight:900;">${esc(e.customName || (e.type === "receive" ? bi("RECEIVED", "وصولی") : e.type.toUpperCase()))}</td>
+              <td style="color:#6d28d9; font-weight:900;">${esc(e.customName || (t === "receive" ? bi("RECEIVE", "وصولی") : t.toUpperCase()))}</td>
               <td style="color:#047857; font-weight:800;">${esc(e.party || "-")}</td>
               <td style="color:#334155;">${esc(e.desc || "-")}</td>
               <td style="color:#047857; font-weight:900;">${recAmt > 0 ? "+" + fmt(recAmt) : "-"}</td>
@@ -2772,7 +2865,7 @@
       <div class="stmt-grid">
         <div class="stmt-box c-green"><small>📈 ${esc(bi("Total Sale", "کل سیل"))}</small><strong style="color:#047857;">${fmt(sale)}</strong></div>
         <div class="stmt-box c-blue"><small>🛒 ${esc(bi("Total Purchase", "کل خریداری"))}</small><strong style="color:#1d4ed8;">${fmt(purchase)}</strong></div>
-        <div class="stmt-box c-teal"><small>📥 ${esc(bi("Collected In", "کل وصولی"))}</small><strong style="color:#0f766e;">${fmt(receiveIn)}</strong></div>
+        <div class="stmt-box c-teal"><small>📥 ${esc(bi("Receive", "وصولی"))}</small><strong style="color:#0f766e;">${fmt(receiveIn)}</strong></div>
         <div class="stmt-box c-amber"><small>🧾 ${esc(bi("Expenses & Paid", "خرچہ + پیمنٹ"))}</small><strong style="color:#b45309;">${fmt(expense + paymentOut + cOut)}</strong></div>
       </div>
       <div class="stmt-box ${profit >= 0 ? 'c-green' : 'c-red'}" style="margin-bottom:14px;">
@@ -2816,20 +2909,21 @@
     const rowsHtml = matches.length
       ? matches.slice().reverse().map(e => {
           const a = Number(e.amount) || 0;
-          const isReceivedFromParty = (e.type === "purchase" || e.type === "receive" || e.type === "capital" || (e.type === "custom" && e.flow === "in"));
+          const t = normalizeEntryType(e.type);
+          const isReceivedFromParty = (t === "purchase" || t === "receive" || (t === "custom" && e.flow === "in"));
           const recAmt = isReceivedFromParty ? a : 0;
           const paidAmt = isReceivedFromParty ? 0 : a;
           const typeLabel = e.customName
             ? e.customName
-            : e.type === "sale"
+            : t === "sale"
             ? bi("SALE", "سیل")
-            : e.type === "payment"
+            : t === "payment"
             ? bi("PAYMENT", "پیمنٹ")
-            : e.type === "purchase"
+            : t === "purchase"
             ? bi("PURCHASE", "خریداری")
-            : e.type === "receive"
-            ? bi("RECEIVED", "وصولی")
-            : e.type.toUpperCase();
+            : t === "receive"
+            ? bi("RECEIVE", "وصولی")
+            : t.toUpperCase();
           return `
             <tr>
               <td style="color:#0369a1; font-weight:800;">${esc(formatDMY(e.date))}</td>
@@ -3137,33 +3231,13 @@
     document.getElementById("btnUnlock").textContent = `🔓 ${bi("Unlock Dashboard", "لاگ اِن کریں")}`;
     document.getElementById("btnForgotLink").textContent = `📧📱 ${bi("Forgot Password / PIN or Attach Gmail / Mobile?", "پاسورڈ / پن بھول گئے یا جی میل / موبائل نمبر اٹیچ کریں؟")}`;
 
-    document.getElementById("navLblHome").textContent = bi("Home", "ہوم");
-    document.getElementById("navLblSuppliers").textContent = bi("Suppliers", "سپلائرز");
-    document.getElementById("navLblStaff").textContent = bi("Staff", "اسٹاف");
-    document.getElementById("navLblEntries").textContent = bi("Entries", "انٹریز");
-    document.getElementById("navLblExplore").textContent = bi("Explore", "ایکسپلور");
-
-    document.getElementById("actLblCapital").textContent = bi("+ Capital / Received", "+ سرمایہ / وصولی");
-    document.getElementById("actLblSale").textContent = bi("+ New Sale", "+ نئی سیل");
-    document.getElementById("actLblPurchase").textContent = bi("+ Purchase (Supplier)", "+ خریداری (سپلائر)");
-    document.getElementById("actLblReceive").textContent = bi("Receive", "وصولی");
-    document.getElementById("actLblPay").textContent = bi("Pay Supplier", "پیمنٹ سپلائر");
-    document.getElementById("actLblExpense").textContent = bi("+ Expense (Who / Where)", "+ خرچہ (کس کو / کہاں)");
-    document.getElementById("actLblAddSup").textContent = bi("+ Add Supplier", "+ سپلائر ایڈ کریں");
-    document.getElementById("actLblAddStaff").textContent = bi("+ Add Staff", "+ اسٹاف ایڈ کریں");
-    document.getElementById("actLblTaken").textContent = bi("+ Staff Taken", "+ اسٹاف لیا ہوا");
-    document.getElementById("actLblInvoice").textContent = bi("Invoice / Letterhead", "انوائس / لیٹر ہیڈ");
-    document.getElementById("actLblAdmins").textContent = bi("Branch Admins", "برانچ ایڈمنز");
-    document.getElementById("actLblBranches").textContent = bi("+ Branches", "+ برانچز");
-    document.getElementById("actLblCustom").textContent = bi("+ Custom Option", "+ کسٹم آپشن");
-    document.getElementById("actLblLang").textContent = isEnOnly ? "English" : (isUrOnly ? "اردو" : "EN / اردو");
-    document.getElementById("actLblLock").textContent = bi("Lock", "لاک کریں");
+    applyButtonConfigToDOM();
 
     document.getElementById("lblDailySale").textContent = `🗓️ ${bi("DAILY SALE", "آج کی سیل")}`;
     document.getElementById("lblTotalSale").textContent = `📈 ${bi("TOTAL SALE", "کل سیل")}`;
     document.getElementById("lblTotalPurchase").textContent = `🛒 ${bi("TOTAL PURCHASE", "کل خریداری")}`;
     document.getElementById("lblProfit").textContent = `💎 ${bi("PROFIT / LOSS", "منافع / نقصان")}`;
-    document.getElementById("lblCapital").textContent = `💰 ${bi("CAPITAL / RECEIVED", "لگایا / آیا ہوا پیسہ")}`;
+    document.getElementById("lblReceive").textContent = `📥 ${bi("RECEIVE", "وصولی")}`;
     document.getElementById("lblExpenses").textContent = `🧾 ${bi("TOTAL EXPENSES", "کل خرچہ")}`;
     document.getElementById("lblNetCash").textContent = `🏦 ${bi("NET CASH POSITION", "نیٹ کیش پوزیشن")}`;
 
@@ -3182,11 +3256,11 @@
     `;
 
     document.getElementById("lblSupSummaryTitle").textContent = `🤝 ${bi("Suppliers & Accounts Totals", "سپلائرز اور کھاتوں کا مجموعہ")}`;
-    document.getElementById("btnOpenSuppliersFromHome").textContent = `🤝 ${bi("Open Suppliers & Pay/Receive →", "سپلائرز اور پیمنٹ / وصولی →")}`;
+    document.getElementById("btnOpenSuppliersFromHome").textContent = `🤝 ${bi("Open Suppliers & Pay →", "سپلائرز اور پیمنٹ →")}`;
     document.getElementById("lblSupCount").textContent = `🤝 ${bi("Registered Accounts", "رجسٹرڈ کھاتے")}`;
     document.getElementById("lblSupCredit").textContent = `📈 ${bi("Sale Credit", "وصول طلب سیل")}`;
     document.getElementById("lblSupDue").textContent = `🛒 ${bi("Purchase Due", "واجب الادا خرید")}`;
-    document.getElementById("lblSupCollected").textContent = `📥 ${bi("Total Collected", "کل وصولی")}`;
+    document.getElementById("lblSupCollected").textContent = `📥 ${bi("Total Receive", "کل وصولی")}`;
 
     document.getElementById("lblStaffTotals").textContent = `👷‍♂️ ${bi("Staff Totals", "اسٹاف کا مجموعی حساب")}`;
     document.getElementById("btnOpenStaffFromHome").textContent = `👥 ${bi("View Individual Staff →", "انفرادی اسٹاف دیکھیں →")}`;
@@ -3197,7 +3271,7 @@
 
     document.getElementById("supPageTitle").textContent = `🤝 ${bi("Suppliers & Party Accounts", "سپلائرز اور پارٹی کھاتے")}`;
     document.getElementById("supPageSub").textContent = bi("Tap any name to open their full statement", "مکمل اسٹیٹمنٹ دیکھنے کے لیے کسی بھی نام پر کلک کریں");
-    document.getElementById("supBtnReceive").textContent = bi("Receive", "وصولی");
+    document.getElementById("supBtnReceive").textContent = bi("+ Receive", "+ وصولی");
     document.getElementById("supBtnPay").textContent = bi("Pay Supplier", "پیمنٹ سپلائر");
     document.getElementById("supBtnAdd").textContent = bi("+ Add Supplier", "+ سپلائر ایڈ کریں");
     document.getElementById("supListHeading").textContent = `📋 ${bi("Registered Supplier & Party Accounts", "رجسٹرڈ سپلائرز اور پارٹی کھاتے")}`;
@@ -3236,10 +3310,9 @@
         <option value="ALL">${esc(bi("All Types", "تمام اقسام"))}</option>
         <option value="sale">📈 ${esc(bi("Sales", "سیل"))}</option>
         <option value="purchase">🛒 ${esc(bi("Purchases", "خریداری"))}</option>
-        <option value="receive">📥 ${esc(bi("Party Receipts", "پارٹی وصولی"))}</option>
+        <option value="receive">📥 ${esc(bi("Receive", "وصولی"))}</option>
         <option value="payment">💸 ${esc(bi("Supplier Payments", "سپلائر پیمنٹ"))}</option>
         <option value="expense">🧾 ${esc(bi("Expenses", "خرچہ"))}</option>
-        <option value="capital">💰 ${esc(bi("Capital / Received", "سرمایہ / وصولی"))}</option>
         <option value="custom">⚡ ${esc(bi("Custom Options", "کسٹم آپشنز"))}</option>
       `;
       typeSel.value = curType;
@@ -3322,16 +3395,6 @@
           💸 ${esc(bi("Given Out", "ہم نے دیا"))}: <strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong> •
           ⚖️ ${esc(bi("Balance", "باقی بیلنس"))}: <strong class="${st.netOursMinusTheirs >= 0 ? 'val-plus' : 'val-minus'}">${formatNetBalance(st.netOursMinusTheirs)}</strong>`;
       }
-    } else if (ev.target && ev.target.id === "recPartySelect") {
-      const sp = state.suppliers.find(item => item.id === ev.target.value);
-      const box = document.getElementById("recPartySummaryBox");
-      if (sp && box) {
-        const st = getSupplierAccountStats(sp);
-        box.innerHTML = `🏬 ${esc(bi("Branch", "برانچ"))}: <strong>${esc(sp.branch)}</strong> •
-          📥 ${esc(bi("Given In", "اس نے دیا"))}: <strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong> •
-          💸 ${esc(bi("Given Out", "ہم نے دیا"))}: <strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong> •
-          ⚖️ ${esc(bi("Balance", "باقی بیلنس"))}: <strong class="${st.netOursMinusTheirs >= 0 ? 'val-plus' : 'val-minus'}">${formatNetBalance(st.netOursMinusTheirs)}</strong>`;
-      }
     }
   });
 
@@ -3355,7 +3418,52 @@
 
     const action = btn.dataset.action;
 
-    if (action === "open-blank-invoice-modal") {
+    if (action === "open-button-manager-modal" && isOwner()) {
+      openModal(`⚙️ ${bi("Button & Icon Name / Reset / Remove", "بٹنز اور آئیکونز کی سیٹنگ")}`, buildButtonManagerModalHtml());
+    } else if (action === "save-single-button-cfg" && isOwner()) {
+      const bkey = btn.dataset.bkey;
+      const iconInp = document.getElementById("btnIconInp_" + bkey);
+      const lblInp = document.getElementById("btnLabelInp_" + bkey);
+      const prev = getBtnSetting(bkey);
+      if (!state.buttonConfig) state.buttonConfig = {};
+      state.buttonConfig[bkey] = {
+        icon: (iconInp && iconInp.value.trim()) ? iconInp.value.trim() : prev.defaultIcon,
+        customLabel: lblInp ? lblInp.value.trim() : "",
+        removed: prev.removed
+      };
+      saveState();
+      applyButtonConfigToDOM();
+      document.getElementById("modalBody").innerHTML = buildButtonManagerModalHtml();
+      showToast(bi("Button updated!", "بٹن اپڈیٹ ہو گیا!"));
+    } else if (action === "reset-single-button-cfg" && isOwner()) {
+      const bkey = btn.dataset.bkey;
+      if (state.buttonConfig && state.buttonConfig[bkey]) {
+        delete state.buttonConfig[bkey];
+      }
+      saveState();
+      applyButtonConfigToDOM();
+      document.getElementById("modalBody").innerHTML = buildButtonManagerModalHtml();
+      showToast(bi("Button reset to default!", "بٹن ری سیٹ ہو گیا!"));
+    } else if (action === "toggle-remove-button-cfg" && isOwner()) {
+      const bkey = btn.dataset.bkey;
+      const prev = getBtnSetting(bkey);
+      if (!state.buttonConfig) state.buttonConfig = {};
+      state.buttonConfig[bkey] = {
+        icon: prev.icon,
+        customLabel: prev.customLabel,
+        removed: !prev.removed
+      };
+      saveState();
+      applyButtonConfigToDOM();
+      document.getElementById("modalBody").innerHTML = buildButtonManagerModalHtml();
+      showToast(prev.removed ? bi("Button restored!", "بٹن واپس بحال ہو گیا!") : bi("Button removed!", "بٹن ریموو ہو گیا!"));
+    } else if (action === "reset-all-buttons-cfg" && isOwner()) {
+      state.buttonConfig = {};
+      saveState();
+      applyButtonConfigToDOM();
+      document.getElementById("modalBody").innerHTML = buildButtonManagerModalHtml();
+      showToast(bi("All buttons reset!", "تمام بٹنز ری سیٹ ہو گئے!"));
+    } else if (action === "open-blank-invoice-modal") {
       openModal("", buildBlankLetterheadHtml(), true);
     } else if (action === "print-blank-invoice") {
       const editorEl = document.getElementById("blankLetterheadEditor");
@@ -3409,9 +3517,6 @@
     } else if (action === "open-supplier-pay-modal") {
       const preId = btn.dataset.supid || "";
       openModal(`💸 ${bi("Pay Registered Supplier", "سپلائر کو پیمنٹ کریں")}`, buildSupplierPayModalHtml(preId));
-    } else if (action === "open-party-receive-modal") {
-      const preId = btn.dataset.supid || "";
-      openModal(`📥 ${bi("Receive from Party / Supplier", "پارٹی / سپلائر سے وصولی")}`, buildPartyReceiveModalHtml(preId));
     } else if (action === "ask-delete-supplier" && canDeleteAny()) {
       const id = btn.dataset.id;
       const sp = state.suppliers.find(s => s.id === id);
@@ -3489,11 +3594,11 @@
       saveActiveView(target);
       applyActiveViewUI(true);
     } else if (action === "open-entry") {
-      const type = btn.dataset.type;
+      const type = normalizeEntryType(btn.dataset.type);
       const customName = btn.dataset.customName || "";
       const customFlow = btn.dataset.customFlow || "out";
       const titles = {
-        capital: `💰 ${bi("Add Capital / Received", "سرمایہ / وصولی شامل کریں")}`,
+        receive: `📥 ${bi("Add Receive", "وصولی شامل کریں")}`,
         sale: `📈 ${bi("Add New Sale", "نئی سیل شامل کریں")}`,
         purchase: `🛒 ${bi("Add Purchase (Supplier)", "نئی خریداری (سپلائر)")}`,
         expense: `🧾 ${bi("Add Expense", "خرچہ شامل کریں")}`,
@@ -3667,9 +3772,9 @@
             <label>📊 ${esc(bi("Account Effect", "حساب میں اثر"))}</label>
             <select name="flow">
               <option value="out">📤 ${esc(bi("Expense / Outflow", "خرچہ / رقم نکلنا"))}</option>
-              <option value="in">📥 ${esc(bi("Income / Inflow", "آمدنی / رقم آنا"))}</option>
+              <option value="in">📥 ${esc(bi("Receive / Inflow", "وصولی / رقم آنا"))}</option>
               <option value="payment">💸 ${esc(bi("Supplier Payment", "سپلائر پیمنٹ"))}</option>
-              <option value="receive">🤝 ${esc(bi("Party Receipt", "پارٹی / کسٹمر وصولی"))}</option>
+              <option value="receive">🤝 ${esc(bi("Party Receive", "پارٹی / کسٹمر وصولی"))}</option>
               <option value="sale_credit">📈 ${esc(bi("Sale Credit", "ادھار سیل"))}</option>
               <option value="purchase_credit">🛒 ${esc(bi("Purchase Credit", "ادھار خریداری"))}</option>
             </select>
@@ -3682,7 +3787,7 @@
       const id = btn.dataset.id;
       const entry = state.entries.find(e => e.id === id);
       const info = entry
-        ? `${entry.customName || entry.type.toUpperCase()} — ${fmt(entry.amount)} | ${entry.party || "-"} (${entry.branch})`
+        ? `${entry.customName || normalizeEntryType(entry.type).toUpperCase()} — ${fmt(entry.amount)} | ${entry.party || "-"} (${entry.branch})`
         : bi("Ledger Entry", "انٹری");
       openDeleteConfirm(`🗑️ ${bi("Confirm Delete Entry", "انٹری ڈیلیٹ کرنے کی تصدیق")}`, info, "confirm-delete-entry", id, btn.dataset.rparty, btn.dataset.rbranch);
     } else if (action === "confirm-delete-entry") {
@@ -3721,7 +3826,7 @@
       const locked = allowedBranch();
       const exportList = locked ? state.entries.filter(e => e.branch === locked) : state.entries;
       const rows = [["Date", "Branch", "Type", "Party/Source", "Receipt/Cheque #", "Description", "Amount (SAR)"]];
-      exportList.forEach(e => rows.push([formatDMY(e.date), e.branch, e.customName || e.type, e.party, e.refNo || "", e.desc, e.amount]));
+      exportList.forEach(e => rows.push([formatDMY(e.date), e.branch, e.customName || normalizeEntryType(e.type), e.party, e.refNo || "", e.desc, e.amount]));
       const csv = rows.map(r => r.map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(",")).join("\n");
       downloadFile(csv, `Jam-Murad-Trading-${formatDMY(todayStr()).replace(/\//g, "-")}.csv`, "text/csv;charset=utf-8;");
     } else if (action === "export-json" && isOwner()) {
@@ -3792,29 +3897,6 @@
       renderAll();
       closeModal();
       showToast(bi(`Payment ${fmt(amt)} saved for ${sp.name}`, `${sp.name} کے لیے ${fmt(amt)} پیمنٹ محفوظ ہو گئی`));
-    } else if (form.id === "partyReceiveForm") {
-      const supId = fd.get("supplierId");
-      const sp = state.suppliers.find(item => item.id === supId);
-      const amt = parseFloat(fd.get("amount")) || 0;
-      const dateVal = fd.get("date") || todayStr();
-      const refVal = String(fd.get("refNo") || "").trim();
-      const noteVal = String(fd.get("note") || "").trim();
-      if (!sp || amt <= 0) { showToast(bi("Select party and enter valid amount!", "پارٹی اور درست رقم درج کریں!")); return; }
-
-      state.entries.push({
-        id: "e_" + Date.now(),
-        type: "receive",
-        branch: sp.branch,
-        date: dateVal,
-        party: sp.name,
-        refNo: refVal,
-        desc: "Received from Party: " + (noteVal || "Collected"),
-        amount: amt
-      });
-      saveState();
-      renderAll();
-      closeModal();
-      showToast(bi(`Receipt ${fmt(amt)} saved for ${sp.name}`, `${sp.name} سے ${fmt(amt)} وصولی محفوظ ہو گئی`));
     } else if (form.id === "resetPasswordForm") {
       const accountType = String(fd.get("accountType") || "ADMIN");
       const verifyRaw = String(fd.get("verifyInput") || "").trim();
@@ -3859,13 +3941,13 @@
       const chosenBranch = allowedBranch() || fd.get("branch");
       const partyName = String(fd.get("party") || "").trim();
       const refVal = String(fd.get("refNo") || "").trim();
-      const entryType = fd.get("type");
+      const entryType = normalizeEntryType(fd.get("type"));
       const flowVal = fd.get("flow");
       const mappedType = entryType === "custom"
         ? (flowVal === "payment" ? "payment" : flowVal === "receive" ? "receive" : flowVal === "sale_credit" ? "sale" : flowVal === "purchase_credit" ? "purchase" : "custom")
         : entryType;
 
-      if (partyName && (mappedType === "purchase" || mappedType === "sale" || mappedType === "capital" || mappedType === "receive" || mappedType === "payment")) {
+      if (partyName && (mappedType === "purchase" || mappedType === "sale" || mappedType === "receive" || mappedType === "payment")) {
         registerOrFindSupplier(partyName, chosenBranch, "", "");
       }
       state.entries.push({
@@ -4008,7 +4090,11 @@
         if (imported && Array.isArray(imported.branches)) {
           state = imported;
           if (!Array.isArray(state.suppliers)) state.suppliers = [];
+          if (!state.buttonConfig || typeof state.buttonConfig !== "object") state.buttonConfig = {};
           if (typeof state.letterheadNote !== "string") state.letterheadNote = "";
+          state.entries = Array.isArray(state.entries)
+            ? state.entries.map(en => ({ ...en, type: normalizeEntryType(en.type) }))
+            : [];
           syncSuppliersFromEntries(false);
           saveState();
           renderAll();
@@ -4052,7 +4138,7 @@
       const manifestObj = {
         name: "Jam Muhammad Murad Trading",
         short_name: "JMM Trading",
-        description: "Branch accounting, sales, purchases, suppliers, receipts, expenses, and staff management app.",
+        description: "Branch accounting, sales, purchases, suppliers, receive, expenses, and staff management app.",
         start_url: "./",
         scope: "./",
         display: "standalone",
@@ -4098,10 +4184,10 @@
     } catch (e) {}
   }
 
-  setupBackExitGuard();
   setupPWA();
-  initFirebase();
+  setupBackExitGuard();
   initAuthUI();
+  initFirebase();
 })();
 </script>
 </body>
