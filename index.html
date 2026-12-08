@@ -81,7 +81,6 @@
   .topbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
   .brand { display: flex; align-items: center; gap: 16px; width: 100%; }
 
-  /* Same Lychee Color for Palm Tree Logo Icon & Words */
   .brand-icon {
     width: 78px; height: 78px; border-radius: 20px;
     background: linear-gradient(135deg, rgba(253,224,71,0.22), rgba(255,255,255,0.12));
@@ -450,11 +449,6 @@
     gap: 8px;
     margin-top: 5px;
   }
-  .blank-lh-palm-inline {
-    font-size: 22px;
-    line-height: 1;
-    flex-shrink: 0;
-  }
   .blank-lh-title-ur {
     font-size: 23px;
     font-weight: 900;
@@ -483,7 +477,6 @@
     overflow: hidden;
   }
 
-  /* Centered Watermark Grid & Items (Palm Icon Left of Text) */
   .blank-lh-sheet-wm-grid {
     position: absolute;
     inset: -35%;
@@ -593,42 +586,9 @@
   .stmt-box.c-red { background: linear-gradient(180deg, #ffffff 0%, #fef2f2 100%); border-color: #ef4444; }
   .stmt-box.c-teal { background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%); border-color: #2dd4bf; }
 
-  .balance-full-bar {
-    width: 100%;
-    border-radius: 16px;
-    padding: 18px 22px;
-    margin-bottom: 16px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    box-shadow: 0 4px 14px rgba(15,23,42,0.08);
-  }
-  .balance-full-bar.bal-ours-green {
-    background: linear-gradient(135deg, #059669 0%, #047857 100%);
-    border: 2.5px solid #065f46;
-    color: #ffffff;
-  }
-  .balance-full-bar.bal-theirs-red {
-    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
-    border: 2.5px solid #991b1b;
-    color: #ffffff;
-  }
-  .balance-full-bar .bal-label {
-    font-size: 20px;
-    font-weight: 900;
-    color: #fde047;
-  }
-  .balance-full-bar .bal-amount {
-    font-size: 30px;
-    font-weight: 900;
-    color: #ffffff;
-  }
-
-  /* Single-Line Print Total Row inside Statement Table */
+  /* Single-Line Bottom Total Row inside Statement Table */
   tfoot tr.stmt-single-total-row {
-    background: #ecfdf5;
+    background: #f8fafc;
     border-top: 2.5px solid #047857;
     border-bottom: 2.5px solid #047857;
   }
@@ -637,13 +597,7 @@
     font-weight: 900;
     border-top: 2.5px solid #047857;
     border-bottom: 2.5px solid #047857;
-  }
-  .stmt-tot-sub {
-    display: block;
-    font-size: 10px;
-    text-transform: uppercase;
-    color: #475569;
-    margin-bottom: 2px;
+    white-space: nowrap;
   }
   .stmt-net-plus {
     color: #047857;
@@ -886,20 +840,8 @@
     }
     #statementPrintArea .stmt-grid { gap: 10px !important; }
     #statementPrintArea .stmt-box { padding: 12px 14px !important; }
-    #statementPrintArea .balance-full-bar.bal-ours-green {
-      background: #047857 !important;
-      color: #ffffff !important;
-      border: 2px solid #065f46 !important;
-      padding: 14px 18px !important;
-    }
-    #statementPrintArea .balance-full-bar.bal-theirs-red {
-      background: #dc2626 !important;
-      color: #ffffff !important;
-      border: 2px solid #991b1b !important;
-      padding: 14px 18px !important;
-    }
     #statementPrintArea tfoot tr.stmt-single-total-row {
-      background: #ecfdf5 !important;
+      background: #f8fafc !important;
       border-top: 2.5px solid #047857 !important;
       border-bottom: 2.5px solid #047857 !important;
     }
@@ -1251,7 +1193,7 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  const APP_VERSION = "jmmt_v36_2026_12_08_keep_session_on_refresh";
+  const APP_VERSION = "jmmt_v37_2026_12_08_view_persist_and_autolock";
   const SEEN_VERSION_KEY = "jmmt_seen_app_version_v1";
   const RELOAD_GUARD_KEY = "jmmt_reload_guard_ver";
 
@@ -1267,9 +1209,11 @@
 
   const STORAGE_KEY = "jmmt_erp_cloud_v7";
   const SESSION_KEY = "jmmt_active_session_v11";
+  const ACTIVE_VIEW_KEY = "jmmt_active_view_v1";
   const HIDDEN_AT_KEY = "jmmt_hidden_at_ms";
   const SELECTED_BRANCH_KEY = "jmmt_selected_branch_v1";
   const LINK_LOCK_USER_KEY = "jmmt_link_locked_user_v1";
+  const BACKGROUND_LOCK_MS = 60 * 1000; // 1 minute in background
 
   const defaultState = {
     lang: "both",
@@ -1289,10 +1233,12 @@
 
   let state = loadState();
   let session = loadSession();
+  let activeView = loadSavedView();
   let dbRef = null;
   let versionRef = null;
   let isApplyingRemote = false;
   let isAutoUpdating = false;
+  let bgLockTimer = null;
 
   function bi(en, ur) {
     if (state.lang === "en") return en;
@@ -1311,6 +1257,54 @@
     const mm = String(d.getMonth() + 1).padStart(2, "0");
     const yyyy = String(d.getFullYear());
     return `${dd}/${mm}/${yyyy}`;
+  }
+
+  function formatAmountNoCurrency(num) {
+    const n = Number(num) || 0;
+    return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function formatSignedPlainBalance(num) {
+    const n = Number(num) || 0;
+    const absStr = Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (n > 0) return "+" + absStr;
+    if (n < 0) return "-" + absStr;
+    return absStr;
+  }
+
+  function loadSavedView() {
+    const validViews = ["overview", "suppliers", "staff", "entries", "export"];
+    try {
+      const v = sessionStorage.getItem(ACTIVE_VIEW_KEY) || localStorage.getItem(ACTIVE_VIEW_KEY) || "overview";
+      return validViews.includes(v) ? v : "overview";
+    } catch (e) {
+      return "overview";
+    }
+  }
+
+  function saveActiveView(viewName) {
+    const validViews = ["overview", "suppliers", "staff", "entries", "export"];
+    const target = validViews.includes(viewName) ? viewName : "overview";
+    activeView = target;
+    try {
+      sessionStorage.setItem(ACTIVE_VIEW_KEY, target);
+      localStorage.setItem(ACTIVE_VIEW_KEY, target);
+    } catch (e) {}
+  }
+
+  function applyActiveViewUI(shouldScroll) {
+    const target = activeView || "overview";
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    const sec = document.getElementById("view-" + target);
+    if (sec) sec.classList.add("active");
+    else document.getElementById("view-overview").classList.add("active");
+
+    document.querySelectorAll(".top-nav-btn").forEach(n => {
+      n.classList.toggle("active", n.dataset.view === target);
+    });
+    if (shouldScroll) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
 
   function applyAutoUpdateIfNeeded(remoteVersion) {
@@ -1335,6 +1329,7 @@
       if (session) {
         sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
       }
+      saveActiveView(activeView);
     } catch (e) {}
 
     const finishReload = () => {
@@ -1405,7 +1400,39 @@
   }
 
   function clearHiddenStamp() {
+    if (bgLockTimer) {
+      clearTimeout(bgLockTimer);
+      bgLockTimer = null;
+    }
     try { sessionStorage.removeItem(HIDDEN_AT_KEY); } catch (e) {}
+  }
+
+  function markHiddenNow() {
+    if (!session) return;
+    const now = Date.now();
+    try { sessionStorage.setItem(HIDDEN_AT_KEY, String(now)); } catch (e) {}
+    if (bgLockTimer) clearTimeout(bgLockTimer);
+    bgLockTimer = setTimeout(() => {
+      if (session && document.hidden) {
+        lockScreen(bi("Locked after 1 minute in background", "بیک گراؤنڈ میں 1 منٹ رہنے کے بعد لاک ہو گیا"));
+      }
+    }, BACKGROUND_LOCK_MS);
+  }
+
+  function checkBackgroundElapsedLock() {
+    if (!session) return false;
+    try {
+      const raw = sessionStorage.getItem(HIDDEN_AT_KEY);
+      if (raw) {
+        const hiddenAt = Number(raw);
+        if (hiddenAt > 0 && (Date.now() - hiddenAt) >= BACKGROUND_LOCK_MS) {
+          lockScreen(bi("Locked after 1 minute in background", "بیک گراؤنڈ میں 1 منٹ رہنے کے بعد لاک ہو گیا"));
+          return true;
+        }
+      }
+    } catch (e) {}
+    clearHiddenStamp();
+    return false;
   }
 
   function lockScreen(reasonMsg) {
@@ -1415,6 +1442,34 @@
     initAuthUI();
     if (reasonMsg) showToast(reasonMsg);
   }
+
+  // Immediate lock on back / navigate away / minimize pagehide
+  window.addEventListener("pagehide", function() {
+    if (session) {
+      try {
+        sessionStorage.removeItem(SESSION_KEY);
+        localStorage.removeItem(SESSION_KEY);
+      } catch (e) {}
+      session = null;
+    }
+  });
+
+  // 1-minute background lock when tab/app becomes hidden
+  document.addEventListener("visibilitychange", function() {
+    if (document.hidden) {
+      markHiddenNow();
+    } else {
+      checkBackgroundElapsedLock();
+    }
+  });
+
+  window.addEventListener("blur", function() {
+    if (session) markHiddenNow();
+  });
+
+  window.addEventListener("focus", function() {
+    checkBackgroundElapsedLock();
+  });
 
   function createPngIconDataUrl(size) {
     try {
@@ -2100,6 +2155,7 @@
 
     if (session) {
       document.getElementById("loginScreen").classList.add("hidden");
+      applyActiveViewUI(false);
       applyPermissions();
       renderAll();
     } else {
@@ -2138,6 +2194,7 @@
         saveSession({ role: "admin", name: "Owner", branch: "ALL" });
         document.getElementById("loginPinInput").value = "";
         document.getElementById("loginScreen").classList.add("hidden");
+        applyActiveViewUI(false);
         applyPermissions();
         renderAll();
         showToast(bi("Welcome Owner", "خوش آمدید اونر"));
@@ -2161,6 +2218,7 @@
         });
         document.getElementById("loginPinInput").value = "";
         document.getElementById("loginScreen").classList.add("hidden");
+        applyActiveViewUI(false);
         applyPermissions();
         renderAll();
         showToast(`${bi("Welcome", "خوش آمدید")} — ${bName}`);
@@ -2172,6 +2230,7 @@
 
   function renderAll() {
     if (!session) return;
+    applyActiveViewUI(false);
     syncSuppliersFromEntries(false);
     renderBranchFilter();
     renderSupplierBranchFilter();
@@ -2665,21 +2724,10 @@
             <tbody>${rowsHtml}</tbody>
             <tfoot>
               <tr class="stmt-single-total-row">
-                <td colspan="3" style="text-align:left; color:#043927; font-size:14px;">
-                  📊 ${esc(bi("TOTAL SUMMARY", "مجموعی حساب"))}
-                </td>
-                <td style="color:#0f766e; font-size:13px;">
-                  <span class="stmt-tot-sub">📥 ${esc(bi("RECEIVED", "وصول شدہ"))}</span>
-                  ${fmt(totalReceivedCol)}
-                </td>
-                <td style="color:#be123c; font-size:13px;">
-                  <span class="stmt-tot-sub">💸 ${esc(bi("PAID", "ادا شدہ"))}</span>
-                  ${fmt(totalPaidCol)}
-                </td>
-                <td>
-                  <span class="stmt-tot-sub">⚖️ ${esc(bi("NET (+/-)", "باقی (+/-)"))}</span>
-                  <span class="${netBranchFlow >= 0 ? 'stmt-net-plus' : 'stmt-net-minus'}">${formatNetBalance(netBranchFlow)}</span>
-                </td>
+                <td colspan="3" style="text-align:left; color:#043927;">${esc(bi("TOTAL", "ٹوٹل"))}</td>
+                <td style="color:#0f766e;">${formatAmountNoCurrency(totalReceivedCol)}</td>
+                <td style="color:#be123c;">${formatAmountNoCurrency(totalPaidCol)}</td>
+                <td><span class="${netBranchFlow >= 0 ? 'stmt-net-plus' : 'stmt-net-minus'}">${formatSignedPlainBalance(netBranchFlow)}</span></td>
               </tr>
             </tfoot>
           </table>
@@ -2714,10 +2762,8 @@
             <tr>
               <td style="color:#0369a1; font-weight:800;">${esc(formatDMY(e.date))}</td>
               <td style="color:#6d28d9; font-weight:900;">${esc(typeLabel)}</td>
-              <td style="color:#0f766e; font-weight:900;">${esc(e.refNo || "-")}</td>
-              <td style="color:#334155;">${esc(e.desc || "-")}</td>
-              <td style="color:#0f766e; font-weight:900;">${recAmt > 0 ? fmt(recAmt) : "-"}</td>
-              <td style="color:#1d4ed8; font-weight:900;">${paidAmt > 0 ? fmt(paidAmt) : "-"}</td>
+              <td style="color:#0f766e; font-weight:900;">${recAmt > 0 ? formatAmountNoCurrency(recAmt) : "-"}</td>
+              <td style="color:#1d4ed8; font-weight:900;">${paidAmt > 0 ? formatAmountNoCurrency(paidAmt) : "-"}</td>
               <td class="no-print-in-stmt">
                 ${allowEditDel
                   ? `<div style="display:flex; gap:5px;">
@@ -2729,11 +2775,9 @@
             </tr>
           `;
         }).join("")
-      : `<tr><td colspan="7" style="text-align:center; color:#6d28d9; font-weight:800; padding:12px;">${esc(bi("No record found.", "کوئی ریکارڈ نہیں ملا۔"))}</td></tr>`;
+      : `<tr><td colspan="5" style="text-align:center; color:#6d28d9; font-weight:800; padding:12px;">${esc(bi("No record found.", "کوئی ریکارڈ نہیں ملا۔"))}</td></tr>`;
 
-    const isPositiveBalance = st.netOursMinusTheirs >= 0;
-    const balBarClass = isPositiveBalance ? "bal-ours-green" : "bal-theirs-red";
-    const netSignClass = isPositiveBalance ? "stmt-net-plus" : "stmt-net-minus";
+    const netSignClass = st.netOursMinusTheirs >= 0 ? "stmt-net-plus" : "stmt-net-minus";
 
     return `
       <div class="stmt-toolbar no-print-in-stmt">
@@ -2747,23 +2791,12 @@
         </div>
       </div>
 
-      <div class="stmt-grid no-print-in-stmt">
-        <div class="stmt-box c-teal"><small>📥 ${esc(bi("Given In", "اس نے دیا"))}</small><strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong></div>
-        <div class="stmt-box c-blue"><small>💸 ${esc(bi("Given Out", "ہم نے دیا"))}</small><strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong></div>
-      </div>
-      <div class="balance-full-bar ${balBarClass} no-print-in-stmt">
-        <span class="bal-label">⚖️ ${esc(bi("Remaining Balance", "باقی بیلنس"))}</span>
-        <span class="bal-amount">${formatNetBalance(st.netOursMinusTheirs)}</span>
-      </div>
-
       <div class="table-wrap">
-        <table style="min-width:500px;">
+        <table style="min-width:420px;">
           <thead>
             <tr>
               <th>📅 ${esc(bi("DATE", "تاریخ"))}</th>
               <th>🏷️ ${esc(bi("TYPE", "قسم"))}</th>
-              <th>🧾 ${esc(bi("RECEIPT #", "رسید #"))}</th>
-              <th>📝 ${esc(bi("DESC", "تفصیل"))}</th>
               <th>📥 ${esc(bi("RECEIVED", "وصول شدہ"))}</th>
               <th>💸 ${esc(bi("PAID", "ادا شدہ"))}</th>
               <th class="no-print-in-stmt">⚙️ ${esc(bi("ACTION", "عمل"))}</th>
@@ -2772,22 +2805,10 @@
           <tbody>${rowsHtml}</tbody>
           <tfoot>
             <tr class="stmt-single-total-row">
-              <td colspan="3" style="text-align:left; color:#043927; font-size:14px;">
-                📊 ${esc(bi("TOTAL", "ٹوٹل"))}
-              </td>
-              <td style="color:#0f766e; font-size:13px;">
-                <span class="stmt-tot-sub">📥 ${esc(bi("RECEIVED", "وصول شدہ"))}</span>
-                ${fmt(st.givenByParty)}
-              </td>
-              <td style="color:#1d4ed8; font-size:13px;">
-                <span class="stmt-tot-sub">💸 ${esc(bi("PAID", "ادا شدہ"))}</span>
-                ${fmt(st.givenToParty)}
-              </td>
-              <td>
-                <span class="stmt-tot-sub">⚖️ ${esc(bi("BALANCE (+/-)", "بیلنس (+/-)"))}</span>
-                <span class="${netSignClass}">${formatNetBalance(st.netOursMinusTheirs)}</span>
-              </td>
-              <td class="no-print-in-stmt"></td>
+              <td colspan="2" style="text-align:left; color:#043927;">${esc(bi("TOTAL", "ٹوٹل"))}</td>
+              <td style="color:#0f766e;">${formatAmountNoCurrency(st.givenByParty)}</td>
+              <td style="color:#1d4ed8;">${formatAmountNoCurrency(st.givenToParty)}</td>
+              <td class="no-print-in-stmt"><span class="${netSignClass}">${formatSignedPlainBalance(st.netOursMinusTheirs)}</span></td>
             </tr>
           </tfoot>
         </table>
@@ -3006,18 +3027,9 @@
             <tbody>${rowsHtml}</tbody>
             <tfoot>
               <tr class="stmt-single-total-row">
-                <td style="text-align:left; color:#043927; font-size:13px;">
-                  <span class="stmt-tot-sub">📥 ${esc(bi("RECEIVED / SALARY", "وصول شدہ / تنخواہ"))}</span>
-                  <span style="color:#047857;">${fmt(earnedSalary)}</span>
-                </td>
-                <td style="color:#6d28d9; font-size:13px;">
-                  <span class="stmt-tot-sub">💸 ${esc(bi("PAID (TAKEN + CUT)", "ادا شدہ + کٹوتی"))}</span>
-                  ${fmt(taken + leaveCut)}
-                </td>
-                <td>
-                  <span class="stmt-tot-sub">⚖️ ${esc(bi("NET (+/-)", "باقی (+/-)"))}</span>
-                  <span class="${remaining >= 0 ? 'stmt-net-plus' : 'stmt-net-minus'}">${formatNetBalance(remaining)}</span>
-                </td>
+                <td style="text-align:left; color:#043927;">${esc(bi("TOTAL", "ٹوٹل"))}</td>
+                <td style="color:#6d28d9;">${formatAmountNoCurrency(taken + leaveCut)}</td>
+                <td><span class="${remaining >= 0 ? 'stmt-net-plus' : 'stmt-net-minus'}">${formatSignedPlainBalance(remaining)}</span></td>
               </tr>
             </tfoot>
           </table>
@@ -3397,12 +3409,8 @@
       showToast(state.lang === "en" ? "English" : state.lang === "ur" ? "اردو" : "EN / اردو");
     } else if (action === "switch-view") {
       const target = btn.dataset.view;
-      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      document.getElementById("view-" + target).classList.add("active");
-      document.querySelectorAll(".top-nav-btn").forEach(n => {
-        n.classList.toggle("active", n.dataset.view === target);
-      });
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      saveActiveView(target);
+      applyActiveViewUI(true);
     } else if (action === "open-entry") {
       const type = btn.dataset.type;
       const customName = btn.dataset.customName || "";
