@@ -30,10 +30,18 @@
     --muted: #475569;
     --border: #cbd5e1;
     --danger: #dc2626;
+    --profit-green: #047857;
+    --loss-red: #dc2626;
     --wm-color: rgba(4, 120, 87, 0.14);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { background: linear-gradient(180deg, #e8f5ee 0%, #f1f7fb 55%, #fef9ec 100%); color: var(--text); padding-bottom: 32px; line-height: 1.45; }
+
+  /* Profit (+) Green & Loss (-) Red Utility Classes */
+  .val-plus { color: #047857 !important; font-weight: 900 !important; }
+  .val-minus { color: #dc2626 !important; font-weight: 900 !important; }
+  .kpi.dark-card .val-plus { color: #4ade80 !important; }
+  .kpi.dark-card .val-minus { color: #f87171 !important; }
 
   /* Login Overlay */
   .login-screen {
@@ -288,7 +296,7 @@
   .kpi.kpi-amber .kpi-val { color: #b45309; }
   .kpi.kpi-purple .kpi-val { color: #6d28d9; }
   .kpi.kpi-teal .kpi-val { color: #0f766e; }
-  .kpi.dark-card .kpi-val { color: #fde047; }
+  .kpi.dark-card .kpi-val { color: #4ade80; }
 
   .kpi-sub { font-size: 11px; font-weight: 700; color: #475569; }
   .kpi.dark-card .kpi-sub { color: #e2e8f0; }
@@ -600,13 +608,13 @@
     white-space: nowrap;
   }
   .stmt-net-plus {
-    color: #047857;
+    color: #047857 !important;
     font-weight: 900;
     font-size: 16px;
     white-space: nowrap;
   }
   .stmt-net-minus {
-    color: #dc2626;
+    color: #dc2626 !important;
     font-weight: 900;
     font-size: 16px;
     white-space: nowrap;
@@ -839,7 +847,9 @@
       padding: 12px 16px !important;
     }
     #statementPrintArea .stmt-grid { gap: 10px !important; }
-    #statementPrintArea .stmt-box { padding: 12px 14px !important; }
+    #statementPrintArea .stmt-box { padding: 12px 14px !important; margin-bottom: 10px !important; }
+    #statementPrintArea .stmt-box small { font-size: 14px !important; margin-bottom: 4px !important; }
+    #statementPrintArea .stmt-box strong { font-size: 20px !important; }
     #statementPrintArea tfoot tr.stmt-single-total-row {
       background: #f8fafc !important;
       border-top: 2.5px solid #047857 !important;
@@ -849,8 +859,14 @@
       padding: 10px 6px !important;
       font-size: 14px !important;
     }
-    #statementPrintArea .stmt-net-plus,
+    #statementPrintArea .val-plus,
+    #statementPrintArea .stmt-net-plus {
+      color: #047857 !important;
+      font-size: 16px !important;
+    }
+    #statementPrintArea .val-minus,
     #statementPrintArea .stmt-net-minus {
+      color: #dc2626 !important;
       font-size: 16px !important;
     }
   }
@@ -973,7 +989,7 @@
       </div>
       <div class="kpi dark-card">
         <span class="kpi-tag" id="lblProfit">💎 PROFIT / LOSS (منافع / نقصان)</span>
-        <div class="kpi-val" id="valProfit">SAR 0.00</div>
+        <div class="kpi-val val-plus" id="valProfit">+SAR 0.00</div>
         <div class="kpi-sub" id="subProfit">Sales - (Purchases + Expenses + Custom Out)</div>
       </div>
     </div>
@@ -989,7 +1005,7 @@
       </div>
       <div class="kpi kpi-teal">
         <span class="kpi-tag" id="lblNetCash">🏦 NET CASH POSITION</span>
-        <div class="kpi-val" id="valNetCash">SAR 0.00</div>
+        <div class="kpi-val val-plus" id="valNetCash">+SAR 0.00</div>
       </div>
     </div>
 
@@ -1025,7 +1041,7 @@
       <div class="grid-4">
         <div class="sbox"><small id="lblSupCount">🤝 Registered Accounts</small><strong id="supCount" style="color:#1d4ed8;">0</strong></div>
         <div class="sbox gold-box"><small id="lblSupCredit">📈 Sale Credit (وصول طلب سیل)</small><strong id="supSaleCredit" style="color:#047857;">SAR 0.00</strong></div>
-        <div class="sbox rose"><small id="lblSupDue">🛒 Purchase Due (واجب الادا خرید)</small><strong id="supPurchaseDue" style="color:#be123c;">SAR 0.00</strong></div>
+        <div class="sbox rose"><small id="lblSupDue">🛒 Purchase Due (واجب الادا خرید)</small><strong id="supPurchaseDue" style="color:#dc2626;">SAR 0.00</strong></div>
         <div class="sbox green"><small id="lblSupCollected">📥 Total Collected (کل وصولی)</small><strong id="supCollected" style="color:#0f766e;">SAR 0.00</strong></div>
       </div>
     </div>
@@ -1040,7 +1056,7 @@
         <div class="sbox gold-box"><small id="lblStCount">👷‍♂️ Staff Count</small><strong id="stCount" style="color:#b45309;">0</strong></div>
         <div class="sbox"><small id="lblStSalary">💼 Total Earned Salary</small><strong id="stSalary" style="color:#1d4ed8;">SAR 0.00</strong></div>
         <div class="sbox purple"><small id="lblStTaken">💸 Total Taken</small><strong id="stTaken" style="color:#6d28d9;">SAR 0.00</strong></div>
-        <div class="sbox green"><small id="lblStRemain">💵 Total Remaining</small><strong id="stRemain" style="color:#047857;">SAR 0.00</strong></div>
+        <div class="sbox green"><small id="lblStRemain">💵 Total Remaining</small><strong id="stRemain" class="val-plus">SAR 0.00</strong></div>
       </div>
     </div>
   </section>
@@ -1193,7 +1209,7 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  const APP_VERSION = "jmmt_v37_2026_12_08_view_persist_and_autolock";
+  const APP_VERSION = "jmmt_v38_2026_12_08_refresh_persist_30s_bg_lock_print_pl";
   const SEEN_VERSION_KEY = "jmmt_seen_app_version_v1";
   const RELOAD_GUARD_KEY = "jmmt_reload_guard_ver";
 
@@ -1213,7 +1229,7 @@
   const HIDDEN_AT_KEY = "jmmt_hidden_at_ms";
   const SELECTED_BRANCH_KEY = "jmmt_selected_branch_v1";
   const LINK_LOCK_USER_KEY = "jmmt_link_locked_user_v1";
-  const BACKGROUND_LOCK_MS = 60 * 1000; // 1 minute in background
+  const BACKGROUND_LOCK_MS = 30 * 1000; // 30 seconds in background/minimized
 
   const defaultState = {
     lang: "both",
@@ -1239,6 +1255,7 @@
   let isApplyingRemote = false;
   let isAutoUpdating = false;
   let bgLockTimer = null;
+  let isIntentionalReload = false;
 
   function bi(en, ur) {
     if (state.lang === "en") return en;
@@ -1267,6 +1284,14 @@
   function formatSignedPlainBalance(num) {
     const n = Number(num) || 0;
     const absStr = Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (n > 0) return "+" + absStr;
+    if (n < 0) return "-" + absStr;
+    return absStr;
+  }
+
+  function formatSignedSar(num) {
+    const n = Number(num) || 0;
+    const absStr = "SAR " + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     if (n > 0) return "+" + absStr;
     if (n < 0) return "-" + absStr;
     return absStr;
@@ -1322,6 +1347,7 @@
     if (alreadyTried === remoteVersion) return false;
 
     isAutoUpdating = true;
+    isIntentionalReload = true;
     showToast(bi("Updating...", "اپڈیٹ ہو رہا ہے..."));
     try {
       sessionStorage.setItem(RELOAD_GUARD_KEY, remoteVersion);
@@ -1408,13 +1434,13 @@
   }
 
   function markHiddenNow() {
-    if (!session) return;
+    if (!session || isIntentionalReload) return;
     const now = Date.now();
     try { sessionStorage.setItem(HIDDEN_AT_KEY, String(now)); } catch (e) {}
     if (bgLockTimer) clearTimeout(bgLockTimer);
     bgLockTimer = setTimeout(() => {
       if (session && document.hidden) {
-        lockScreen(bi("Locked after 1 minute in background", "بیک گراؤنڈ میں 1 منٹ رہنے کے بعد لاک ہو گیا"));
+        lockScreen(bi("Locked after 30 seconds in background", "بیک گراؤنڈ میں 30 سیکنڈ رہنے کے بعد لاک ہو گیا"));
       }
     }, BACKGROUND_LOCK_MS);
   }
@@ -1426,7 +1452,7 @@
       if (raw) {
         const hiddenAt = Number(raw);
         if (hiddenAt > 0 && (Date.now() - hiddenAt) >= BACKGROUND_LOCK_MS) {
-          lockScreen(bi("Locked after 1 minute in background", "بیک گراؤنڈ میں 1 منٹ رہنے کے بعد لاک ہو گیا"));
+          lockScreen(bi("Locked after 30 seconds in background", "بیک گراؤنڈ میں 30 سیکنڈ رہنے کے بعد لاک ہو گیا"));
           return true;
         }
       }
@@ -1443,18 +1469,56 @@
     if (reasonMsg) showToast(reasonMsg);
   }
 
-  // Immediate lock on back / navigate away / minimize pagehide
-  window.addEventListener("pagehide", function() {
-    if (session) {
-      try {
-        sessionStorage.removeItem(SESSION_KEY);
-        localStorage.removeItem(SESSION_KEY);
-      } catch (e) {}
-      session = null;
-    }
+  // Distinguish Page Refresh from Tab Close / Full Back Exit
+  window.addEventListener("beforeunload", function() {
+    if (!session || isIntentionalReload) return;
+    try {
+      sessionStorage.setItem("jmmt_reloading_flag", "1");
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      saveActiveView(activeView);
+      localStorage.removeItem(SESSION_KEY);
+    } catch (e) {}
   });
 
-  // 1-minute background lock when tab/app becomes hidden
+  // Check if page just reloaded vs opened fresh after full back/close
+  (function handleInitialNavigationLifecycle() {
+    try {
+      let navType = "";
+      if (window.performance && performance.getEntriesByType) {
+        const navEntries = performance.getEntriesByType("navigation");
+        if (navEntries && navEntries[0]) navType = navEntries[0].type || "";
+      }
+      const wasReloadFlag = sessionStorage.getItem("jmmt_reloading_flag") === "1";
+      sessionStorage.removeItem("jmmt_reloading_flag");
+
+      if (navType === "reload" || wasReloadFlag) {
+        clearHiddenStamp();
+        const ssRaw = sessionStorage.getItem(SESSION_KEY);
+        if (ssRaw) {
+          localStorage.setItem(SESSION_KEY, ssRaw);
+          session = JSON.parse(ssRaw);
+        }
+      } else {
+        checkBackgroundElapsedLock();
+      }
+    } catch (e) {}
+  })();
+
+  // Push history state so mobile/browser Back button locks immediately instead of leaving unauthenticated state
+  function setupBackExitGuard() {
+    try {
+      if (window.history && window.history.pushState) {
+        window.history.pushState({ jmmtGuard: true }, "", window.location.href);
+        window.addEventListener("popstate", function() {
+          if (session) {
+            lockScreen(bi("Logged out on Back", "بیک کرنے پر لاگ آؤٹ ہو گیا"));
+          }
+        });
+      }
+    } catch (e) {}
+  }
+
+  // 30-second background lock when tab/app becomes hidden or minimized
   document.addEventListener("visibilitychange", function() {
     if (document.hidden) {
       markHiddenNow();
@@ -1464,7 +1528,7 @@
   });
 
   window.addEventListener("blur", function() {
-    if (session) markHiddenNow();
+    if (session && !isIntentionalReload) markHiddenNow();
   });
 
   window.addEventListener("focus", function() {
@@ -2347,15 +2411,21 @@
     const profit = (totalSale + customIn) - (totalPurchase + totalExpense + customOut);
     const netCash = (totalCapital + totalReceiveIn + totalSale + customIn) - (totalPurchase + totalPaymentOut + totalExpense + customOut);
 
+    const profitEl = document.getElementById("valProfit");
+    profitEl.textContent = formatSignedSar(profit);
+    profitEl.className = "kpi-val " + (profit >= 0 ? "val-plus" : "val-minus");
+
+    const netCashEl = document.getElementById("valNetCash");
+    netCashEl.textContent = formatSignedSar(netCash);
+    netCashEl.className = "kpi-val " + (netCash >= 0 ? "val-plus" : "val-minus");
+
     document.getElementById("valDailySale").textContent = fmt(dailySale);
     document.getElementById("valTotalSale").textContent = fmt(totalSale);
     document.getElementById("subTotalSale").textContent = `${saleCount} ${bi("entries", "انٹریز")}`;
     document.getElementById("valTotalPurchase").textContent = fmt(totalPurchase);
     document.getElementById("subTotalPurchase").textContent = `${purchaseCount} ${bi("entries", "انٹریز")}`;
-    document.getElementById("valProfit").textContent = fmt(profit);
     document.getElementById("valCapital").textContent = fmt(totalCapital + totalReceiveIn);
     document.getElementById("valExpenses").textContent = fmt(totalExpense + totalPaymentOut + customOut);
-    document.getElementById("valNetCash").textContent = fmt(netCash);
 
     const visibleBranches = locked ? [locked] : (branchVal === "ALL" ? state.branches : [branchVal]);
 
@@ -2382,7 +2452,7 @@
         <td style="color:#1d4ed8; font-weight:900;">${fmt(bSale)}</td>
         <td style="color:#0f766e; font-weight:800;">${fmt(bPur)}</td>
         <td style="color:#b45309; font-weight:800;">${fmt(bExp + bPay + bCOut)}</td>
-        <td style="font-weight:900; color:${bProf >= 0 ? '#047857' : '#dc2626'};">${fmt(bProf)}</td>
+        <td class="${bProf >= 0 ? 'val-plus' : 'val-minus'}">${formatSignedSar(bProf)}</td>
         <td><button type="button" class="stmt-mini-btn" data-action="open-branch-statement" data-branch="${esc(bName)}">📄 ${esc(bi("Statement", "اسٹیٹمنٹ"))}</button></td>
       </tr>`;
     }).join("");
@@ -2410,7 +2480,9 @@
     document.getElementById("stCount").textContent = visibleStaff.length;
     document.getElementById("stSalary").textContent = fmt(totalEarned);
     document.getElementById("stTaken").textContent = fmt(totalTak);
-    document.getElementById("stRemain").textContent = fmt(totalRem);
+    const stRemEl = document.getElementById("stRemain");
+    stRemEl.textContent = formatSignedSar(totalRem);
+    stRemEl.className = totalRem >= 0 ? "val-plus" : "val-minus";
 
     const typeVal = document.getElementById("typeFilter").value || "ALL";
     const allList = typeVal === "ALL" ? filtered : filtered.filter(e => e.type === typeVal);
@@ -2446,7 +2518,7 @@
         capital: bi("CAPITAL", "سرمایہ / آمد")
       };
       const label = e.customName ? e.customName : (typeMap[e.type] || e.type.toUpperCase());
-      const amtColor = (e.type === "sale" || e.type === "capital" || e.type === "receive") ? "#047857" : e.type === "payment" ? "#be123c" : e.type === "purchase" ? "#1d4ed8" : "#b45309";
+      const amtColor = (e.type === "sale" || e.type === "capital" || e.type === "receive") ? "#047857" : e.type === "payment" ? "#dc2626" : e.type === "purchase" ? "#1d4ed8" : "#b45309";
       const partyBtn = e.party
         ? `<button type="button" class="person-link" data-action="open-party-statement" data-party="${esc(e.party)}" data-branch="${esc(e.branch)}">🤝 ${esc(e.party)}</button>`
         : "-";
@@ -2499,7 +2571,7 @@
 
     tbody.innerHTML = list.map((sp, idx) => {
       const st = getSupplierAccountStats(sp);
-      const balColor = st.netOursMinusTheirs >= 0 ? "#047857" : "#dc2626";
+      const balClass = st.netOursMinusTheirs >= 0 ? "val-plus" : "val-minus";
       return `<tr>
         <td style="color:#1d4ed8; font-weight:900;">${idx + 1}</td>
         <td>
@@ -2512,7 +2584,7 @@
         <td style="color:#047857; font-weight:800;">🏬 ${esc(sp.branch)}</td>
         <td style="color:#0f766e; font-weight:900;">${fmt(st.givenByParty)}</td>
         <td style="color:#1d4ed8; font-weight:900;">${fmt(st.givenToParty)}</td>
-        <td style="color:${balColor}; font-weight:900;">${formatNetBalance(st.netOursMinusTheirs)}</td>
+        <td class="${balClass}">${formatNetBalance(st.netOursMinusTheirs)}</td>
         <td>
           ${canDeleteAny() ? `<button type="button" class="del-btn" data-action="ask-delete-supplier" data-id="${esc(sp.id)}">✕</button>` : ""}
         </td>
@@ -2552,7 +2624,7 @@
           🏬 ${esc(bi("Branch", "برانچ"))}: <strong>${esc(chosen.branch)}</strong> •
           📥 ${esc(bi("Given In", "اس نے دیا"))}: <strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong> •
           💸 ${esc(bi("Given Out", "ہم نے دیا"))}: <strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong> •
-          ⚖️ ${esc(bi("Balance", "باقی بیلنس"))}: <strong style="color:${st.netOursMinusTheirs >= 0 ? '#047857' : '#dc2626'};">${formatNetBalance(st.netOursMinusTheirs)}</strong>
+          ⚖️ ${esc(bi("Balance", "باقی بیلنس"))}: <strong class="${st.netOursMinusTheirs >= 0 ? 'val-plus' : 'val-minus'}">${formatNetBalance(st.netOursMinusTheirs)}</strong>
         </div>
 
         <div class="field">
@@ -2614,7 +2686,7 @@
           🏬 ${esc(bi("Branch", "برانچ"))}: <strong>${esc(chosen.branch)}</strong> •
           📥 ${esc(bi("Given In", "اس نے دیا"))}: <strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong> •
           💸 ${esc(bi("Given Out", "ہم نے دیا"))}: <strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong> •
-          ⚖️ ${esc(bi("Balance", "باقی بیلنس"))}: <strong style="color:${st.netOursMinusTheirs >= 0 ? '#047857' : '#dc2626'};">${formatNetBalance(st.netOursMinusTheirs)}</strong>
+          ⚖️ ${esc(bi("Balance", "باقی بیلنس"))}: <strong class="${st.netOursMinusTheirs >= 0 ? 'val-plus' : 'val-minus'}">${formatNetBalance(st.netOursMinusTheirs)}</strong>
         </div>
 
         <div class="field">
@@ -2679,8 +2751,8 @@
               <td style="color:#6d28d9; font-weight:900;">${esc(e.customName || (e.type === "receive" ? bi("RECEIVED", "وصولی") : e.type.toUpperCase()))}</td>
               <td style="color:#047857; font-weight:800;">${esc(e.party || "-")}</td>
               <td style="color:#334155;">${esc(e.desc || "-")}</td>
-              <td style="color:#0f766e; font-weight:900;">${recAmt > 0 ? fmt(recAmt) : "-"}</td>
-              <td style="color:#be123c; font-weight:900;">${paidAmt > 0 ? fmt(paidAmt) : "-"}</td>
+              <td style="color:#047857; font-weight:900;">${recAmt > 0 ? "+" + fmt(recAmt) : "-"}</td>
+              <td style="color:#dc2626; font-weight:900;">${paidAmt > 0 ? "-" + fmt(paidAmt) : "-"}</td>
             </tr>
           `;
         }).join("")
@@ -2697,15 +2769,15 @@
           <p>👷‍♂️ ${esc(bi("Staff", "اسٹاف"))}: ${bStaff.length} • 📋 ${esc(bi("Entries", "انٹریز"))}: ${bEntries.length}</p>
         </div>
       </div>
-      <div class="stmt-grid no-print-in-stmt">
+      <div class="stmt-grid">
         <div class="stmt-box c-green"><small>📈 ${esc(bi("Total Sale", "کل سیل"))}</small><strong style="color:#047857;">${fmt(sale)}</strong></div>
         <div class="stmt-box c-blue"><small>🛒 ${esc(bi("Total Purchase", "کل خریداری"))}</small><strong style="color:#1d4ed8;">${fmt(purchase)}</strong></div>
         <div class="stmt-box c-teal"><small>📥 ${esc(bi("Collected In", "کل وصولی"))}</small><strong style="color:#0f766e;">${fmt(receiveIn)}</strong></div>
         <div class="stmt-box c-amber"><small>🧾 ${esc(bi("Expenses & Paid", "خرچہ + پیمنٹ"))}</small><strong style="color:#b45309;">${fmt(expense + paymentOut + cOut)}</strong></div>
       </div>
-      <div class="stmt-box c-purple no-print-in-stmt" style="margin-bottom:14px;">
+      <div class="stmt-box ${profit >= 0 ? 'c-green' : 'c-red'}" style="margin-bottom:14px;">
         <small>💎 ${esc(bi("Profit / Loss", "منافع / نقصان"))}</small>
-        <strong style="color:${profit >= 0 ? '#047857' : '#dc2626'};">${fmt(profit)}</strong>
+        <strong class="${profit >= 0 ? 'val-plus' : 'val-minus'}">${formatSignedSar(profit)}</strong>
       </div>
       <div style="margin-bottom:0;">
         <span class="stmt-section-title no-print-in-stmt">📋 ${esc(branchName)} — ${esc(bi("Branch Ledger", "مکمل تفصیل"))}</span>
@@ -2717,17 +2789,17 @@
                 <th>🏷️ ${esc(bi("TYPE", "قسم"))}</th>
                 <th>👤 ${esc(bi("WHO / PARTY", "نام / پارٹی"))}</th>
                 <th>📝 ${esc(bi("DESC", "تفصیل"))}</th>
-                <th>📥 ${esc(bi("RECEIVED", "وصول شدہ"))}</th>
-                <th>💸 ${esc(bi("PAID", "ادا شدہ"))}</th>
+                <th>📥 ${esc(bi("RECEIVED (+)", "وصول شدہ (+)"))}</th>
+                <th>💸 ${esc(bi("PAID (-)", "ادا شدہ (-)"))}</th>
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
             <tfoot>
               <tr class="stmt-single-total-row">
-                <td colspan="3" style="text-align:left; color:#043927;">${esc(bi("TOTAL", "ٹوٹل"))}</td>
-                <td style="color:#0f766e;">${formatAmountNoCurrency(totalReceivedCol)}</td>
-                <td style="color:#be123c;">${formatAmountNoCurrency(totalPaidCol)}</td>
-                <td><span class="${netBranchFlow >= 0 ? 'stmt-net-plus' : 'stmt-net-minus'}">${formatSignedPlainBalance(netBranchFlow)}</span></td>
+                <td colspan="3" style="text-align:left; color:#043927;">${esc(bi("TOTAL / PROFIT-LOSS", "ٹوٹل / منافع و نقصان"))}</td>
+                <td class="val-plus">+${formatAmountNoCurrency(totalReceivedCol)}</td>
+                <td class="val-minus">-${formatAmountNoCurrency(totalPaidCol)}</td>
+                <td><span class="${profit >= 0 ? 'stmt-net-plus' : 'stmt-net-minus'}">${formatSignedPlainBalance(profit)}</span></td>
               </tr>
             </tfoot>
           </table>
@@ -2762,8 +2834,8 @@
             <tr>
               <td style="color:#0369a1; font-weight:800;">${esc(formatDMY(e.date))}</td>
               <td style="color:#6d28d9; font-weight:900;">${esc(typeLabel)}</td>
-              <td style="color:#0f766e; font-weight:900;">${recAmt > 0 ? formatAmountNoCurrency(recAmt) : "-"}</td>
-              <td style="color:#1d4ed8; font-weight:900;">${paidAmt > 0 ? formatAmountNoCurrency(paidAmt) : "-"}</td>
+              <td style="color:#047857; font-weight:900;">${recAmt > 0 ? "+" + formatAmountNoCurrency(recAmt) : "-"}</td>
+              <td style="color:#dc2626; font-weight:900;">${paidAmt > 0 ? "-" + formatAmountNoCurrency(paidAmt) : "-"}</td>
               <td class="no-print-in-stmt">
                 ${allowEditDel
                   ? `<div style="display:flex; gap:5px;">
@@ -2791,14 +2863,19 @@
         </div>
       </div>
 
+      <div class="stmt-box ${st.netOursMinusTheirs >= 0 ? 'c-green' : 'c-red'}" style="margin-bottom:14px;">
+        <small>⚖️ ${esc(bi("Net Balance (+ / -)", "باقی بیلنس (+ / -)"))}</small>
+        <strong class="${st.netOursMinusTheirs >= 0 ? 'val-plus' : 'val-minus'}">${formatNetBalance(st.netOursMinusTheirs)}</strong>
+      </div>
+
       <div class="table-wrap">
         <table style="min-width:420px;">
           <thead>
             <tr>
               <th>📅 ${esc(bi("DATE", "تاریخ"))}</th>
               <th>🏷️ ${esc(bi("TYPE", "قسم"))}</th>
-              <th>📥 ${esc(bi("RECEIVED", "وصول شدہ"))}</th>
-              <th>💸 ${esc(bi("PAID", "ادا شدہ"))}</th>
+              <th>📥 ${esc(bi("RECEIVED (+)", "وصول شدہ (+)"))}</th>
+              <th>💸 ${esc(bi("PAID (-)", "ادا شدہ (-)"))}</th>
               <th class="no-print-in-stmt">⚙️ ${esc(bi("ACTION", "عمل"))}</th>
             </tr>
           </thead>
@@ -2806,9 +2883,9 @@
           <tfoot>
             <tr class="stmt-single-total-row">
               <td colspan="2" style="text-align:left; color:#043927;">${esc(bi("TOTAL", "ٹوٹل"))}</td>
-              <td style="color:#0f766e;">${formatAmountNoCurrency(st.givenByParty)}</td>
-              <td style="color:#1d4ed8;">${formatAmountNoCurrency(st.givenToParty)}</td>
-              <td class="no-print-in-stmt"><span class="${netSignClass}">${formatSignedPlainBalance(st.netOursMinusTheirs)}</span></td>
+              <td class="val-plus">+${formatAmountNoCurrency(st.givenByParty)}</td>
+              <td class="val-minus">-${formatAmountNoCurrency(st.givenToParty)}</td>
+              <td><span class="${netSignClass}">${formatSignedPlainBalance(st.netOursMinusTheirs)}</span></td>
             </tr>
           </tfoot>
         </table>
@@ -2867,7 +2944,7 @@
               <td style="color:#1d4ed8; font-weight:900;">${fmt(earned)} <span style="color:#475569; font-size:10px;">(${fmt(s.salary)}/${esc(bi("mo", "ماہ"))})</span></td>
               <td style="color:#b45309; font-weight:900;">${lDays} ${esc(bi("days", "دِن"))}</td>
               <td style="color:#6d28d9; font-weight:900;">${fmt(s.taken)}</td>
-              <td style="color:${rem >= 0 ? '#047857' : '#dc2626'}; font-weight:900;">${fmt(rem)}</td>
+              <td class="${rem >= 0 ? 'val-plus' : 'val-minus'}">${formatSignedSar(rem)}</td>
               <td>${canDeleteAny() ? `<button type="button" class="del-btn" data-action="ask-delete-staff" data-id="${esc(s.id)}">🗑️ ${esc(bi("Delete", "ڈیلیٹ"))}</button>` : `<span style="color:#94a3b8; font-size:11px;">🔒</span>`}</td>
             </tr>`;
           }).join("")
@@ -2941,7 +3018,7 @@
           <tr>
             <td style="color:#0369a1; font-weight:800;">${esc(formatDMY(e.date))}</td>
             <td style="color:#1e293b;">${esc(e.desc || bi("Staff Taken / Advance", "اسٹاف لیا ہوا / ایڈوانس"))}</td>
-            <td><strong style="color:#6d28d9; font-weight:900;">${fmt(e.amount)}</strong></td>
+            <td><strong style="color:#dc2626; font-weight:900;">-${fmt(e.amount)}</strong></td>
           </tr>
         `).join("")
       : `<tr><td colspan="3" style="text-align:center; color:#6d28d9; font-weight:800; padding:12px;">${esc(bi(`No taken record for ${person.name}.`, `${person.name} کے نام کی کوئی رقم درج نہیں ہے۔`))}</td></tr>`;
@@ -2958,15 +3035,15 @@
         </div>
       </div>
       <div class="tenure-banner">📅 ${esc(tenure.summaryText)}</div>
-      <div class="stmt-grid no-print-in-stmt">
-        <div class="stmt-box c-blue"><small>💼 ${esc(bi("Total Earned Salary", "کل بنی تنخواہ"))}</small><strong style="color:#1d4ed8;">${fmt(earnedSalary)}</strong></div>
-        <div class="stmt-box c-purple"><small>💸 ${esc(bi("Taken / Advance", "کتنے لیے"))}</small><strong style="color:#6d28d9;">${fmt(taken)}</strong></div>
+      <div class="stmt-grid">
+        <div class="stmt-box c-blue"><small>💼 ${esc(bi("Total Earned Salary", "کل بنی تنخواہ"))}</small><strong style="color:#047857;">+${fmt(earnedSalary)}</strong></div>
+        <div class="stmt-box c-purple"><small>💸 ${esc(bi("Taken / Advance", "کتنے لیے"))}</small><strong style="color:#dc2626;">-${fmt(taken)}</strong></div>
         <div class="stmt-box c-amber"><small>🏖️ ${esc(bi("Total Leaves", "کل چھٹیاں"))}</small><strong style="color:#b45309;">${leaveDays} ${esc(bi("days", "دِن"))}</strong></div>
         <div class="stmt-box c-red"><small>✂️ ${esc(bi("Leave Deduction", "چھٹی کی کٹوتی"))}</small><strong style="color:#dc2626;">-${fmt(leaveCut)}</strong></div>
       </div>
-      <div class="stmt-box c-green no-print-in-stmt" style="margin-bottom:14px;">
-        <small>💵 ${esc(bi("Remaining Balance", "باقی کتنے ہیں"))}</small>
-        <strong style="font-size:28px; color:${remaining >= 0 ? '#047857' : '#dc2626'};">${fmt(remaining)}</strong>
+      <div class="stmt-box ${remaining >= 0 ? 'c-green' : 'c-red'}" style="margin-bottom:14px;">
+        <small>💵 ${esc(bi("Remaining Balance (+ / -)", "باقی کتنے ہیں (+ / -)"))}</small>
+        <strong class="${remaining >= 0 ? 'val-plus' : 'val-minus'}" style="font-size:28px;">${formatSignedSar(remaining)}</strong>
       </div>
       <div class="dates-card no-print-in-stmt">
         <div class="dates-grid">
@@ -3005,7 +3082,7 @@
                 <th>📅 ${esc(bi("DATE", "تاریخ"))}</th>
                 <th>🏖️ ${esc(bi("DAYS", "دِن"))}</th>
                 <th>📝 ${esc(bi("NOTE", "تفصیل"))}</th>
-                <th>✂️ ${esc(bi("CUT", "کٹوتی"))}</th>
+                <th>✂️ ${esc(bi("CUT (-)", "کٹوتی (-)"))}</th>
                 <th class="no-print-in-stmt">✕</th>
               </tr>
             </thead>
@@ -3021,14 +3098,14 @@
               <tr>
                 <th>📅 ${esc(bi("DATE", "تاریخ"))}</th>
                 <th>📝 ${esc(bi("DETAILS", "تفصیل"))}</th>
-                <th>💵 ${esc(bi("AMOUNT", "رقم"))}</th>
+                <th>💵 ${esc(bi("AMOUNT (-)", "رقم (-)"))}</th>
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
             <tfoot>
               <tr class="stmt-single-total-row">
                 <td style="text-align:left; color:#043927;">${esc(bi("TOTAL", "ٹوٹل"))}</td>
-                <td style="color:#6d28d9;">${formatAmountNoCurrency(taken + leaveCut)}</td>
+                <td class="val-minus">-${formatAmountNoCurrency(taken + leaveCut)}</td>
                 <td><span class="${remaining >= 0 ? 'stmt-net-plus' : 'stmt-net-minus'}">${formatSignedPlainBalance(remaining)}</span></td>
               </tr>
             </tfoot>
@@ -3243,7 +3320,7 @@
         box.innerHTML = `🏬 ${esc(bi("Branch", "برانچ"))}: <strong>${esc(sp.branch)}</strong> •
           📥 ${esc(bi("Given In", "اس نے دیا"))}: <strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong> •
           💸 ${esc(bi("Given Out", "ہم نے دیا"))}: <strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong> •
-          ⚖️ ${esc(bi("Balance", "باقی بیلنس"))}: <strong style="color:${st.netOursMinusTheirs >= 0 ? '#047857' : '#dc2626'};">${formatNetBalance(st.netOursMinusTheirs)}</strong>`;
+          ⚖️ ${esc(bi("Balance", "باقی بیلنس"))}: <strong class="${st.netOursMinusTheirs >= 0 ? 'val-plus' : 'val-minus'}">${formatNetBalance(st.netOursMinusTheirs)}</strong>`;
       }
     } else if (ev.target && ev.target.id === "recPartySelect") {
       const sp = state.suppliers.find(item => item.id === ev.target.value);
@@ -3253,7 +3330,7 @@
         box.innerHTML = `🏬 ${esc(bi("Branch", "برانچ"))}: <strong>${esc(sp.branch)}</strong> •
           📥 ${esc(bi("Given In", "اس نے دیا"))}: <strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong> •
           💸 ${esc(bi("Given Out", "ہم نے دیا"))}: <strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong> •
-          ⚖️ ${esc(bi("Balance", "باقی بیلنس"))}: <strong style="color:${st.netOursMinusTheirs >= 0 ? '#047857' : '#dc2626'};">${formatNetBalance(st.netOursMinusTheirs)}</strong>`;
+          ⚖️ ${esc(bi("Balance", "باقی بیلنس"))}: <strong class="${st.netOursMinusTheirs >= 0 ? 'val-plus' : 'val-minus'}">${formatNetBalance(st.netOursMinusTheirs)}</strong>`;
       }
     }
   });
@@ -4021,6 +4098,7 @@
     } catch (e) {}
   }
 
+  setupBackExitGuard();
   setupPWA();
   initFirebase();
   initAuthUI();
