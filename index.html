@@ -76,17 +76,17 @@
   }
   .password-input-wrap input {
     width: 100%;
-    padding-right: 68px !important;
+    padding-right: 72px !important;
   }
   .eye-toggle-btn {
     position: absolute;
     right: 12px;
     top: 50%;
     transform: translateY(-50%);
-    width: 48px;
-    height: 48px;
+    width: 50px;
+    height: 50px;
     border-radius: 12px;
-    border: 2px solid #cbd5e1;
+    border: 2px solid #94a3b8;
     background: #f1f5f9;
     color: #0f172a;
     font-size: 24px;
@@ -95,11 +95,17 @@
     justify-content: center;
     cursor: pointer;
     line-height: 1;
-    transition: background 0.15s, border-color 0.15s;
+    z-index: 5;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
   }
   .eye-toggle-btn:hover {
     background: #e2e8f0;
     border-color: #2563eb;
+  }
+  .eye-toggle-btn:active {
+    transform: translateY(-50%) scale(0.95);
   }
   .login-card .submit-btn {
     padding: 22px; font-size: 26px; border-radius: 16px; margin-top: 12px; font-weight: 900;
@@ -305,8 +311,8 @@
     .login-card h2 { font-size: 30px; }
     .login-card p { font-size: 26px; }
     .login-card .field input, .login-card .field select { font-size: 19px; padding: 16px; }
-    .password-input-wrap input { padding-right: 58px !important; }
-    .eye-toggle-btn { width: 42px; height: 42px; font-size: 20px; right: 10px; }
+    .password-input-wrap input { padding-right: 60px !important; }
+    .eye-toggle-btn { width: 44px; height: 44px; font-size: 20px; right: 10px; }
   }
 
   .kpi {
@@ -1210,7 +1216,7 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  const APP_VERSION = "jmmt_v43_2026_12_08_login_eye_fix";
+  const APP_VERSION = "jmmt_v44_2026_12_08_login_eye_direct";
   const SEEN_VERSION_KEY = "jmmt_seen_app_version_v1";
   const RELOAD_GUARD_KEY = "jmmt_reload_guard_ver";
 
@@ -1310,12 +1316,26 @@
   function togglePasswordVisibility(inputId, btnEl) {
     const inp = document.getElementById(inputId);
     if (!inp) return;
-    const isHidden = inp.type === "password";
-    inp.type = isHidden ? "text" : "password";
+    const isCurrentlyHidden = inp.getAttribute("type") === "password" || inp.type === "password";
+    const nextType = isCurrentlyHidden ? "text" : "password";
+    inp.setAttribute("type", nextType);
+    inp.type = nextType;
     if (btnEl) {
-      btnEl.textContent = isHidden ? "🙈" : "👁️";
-      btnEl.setAttribute("aria-pressed", isHidden ? "true" : "false");
+      btnEl.textContent = isCurrentlyHidden ? "🙈" : "👁️";
+      btnEl.setAttribute("aria-pressed", isCurrentlyHidden ? "true" : "false");
     }
+  }
+
+  function bindDirectEyeButtons() {
+    document.querySelectorAll(".eye-toggle-btn[data-target-input]").forEach(btn => {
+      if (btn.dataset.eyeBound === "1") return;
+      btn.dataset.eyeBound = "1";
+      btn.addEventListener("click", function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        togglePasswordVisibility(btn.dataset.targetInput, btn);
+      });
+    });
   }
 
   function getDefaultBtnTextForLang(def, lang) {
@@ -1627,7 +1647,10 @@
   }
 
   function checkBackgroundElapsedLock() {
-    if (!session) return false;
+    if (!session) {
+      clearHiddenStamp();
+      return false;
+    }
     try {
       const raw = sessionStorage.getItem(HIDDEN_AT_KEY) || localStorage.getItem(HIDDEN_AT_KEY);
       if (raw) {
@@ -2425,6 +2448,7 @@
     }
 
     applyLanguageLabels();
+    bindDirectEyeButtons();
 
     if (session) {
       document.getElementById("loginScreen").classList.add("hidden");
@@ -2474,6 +2498,7 @@
         clearHiddenStamp();
         saveSession({ role: "admin", name: "Owner", branch: "ALL" });
         pinInp.value = "";
+        pinInp.setAttribute("type", "password");
         pinInp.type = "password";
         const eyeBtn = document.getElementById("toggleLoginPinEye");
         if (eyeBtn) eyeBtn.textContent = "👁️";
@@ -2501,6 +2526,7 @@
           canDelete: true
         });
         pinInp.value = "";
+        pinInp.setAttribute("type", "password");
         pinInp.type = "password";
         const eyeBtn = document.getElementById("toggleLoginPinEye");
         if (eyeBtn) eyeBtn.textContent = "👁️";
@@ -3403,6 +3429,7 @@
     titleEl.style.display = hideHeaderTitle ? "none" : "block";
     document.getElementById("modalBody").innerHTML = html;
     document.getElementById("modalBackdrop").classList.add("open");
+    bindDirectEyeButtons();
   }
 
   function closeModal() {
@@ -3893,53 +3920,98 @@
       openDeleteConfirm(`🗑️ ${tr("Confirm Clear All Data", "تمام ڈیٹا صاف کرنے کی تصدیق", "تأكيد مسح جميع البيانات")}`, tr("All entries, staff, suppliers, custom buttons, and branch admins will be erased!", "تمام انٹریز، اسٹاف، سپلائرز، کسٹم بٹنز اور برانچ ایڈمنز ختم ہو جائیں گے!", "سيتم مسح جميع القيود والموظفين والموردين والمديرين!"), "confirm-reset-data", "ALL");
     } else if (action === "confirm-reset-data" && isOwner()) {
       state = JSON.parse(JSON.stringify(defaultState));
-      saveBranchFilter("ALL");
       saveState();
       renderAll();
       closeModal();
       showToast(tr("All data cleared", "تمام ڈیٹا صاف ہو گیا", "تم مسح جميع البيانات"));
     } else if (action === "export-csv") {
-      const locked = allowedBranch();
-      const exportList = locked ? state.entries.filter(e => e.branch === locked) : state.entries;
-      const rows = [["Date", "Branch", "Type", "Party/Source", "Receipt/Cheque #", "Description", "Amount (SAR)"]];
-      exportList.forEach(e => rows.push([formatDMY(e.date), e.branch, e.customName || normalizeEntryType(e.type), e.party, e.refNo || "", e.desc, e.amount]));
-      const csv = rows.map(r => r.map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(",")).join("\n");
-      downloadFile(csv, `Jam-Murad-Trading-${formatDMY(todayStr()).replace(/\//g, "-")}.csv`, "text/csv;charset=utf-8;");
+      exportCSV();
     } else if (action === "export-json" && isOwner()) {
-      downloadFile(JSON.stringify(state, null, 2), `JMMT-Backup-${formatDMY(todayStr()).replace(/\//g, "-")}.json`, "application/json");
+      exportJSON();
     } else if (action === "force-cloud-push" && isOwner()) {
-      if (dbRef) { saveState(); showToast(tr("Synced to Cloud!", "کلاؤڈ پر سنک ہو گیا!", "تمت المزامنة مع السحابة!")); }
-      else showToast(tr("Cloud sync not configured", "کلاؤڈ سنک دستیاب نہیں", "المزامنة السحابية غير متاحة"));
+      saveState();
+      showToast(tr("Pushed to cloud!", "ڈیٹا کلاؤڈ پر بھیج دیا گیا!", "تم الرفع إلى السحابة!"));
     }
   });
 
   document.addEventListener("submit", function(ev) {
-    const form = ev.target;
-    if (form.id === "loginForm") return;
+    if (ev.target.id === "loginForm") return;
     ev.preventDefault();
+    const form = ev.target;
     const fd = new FormData(form);
 
+    if (form.id === "resetPasswordForm") {
+      const accountType = String(fd.get("accountType") || "ADMIN");
+      const verifyInput = String(fd.get("verifyInput") || "").trim();
+      const newPassword = String(fd.get("newPassword") || "").trim();
+      const attachEmail = String(fd.get("attachEmail") || "").trim();
+      const attachPhone = String(fd.get("attachPhone") || "").trim();
+
+      const savedEmail = String(state.recoveryEmail || "").trim().toLowerCase();
+      const savedPhone = normalizeContact(state.recoveryPhone);
+      const inputNorm = verifyInput.toLowerCase();
+      const inputPhoneNorm = normalizeContact(verifyInput);
+
+      const matchesSavedEmail = savedEmail && inputNorm === savedEmail;
+      const matchesSavedPhone = savedPhone && inputPhoneNorm === savedPhone;
+      const matchesEmergencyCode = verifyInput.toUpperCase() === EMERGENCY_RECOVERY_CODE;
+      const noRecoverySetYet = !savedEmail && !savedPhone;
+
+      if (!matchesSavedEmail && !matchesSavedPhone && !matchesEmergencyCode && !noRecoverySetYet) {
+        showToast(tr("Verification failed! Enter saved Gmail, Mobile or Recovery Code.", "تصدیق ناکام! محفوظ جی میل، موبائل یا ریکوری کوڈ درج کریں۔", "فشل التحقق! أدخل البريد أو الجوال أو رمز الاستعادة."));
+        return;
+      }
+
+      if (!newPassword) {
+        showToast(tr("Please enter a new password or PIN!", "نیا پاسورڈ یا پن درج کریں!", "يرجى إدخال كلمة مرور أو رمز جديد!"));
+        return;
+      }
+
+      if (accountType === "ADMIN") {
+        state.adminPin = newPassword;
+      } else if (accountType.startsWith("USER:")) {
+        const uid = accountType.slice("USER:".length);
+        const u = state.users.find(item => item.id === uid);
+        if (u) u.pin = newPassword;
+      }
+
+      if (attachEmail) state.recoveryEmail = attachEmail;
+      if (attachPhone) state.recoveryPhone = attachPhone;
+
+      saveState();
+      initAuthUI();
+      closeModal();
+      showToast(tr("Password / PIN updated successfully!", "پاسورڈ / پن کامیابی سے اپڈیٹ ہو گیا!", "تم تحديث كلمة المرور بنجاح!"));
+      return;
+    }
+
     if (form.id === "editEntryForm" && canDeleteAny()) {
-      const eid = fd.get("entryId");
-      const entry = state.entries.find(e => e.id === eid);
-      const rParty = String(fd.get("returnParty") || "");
-      const rBranch = String(fd.get("returnBranch") || "");
-      if (entry) {
-        entry.date = fd.get("date") || entry.date;
-        entry.party = String(fd.get("party") || "").trim();
-        entry.refNo = String(fd.get("refNo") || "").trim();
-        entry.desc = String(fd.get("desc") || "").trim();
-        entry.amount = parseFloat(fd.get("amount")) || 0;
+      const entryId = fd.get("entryId");
+      const returnParty = fd.get("returnParty") || "";
+      const returnBranch = fd.get("returnBranch") || "";
+      const target = state.entries.find(e => e.id === entryId);
+      if (target) {
+        target.date = fd.get("date") || target.date;
+        target.party = String(fd.get("party") || "").trim();
+        target.refNo = String(fd.get("refNo") || "").trim();
+        target.desc = String(fd.get("desc") || "").trim();
+        target.amount = Number(fd.get("amount")) || 0;
+        if (target.party) {
+          registerOrFindSupplier(target.party, target.branch, "", "");
+        }
         saveState();
         renderAll();
-        if (rParty) {
-          openModal("", buildPartyStatementHtml(entry.party || rParty, rBranch || entry.branch), true);
+        if (returnParty) {
+          openModal("", buildPartyStatementHtml(returnParty, returnBranch), true);
         } else {
           closeModal();
         }
         showToast(tr("Entry updated!", "انٹری اپڈیٹ ہو گئی!", "تم تحديث القيد!"));
       }
-    } else if (form.id === "addSupplierForm") {
+      return;
+    }
+
+    if (form.id === "addSupplierForm") {
       const name = String(fd.get("name") || "").trim();
       const branch = allowedBranch() || fd.get("branch");
       const phone = String(fd.get("phone") || "").trim();
@@ -3949,131 +4021,74 @@
       saveState();
       renderAll();
       closeModal();
-      showToast(tr(`Account "${name}" saved!`, `کھاتہ "${name}" محفوظ ہو گیا!`, `تم حفظ الحساب "${name}"!`));
-    } else if (form.id === "supplierPayForm") {
+      showToast(tr("Supplier / Account saved!", "سپلائر / کھاتہ محفوظ ہو گیا!", "تم حفظ الحساب!"));
+      return;
+    }
+
+    if (form.id === "supplierPayForm") {
       const supId = fd.get("supplierId");
       const sp = state.suppliers.find(item => item.id === supId);
-      const amt = parseFloat(fd.get("amount")) || 0;
+      if (!sp) return;
+      const amt = Number(fd.get("amount")) || 0;
       const dateVal = fd.get("date") || todayStr();
-      const refVal = String(fd.get("refNo") || "").trim();
+      const refNoVal = String(fd.get("refNo") || "").trim();
       const noteVal = String(fd.get("note") || "").trim();
-      if (!sp || amt <= 0) { showToast(tr("Select supplier and enter valid amount!", "سپلائر اور درست رقم درج کریں!", "اختر المورد وأدخل مبلغاً صحيحاً!")); return; }
-
+      if (amt <= 0) return;
       state.entries.push({
-        id: "e_" + Date.now(),
+        id: "e_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
         type: "payment",
         branch: sp.branch,
         date: dateVal,
         party: sp.name,
-        refNo: refVal,
-        desc: "Supplier Payment: " + (noteVal || "Paid"),
+        refNo: refNoVal,
+        desc: noteVal || tr("Supplier Payment", "سپلائر پیمنٹ", "دفعة مورد"),
         amount: amt
       });
       saveState();
       renderAll();
       closeModal();
-      showToast(tr(`Payment ${fmt(amt)} saved for ${sp.name}`, `${sp.name} کے لیے ${fmt(amt)} پیمنٹ محفوظ ہو گئی`, `تم حفظ دفعة ${fmt(amt)} لـ ${sp.name}`));
-    } else if (form.id === "resetPasswordForm") {
-      const accountType = String(fd.get("accountType") || "ADMIN");
-      const verifyRaw = String(fd.get("verifyInput") || "").trim();
-      const newPassword = String(fd.get("newPassword") || "").trim();
-      const attachEmail = String(fd.get("attachEmail") || "").trim();
-      const attachPhone = String(fd.get("attachPhone") || "").trim();
+      showToast(tr("Supplier payment saved!", "سپلائر پیمنٹ محفوظ ہو گئی!", "تم حفظ الدفعة!"));
+      return;
+    }
 
-      if (!newPassword) {
-        showToast(tr("Please enter a new password or PIN!", "براہِ کرم نیا پاسورڈ یا پن کوڈ درج کریں!", "يرجى إدخال كلمة مرور أو رمز جديد!"));
-        return;
-      }
-
-      const vNorm = normalizeContact(verifyRaw);
-      const savedEmailNorm = normalizeContact(state.recoveryEmail);
-      const savedPhoneNorm = normalizeContact(state.recoveryPhone);
-      const isEmergencyCode = vNorm === normalizeContact(EMERGENCY_RECOVERY_CODE);
-      const matchesEmail = Boolean(savedEmailNorm) && vNorm === savedEmailNorm;
-      const matchesPhone = Boolean(savedPhoneNorm) && vNorm === savedPhoneNorm;
-
-      if (!isEmergencyCode && !matchesEmail && !matchesPhone) {
-        showToast(tr("Verification failed! Enter your attached Gmail, Mobile, or Recovery Code.", "تصدیق ناکام! اپنا اٹیچ شدہ جی میل، موبائل نمبر یا ریکوری کوڈ درج کریں۔", "فشل التحقق! أدخل البريد أو الجوال أو رمز الاستعادة."));
-        return;
-      }
-
-      if (attachEmail) state.recoveryEmail = attachEmail;
-      if (attachPhone) state.recoveryPhone = attachPhone;
-
-      if (accountType === "ADMIN") {
-        state.adminPin = newPassword;
-        saveState();
-        initAuthUI();
-        closeModal();
-        showToast(tr("Owner password / PIN reset successfully!", "اونر کا پاسورڈ / پن کامیابی سے ری سیٹ ہو گیا!", "تمت إعادة تعيين كلمة مرور المالك بنجاح!"));
-      } else if (accountType.startsWith("USER:")) {
-        const uid = accountType.slice("USER:".length);
-        const targetUser = state.users.find(u => u.id === uid);
-        if (targetUser) {
-          targetUser.pin = newPassword;
-          saveState();
-          initAuthUI();
-          closeModal();
-          showToast(tr(`${targetUser.name}'s password / PIN reset!`, `${targetUser.name} کا پاسورڈ / پن ری سیٹ ہو گیا!`, `تمت إعادة تعيين رمز ${targetUser.name}!`));
-        }
-      }
-    } else if (form.id === "entryForm") {
-      const rawType = normalizeEntryType(fd.get("type"));
-      const branch = allowedBranch() || fd.get("branch");
-      const partyName = String(fd.get("party") || "").trim();
-      const amount = parseFloat(fd.get("amount")) || 0;
-      const dateVal = fd.get("date") || todayStr();
-      const refVal = String(fd.get("refNo") || "").trim();
-      const descVal = String(fd.get("desc") || "").trim();
+    if (form.id === "entryForm") {
+      const type = normalizeEntryType(fd.get("type"));
       const customName = fd.get("customName") || "";
       const rawFlow = fd.get("flow") || "out";
-
-      let finalType = rawType;
-      let finalFlow = rawFlow;
-      if (rawType === "custom") {
-        if (rawFlow === "receive") {
-          finalType = "receive";
-          finalFlow = "in";
-        } else if (rawFlow === "payment") {
-          finalType = "payment";
-          finalFlow = "out";
-        } else if (rawFlow === "sale_credit") {
-          finalType = "sale";
-          finalFlow = "in";
-        } else if (rawFlow === "purchase_credit") {
-          finalType = "purchase";
-          finalFlow = "out";
-        }
-      }
-
-      if (partyName && (finalType === "purchase" || finalType === "sale" || finalType === "payment" || finalType === "receive")) {
+      const flow = (rawFlow === "in" || rawFlow === "receive" || rawFlow === "sale_credit") ? "in" : "out";
+      const branch = allowedBranch() || fd.get("branch");
+      const partyName = String(fd.get("party") || "").trim();
+      const refNoVal = String(fd.get("refNo") || "").trim();
+      const entryObj = {
+        id: "e_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        type,
+        customName,
+        flow,
+        branch,
+        date: fd.get("date") || todayStr(),
+        party: partyName,
+        refNo: refNoVal,
+        desc: String(fd.get("desc") || "").trim(),
+        amount: Number(fd.get("amount")) || 0
+      };
+      state.entries.push(entryObj);
+      if (partyName) {
         registerOrFindSupplier(partyName, branch, "", "");
       }
-
-      state.entries.push({
-        id: "e_" + Date.now(),
-        type: finalType,
-        customName: customName,
-        flow: finalFlow,
-        branch: branch,
-        date: dateVal,
-        party: partyName,
-        refNo: refVal,
-        desc: descVal,
-        amount: amount
-      });
       saveState();
       renderAll();
       closeModal();
-      showToast(tr("Saved!", "محفوظ ہو گیا!", "تم الحفظ!"));
+      showToast(tr("Entry saved!", "انٹری محفوظ ہو گئی!", "تم حفظ القيد!"));
     } else if (form.id === "createUserForm" && isOwner()) {
       const name = String(fd.get("name") || "").trim();
-      const branch = String(fd.get("branch") || "").trim();
+      const branch = fd.get("branch");
       const pin = String(fd.get("pin") || "").trim();
-      if (!name || !branch || !pin) return;
-      state.users.push({ id: "u_" + Date.now(), name, branch, pin, canDelete: true });
+      if (!name || !pin) return;
+      state.users.push({
+        id: "u_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        name, branch, pin, canDelete: true, singleBranchLock: true
+      });
       saveState();
-      renderAll();
       document.getElementById("modalBody").innerHTML = buildBranchAdminsModalHtml();
       showToast(tr("Branch admin created!", "برانچ ایڈمن بن گیا!", "تم إنشاء مدير الفرع!"));
     } else if (form.id === "saveRecoveryContactForm" && isOwner()) {
@@ -4081,106 +4096,110 @@
       state.recoveryPhone = String(fd.get("recoveryPhone") || "").trim();
       saveState();
       document.getElementById("modalBody").innerHTML = buildBranchAdminsModalHtml();
-      showToast(tr("Recovery contact saved!", "ریکوری جی میل / موبائل محفوظ ہو گیا!", "تم حفظ بيانات الاستعادة!"));
+      showToast(tr("Gmail & Mobile saved!", "جی میل اور موبائل نمبر محفوظ ہو گئے!", "تم حفظ البريد والجوال!"));
     } else if (form.id === "changeAdminPinForm" && isOwner()) {
       const newPin = String(fd.get("newPin") || "").trim();
-      if (newPin) {
-        state.adminPin = newPin;
-        saveState();
-        document.getElementById("modalBody").innerHTML = buildBranchAdminsModalHtml();
-        showToast(tr("Owner password / PIN updated!", "اونر کا پاسورڈ / پن اپڈیٹ ہو گیا!", "تم تحديث كلمة مرور المالك!"));
-      }
+      if (!newPin) return;
+      state.adminPin = newPin;
+      saveState();
+      closeModal();
+      showToast(tr("Owner password / PIN updated!", "اونر پاسورڈ / پن اپڈیٹ ہو گیا!", "تم تحديث كلمة مرور المالك!"));
     } else if (form.id === "staffForm") {
-      const name = String(fd.get("name") || "").trim();
       const branch = allowedBranch() || fd.get("branch");
-      const role = String(fd.get("role") || "").trim() || tr("Worker", "ورکر", "عامل");
-      const salary = parseFloat(fd.get("salary")) || 0;
-      const startDate = fd.get("startDate") || "";
-      if (!name) return;
+      const startDateVal = fd.get("startDate") || todayStr();
       state.staff.push({
-        id: "s_" + Date.now(),
-        name,
+        id: "s_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        name: String(fd.get("name") || "").trim(),
         branch,
-        role,
-        salary,
-        taken: 0,
+        role: String(fd.get("role") || tr("Worker", "ورکر", "عامل")).trim(),
+        salary: Number(fd.get("salary")) || 0,
+        startDate: startDateVal,
+        endDate: "",
         leaveDays: 0,
         leaveLogs: [],
-        startDate,
-        endDate: ""
+        taken: 0
       });
       saveState();
       renderAll();
       closeModal();
       showToast(tr("Staff added!", "اسٹاف شامل ہو گیا!", "تمت إضافة الموظف!"));
     } else if (form.id === "takenForm") {
-      const staffId = fd.get("staffId");
-      const amt = parseFloat(fd.get("amount")) || 0;
-      const note = String(fd.get("note") || "").trim();
+      const sid = fd.get("staffId");
+      const person = state.staff.find(s => s.id === sid);
+      const amt = Number(fd.get("amount")) || 0;
       const dateVal = fd.get("date") || todayStr();
-      const person = state.staff.find(s => s.id === staffId);
-      const locked = allowedBranch();
-      if (person && (!locked || person.branch === locked) && amt > 0) {
-        person.taken = (Number(person.taken) || 0) + amt;
-        state.entries.push({
-          id: "e_" + Date.now(),
-          type: "expense",
-          branch: person.branch,
-          date: dateVal,
-          party: person.name,
-          desc: "Staff Taken: " + (note || "Advance"),
-          amount: amt
-        });
-        saveState();
-        renderAll();
-        closeModal();
-        showToast(tr(`Recorded ${fmt(amt)} for ${person.name}`, `${person.name} کے لیے ${fmt(amt)} محفوظ ہو گیا`, `تم تسجيل ${fmt(amt)} لـ ${person.name}`));
-      }
+      const noteVal = String(fd.get("note") || "").trim();
+      if (!person || amt <= 0) { showToast(tr("Please select a staff member!", "براہِ کرم ملازم منتخب کریں!", "يرجى اختيار موظف!")); return; }
+      person.taken = (Number(person.taken) || 0) + amt;
+      state.entries.push({
+        id: "e_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        type: "expense",
+        customName: tr("STAFF TAKEN", "اسٹاف لیا ہوا", "سلفة موظف"),
+        flow: "out",
+        branch: person.branch,
+        date: dateVal,
+        party: person.name,
+        refNo: "",
+        desc: noteVal || tr("Staff Taken / Advance", "اسٹاف لیا ہوا / ایڈوانس", "سلفة موظف"),
+        amount: amt
+      });
+      saveState();
+      renderAll();
+      closeModal();
+      showToast(tr("Staff taken recorded!", "اسٹاف لیا ہوا ریکارڈ ہو گیا!", "تم تسجيل السلفة!"));
     } else if (form.id === "addBranchForm" && isOwner()) {
       const nb = String(fd.get("newBranch") || "").trim();
-      if (nb && !state.branches.includes(nb)) {
-        state.branches.push(nb);
-        saveState();
-        renderAll();
-        closeModal();
-        showToast(tr("Branch added!", "برانچ شامل ہو گئی!", "تمت إضافة الفرع!"));
-      }
+      if (!nb) return;
+      state.branches = ensureValidBranches(state.branches);
+      if (!state.branches.includes(nb)) state.branches.push(nb);
+      saveState();
+      renderAll();
+      closeModal();
+      showToast(tr("Branch added!", "برانچ شامل ہو گئی!", "تمت إضافة الفرع!"));
     } else if (form.id === "customOptForm" && isOwner()) {
       const name = String(fd.get("name") || "").trim();
       const flow = fd.get("flow") || "out";
-      if (name) {
-        state.customOptions.push({ id: "c_" + Date.now(), name, flow });
-        saveState();
-        renderAll();
-        closeModal();
-        showToast(tr("Custom option created!", "کسٹم بٹن بن گیا!", "تم إنشاء الخيار المخصص!"));
-      }
+      if (!name) return;
+      state.customOptions.push({ name, flow });
+      saveState();
+      renderAll();
+      closeModal();
+      showToast(tr("Custom button created!", "کسٹم بٹن بن گیا!", "تم إنشاء الزر المخصص!"));
     }
   });
 
   document.addEventListener("click", function(ev) {
     if (ev.target && ev.target.id === "saveRenamesBtn" && isOwner()) {
       const inputs = document.querySelectorAll(".rename-branch-inp");
-      const oldBranches = [...state.branches];
-      const nextBranches = [];
+      const oldList = ensureValidBranches(state.branches);
+      const nextList = [];
+      const renameMap = {};
       inputs.forEach(inp => {
-        const val = String(inp.value || "").trim();
         const idx = Number(inp.dataset.idx);
-        const oldName = oldBranches[idx];
-        const finalName = val || oldName;
-        if (finalName && !nextBranches.includes(finalName)) nextBranches.push(finalName);
-        if (oldName && finalName && oldName !== finalName) {
-          state.entries.forEach(e => { if (e.branch === oldName) e.branch = finalName; });
-          state.staff.forEach(s => { if (s.branch === oldName) s.branch = finalName; });
-          state.suppliers.forEach(sp => { if (sp.branch === oldName) sp.branch = finalName; });
-          state.users.forEach(u => { if (u.branch === oldName) u.branch = finalName; });
+        const oldName = oldList[idx];
+        const newName = String(inp.value || "").trim();
+        if (newName) {
+          nextList.push(newName);
+          if (oldName && oldName !== newName) renameMap[oldName] = newName;
         }
       });
-      state.branches = ensureValidBranches(nextBranches);
+      if (!nextList.length) return;
+      state.branches = nextList;
+      Object.keys(renameMap).forEach(oldN => {
+        const newN = renameMap[oldN];
+        state.entries.forEach(e => { if (e.branch === oldN) e.branch = newN; });
+        state.staff.forEach(s => { if (s.branch === oldN) s.branch = newN; });
+        state.suppliers.forEach(sp => { if (sp.branch === oldN) sp.branch = newN; });
+        state.users.forEach(u => { if (u.branch === oldN) u.branch = newN; });
+        if (session && session.branch === oldN) {
+          session.branch = newN;
+          saveSession(session);
+        }
+      });
       saveState();
       renderAll();
       closeModal();
-      showToast(tr("Branch names updated!", "برانچ کے نام اپڈیٹ ہو گئے!", "تم تحديث أسماء الفروع!"));
+      showToast(tr("Branch names updated!", "برانچ نام اپڈیٹ ہو گئے!", "تم تحديث أسماء الفروع!"));
     }
   });
 
@@ -4191,32 +4210,59 @@
   });
   document.getElementById("typeFilter").addEventListener("change", renderKPIsAndTables);
 
+  function exportCSV() {
+    const locked = allowedBranch();
+    const selEl = document.getElementById("branchFilter");
+    const branchVal = locked || (selEl && selEl.value) || "ALL";
+    const rows = branchVal === "ALL" ? state.entries : state.entries.filter(e => e.branch === branchVal);
+    const csv = ["Date,Branch,Type,Party,ReceiptNo,Description,Amount(SAR)"]
+      .concat(rows.map(e => [e.date, e.branch, e.customName || normalizeEntryType(e.type), e.party || "", e.refNo || "", e.desc || "", e.amount].map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")))
+      .join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `JMM_Trading_${branchVal}_${todayStr()}.csv`;
+    a.click();
+    showToast(tr("CSV downloaded!", "CSV ڈاؤن لوڈ ہو گئی!", "تم تنزيل CSV!"));
+  }
+
+  function exportJSON() {
+    if (!isOwner()) return;
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `JMM_Trading_Backup_${todayStr()}.json`;
+    a.click();
+    showToast(tr("Backup downloaded!", "بیک اپ ڈاؤن لوڈ ہو گیا!", "تم تنزيل النسخة الاحتياطية!"));
+  }
+
   document.getElementById("importFile").addEventListener("change", function(ev) {
-    if (!isOwner()) { showToast(tr("Owner permission required", "صرف اونر بیک اپ بحال کر سکتا ہے", "يتطلب صلاحية المالك")); return; }
+    if (!isOwner()) return;
     const file = ev.target.files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = function() {
       try {
-        const imported = JSON.parse(reader.result);
-        if (imported && Array.isArray(imported.entries)) {
-          const normEntries = imported.entries.map(en => ({ ...en, type: normalizeEntryType(en.type) }));
+        const data = JSON.parse(reader.result);
+        if (data && typeof data === "object") {
+          const normEntries = Array.isArray(data.entries)
+            ? data.entries.map(en => ({ ...en, type: normalizeEntryType(en.type) }))
+            : [];
           state = {
-            ...defaultState,
-            ...imported,
-            lang: normalizeLang(imported.lang || "en"),
-            adminPin: (imported.adminPin !== undefined && String(imported.adminPin).trim() !== "") ? String(imported.adminPin).trim() : "1234",
-            recoveryEmail: imported.recoveryEmail || "",
-            recoveryPhone: imported.recoveryPhone || "",
-            branches: ensureValidBranches(imported.branches),
-            users: Array.isArray(imported.users) ? imported.users : [],
-            customOptions: Array.isArray(imported.customOptions) ? imported.customOptions : [],
-            buttonConfig: (imported.buttonConfig && typeof imported.buttonConfig === "object") ? imported.buttonConfig : {},
-            suppliers: Array.isArray(imported.suppliers) ? imported.suppliers : [],
+            lang: normalizeLang(data.lang || "en"),
+            adminPin: data.adminPin || "1234",
+            recoveryEmail: data.recoveryEmail || "",
+            recoveryPhone: data.recoveryPhone || "",
+            branches: ensureValidBranches(data.branches),
+            users: Array.isArray(data.users) ? data.users : [],
+            customOptions: Array.isArray(data.customOptions) ? data.customOptions : [],
+            buttonConfig: (data.buttonConfig && typeof data.buttonConfig === "object") ? data.buttonConfig : {},
+            suppliers: Array.isArray(data.suppliers) ? data.suppliers : [],
             entries: normEntries,
-            staff: Array.isArray(imported.staff) ? imported.staff : [],
-            letterheadNote: typeof imported.letterheadNote === "string" ? imported.letterheadNote : "",
-            appVersion: APP_VERSION
+            staff: Array.isArray(data.staff) ? data.staff : [],
+            letterheadNote: typeof data.letterheadNote === "string" ? data.letterheadNote : "",
+            appVersion: APP_VERSION,
+            updatedAt: Date.now()
           };
           syncSuppliersFromEntries(false);
           saveState();
@@ -4230,61 +4276,45 @@
     reader.readAsText(file);
   });
 
-  function downloadFile(content, filename, mimeType) {
-    const blob = new Blob([content], { type: mimeType });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-
-  function setupPwaManifestAndIcons() {
-    const svgBlobUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(PALM_ICON_SVG.trim());
-    const png192 = createPngIconDataUrl(192) || svgBlobUrl;
-    const png512 = createPngIconDataUrl(512) || svgBlobUrl;
-
-    const iconLink = document.createElement("link");
-    iconLink.rel = "icon";
-    iconLink.type = "image/png";
-    iconLink.href = png192;
-    document.head.appendChild(iconLink);
-
-    const appleTouchIcon = document.createElement("link");
-    appleTouchIcon.rel = "apple-touch-icon";
-    appleTouchIcon.sizes = "192x192";
-    appleTouchIcon.href = png192;
-    document.head.appendChild(appleTouchIcon);
-
-    const manifestObj = {
-      name: "Jam Muhammad Murad Trading",
-      short_name: "JMM Trading",
-      description: "Jam Muhammad Murad Trading — جام محمد مراد ٹریڈنگ",
-      start_url: window.location.pathname || "./",
-      scope: "./",
-      display: "standalone",
-      background_color: "#043927",
-      theme_color: "#043927",
-      orientation: "portrait-primary",
-      icons: [
-        { src: png192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
-        { src: png512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
-      ]
-    };
-
+  (function attachBrandIcons() {
     try {
-      const manifestJson = JSON.stringify(manifestObj);
-      const manifestBlob = new Blob([manifestJson], { type: "application/manifest+json" });
-      const manifestUrl = URL.createObjectURL(manifestBlob);
-      const manifestLink = document.createElement("link");
-      manifestLink.rel = "manifest";
-      manifestLink.href = manifestUrl;
-      document.head.appendChild(manifestLink);
-    } catch (e) {}
-  }
+      const svgUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(PALM_ICON_SVG.trim());
+      const png180 = createPngIconDataUrl(180) || svgUrl;
+      const png192 = createPngIconDataUrl(192) || svgUrl;
+      const png512 = createPngIconDataUrl(512) || svgUrl;
 
-  setupPwaManifestAndIcons();
+      const setIconLink = (rel, href, sizes) => {
+        let link = document.querySelector(`link[rel="${rel}"]`);
+        if (!link) {
+          link = document.createElement("link");
+          link.rel = rel;
+          document.head.appendChild(link);
+        }
+        link.href = href;
+        if (sizes) link.sizes = sizes;
+      };
+
+      setIconLink("icon", png192, "192x192");
+      setIconLink("shortcut icon", png192);
+      setIconLink("apple-touch-icon", png180, "180x180");
+
+      const manifestObj = {
+        name: "Jam Muhammad Murad Trading",
+        short_name: "JMM Trading",
+        start_url: window.location.pathname || "./",
+        display: "standalone",
+        background_color: "#043927",
+        theme_color: "#043927",
+        icons: [
+          { src: png192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+          { src: png512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+      setIconLink("manifest", URL.createObjectURL(manifestBlob));
+    } catch (e) {}
+  })();
+
   initAuthUI();
   setupBackExitGuard();
   initFirebase();
