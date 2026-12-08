@@ -65,7 +65,8 @@
   .login-card .field label { font-size: 23px; font-weight: 900; margin-bottom: 10px; color: #1d4ed8; }
   .login-card .field input,
   .login-card .field select {
-    padding: 20px 22px; font-size: 25px; border-radius: 16px; border: 2px solid #94a3b8; font-weight: 700;
+    padding: 20px 22px; font-size: 23px; border-radius: 16px; border: 2px solid #94a3b8; font-weight: 800;
+    color: #0f172a; background-color: #ffffff;
   }
   .login-card .submit-btn {
     padding: 22px; font-size: 26px; border-radius: 16px; margin-top: 12px; font-weight: 900;
@@ -268,6 +269,9 @@
     .brand p { font-size: 24px; }
     .top-nav-label { font-size: 14px; }
     .top-nav-ico { width: 40px; height: 40px; font-size: 22px; }
+    .login-card h2 { font-size: 30px; }
+    .login-card p { font-size: 26px; }
+    .login-card .field input, .login-card .field select { font-size: 19px; padding: 16px; }
   }
 
   .kpi {
@@ -833,7 +837,7 @@
 <div id="toast" class="toast">Welcome</div>
 <div id="statementPrintArea"></div>
 
-<!-- Login / PIN Overlay (Fixed English + Urdu Banner) -->
+<!-- Login / PIN Overlay (Fixed English + Urdu Banner, Locked by Default) -->
 <div id="loginScreen" class="login-screen">
   <div class="login-card">
     <div class="login-logo">🌴</div>
@@ -842,7 +846,11 @@
     <form id="loginForm">
       <div class="field">
         <label id="lblLoginAccount">🔐 Select Account / Branch</label>
-        <select id="loginUserSelect" required></select>
+        <select id="loginUserSelect" required>
+          <option value="ADMIN">👑 Super Admin / Owner (All Branches)</option>
+          <option value="SINGLE_BRANCH:Wholesale Market">🏬 Single Branch Only — Wholesale Market</option>
+          <option value="SINGLE_BRANCH:Date Orchard">🏬 Single Branch Only — Date Orchard</option>
+        </select>
       </div>
       <div class="field">
         <label id="lblLoginPin">🔑 Enter Password / PIN</label>
@@ -1164,7 +1172,7 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  const APP_VERSION = "jmmt_v40_2026_12_08_three_langs_fixed_banner_statement_header";
+  const APP_VERSION = "jmmt_v41_2026_12_08_locked_dropdown_fix";
   const SEEN_VERSION_KEY = "jmmt_seen_app_version_v1";
   const RELOAD_GUARD_KEY = "jmmt_reload_guard_ver";
 
@@ -1186,7 +1194,8 @@
   const LINK_LOCK_USER_KEY = "jmmt_link_locked_user_v1";
   const BACKGROUND_LOCK_MS = 30 * 1000;
 
-  // Separate labels for English ("en"), Urdu ("ur"), and Arabic ("ar")
+  const DEFAULT_BRANCHES = ["Wholesale Market", "Date Orchard"];
+
   const BUTTON_DEFAULTS = [
     { key: "nav_home", group: "nav", icon: "🏡", en: "Home", ur: "ہوم", ar: "الرئيسية" },
     { key: "nav_suppliers", group: "nav", icon: "🤝", en: "Suppliers", ur: "سپلائرز", ar: "الموردون" },
@@ -1215,7 +1224,7 @@
     adminPin: "1234",
     recoveryEmail: "",
     recoveryPhone: "",
-    branches: ["Wholesale Market", "Date Orchard"],
+    branches: [...DEFAULT_BRANCHES],
     users: [],
     customOptions: [],
     buttonConfig: {},
@@ -1237,6 +1246,12 @@
   let bgLockTimer = null;
   let isIntentionalReload = false;
 
+  function ensureValidBranches(list) {
+    if (!Array.isArray(list)) return [...DEFAULT_BRANCHES];
+    const clean = list.map(b => String(b || "").trim()).filter(Boolean);
+    return clean.length ? clean : [...DEFAULT_BRANCHES];
+  }
+
   function normalizeLang(val) {
     if (val === "ur" || val === "ar" || val === "en") return val;
     return "en";
@@ -1247,7 +1262,6 @@
     return typeVal;
   }
 
-  // Strictly single-language output: English ONLY when "en", Urdu ONLY when "ur", Arabic ONLY when "ar"
   function tr(en, ur, ar) {
     const lang = normalizeLang(state.lang);
     if (lang === "ur") return ur;
@@ -1329,7 +1343,6 @@
   }
 
   function buildButtonManagerModalHtml() {
-    const lang = normalizeLang(state.lang);
     const cardsHtml = BUTTON_DEFAULTS.map(def => {
       const s = getBtnSetting(def.key);
       const groupBadge = s.group === "nav" ? tr("Top Menu / Icon", "اوپر مینو / آئیکون", "القائمة / الأيقونة") : tr("Action Button", "ایکشن بٹن", "زر الإجراء");
@@ -1501,7 +1514,8 @@
         try { sessionStorage.setItem(LINK_LOCK_USER_KEY, qUser); } catch (e) {}
         return qUser;
       }
-      return String(sessionStorage.getItem(LINK_LOCK_USER_KEY) || "").trim();
+      try { sessionStorage.removeItem(LINK_LOCK_USER_KEY); } catch (e) {}
+      return "";
     } catch (e) {
       return "";
     }
@@ -1510,14 +1524,15 @@
   function getSharedLinkBranchInfo() {
     const uid = getSharedLinkUser();
     if (!uid) return null;
+    const branches = ensureValidBranches(state.branches);
     const matchedUser = state.users.find(u => u.id === uid);
     if (matchedUser && matchedUser.branch) {
       return { userId: matchedUser.id, userName: matchedUser.name, branch: matchedUser.branch };
     }
-    if (state.branches.includes(uid)) {
+    if (branches.includes(uid)) {
       return { userId: "", userName: uid, branch: uid };
     }
-    return { userId: uid, userName: "Branch Admin", branch: state.branches[0] || "" };
+    return { userId: uid, userName: "Branch Admin", branch: branches[0] };
   }
 
   function loadSavedBranchFilter() {
@@ -1709,7 +1724,7 @@
               adminPin: remote.adminPin || state.adminPin || "1234",
               recoveryEmail: remote.recoveryEmail || state.recoveryEmail || "",
               recoveryPhone: remote.recoveryPhone || state.recoveryPhone || "",
-              branches: Array.isArray(remote.branches) && remote.branches.length ? remote.branches : [...defaultState.branches],
+              branches: ensureValidBranches(remote.branches),
               users: Array.isArray(remote.users) ? remote.users : [],
               customOptions: Array.isArray(remote.customOptions) ? remote.customOptions : [],
               buttonConfig: (remote.buttonConfig && typeof remote.buttonConfig === "object") ? remote.buttonConfig : (state.buttonConfig || {}),
@@ -1771,7 +1786,7 @@
         adminPin: parsed.adminPin || "1234",
         recoveryEmail: parsed.recoveryEmail || "",
         recoveryPhone: parsed.recoveryPhone || "",
-        branches: Array.isArray(parsed.branches) && parsed.branches.length ? parsed.branches : [...defaultState.branches],
+        branches: ensureValidBranches(parsed.branches),
         users: Array.isArray(parsed.users) ? parsed.users : [],
         customOptions: Array.isArray(parsed.customOptions) ? parsed.customOptions : [],
         buttonConfig: (parsed.buttonConfig && typeof parsed.buttonConfig === "object") ? parsed.buttonConfig : {},
@@ -1788,6 +1803,7 @@
   }
 
   function saveState() {
+    state.branches = ensureValidBranches(state.branches);
     state.appVersion = APP_VERSION;
     state.updatedAt = Date.now();
     try {
@@ -1805,6 +1821,7 @@
     const cleanName = String(name || "").trim();
     if (!cleanName) return null;
     if (!Array.isArray(state.suppliers)) state.suppliers = [];
+    const branches = ensureValidBranches(state.branches);
     const existing = state.suppliers.find(sp =>
       String(sp.name || "").trim().toLowerCase() === cleanName.toLowerCase() &&
       (!branchName || sp.branch === branchName)
@@ -1817,7 +1834,7 @@
     const created = {
       id: "sup_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
       name: cleanName,
-      branch: branchName || state.branches[0] || "Wholesale Market",
+      branch: branchName || branches[0],
       phone: String(phone || "").trim(),
       note: String(note || "").trim()
     };
@@ -1827,6 +1844,7 @@
 
   function syncSuppliersFromEntries(shouldSave) {
     if (!Array.isArray(state.suppliers)) state.suppliers = [];
+    const branches = ensureValidBranches(state.branches);
     let added = false;
     state.entries.forEach(e => {
       if (!e.party) return;
@@ -1839,7 +1857,7 @@
           state.suppliers.push({
             id: "sup_" + Date.now() + "_" + Math.floor(Math.random() * 100000),
             name: String(e.party).trim(),
-            branch: e.branch || state.branches[0] || "Wholesale Market",
+            branch: e.branch || branches[0],
             phone: "",
             note: ""
           });
@@ -2057,7 +2075,6 @@
     return getStaffEarnedSalary(person) - (Number(person.taken) || 0) - getStaffLeaveDeduction(person);
   }
 
-  // Matches main screen fixed banner (large palm icon + English & Urdu company name)
   function buildStatementTopGreenBanner() {
     return `
       <div class="stmt-top-green-banner">
@@ -2199,6 +2216,7 @@
   }
 
   function buildBranchAdminsModalHtml() {
+    const branches = ensureValidBranches(state.branches);
     const userRows = state.users.length
       ? state.users.map(u => `
           <div style="border:1.5px solid #93c5fd; border-radius:11px; padding:11px; margin-bottom:10px; background:#f8fafc;">
@@ -2234,7 +2252,7 @@
         </div>
         <div class="field">
           <label>🏬 ${esc(tr("Assign Single Branch", "صرف ایک برانچ منتخب کریں", "تعيين فرع واحد"))}</label>
-          <select name="branch" required>${state.branches.map(b => `<option value="${esc(b)}">🏬 ${esc(b)}</option>`).join("")}</select>
+          <select name="branch" required>${branches.map(b => `<option value="${esc(b)}">🏬 ${esc(b)}</option>`).join("")}</select>
         </div>
         <div class="field">
           <label>🔑 ${esc(tr("Set Branch Password / PIN", "برانچ پاسورڈ یا پن سیٹ کریں", "تعيين كلمة مرور أو رمز الفرع"))}</label>
@@ -2325,18 +2343,23 @@
   function initAuthUI() {
     const sel = document.getElementById("loginUserSelect");
     const linkInfo = getSharedLinkBranchInfo();
+    const branches = ensureValidBranches(state.branches);
+    state.branches = branches;
 
-    if (linkInfo && linkInfo.branch) {
-      sel.innerHTML = `<option value="SINGLE_BRANCH:${esc(linkInfo.branch)}">🏬 ${esc(linkInfo.branch)} (${esc(tr("Locked Branch", "برانچ لاک", "فرع مقفل"))})</option>`;
-      sel.value = `SINGLE_BRANCH:${linkInfo.branch}`;
-      sel.disabled = true;
-    } else {
-      let opts = `<option value="ADMIN">👑 ${esc(tr("Super Admin / Owner (All Branches)", "سپر ایڈمن / اونر (تمام برانچز)", "المدير العام / المالك (كل الفروع)"))}</option>`;
-      state.branches.forEach(bName => {
-        opts += `<option value="SINGLE_BRANCH:${esc(bName)}">🏬 ${esc(tr("Single Branch Only", "صرف ایک برانچ", "فرع واحد فقط"))} — ${esc(bName)}</option>`;
-      });
-      sel.innerHTML = opts;
-      sel.disabled = false;
+    if (sel) {
+      if (linkInfo && linkInfo.branch) {
+        sel.innerHTML = `<option value="SINGLE_BRANCH:${esc(linkInfo.branch)}">🏬 ${esc(linkInfo.branch)} (${esc(tr("Locked Branch", "برانچ لاک", "فرع مقفل"))})</option>`;
+        sel.value = `SINGLE_BRANCH:${linkInfo.branch}`;
+        sel.disabled = true;
+      } else {
+        let opts = `<option value="ADMIN">👑 ${esc(tr("Super Admin / Owner (All Branches)", "سپر ایڈمن / اونر (تمام برانچز)", "المدير العام / المالك (كل الفروع)"))}</option>`;
+        branches.forEach(bName => {
+          opts += `<option value="SINGLE_BRANCH:${esc(bName)}">🏬 ${esc(tr("Single Branch Only", "صرف ایک برانچ", "فرع واحد فقط"))} — ${esc(bName)}</option>`;
+        });
+        sel.innerHTML = opts;
+        sel.value = "ADMIN";
+        sel.disabled = false;
+      }
     }
 
     applyLanguageLabels();
@@ -2372,7 +2395,7 @@
 
   document.getElementById("loginForm").addEventListener("submit", function(ev) {
     ev.preventDefault();
-    const userVal = document.getElementById("loginUserSelect").value;
+    const userVal = document.getElementById("loginUserSelect").value || "ADMIN";
     const pinVal = document.getElementById("loginPinInput").value.trim();
     const linkInfo = getSharedLinkBranchInfo();
 
@@ -2395,7 +2418,7 @@
         ? state.users.find(u => u.id === linkInfo.userId && pinVal === String(u.pin || "").trim())
         : state.users.find(u => u.branch === bName && pinVal === String(u.pin || "").trim());
 
-      if (pinVal === String(state.adminPin || "").trim() || matchedBranchUser) {
+      if (pinVal === String(state.adminPin || "1234").trim() || matchedBranchUser) {
         clearHiddenStamp();
         saveBranchFilter(bName);
         saveSession({
@@ -2418,6 +2441,7 @@
 
   function renderAll() {
     if (!session) return;
+    state.branches = ensureValidBranches(state.branches);
     applyActiveViewUI(false);
     syncSuppliersFromEntries(false);
     renderBranchFilter();
@@ -2432,6 +2456,7 @@
   function renderBranchFilter() {
     const sel = document.getElementById("branchFilter");
     const locked = allowedBranch();
+    const branches = ensureValidBranches(state.branches);
     if (locked) {
       sel.innerHTML = `<option value="${esc(locked)}">🔒 ${esc(locked)}</option>`;
       sel.value = locked;
@@ -2442,8 +2467,8 @@
     sel.disabled = false;
     const desired = sel.dataset.userSelected ? sel.value : loadSavedBranchFilter();
     sel.innerHTML = `<option value="ALL">🏬 ${esc(tr("All Branches", "تمام برانچز", "كل الفروع"))}</option>` +
-      state.branches.map(b => `<option value="${esc(b)}">🏬 ${esc(b)}</option>`).join("");
-    if (desired && (state.branches.includes(desired) || desired === "ALL")) sel.value = desired;
+      branches.map(b => `<option value="${esc(b)}">🏬 ${esc(b)}</option>`).join("");
+    if (desired && (branches.includes(desired) || desired === "ALL")) sel.value = desired;
     else sel.value = "ALL";
     saveBranchFilter(sel.value);
   }
@@ -2452,6 +2477,7 @@
     const sel = document.getElementById("supplierBranchFilter");
     if (!sel) return;
     const locked = allowedBranch();
+    const branches = ensureValidBranches(state.branches);
     if (locked) {
       sel.innerHTML = `<option value="${esc(locked)}">🔒 ${esc(locked)}</option>`;
       sel.value = locked;
@@ -2461,8 +2487,8 @@
     sel.disabled = false;
     const current = sel.value || "ALL";
     sel.innerHTML = `<option value="ALL">🏬 ${esc(tr("All Branches", "تمام برانچز", "كل الفروع"))}</option>` +
-      state.branches.map(b => `<option value="${esc(b)}">🏬 ${esc(b)}</option>`).join("");
-    if (current && (state.branches.includes(current) || current === "ALL")) sel.value = current;
+      branches.map(b => `<option value="${esc(b)}">🏬 ${esc(b)}</option>`).join("");
+    if (current && (branches.includes(current) || current === "ALL")) sel.value = current;
     else sel.value = "ALL";
   }
 
@@ -2493,6 +2519,7 @@
     const locked = allowedBranch();
     const selEl = document.getElementById("branchFilter");
     const branchVal = locked || (selEl && selEl.value) || loadSavedBranchFilter() || "ALL";
+    const branches = ensureValidBranches(state.branches);
     const today = todayStr();
 
     document.getElementById("dashHeading").textContent =
@@ -2550,7 +2577,7 @@
     document.getElementById("valReceive").textContent = fmt(totalReceiveIn);
     document.getElementById("valExpenses").textContent = fmt(totalExpense + totalPaymentOut + customOut);
 
-    const visibleBranches = locked ? [locked] : (branchVal === "ALL" ? state.branches : [branchVal]);
+    const visibleBranches = locked ? [locked] : (branchVal === "ALL" ? branches : [branchVal]);
 
     const bBody = document.getElementById("branchSummaryBody");
     bBody.innerHTML = visibleBranches.map(bName => {
@@ -2960,8 +2987,9 @@
   function renderStaffBranchSections() {
     const container = document.getElementById("staffBranchSectionsContainer");
     const locked = allowedBranch();
+    const branches = ensureValidBranches(state.branches);
 
-    const orderedBranches = locked ? [locked] : [...state.branches];
+    const orderedBranches = locked ? [locked] : [...branches];
     if (!locked) {
       state.staff.forEach(s => {
         if (s.branch && !orderedBranches.includes(s.branch)) orderedBranches.push(s.branch);
@@ -2971,11 +2999,6 @@
     document.getElementById("staffPageTitle").textContent = locked
       ? `👥 ${locked} — ${tr("Staff List", "اسٹاف لسٹ", "قائمة الموظفين")}`
       : `👥 ${tr("Staff Directory by Branch", "برانچ کے مطابق اسٹاف لسٹ", "دليل الموظفين حسب الفرع")}`;
-
-    if (!orderedBranches.length) {
-      container.innerHTML = `<div class="panel"><p style="text-align:center; color:#6d28d9; font-weight:800; padding:18px;">${esc(tr("No branches found.", "کوئی برانچ موجود نہیں۔", "لا توجد فروع."))}</p></div>`;
-      return;
-    }
 
     container.innerHTML = orderedBranches.map((bName, bIndex) => {
       const branchPeople = state.staff.filter(s => s.branch === bName);
@@ -3179,7 +3202,6 @@
     `;
   }
 
-  // Banner stays fixed in English & Urdu; all UI text switches strictly to selected language (en / ur / ar)
   function applyLanguageLabels() {
     const lang = normalizeLang(state.lang);
     state.lang = lang;
@@ -3313,8 +3335,9 @@
 
   function branchOptionsHtml(selectedBranch) {
     const locked = allowedBranch();
+    const branches = ensureValidBranches(state.branches);
     if (locked) return `<option value="${esc(locked)}">🔒 ${esc(locked)}</option>`;
-    return state.branches.map(b =>
+    return branches.map(b =>
       `<option value="${esc(b)}" ${selectedBranch === b ? "selected" : ""}>🏬 ${esc(b)}</option>`
     ).join("");
   }
@@ -3666,9 +3689,10 @@
       `);
     } else if (action === "open-taken-modal") {
       const locked = allowedBranch();
+      const branches = ensureValidBranches(state.branches);
       const visibleStaff = locked ? state.staff.filter(s => s.branch === locked) : state.staff;
       if (!visibleStaff.length) { showToast(tr("Please add a staff member first!", "پہلے کوئی اسٹاف ایڈ کریں!", "يرجى إضافة موظف أولاً!")); return; }
-      const initialBranch = locked || state.branches[0] || (visibleStaff[0] && visibleStaff[0].branch) || "";
+      const initialBranch = locked || branches[0] || (visibleStaff[0] && visibleStaff[0].branch) || "";
       openModal(`💳 ${tr("Staff Taken / Advance", "اسٹاف لیا ہوا / ایڈوانس", "سلفة موظف")}`, `
         <form id="takenForm">
           <div class="field">
@@ -3696,10 +3720,11 @@
       `);
       refreshTakenStaffDropdown(initialBranch);
     } else if (action === "open-branch-modal" && isOwner()) {
-      const listHtml = state.branches.map((b, i) => `
+      const branches = ensureValidBranches(state.branches);
+      const listHtml = branches.map((b, i) => `
         <div style="display:flex; gap:6px; margin-bottom:8px;">
           <input type="text" class="rename-branch-inp" data-idx="${i}" value="${esc(b)}" style="flex:1; padding:8px; border:1px solid #cbd5e1; border-radius:7px;">
-          ${state.branches.length > 1 ? `<button type="button" class="del-btn" data-action="ask-remove-branch" data-idx="${i}">✕</button>` : ""}
+          ${branches.length > 1 ? `<button type="button" class="del-btn" data-action="ask-remove-branch" data-idx="${i}">✕</button>` : ""}
         </div>
       `).join("");
       openModal(`🏬 ${tr("Add / Rename Branches", "برانچ مینجمنٹ", "إدارة الفروع")}`, `
@@ -3723,6 +3748,7 @@
       const idx = Number(btn.dataset.target);
       const removedName = state.branches[idx];
       state.branches.splice(idx, 1);
+      state.branches = ensureValidBranches(state.branches);
       if (removedName && loadSavedBranchFilter() === removedName) saveBranchFilter("ALL");
       saveState();
       renderAll();
@@ -3950,30 +3976,31 @@
         state.adminPin = np;
         saveState();
         closeModal();
-        showToast(tr("Owner Password / PIN updated!", "اونر پاسورڈ / پن اپڈیٹ ہو گیا!", "تم تحديث كلمة مرور المالك!"));
+        showToast(tr("Owner password / PIN updated!", "اونر پاسورڈ / پن اپڈیٹ ہو گیا!", "تم تحديث كلمة مرور المالك!"));
       }
     } else if (form.id === "staffForm") {
       const chosenBranch = allowedBranch() || fd.get("branch");
       state.staff.push({
         id: "s_" + Date.now(),
-        name: fd.get("name"),
+        name: String(fd.get("name") || "").trim(),
         branch: chosenBranch,
-        role: fd.get("role"),
+        role: String(fd.get("role") || "").trim(),
         salary: parseFloat(fd.get("salary")) || 0,
-        taken: 0,
+        startDate: fd.get("startDate") || todayStr(),
+        endDate: "",
         leaveDays: 0,
         leaveLogs: [],
-        startDate: fd.get("startDate") || "",
-        endDate: ""
+        taken: 0
       });
       saveState();
       renderAll();
       closeModal();
       showToast(tr("Staff added!", "اسٹاف شامل ہو گیا!", "تمت إضافة الموظف!"));
     } else if (form.id === "takenForm") {
-      const sId = fd.get("staffId");
+      const sid = fd.get("staffId");
       const amt = parseFloat(fd.get("amount")) || 0;
-      const person = state.staff.find(s => s.id === sId);
+      const dateVal = fd.get("date") || todayStr();
+      const person = state.staff.find(s => s.id === sid);
       const locked = allowedBranch();
       if (person && (!locked || person.branch === locked)) {
         person.taken = (Number(person.taken) || 0) + amt;
@@ -3981,70 +4008,60 @@
           id: "e_" + Date.now(),
           type: "expense",
           branch: person.branch,
-          date: fd.get("date"),
+          date: dateVal,
           party: person.name,
+          refNo: "",
           desc: "Staff Taken: " + (fd.get("note") || "Advance"),
           amount: amt
         });
         saveState();
         renderAll();
         closeModal();
-        showToast(tr(`Staff taken ${fmt(amt)} recorded`, `اسٹاف لیا ہوا ${fmt(amt)} محفوظ ہو گیا`, `تم تسجيل سلفة الموظف ${fmt(amt)}`));
+        showToast(tr(`Recorded ${fmt(amt)} for ${person.name}`, `${person.name} کے لیے ${fmt(amt)} ریکارڈ ہو گیا`, `تم تسجيل ${fmt(amt)} لـ ${person.name}`));
       }
     } else if (form.id === "addBranchForm" && isOwner()) {
       const nb = String(fd.get("newBranch") || "").trim();
+      state.branches = ensureValidBranches(state.branches);
       if (nb && !state.branches.includes(nb)) {
         state.branches.push(nb);
         saveState();
         renderAll();
         closeModal();
-        showToast(tr(`Branch "${nb}" added!`, `برانچ "${nb}" شامل ہو گئی!`, `تمت إضافة الفرع "${nb}"!`));
+        showToast(tr("Branch added!", "برانچ شامل ہو گئی!", "تمت إضافة الفرع!"));
       }
     } else if (form.id === "customOptForm" && isOwner()) {
       const name = String(fd.get("name") || "").trim();
       const flow = fd.get("flow");
       if (name) {
-        state.customOptions.push({ id: "c_" + Date.now(), name, flow });
+        state.customOptions.push({ name, flow });
         saveState();
         renderAll();
         closeModal();
-        showToast(tr(`Option "${name}" added!`, `آپشن "${name}" شامل ہو گیا!`, `تمت إضافة الخيار "${name}"!`));
+        showToast(tr("Custom button added!", "کسٹم بٹن شامل ہو گیا!", "تمت إضافة الزر المخصص!"));
       }
     }
   });
 
   document.addEventListener("click", function(ev) {
     if (ev.target && ev.target.id === "saveRenamesBtn" && isOwner()) {
+      state.branches = ensureValidBranches(state.branches);
       const inputs = document.querySelectorAll(".rename-branch-inp");
-      const updated = [];
       inputs.forEach(inp => {
-        const val = inp.value.trim();
-        if (val && !updated.includes(val)) updated.push(val);
+        const idx = Number(inp.dataset.idx);
+        const oldName = state.branches[idx];
+        const newName = inp.value.trim();
+        if (newName && oldName !== newName) {
+          state.branches[idx] = newName;
+          state.entries.forEach(e => { if (e.branch === oldName) e.branch = newName; });
+          state.staff.forEach(s => { if (s.branch === oldName) s.branch = newName; });
+          state.suppliers.forEach(sp => { if (sp.branch === oldName) sp.branch = newName; });
+          state.users.forEach(u => { if (u.branch === oldName) u.branch = newName; });
+        }
       });
-      if (updated.length) {
-        const oldList = [...state.branches];
-        state.branches = updated;
-        state.entries.forEach(e => {
-          const oldIdx = oldList.indexOf(e.branch);
-          if (oldIdx !== -1 && updated[oldIdx]) e.branch = updated[oldIdx];
-        });
-        state.staff.forEach(s => {
-          const oldIdx = oldList.indexOf(s.branch);
-          if (oldIdx !== -1 && updated[oldIdx]) s.branch = updated[oldIdx];
-        });
-        state.suppliers.forEach(sp => {
-          const oldIdx = oldList.indexOf(sp.branch);
-          if (oldIdx !== -1 && updated[oldIdx]) sp.branch = updated[oldIdx];
-        });
-        state.users.forEach(u => {
-          const oldIdx = oldList.indexOf(u.branch);
-          if (oldIdx !== -1 && updated[oldIdx]) u.branch = updated[oldIdx];
-        });
-        saveState();
-        renderAll();
-        closeModal();
-        showToast(tr("Branch names updated!", "برانچ کے نام اپڈیٹ ہو گئے!", "تم تحديث أسماء الفروع!"));
-      }
+      saveState();
+      renderAll();
+      closeModal();
+      showToast(tr("Branch names updated!", "برانچ نام اپڈیٹ ہو گئے!", "تم تحديث أسماء الفروع!"));
     }
   });
 
@@ -4060,33 +4077,29 @@
     const file = ev.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = function() {
+    reader.onload = function(e) {
       try {
-        const parsed = JSON.parse(reader.result);
+        const parsed = JSON.parse(e.target.result);
         if (parsed && Array.isArray(parsed.entries)) {
-          const normEntries = parsed.entries.map(en => ({ ...en, type: normalizeEntryType(en.type) }));
           state = {
-            lang: normalizeLang(parsed.lang || "en"),
-            adminPin: parsed.adminPin || "1234",
-            recoveryEmail: parsed.recoveryEmail || "",
-            recoveryPhone: parsed.recoveryPhone || "",
-            branches: Array.isArray(parsed.branches) && parsed.branches.length ? parsed.branches : [...defaultState.branches],
-            users: Array.isArray(parsed.users) ? parsed.users : [],
-            customOptions: Array.isArray(parsed.customOptions) ? parsed.customOptions : [],
-            buttonConfig: (parsed.buttonConfig && typeof parsed.buttonConfig === "object") ? parsed.buttonConfig : {},
+            ...defaultState,
+            ...parsed,
+            lang: normalizeLang(state.lang || parsed.lang || "en"),
+            branches: ensureValidBranches(parsed.branches),
             suppliers: Array.isArray(parsed.suppliers) ? parsed.suppliers : [],
-            entries: normEntries,
-            staff: Array.isArray(parsed.staff) ? parsed.staff : [],
+            buttonConfig: (parsed.buttonConfig && typeof parsed.buttonConfig === "object") ? parsed.buttonConfig : {},
             letterheadNote: typeof parsed.letterheadNote === "string" ? parsed.letterheadNote : "",
-            appVersion: APP_VERSION,
-            updatedAt: Date.now()
+            entries: parsed.entries.map(en => ({ ...en, type: normalizeEntryType(en.type) })),
+            appVersion: APP_VERSION
           };
           syncSuppliersFromEntries(false);
           saveState();
           renderAll();
           showToast(tr("Backup restored!", "بیک اپ بحال ہو گیا!", "تمت استعادة النسخة الاحتياطية!"));
         }
-      } catch (e) { showToast(tr("Invalid JSON file", "غلط JSON فائل", "ملف JSON غير صالح")); }
+      } catch (err) {
+        showToast(tr("Invalid JSON file", "غلط JSON فائل", "ملف JSON غير صالح"));
+      }
     };
     reader.readAsText(file);
   });
@@ -4097,61 +4110,61 @@
     const a = document.createElement("a");
     a.href = url;
     a.download = filename;
+    document.body.appendChild(a);
     a.click();
+    document.body.removeChild(a);
     URL.revokeObjectURL(url);
   }
 
-  function applyPalmIconsEverywhere() {
+  function setupMobileAppIcon() {
     try {
       const png192 = createPngIconDataUrl(192);
       const png512 = createPngIconDataUrl(512);
-      const svgIconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(PALM_ICON_SVG.trim());
-      const iconHref = png192 || svgIconUrl;
+      const svgUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(PALM_ICON_SVG);
+      const iconHref = png192 || svgUrl;
 
-      document.querySelectorAll('link[rel*="icon"]').forEach(el => el.remove());
+      let iconLink = document.querySelector('link[rel="icon"]');
+      if (!iconLink) {
+        iconLink = document.createElement("link");
+        iconLink.rel = "icon";
+        document.head.appendChild(iconLink);
+      }
+      iconLink.type = png192 ? "image/png" : "image/svg+xml";
+      iconLink.href = iconHref;
 
-      const linkIcon = document.createElement("link");
-      linkIcon.rel = "icon";
-      linkIcon.type = png192 ? "image/png" : "image/svg+xml";
-      linkIcon.href = iconHref;
-      document.head.appendChild(linkIcon);
+      let appleLink = document.querySelector('link[rel="apple-touch-icon"]');
+      if (!appleLink) {
+        appleLink = document.createElement("link");
+        appleLink.rel = "apple-touch-icon";
+        document.head.appendChild(appleLink);
+      }
+      appleLink.href = iconHref;
 
-      const linkApple = document.createElement("link");
-      linkApple.rel = "apple-touch-icon";
-      linkApple.sizes = "192x192";
-      linkApple.href = png192 || svgIconUrl;
-      document.head.appendChild(linkApple);
-
-      const iconsArr = [];
-      if (png192) iconsArr.push({ src: png192, sizes: "192x192", type: "image/png" });
-      if (png512) iconsArr.push({ src: png512, sizes: "512x512", type: "image/png" });
-      iconsArr.push({ src: svgIconUrl, sizes: "any", type: "image/svg+xml" });
-
-      const manifestObj = {
+      const manifest = {
         name: "Jam Muhammad Murad Trading",
         short_name: "JMM Trading",
-        start_url: "./",
+        start_url: window.location.href,
         display: "standalone",
         background_color: "#043927",
         theme_color: "#043927",
-        icons: iconsArr
+        icons: [
+          { src: png192 || svgUrl, sizes: "192x192", type: png192 ? "image/png" : "image/svg+xml", purpose: "any maskable" },
+          { src: png512 || svgUrl, sizes: "512x512", type: png512 ? "image/png" : "image/svg+xml", purpose: "any maskable" }
+        ]
       };
-      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-      const manifestUrl = URL.createObjectURL(manifestBlob);
-      let manifestLink = document.querySelector('link[rel="manifest"]');
-      if (!manifestLink) {
-        manifestLink = document.createElement("link");
-        manifestLink.rel = "manifest";
-        document.head.appendChild(manifestLink);
-      }
-      manifestLink.href = manifestUrl;
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const manifestLink = document.createElement("link");
+      manifestLink.rel = "manifest";
+      manifestLink.href = URL.createObjectURL(manifestBlob);
+      document.head.appendChild(manifestLink);
     } catch (e) {}
   }
 
-  applyPalmIconsEverywhere();
-  initAuthUI();
+  setupMobileAppIcon();
   setupBackExitGuard();
+  syncSuppliersFromEntries(false);
   initFirebase();
+  initAuthUI();
 })();
 </script>
 </body>
