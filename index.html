@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="JMM Trading">
-<title>Jam Muhammad Murad Trading | جام محمد مراد ٹریڈنگ</title>
+<title>Jam Muhammad Murad Trading</title>
 
 <!-- Firebase SDKs (Compat for Single-File Offline/Online Support) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -32,12 +32,12 @@
     --danger: #dc2626;
     --profit-green: #047857;
     --loss-red: #dc2626;
-    --wm-color: rgba(4, 120, 87, 0.24);
+    --wm-color: rgba(4, 120, 87, 0.22);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { background: linear-gradient(180deg, #e8f5ee 0%, #f1f7fb 55%, #fef9ec 100%); color: var(--text); padding-bottom: 36px; line-height: 1.45; }
 
-  .ur-part { direction: rtl; unicode-bidi: isolate; font-weight: 900; text-align: left; display: inline-block; }
+  .ur-part { direction: rtl; unicode-bidi: isolate; font-weight: 900; text-align: right; display: inline-block; }
 
   .bilingual-lbl { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; line-height: 1.18; }
   .bilingual-lbl .en-part { font-size: 14px; font-weight: 900; }
@@ -360,14 +360,15 @@
   th { text-align: left; font-size: 12px; font-weight: 900; color: #0369a1; background: #f0f9ff; text-transform: uppercase; padding: 10px 8px; border-bottom: 2px solid #bae6fd; }
   td { padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; font-weight: 700; color: #1e293b; }
 
-  /* Right-aligned amount / RECEIVED column */
+  /* Right-aligned RECEIVED column */
   th.stmt-col-right, td.stmt-col-right {
     text-align: right !important;
     padding-right: 12px !important;
   }
-  /* PAID header centered above PAID column; PAID amount at far right */
+  /* PAID header centered above PAID amount toward right; PAID amount at far right */
   th.stmt-col-paid {
     text-align: center !important;
+    padding-left: 28px !important;
     padding-right: 12px !important;
     direction: ltr !important;
     unicode-bidi: isolate !important;
@@ -378,10 +379,11 @@
     direction: ltr !important;
     unicode-bidi: isolate !important;
   }
-  /* Bottom BALANCE aligned toward left side */
-  td.stmt-col-bal-left {
-    text-align: left !important;
-    padding-left: 16px !important;
+  /* Bottom BALANCE centered below TOTAL RECEIVED & TOTAL PAID */
+  td.stmt-col-bal-center {
+    text-align: center !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
     direction: ltr !important;
     unicode-bidi: isolate !important;
   }
@@ -500,10 +502,10 @@
     inset: -25%;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 30px 34px;
+    gap: 24px 28px;
     align-items: center;
     justify-items: center;
-    transform: rotate(-28deg);
+    transform: rotate(-25deg);
     transform-origin: center;
     pointer-events: none;
     z-index: 1;
@@ -765,16 +767,16 @@
     }
     .print-watermark-grid {
       position: absolute;
-      top: -12%;
-      left: -12%;
-      width: 124%;
-      height: 124%;
+      top: -15%;
+      left: -15%;
+      width: 130%;
+      height: 130%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 30px 34px;
+      gap: 24px 28px;
       align-items: center;
       justify-items: center;
-      transform: rotate(-28deg);
+      transform: rotate(-25deg);
       transform-origin: center center;
     }
     .print-watermark-item {
@@ -826,13 +828,13 @@
     #statementPrintArea .blank-lh-sheet-wm-grid {
       display: grid !important;
       position: absolute !important;
-      top: -12% !important;
-      left: -12% !important;
-      width: 124% !important;
-      height: 124% !important;
+      top: -15% !important;
+      left: -15% !important;
+      width: 130% !important;
+      height: 130% !important;
       grid-template-columns: repeat(3, 1fr) !important;
-      gap: 30px 34px !important;
-      transform: rotate(-28deg) !important;
+      gap: 24px 28px !important;
+      transform: rotate(-25deg) !important;
       transform-origin: center center !important;
       z-index: 1 !important;
     }
@@ -876,9 +878,10 @@
       text-align: right !important;
       padding-right: 12px !important;
     }
-    /* PAID header centered above PAID column; PAID amount at far right in print */
+    /* PAID header centered above PAID amount toward right; PAID amount at far right in print */
     #statementPrintArea th.stmt-col-paid {
       text-align: center !important;
+      padding-left: 28px !important;
       padding-right: 12px !important;
       direction: ltr !important;
       unicode-bidi: isolate !important;
@@ -889,10 +892,11 @@
       direction: ltr !important;
       unicode-bidi: isolate !important;
     }
-    /* Bottom BALANCE aligned toward left side in print */
-    #statementPrintArea td.stmt-col-bal-left {
-      text-align: left !important;
-      padding-left: 16px !important;
+    /* Bottom BALANCE centered below TOTAL RECEIVED & TOTAL PAID in print */
+    #statementPrintArea td.stmt-col-bal-center {
+      text-align: center !important;
+      padding-left: 12px !important;
+      padding-right: 12px !important;
       direction: ltr !important;
       unicode-bidi: isolate !important;
     }
@@ -935,7 +939,7 @@
 </head>
 <body>
 
-<div id="toast" class="toast">Welcome / خوش آمدید</div>
+<div id="toast" class="toast">Welcome</div>
 <div id="statementPrintArea"></div>
 
 <!-- Login / PIN Overlay -->
@@ -946,21 +950,21 @@
     <p id="loginTitleUr">جام محمد مراد ٹریڈنگ</p>
     <form id="loginForm">
       <div class="field">
-        <label id="lblLoginAccount">🔐 Select Account / Branch • اکاؤنٹ یا برانچ منتخب کریں</label>
+        <label id="lblLoginAccount">Select Account / Branch</label>
         <select id="loginUserSelect" required>
-          <option value="ADMIN">👑 Super Admin / Owner (All Branches) • سپر ایڈمن / اونر</option>
-          <option value="SINGLE_BRANCH:Wholesale Market">🏬 Single Branch Only — Wholesale Market</option>
-          <option value="SINGLE_BRANCH:Date Orchard">🏬 Single Branch Only — Date Orchard</option>
+          <option value="ADMIN">Super Admin / Owner (All Branches)</option>
+          <option value="SINGLE_BRANCH:Wholesale Market">Single Branch Only — Wholesale Market</option>
+          <option value="SINGLE_BRANCH:Date Orchard">Single Branch Only — Date Orchard</option>
         </select>
       </div>
       <div class="field">
-        <label id="lblLoginPin">🔑 Enter Password / PIN • پاسورڈ یا پن کوڈ درج کریں</label>
-        <input type="password" id="loginPinInput" autocomplete="current-password" placeholder="Password / PIN • پاسورڈ / پن" required>
+        <label id="lblLoginPin">Password / PIN</label>
+        <input type="password" id="loginPinInput" autocomplete="current-password" placeholder="Password / PIN" required>
       </div>
-      <button type="submit" class="submit-btn" id="btnUnlock">🔓 Unlock Dashboard • لاگ اِن کریں</button>
+      <button type="submit" class="submit-btn" id="btnUnlock">Unlock Dashboard</button>
     </form>
     <button type="button" class="forgot-link-btn" id="btnForgotLink" data-action="open-forgot-password">
-      📧📱 Forgot Password / PIN or Attach Gmail / Mobile? • پاسورڈ / پن بھول گئے یا جی میل / موبائل نمبر اٹیچ کریں؟
+      Forgot Password / PIN or Attach Gmail / Mobile?
     </button>
   </div>
 </div>
@@ -974,7 +978,7 @@
         <h1>
           <span id="brandTitleEn">Jam Muhammad Murad Trading</span>
           <span id="activeRoleBadge" class="role-pill">OWNER</span>
-          <span id="syncStatusBadge" class="sync-pill">☁️ LIVE</span>
+          <span id="syncStatusBadge" class="sync-pill">LIVE</span>
         </h1>
         <div class="brand-urdu-line">
           <p id="subBrand">جام محمد مراد ٹریڈنگ</p>
@@ -1020,7 +1024,7 @@
     <button type="button" class="abtn bg-green admin-only" data-btn-key="act_branches" data-action="open-branch-modal"><span class="abtn-ico">🏬</span> <span id="actLblBranches">+ Branches</span></button>
     <button type="button" class="abtn bg-teal admin-only" data-btn-key="act_custom" data-action="open-custom-modal"><span class="abtn-ico">⚡</span> <span id="actLblCustom">+ Custom Option</span></button>
     <button type="button" class="abtn bg-blue admin-only" data-btn-key="act_btn_mgr" data-action="open-button-manager-modal"><span class="abtn-ico">⚙️</span> <span id="actLblBtnMgr">Buttons Manager</span></button>
-    <button type="button" class="abtn bg-gold" data-btn-key="act_lang" data-action="toggle-lang" id="langBtn"><span class="abtn-ico">🌐</span> <span id="actLblLang">English + Urdu</span></button>
+    <button type="button" class="abtn bg-gold" data-btn-key="act_lang" data-action="toggle-lang" id="langBtn"><span class="abtn-ico">🌐</span> <span id="actLblLang">Language: English</span></button>
     <button type="button" class="abtn bg-dark" data-btn-key="act_lock" data-action="logout"><span class="abtn-ico">🔒</span> <span id="actLblLock">Lock</span></button>
   </div>
 
@@ -1028,19 +1032,19 @@
   <section id="view-overview" class="view active">
     <div class="dash-head">
       <div class="dash-title">
-        <h2 id="dashHeading">📊 Main Dashboard</h2>
+        <h2 id="dashHeading">Main Dashboard</h2>
       </div>
       <select id="branchFilter" class="branch-select" aria-label="Filter by branch"></select>
     </div>
 
     <div class="grid-2">
       <div class="kpi highlight-green">
-        <span class="kpi-tag" id="lblDailySale">🗓️ DAILY SALE</span>
+        <span class="kpi-tag" id="lblDailySale">DAILY SALE</span>
         <div class="kpi-val" id="valDailySale">SAR 0.00</div>
         <div class="kpi-sub" id="subDailySale">Today</div>
       </div>
       <div class="kpi kpi-blue">
-        <span class="kpi-tag" id="lblTotalSale">📈 TOTAL SALE</span>
+        <span class="kpi-tag" id="lblTotalSale">TOTAL SALE</span>
         <div class="kpi-val" id="valTotalSale">SAR 0.00</div>
         <div class="kpi-sub" id="subTotalSale">0 entries</div>
       </div>
@@ -1048,12 +1052,12 @@
 
     <div class="grid-2">
       <div class="kpi kpi-amber">
-        <span class="kpi-tag" id="lblTotalPurchase">🛒 TOTAL PURCHASE</span>
+        <span class="kpi-tag" id="lblTotalPurchase">TOTAL PURCHASE</span>
         <div class="kpi-val" id="valTotalPurchase">SAR 0.00</div>
         <div class="kpi-sub" id="subTotalPurchase">0 entries</div>
       </div>
       <div class="kpi dark-card">
-        <span class="kpi-tag" id="lblProfit">💎 PROFIT / LOSS</span>
+        <span class="kpi-tag" id="lblProfit">PROFIT / LOSS</span>
         <div class="kpi-val val-plus" id="valProfit">+SAR 0.00</div>
         <div class="kpi-sub" id="subProfit">Sales - (Purchases + Expenses + Custom Out)</div>
       </div>
@@ -1061,15 +1065,15 @@
 
     <div class="grid-3">
       <div class="kpi kpi-purple">
-        <span class="kpi-tag" id="lblReceive">📥 RECEIVE</span>
+        <span class="kpi-tag" id="lblReceive">RECEIVE</span>
         <div class="kpi-val" id="valReceive">SAR 0.00</div>
       </div>
       <div class="kpi kpi-amber">
-        <span class="kpi-tag" id="lblExpenses">🧾 TOTAL EXPENSES</span>
+        <span class="kpi-tag" id="lblExpenses">TOTAL EXPENSES</span>
         <div class="kpi-val" id="valExpenses">SAR 0.00</div>
       </div>
       <div class="kpi kpi-teal">
-        <span class="kpi-tag" id="lblNetCash">🏦 NET CASH POSITION</span>
+        <span class="kpi-tag" id="lblNetCash">NET CASH POSITION</span>
         <div class="kpi-val val-plus" id="valNetCash">+SAR 0.00</div>
       </div>
     </div>
@@ -1079,7 +1083,7 @@
   <section id="view-suppliers" class="view">
     <div class="staff-page-banner">
       <div>
-        <h3 id="supPageTitle">🤝 Suppliers &amp; Party Accounts</h3>
+        <h3 id="supPageTitle">Suppliers &amp; Party Accounts</h3>
         <p id="supPageSub">Tap any name to open their full statement</p>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
@@ -1091,13 +1095,13 @@
 
     <div class="panel">
       <div class="panel-head">
-        <h3 id="supListHeading">📋 Registered Supplier &amp; Party Accounts</h3>
+        <h3 id="supListHeading">Registered Supplier &amp; Party Accounts</h3>
         <div class="filter-bar">
-          <input type="search" id="supplierSearchInput" class="search-input" placeholder="🔍 Search name, phone or note..." aria-label="Search suppliers">
+          <input type="search" id="supplierSearchInput" class="search-input" placeholder="Search name, phone or note..." aria-label="Search suppliers">
           <select id="supplierBalanceFilter" class="branch-select" aria-label="Filter suppliers by balance due">
-            <option value="ALL">⚖️ All Accounts</option>
-            <option value="SALE_CREDIT_ONLY">📈 Receivable (&gt; 0)</option>
-            <option value="DUE_ONLY">🔴 Non-Zero Balance</option>
+            <option value="ALL">All Accounts</option>
+            <option value="SALE_CREDIT_ONLY">Receivable (&gt; 0)</option>
+            <option value="DUE_ONLY">Non-Zero Balance</option>
           </select>
           <select id="supplierBranchFilter" class="branch-select" aria-label="Filter suppliers by branch"></select>
         </div>
@@ -1107,12 +1111,12 @@
           <thead>
             <tr id="suppliersTableHeadRow">
               <th>#</th>
-              <th>🤝 NAME / COMPANY</th>
-              <th>🏬 BRANCH</th>
-              <th>📥 GIVEN IN</th>
-              <th>💸 GIVEN OUT</th>
-              <th>⚖️ BALANCE</th>
-              <th>🗑️</th>
+              <th>NAME / COMPANY</th>
+              <th>BRANCH</th>
+              <th>GIVEN IN</th>
+              <th>GIVEN OUT</th>
+              <th>BALANCE</th>
+              <th></th>
             </tr>
           </thead>
           <tbody id="suppliersTableBody"></tbody>
@@ -1125,7 +1129,7 @@
   <section id="view-staff" class="view">
     <div class="staff-page-banner">
       <div>
-        <h3 id="staffPageTitle">👥 Staff Directory by Branch</h3>
+        <h3 id="staffPageTitle">Staff Directory by Branch</h3>
         <p id="staffPageSub">Tap any person's name to open their full tenure statement</p>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
@@ -1141,15 +1145,15 @@
   <section id="view-entries" class="view">
     <div class="panel">
       <div class="panel-head">
-        <h3 id="entriesHeading">🧾 All Ledger Entries</h3>
+        <h3 id="entriesHeading">All Ledger Entries</h3>
         <select id="typeFilter" class="branch-select">
           <option value="ALL">All Types</option>
-          <option value="sale">📈 Sales</option>
-          <option value="purchase">🛒 Purchases</option>
-          <option value="receive">📥 Receive</option>
-          <option value="payment">💸 Supplier Payments</option>
-          <option value="expense">🧾 Expenses</option>
-          <option value="custom">⚡ Custom Options</option>
+          <option value="sale">Sales</option>
+          <option value="purchase">Purchases</option>
+          <option value="receive">Receive</option>
+          <option value="payment">Supplier Payments</option>
+          <option value="expense">Expenses</option>
+          <option value="custom">Custom Options</option>
         </select>
       </div>
       <div class="table-wrap">
@@ -1176,7 +1180,7 @@
   <section id="view-export" class="view">
     <div class="panel">
       <div class="panel-head">
-        <h3 id="exploreHeading">🧭 Explore Reports, CSV Export &amp; Backup</h3>
+        <h3 id="exploreHeading">Explore Reports, CSV Export &amp; Backup</h3>
       </div>
       <p id="exploreDesc" style="font-size:14px; font-weight:700; color:#0369a1; margin-bottom:14px;">
         Export visible branch accounts to Excel (CSV) or manage cloud sync and backups.
@@ -1188,7 +1192,7 @@
         <button type="button" class="abtn admin-only" style="background:#dc2626;" data-action="ask-reset-data"><span class="abtn-ico">🗑️</span> <span id="btnResetAll">Clear All Data</span></button>
       </div>
       <div class="field admin-only">
-        <label id="lblRestoreJson">📥 Restore Backup from JSON File (Owner Only)</label>
+        <label id="lblRestoreJson">Restore Backup from JSON File (Owner Only)</label>
         <input type="file" id="importFile" accept=".json">
       </div>
     </div>
@@ -1222,7 +1226,7 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  const APP_VERSION = "jmmt_v52_2026_12_09_wm_closer_paid_center_amt_right_bal_left";
+  const APP_VERSION = "jmmt_v53_2026_12_09_pure_lang_no_ur_pass_paid_center_bal_center_wm";
   const SEEN_VERSION_KEY = "jmmt_seen_app_version_v1";
   const RELOAD_GUARD_KEY = "jmmt_reload_guard_ver";
 
@@ -1258,12 +1262,12 @@
     { key: "act_branches", group: "action", icon: "🏬", en: "+ Branches", ur: "+ برانچز" },
     { key: "act_custom", group: "action", icon: "⚡", en: "+ Custom Option", ur: "+ کسٹم آپشن" },
     { key: "act_btn_mgr", group: "action", icon: "⚙️", en: "Buttons Manager", ur: "بٹنز سیٹنگ" },
-    { key: "act_lang", group: "action", icon: "🌐", en: "English + Urdu", ur: "انگریزی + اردو" },
+    { key: "act_lang", group: "action", icon: "🌐", en: "Language: English", ur: "زبان: اردو" },
     { key: "act_lock", group: "action", icon: "🔒", en: "Lock", ur: "لاک کریں" }
   ];
 
   const defaultState = {
-    lang: "both",
+    lang: "en",
     adminPin: "1234",
     recoveryEmail: "",
     recoveryPhone: "",
@@ -1296,8 +1300,8 @@
   }
 
   function normalizeLang(l) {
-    if (l === "en" || l === "ur" || l === "both") return l;
-    return "both";
+    if (l === "ur") return "ur";
+    return "en";
   }
 
   function normalizeEntryType(typeVal) {
@@ -1308,38 +1312,27 @@
   function tr(en, ur) {
     const e = String(en || "").trim();
     const u = String(ur || "").trim();
-    const lang = normalizeLang(state.lang);
-    if (lang === "en") return e;
-    if (lang === "ur") return u || e;
-    if (!u || e === u) return e;
-    return `${e} • ${u}`;
+    if (normalizeLang(state.lang) === "ur") return u || e;
+    return e;
   }
 
   function trHtml(en, ur, mode) {
     const e = esc(en || "");
     const u = esc(ur || "");
-    const lang = normalizeLang(state.lang);
-    if (lang === "en") return `<span class="en-part">${e}</span>`;
-    if (lang === "ur") return `<span class="ur-part">${u || e}</span>`;
-    if (!u || en === ur) return `<span class="en-part">${e}</span>`;
-    if (mode === "nav") {
-      return `<span class="bilingual-lbl"><span class="en-part">${e}</span><span class="ur-part">${u}</span></span>`;
+    if (normalizeLang(state.lang) === "ur") {
+      if (mode === "nav") return `<span class="bilingual-lbl"><span class="ur-part">${u || e}</span></span>`;
+      if (mode === "btn") return `<span class="bilingual-btn-txt"><span class="ur-part">${u || e}</span></span>`;
+      return `<span class="ur-part">${u || e}</span>`;
     }
-    if (mode === "btn") {
-      return `<span class="bilingual-btn-txt"><span class="en-part">${e}</span><span class="ur-part">${u}</span></span>`;
-    }
-    if (mode === "field") {
-      return `<span class="bilingual-field-lbl"><span class="en-part">${e}</span><span class="ur-part">${u}</span></span>`;
-    }
-    return `<span class="en-part">${e}</span> <span class="ur-part">${u}</span>`;
+    if (mode === "nav") return `<span class="bilingual-lbl"><span class="en-part">${e}</span></span>`;
+    if (mode === "btn") return `<span class="bilingual-btn-txt"><span class="en-part">${e}</span></span>`;
+    return `<span class="en-part">${e}</span>`;
   }
 
   function getDefaultBtnTextForLang(def, langOverride) {
     const lang = normalizeLang(langOverride || state.lang);
-    if (lang === "en") return def.en;
     if (lang === "ur") return def.ur || def.en;
-    if (!def.ur || def.en === def.ur) return def.en;
-    return `${def.en} • ${def.ur}`;
+    return def.en;
   }
 
   function getBtnSetting(key) {
@@ -1374,14 +1367,10 @@
   }
 
   function getLanguageToggleLabelHtml() {
-    const lang = normalizeLang(state.lang);
-    if (lang === "both") {
-      return `<span class="bilingual-btn-txt"><span class="en-part">Language: Both</span><span class="ur-part">زبان: دونوں (کلک کریں)</span></span>`;
+    if (normalizeLang(state.lang) === "ur") {
+      return `<span class="bilingual-btn-txt"><span class="ur-part">زبان: اردو (انگریزی کے لیے کلک کریں)</span></span>`;
     }
-    if (lang === "en") {
-      return `<span class="bilingual-btn-txt"><span class="en-part">Language: English</span><span class="ur-part">اردو کے لیے کلک کریں</span></span>`;
-    }
-    return `<span class="bilingual-btn-txt"><span class="en-part">Click for English</span><span class="ur-part">زبان: اردو</span></span>`;
+    return `<span class="bilingual-btn-txt"><span class="en-part">Language: English (Click for Urdu)</span></span>`;
   }
 
   function applyButtonConfigToDOM() {
@@ -1803,7 +1792,7 @@
               ? remote.entries.map(en => ({ ...en, type: normalizeEntryType(en.type) }))
               : [];
             state = {
-              lang: normalizeLang(remote.lang || state.lang || "both"),
+              lang: normalizeLang(remote.lang || state.lang || "en"),
               adminPin: remote.adminPin || state.adminPin || "1234",
               recoveryEmail: remote.recoveryEmail || state.recoveryEmail || "",
               recoveryPhone: remote.recoveryPhone || state.recoveryPhone || "",
@@ -1865,7 +1854,7 @@
         ? parsed.entries.map(en => ({ ...en, type: normalizeEntryType(en.type) }))
         : [];
       return {
-        lang: normalizeLang(parsed.lang || "both"),
+        lang: normalizeLang(parsed.lang || "en"),
         adminPin: parsed.adminPin || "1234",
         recoveryEmail: parsed.recoveryEmail || "",
         recoveryPhone: parsed.recoveryPhone || "",
@@ -2127,8 +2116,8 @@
       daysWorked,
       earnedSalary,
       summaryText: tr(
-        `${enRange} • Tenure: ${enParts.join(" ")} (${daysWorked} days)`,
-        `${urRange} • کل مدت: ${urParts.join(" ")} (${daysWorked} دِن)`
+        `${enRange} — Tenure: ${enParts.join(" ")} (${daysWorked} days)`,
+        `${urRange} — کل مدت: ${urParts.join(" ")} (${daysWorked} دِن)`
       )
     };
   }
@@ -2158,8 +2147,7 @@
         <div class="stmt-main-brand-row">
           <div class="stmt-main-palm-box">🌴</div>
           <div>
-            <div class="stmt-top-brand-en">Jam Muhammad Murad Trading</div>
-            <div class="stmt-top-brand-ur">جام محمد مراد ٹریڈنگ</div>
+            <div class="stmt-top-brand-en">${esc(tr("Jam Muhammad Murad Trading", "جام محمد مراد ٹریڈنگ"))}</div>
           </div>
         </div>
         <div class="stmt-top-date">${esc(tr("Date", "تاریخ"))}: ${esc(formatDMY(todayStr()))}</div>
@@ -2168,12 +2156,12 @@
   }
 
   function buildWatermarkItemHtml(itemClass, palmClass, stackClass, enClass, urClass) {
+    const labelText = esc(tr("Jam Muhammad Murad Trading", "جام محمد مراد ٹریڈنگ"));
     return `
       <div class="${itemClass}">
         <span class="${palmClass}">🌴</span>
         <span class="${stackClass}">
-          <span class="${enClass}">Jam Muhammad Murad Trading</span>
-          <span class="${urClass}">جام محمد مراد ٹریڈنگ</span>
+          <span class="${enClass}">${labelText}</span>
         </span>
       </div>
     `;
@@ -2301,7 +2289,7 @@
               <span class="badge b-sale">🏬 ${esc(u.branch)}</span>
             </div>
             <div style="font-size:12px; color:#334155; font-weight:700; margin:5px 0 8px;">
-              🔑 ${tr("Password / PIN", "پاسورڈ / پن")}: <strong style="color:#047857;">${esc(u.pin)}</strong> • 🗑️ ${tr("Delete", "ڈیلیٹ")}: <strong style="color:#6d28d9;">${tr("Allowed", "فعال")}</strong> • 🏬 ${tr("Branch Lock", "برانچ لاک")}: <strong style="color:#b45309;">${tr("Active", "فعال")}</strong>
+              🔑 ${tr("Password / PIN", "پاسورڈ / پن")}: <strong style="color:#047857;">${esc(u.pin)}</strong> | 🗑️ ${tr("Delete", "ڈیلیٹ")}: <strong style="color:#6d28d9;">${tr("Allowed", "فعال")}</strong> | 🏬 ${tr("Branch Lock", "برانچ لاک")}: <strong style="color:#b45309;">${tr("Active", "فعال")}</strong>
             </div>
             <div style="display:flex; gap:6px; margin-bottom:8px;">
               <input type="text" id="branchPinInput_${esc(u.id)}" placeholder="${esc(tr("Enter new password or PIN", "نیا پاسورڈ یا پن کوڈ لکھیں"))}" style="flex:1; padding:8px 10px; border:1.5px solid #94a3b8; border-radius:8px; font-size:13px; font-weight:700;">
@@ -2788,9 +2776,9 @@
         </div>
 
         <div id="paySupplierSummaryBox" class="tenure-banner" style="margin-bottom:16px; font-size:16px;">
-          🏬 ${esc(tr("Branch", "برانچ"))}: <strong>${esc(chosen.branch)}</strong> •
-          📥 ${esc(tr("Given In", "اس نے دیا"))}: <strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong> •
-          💸 ${esc(tr("Given Out", "ہم نے دیا"))}: <strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong> •
+          🏬 ${esc(tr("Branch", "برانچ"))}: <strong>${esc(chosen.branch)}</strong> |
+          📥 ${esc(tr("Given In", "اس نے دیا"))}: <strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong> |
+          💸 ${esc(tr("Given Out", "ہم نے دیا"))}: <strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong> |
           ⚖️ ${esc(tr("Balance", "باقی بیلنس"))}: <strong class="${st.netOursMinusTheirs >= 0 ? 'val-plus' : 'val-minus'}">${formatNetBalance(st.netOursMinusTheirs)}</strong>
         </div>
 
@@ -2887,7 +2875,7 @@
       <div class="stmt-header">
         <div>
           <h4>🏬 ${esc(branchName)} — ${esc(tr("Branch Statement", "برانچ اسٹیٹمنٹ"))}</h4>
-          <p>👷‍♂️ ${esc(tr("Staff", "اسٹاف"))}: ${bStaff.length} • 📋 ${esc(tr("Entries", "انٹریز"))}: ${bEntries.length}</p>
+          <p>👷‍♂️ ${esc(tr("Staff", "اسٹاف"))}: ${bStaff.length} | 📋 ${esc(tr("Entries", "انٹریز"))}: ${bEntries.length}</p>
         </div>
       </div>
       <div class="table-wrap">
@@ -2909,8 +2897,8 @@
               <td class="stmt-col-paid stmt-summary-num-minus">${formatAmountNoCurrency(totalPaidCol)}</td>
             </tr>
             <tr class="stmt-balance-row">
-              <td colspan="2" style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
-              <td colspan="3" class="stmt-col-bal-left"><span class="${profit >= 0 ? 'stmt-net-plus' : 'stmt-net-minus'}">${formatSignedPlainBalance(profit)}</span></td>
+              <td colspan="3" style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
+              <td colspan="2" class="stmt-col-bal-center"><span class="${profit >= 0 ? 'stmt-net-plus' : 'stmt-net-minus'}">${formatSignedPlainBalance(profit)}</span></td>
             </tr>
           </tfoot>
         </table>
@@ -2988,7 +2976,7 @@
       <div class="stmt-header">
         <div>
           <h4>🤝 ${esc(partyName)} — ${esc(tr("Account Statement", "کھاتہ اسٹیٹمنٹ"))}</h4>
-          <p>🏬 ${esc(tr("Branch", "برانچ"))}: ${esc(branchName || tr("All", "تمام"))} • 📋 ${esc(tr("Transactions", "انٹریز"))}: ${matches.length}</p>
+          <p>🏬 ${esc(tr("Branch", "برانچ"))}: ${esc(branchName || tr("All", "تمام"))} | 📋 ${esc(tr("Transactions", "انٹریز"))}: ${matches.length}</p>
         </div>
       </div>
 
@@ -3022,8 +3010,8 @@
               <td class="no-print-in-stmt"></td>
             </tr>
             <tr class="stmt-balance-row">
-              <td colspan="2" style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
-              <td colspan="3" class="stmt-col-bal-left"><span class="${netSignClass}">${formatSignedPlainBalance(st.netOursMinusTheirs)}</span></td>
+              <td colspan="3" style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
+              <td colspan="2" class="stmt-col-bal-center"><span class="${netSignClass}">${formatSignedPlainBalance(st.netOursMinusTheirs)}</span></td>
               <td class="no-print-in-stmt"></td>
             </tr>
           </tfoot>
@@ -3034,8 +3022,8 @@
               <td class="stmt-col-paid stmt-summary-num-minus">${formatAmountNoCurrency(st.givenToParty)}</td>
             </tr>
             <tr class="stmt-balance-row">
-              <td colspan="2" style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
-              <td colspan="3" class="stmt-col-bal-left"><span class="${netSignClass}">${formatSignedPlainBalance(st.netOursMinusTheirs)}</span></td>
+              <td colspan="3" style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
+              <td colspan="2" class="stmt-col-bal-center"><span class="${netSignClass}">${formatSignedPlainBalance(st.netOursMinusTheirs)}</span></td>
             </tr>
           </tfoot>
         </table>
@@ -3177,7 +3165,7 @@
       <div class="stmt-header">
         <div>
           <h4>👷‍♂️ ${esc(person.name)}</h4>
-          <p>🏬 ${esc(tr("Branch", "برانچ"))}: ${esc(person.branch)} • 🛠️ ${esc(tr("Role", "کام"))}: ${esc(person.role || tr("Worker", "ورکر"))} • 💼 ${esc(tr("Monthly Salary", "ماہانہ تنخواہ"))}: ${fmt(monthlySalary)}</p>
+          <p>🏬 ${esc(tr("Branch", "برانچ"))}: ${esc(person.branch)} | 🛠️ ${esc(tr("Role", "کام"))}: ${esc(person.role || tr("Worker", "ورکر"))} | 💼 ${esc(tr("Monthly Salary", "ماہانہ تنخواہ"))}: ${fmt(monthlySalary)}</p>
         </div>
       </div>
       <div class="tenure-banner">📅 ${esc(tenure.summaryText)}</div>
@@ -3254,8 +3242,8 @@
                 <td class="stmt-col-paid stmt-summary-num-minus">${formatAmountNoCurrency(taken + leaveCut)}</td>
               </tr>
               <tr class="stmt-balance-row">
-                <td style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
-                <td colspan="2" class="stmt-col-bal-left"><span class="${remaining >= 0 ? 'stmt-net-plus' : 'stmt-net-minus'}">${formatSignedPlainBalance(remaining)}</span></td>
+                <td colspan="2" style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
+                <td class="stmt-col-bal-center"><span class="${remaining >= 0 ? 'stmt-net-plus' : 'stmt-net-minus'}">${formatSignedPlainBalance(remaining)}</span></td>
               </tr>
             </tfoot>
           </table>
@@ -3267,9 +3255,25 @@
   function applyLanguageLabels() {
     const lang = normalizeLang(state.lang);
     document.documentElement.lang = lang === "ur" ? "ur" : "en";
+    document.title = tr("Jam Muhammad Murad Trading", "جام محمد مراد ٹریڈنگ");
 
-    document.getElementById("lblLoginAccount").innerHTML = trHtml("🔐 Select Account / Branch", "اکاؤنٹ یا برانچ منتخب کریں", "field");
-    document.getElementById("lblLoginPin").innerHTML = trHtml("🔑 Enter Password / PIN", "پاسورڈ یا پن کوڈ درج کریں", "field");
+    if (lang === "ur") {
+      document.getElementById("loginTitleEn").textContent = "";
+      document.getElementById("loginTitleEn").style.display = "none";
+      document.getElementById("loginTitleUr").textContent = "جام محمد مراد ٹریڈنگ";
+      document.getElementById("brandTitleEn").textContent = "";
+      document.getElementById("subBrand").textContent = "جام محمد مراد ٹریڈنگ";
+    } else {
+      document.getElementById("loginTitleEn").style.display = "block";
+      document.getElementById("loginTitleEn").textContent = "Jam Muhammad Murad Trading";
+      document.getElementById("loginTitleUr").textContent = "";
+      document.getElementById("brandTitleEn").textContent = "Jam Muhammad Murad Trading";
+      document.getElementById("subBrand").textContent = "";
+    }
+
+    document.getElementById("lblLoginAccount").innerHTML = trHtml("Select Account / Branch", "اکاؤنٹ یا برانچ منتخب کریں", "field");
+    document.getElementById("lblLoginPin").innerHTML = trHtml("Password / PIN", "Password / PIN", "field");
+    document.getElementById("loginPinInput").placeholder = "Password / PIN";
     document.getElementById("btnUnlock").textContent = `🔓 ${tr("Unlock Dashboard", "لاگ اِن کریں")}`;
     document.getElementById("btnForgotLink").textContent = `📧📱 ${tr("Forgot Password / PIN or Attach Gmail / Mobile?", "پاسورڈ / پن بھول گئے یا جی میل / موبائل نمبر اٹیچ کریں؟")}`;
 
@@ -3408,9 +3412,9 @@
       const box = document.getElementById("paySupplierSummaryBox");
       if (sp && box) {
         const st = getSupplierAccountStats(sp);
-        box.innerHTML = `🏬 ${esc(tr("Branch", "برانچ"))}: <strong>${esc(sp.branch)}</strong> •
-          📥 ${esc(tr("Given In", "اس نے دیا"))}: <strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong> •
-          💸 ${esc(tr("Given Out", "ہم نے دیا"))}: <strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong> •
+        box.innerHTML = `🏬 ${esc(tr("Branch", "برانچ"))}: <strong>${esc(sp.branch)}</strong> |
+          📥 ${esc(tr("Given In", "اس نے دیا"))}: <strong style="color:#0f766e;">${fmt(st.givenByParty)}</strong> |
+          💸 ${esc(tr("Given Out", "ہم نے دیا"))}: <strong style="color:#1d4ed8;">${fmt(st.givenToParty)}</strong> |
           ⚖️ ${esc(tr("Balance", "باقی بیلنس"))}: <strong class="${st.netOursMinusTheirs >= 0 ? 'val-plus' : 'val-minus'}">${formatNetBalance(st.netOursMinusTheirs)}</strong>`;
       }
     }
@@ -3611,14 +3615,12 @@
     } else if (action === "logout") {
       lockScreen(tr("Locked", "لاک ہو گیا"));
     } else if (action === "toggle-lang") {
-      const cur = normalizeLang(state.lang);
-      const next = cur === "both" ? "en" : (cur === "en" ? "ur" : "both");
+      const next = normalizeLang(state.lang) === "en" ? "ur" : "en";
       state.lang = next;
       saveState();
       renderAll();
-      if (next === "en") showToast("Language switched to English");
-      else if (next === "ur") showToast("زبان اردو میں تبدیل ہو گئی");
-      else showToast("English + Urdu Active • انگریزی + اردو فعال");
+      if (next === "ur") showToast("زبان اردو میں تبدیل ہو گئی");
+      else showToast("Language switched to English");
     } else if (action === "switch-view") {
       const target = btn.dataset.view;
       saveActiveView(target);
@@ -4135,7 +4137,7 @@
           state = {
             ...defaultState,
             ...imported,
-            lang: normalizeLang(imported.lang || "both"),
+            lang: normalizeLang(imported.lang || "en"),
             branches: ensureValidBranches(imported.branches),
             users: Array.isArray(imported.users) ? imported.users : [],
             customOptions: Array.isArray(imported.customOptions) ? imported.customOptions : [],
