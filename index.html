@@ -68,6 +68,39 @@
     padding: 20px 22px; font-size: 23px; border-radius: 16px; border: 2px solid #94a3b8; font-weight: 800;
     color: #0f172a; background-color: #ffffff;
   }
+  .password-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+  .password-input-wrap input {
+    width: 100%;
+    padding-right: 68px !important;
+  }
+  .eye-toggle-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    background: #f1f5f9;
+    color: #0f172a;
+    font-size: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    line-height: 1;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .eye-toggle-btn:hover {
+    background: #e2e8f0;
+    border-color: #2563eb;
+  }
   .login-card .submit-btn {
     padding: 22px; font-size: 26px; border-radius: 16px; margin-top: 12px; font-weight: 900;
   }
@@ -272,6 +305,8 @@
     .login-card h2 { font-size: 30px; }
     .login-card p { font-size: 26px; }
     .login-card .field input, .login-card .field select { font-size: 19px; padding: 16px; }
+    .password-input-wrap input { padding-right: 58px !important; }
+    .eye-toggle-btn { width: 42px; height: 42px; font-size: 20px; right: 10px; }
   }
 
   .kpi {
@@ -854,7 +889,10 @@
       </div>
       <div class="field">
         <label id="lblLoginPin">🔑 Enter Password / PIN</label>
-        <input type="password" id="loginPinInput" autocomplete="current-password" placeholder="Password / PIN" required>
+        <div class="password-input-wrap">
+          <input type="password" id="loginPinInput" autocomplete="current-password" placeholder="Password / PIN" required>
+          <button type="button" class="eye-toggle-btn" id="toggleLoginPinEye" data-target-input="loginPinInput" aria-label="Show or hide password" title="Show / Hide Password">👁️</button>
+        </div>
       </div>
       <button type="submit" class="submit-btn" id="btnUnlock">🔓 Unlock Dashboard</button>
     </form>
@@ -1172,7 +1210,7 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  const APP_VERSION = "jmmt_v42_2026_12_08_pin_ready";
+  const APP_VERSION = "jmmt_v43_2026_12_08_login_eye_fix";
   const SEEN_VERSION_KEY = "jmmt_seen_app_version_v1";
   const RELOAD_GUARD_KEY = "jmmt_reload_guard_ver";
 
@@ -1267,6 +1305,17 @@
     if (lang === "ur") return ur;
     if (lang === "ar") return ar || ur || en;
     return en;
+  }
+
+  function togglePasswordVisibility(inputId, btnEl) {
+    const inp = document.getElementById(inputId);
+    if (!inp) return;
+    const isHidden = inp.type === "password";
+    inp.type = isHidden ? "text" : "password";
+    if (btnEl) {
+      btnEl.textContent = isHidden ? "🙈" : "👁️";
+      btnEl.setAttribute("aria-pressed", isHidden ? "true" : "false");
+    }
   }
 
   function getDefaultBtnTextForLang(def, lang) {
@@ -1556,13 +1605,19 @@
       clearTimeout(bgLockTimer);
       bgLockTimer = null;
     }
-    try { sessionStorage.removeItem(HIDDEN_AT_KEY); } catch (e) {}
+    try {
+      sessionStorage.removeItem(HIDDEN_AT_KEY);
+      localStorage.removeItem(HIDDEN_AT_KEY);
+    } catch (e) {}
   }
 
   function markHiddenNow() {
     if (!session || isIntentionalReload) return;
     const now = Date.now();
-    try { sessionStorage.setItem(HIDDEN_AT_KEY, String(now)); } catch (e) {}
+    try {
+      sessionStorage.setItem(HIDDEN_AT_KEY, String(now));
+      localStorage.setItem(HIDDEN_AT_KEY, String(now));
+    } catch (e) {}
     if (bgLockTimer) clearTimeout(bgLockTimer);
     bgLockTimer = setTimeout(() => {
       if (session && document.hidden) {
@@ -1574,7 +1629,7 @@
   function checkBackgroundElapsedLock() {
     if (!session) return false;
     try {
-      const raw = sessionStorage.getItem(HIDDEN_AT_KEY);
+      const raw = sessionStorage.getItem(HIDDEN_AT_KEY) || localStorage.getItem(HIDDEN_AT_KEY);
       if (raw) {
         const hiddenAt = Number(raw);
         if (hiddenAt > 0 && (Date.now() - hiddenAt) >= BACKGROUND_LOCK_MS) {
@@ -1601,7 +1656,6 @@
       sessionStorage.setItem("jmmt_reloading_flag", "1");
       sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
       saveActiveView(activeView);
-      localStorage.removeItem(SESSION_KEY);
     } catch (e) {}
   });
 
@@ -1617,9 +1671,8 @@
 
       if (navType === "reload" || wasReloadFlag) {
         clearHiddenStamp();
-        const ssRaw = sessionStorage.getItem(SESSION_KEY);
+        const ssRaw = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY);
         if (ssRaw) {
-          localStorage.setItem(SESSION_KEY, ssRaw);
           session = JSON.parse(ssRaw);
         }
       } else {
@@ -1721,7 +1774,7 @@
               : [];
             state = {
               lang: normalizeLang(state.lang || remote.lang || "en"),
-              adminPin: remote.adminPin || state.adminPin || "1234",
+              adminPin: (remote.adminPin !== undefined && String(remote.adminPin).trim() !== "") ? String(remote.adminPin).trim() : (state.adminPin || "1234"),
               recoveryEmail: remote.recoveryEmail || state.recoveryEmail || "",
               recoveryPhone: remote.recoveryPhone || state.recoveryPhone || "",
               branches: ensureValidBranches(remote.branches),
@@ -1783,7 +1836,7 @@
         : [];
       return {
         lang: normalizeLang(parsed.lang || "en"),
-        adminPin: parsed.adminPin || "1234",
+        adminPin: (parsed.adminPin !== undefined && String(parsed.adminPin).trim() !== "") ? String(parsed.adminPin).trim() : "1234",
         recoveryEmail: parsed.recoveryEmail || "",
         recoveryPhone: parsed.recoveryPhone || "",
         branches: ensureValidBranches(parsed.branches),
@@ -2256,7 +2309,10 @@
         </div>
         <div class="field">
           <label>🔑 ${esc(tr("Set Branch Password / PIN", "برانچ پاسورڈ یا پن سیٹ کریں", "تعيين كلمة مرور أو رمز الفرع"))}</label>
-          <input type="text" name="pin" placeholder="5678" required>
+          <div class="password-input-wrap">
+            <input type="password" id="createBranchPinInput" name="pin" placeholder="5678" required>
+            <button type="button" class="eye-toggle-btn" data-target-input="createBranchPinInput" aria-label="Show or hide PIN">👁️</button>
+          </div>
         </div>
         <button type="submit" class="submit-btn">➕ ${esc(tr("Create Branch Admin", "برانچ ایڈمن بنائیں", "إنشاء مدير فرع"))}</button>
       </form>
@@ -2276,7 +2332,10 @@
       <form id="changeAdminPinForm">
         <div class="field">
           <label>🔑 ${esc(tr(`Change Owner Password / PIN (Current: ${state.adminPin})`, `اونر پاسورڈ / پن تبدیل کریں (موجودہ: ${state.adminPin})`, `تغيير كلمة مرور المالك (الحالية: ${state.adminPin})`)}</label>
-          <input type="text" name="newPin" placeholder="${esc(tr("New Password or PIN", "نیا پاسورڈ یا پن", "كلمة مرور أو رمز جديد"))}" required>
+          <div class="password-input-wrap">
+            <input type="password" id="changeOwnerPinInput" name="newPin" placeholder="${esc(tr("New Password or PIN", "نیا پاسورڈ یا پن", "كلمة مرور أو رمز جديد"))}" required>
+            <button type="button" class="eye-toggle-btn" data-target-input="changeOwnerPinInput" aria-label="Show or hide PIN">👁️</button>
+          </div>
         </div>
         <button type="submit" class="submit-btn" style="background:linear-gradient(135deg,#7c3aed,#6d28d9); color:#fde047;">🔄 ${esc(tr("Update Owner Password / PIN", "اونر پاسورڈ / پن اپڈیٹ کریں", "تحديث كلمة مرور المالك"))}</button>
       </form>
@@ -2325,7 +2384,10 @@
         </div>
         <div class="field">
           <label>🔑 ${esc(tr("New Password or PIN", "نیا پاسورڈ یا پن کوڈ", "كلمة مرور أو رمز جديد"))}</label>
-          <input type="text" name="newPassword" placeholder="${esc(tr("Enter new password or PIN", "نیا پاسورڈ یا پن لکھیں", "أدخل كلمة المرور الجديدة"))}" required>
+          <div class="password-input-wrap">
+            <input type="password" id="resetNewPinInput" name="newPassword" placeholder="${esc(tr("Enter new password or PIN", "نیا پاسورڈ یا پن لکھیں", "أدخل كلمة المرور الجديدة"))}" required>
+            <button type="button" class="eye-toggle-btn" data-target-input="resetNewPinInput" aria-label="Show or hide PIN">👁️</button>
+          </div>
         </div>
         <div class="field">
           <label>📧 ${esc(tr("Save Gmail (Optional)", "جی میل محفوظ کریں (اختیاری)", "حفظ Gmail (اختياري)"))}</label>
@@ -2395,15 +2457,26 @@
 
   document.getElementById("loginForm").addEventListener("submit", function(ev) {
     ev.preventDefault();
-    const userVal = document.getElementById("loginUserSelect").value || "ADMIN";
-    const pinVal = document.getElementById("loginPinInput").value.trim();
+    const userSel = document.getElementById("loginUserSelect");
+    const pinInp = document.getElementById("loginPinInput");
+    const userVal = String((userSel && userSel.value) || "ADMIN").trim();
+    const pinVal = String((pinInp && pinInp.value) || "").trim();
     const linkInfo = getSharedLinkBranchInfo();
+    const ownerPin = String(state.adminPin || "1234").trim();
+
+    if (!pinVal) {
+      showToast(tr("Please enter password or PIN!", "براہِ کرم پاسورڈ یا پن کوڈ درج کریں!", "يرجى إدخال كلمة المرور أو الرمز!"));
+      return;
+    }
 
     if (userVal === "ADMIN" && !linkInfo) {
-      if (pinVal === String(state.adminPin || "1234").trim()) {
+      if (pinVal === ownerPin) {
         clearHiddenStamp();
         saveSession({ role: "admin", name: "Owner", branch: "ALL" });
-        document.getElementById("loginPinInput").value = "";
+        pinInp.value = "";
+        pinInp.type = "password";
+        const eyeBtn = document.getElementById("toggleLoginPinEye");
+        if (eyeBtn) eyeBtn.textContent = "👁️";
         document.getElementById("loginScreen").classList.add("hidden");
         applyActiveViewUI(false);
         applyPermissions();
@@ -2418,7 +2491,7 @@
         ? state.users.find(u => u.id === linkInfo.userId && pinVal === String(u.pin || "").trim())
         : state.users.find(u => u.branch === bName && pinVal === String(u.pin || "").trim());
 
-      if (pinVal === String(state.adminPin || "1234").trim() || matchedBranchUser) {
+      if (pinVal === ownerPin || matchedBranchUser) {
         clearHiddenStamp();
         saveBranchFilter(bName);
         saveSession({
@@ -2427,7 +2500,10 @@
           branch: bName,
           canDelete: true
         });
-        document.getElementById("loginPinInput").value = "";
+        pinInp.value = "";
+        pinInp.type = "password";
+        const eyeBtn = document.getElementById("toggleLoginPinEye");
+        if (eyeBtn) eyeBtn.textContent = "👁️";
         document.getElementById("loginScreen").classList.add("hidden");
         applyActiveViewUI(false);
         applyPermissions();
@@ -3392,6 +3468,13 @@
   });
 
   document.addEventListener("click", function(ev) {
+    const eyeBtn = ev.target.closest(".eye-toggle-btn[data-target-input]");
+    if (eyeBtn) {
+      ev.preventDefault();
+      togglePasswordVisibility(eyeBtn.dataset.targetInput, eyeBtn);
+      return;
+    }
+
     const btn = ev.target.closest("[data-action]");
     if (!btn) {
       if (ev.target.id === "modalBackdrop") closeModal();
@@ -3897,174 +3980,203 @@
       const attachEmail = String(fd.get("attachEmail") || "").trim();
       const attachPhone = String(fd.get("attachPhone") || "").trim();
 
-      const normVerify = normalizeContact(verifyRaw);
-      const normEmail = normalizeContact(state.recoveryEmail);
-      const normPhone = normalizeContact(state.recoveryPhone);
-      const matchesAttached = (normEmail && normVerify === normEmail) || (normPhone && normVerify === normPhone);
-      const matchesRecoveryCode = verifyRaw === EMERGENCY_RECOVERY_CODE;
-
-      if (!matchesAttached && !matchesRecoveryCode) {
-        showToast(tr("Invalid Gmail, mobile or recovery code!", "جی میل، موبائل نمبر یا ریکوری کوڈ درست نہیں ہے!", "بيانات التحقق أو رمز الاستعادة غير صحيح!"));
+      if (!newPassword) {
+        showToast(tr("Please enter a new password or PIN!", "براہِ کرم نیا پاسورڈ یا پن کوڈ درج کریں!", "يرجى إدخال كلمة مرور أو رمز جديد!"));
         return;
       }
-      if (!newPassword) { showToast(tr("Enter new password or PIN!", "نیا پاسورڈ یا پن کوڈ درج کریں!", "أدخل كلمة المرور الجديدة!")); return; }
+
+      const vNorm = normalizeContact(verifyRaw);
+      const savedEmailNorm = normalizeContact(state.recoveryEmail);
+      const savedPhoneNorm = normalizeContact(state.recoveryPhone);
+      const isEmergencyCode = vNorm === normalizeContact(EMERGENCY_RECOVERY_CODE);
+      const matchesEmail = Boolean(savedEmailNorm) && vNorm === savedEmailNorm;
+      const matchesPhone = Boolean(savedPhoneNorm) && vNorm === savedPhoneNorm;
+
+      if (!isEmergencyCode && !matchesEmail && !matchesPhone) {
+        showToast(tr("Verification failed! Enter your attached Gmail, Mobile, or Recovery Code.", "تصدیق ناکام! اپنا اٹیچ شدہ جی میل، موبائل نمبر یا ریکوری کوڈ درج کریں۔", "فشل التحقق! أدخل البريد أو الجوال أو رمز الاستعادة."));
+        return;
+      }
 
       if (attachEmail) state.recoveryEmail = attachEmail;
       if (attachPhone) state.recoveryPhone = attachPhone;
 
       if (accountType === "ADMIN") {
         state.adminPin = newPassword;
+        saveState();
+        initAuthUI();
+        closeModal();
+        showToast(tr("Owner password / PIN reset successfully!", "اونر کا پاسورڈ / پن کامیابی سے ری سیٹ ہو گیا!", "تمت إعادة تعيين كلمة مرور المالك بنجاح!"));
       } else if (accountType.startsWith("USER:")) {
         const uid = accountType.slice("USER:".length);
-        const targetU = state.users.find(u => u.id === uid);
-        if (targetU) targetU.pin = newPassword;
+        const targetUser = state.users.find(u => u.id === uid);
+        if (targetUser) {
+          targetUser.pin = newPassword;
+          saveState();
+          initAuthUI();
+          closeModal();
+          showToast(tr(`${targetUser.name}'s password / PIN reset!`, `${targetUser.name} کا پاسورڈ / پن ری سیٹ ہو گیا!`, `تمت إعادة تعيين رمز ${targetUser.name}!`));
+        }
       }
-
-      saveState();
-      initAuthUI();
-      closeModal();
-      showToast(tr("New password / PIN saved!", "نیا پاسورڈ / پن محفوظ ہو گیا!", "تم حفظ كلمة المرور الجديدة!"));
-    } else if (form.id === "saveRecoveryContactForm" && isOwner()) {
-      state.recoveryEmail = String(fd.get("recoveryEmail") || "").trim();
-      state.recoveryPhone = String(fd.get("recoveryPhone") || "").trim();
-      saveState();
-      closeModal();
-      showToast(tr("Gmail & mobile saved!", "جی میل اور موبائل نمبر محفوظ ہو گیا!", "تم حفظ البريد والجوال!"));
     } else if (form.id === "entryForm") {
-      const chosenBranch = allowedBranch() || fd.get("branch");
+      const rawType = normalizeEntryType(fd.get("type"));
+      const branch = allowedBranch() || fd.get("branch");
       const partyName = String(fd.get("party") || "").trim();
+      const amount = parseFloat(fd.get("amount")) || 0;
+      const dateVal = fd.get("date") || todayStr();
       const refVal = String(fd.get("refNo") || "").trim();
-      const entryType = normalizeEntryType(fd.get("type"));
-      const flowVal = fd.get("flow");
-      const mappedType = entryType === "custom"
-        ? (flowVal === "payment" ? "payment" : flowVal === "receive" ? "receive" : flowVal === "sale_credit" ? "sale" : flowVal === "purchase_credit" ? "purchase" : "custom")
-        : entryType;
+      const descVal = String(fd.get("desc") || "").trim();
+      const customName = fd.get("customName") || "";
+      const rawFlow = fd.get("flow") || "out";
 
-      if (partyName && (mappedType === "purchase" || mappedType === "sale" || mappedType === "receive" || mappedType === "payment")) {
-        registerOrFindSupplier(partyName, chosenBranch, "", "");
+      let finalType = rawType;
+      let finalFlow = rawFlow;
+      if (rawType === "custom") {
+        if (rawFlow === "receive") {
+          finalType = "receive";
+          finalFlow = "in";
+        } else if (rawFlow === "payment") {
+          finalType = "payment";
+          finalFlow = "out";
+        } else if (rawFlow === "sale_credit") {
+          finalType = "sale";
+          finalFlow = "in";
+        } else if (rawFlow === "purchase_credit") {
+          finalType = "purchase";
+          finalFlow = "out";
+        }
       }
+
+      if (partyName && (finalType === "purchase" || finalType === "sale" || finalType === "payment" || finalType === "receive")) {
+        registerOrFindSupplier(partyName, branch, "", "");
+      }
+
       state.entries.push({
         id: "e_" + Date.now(),
-        type: mappedType,
-        customName: entryType === "custom" ? fd.get("customName") : "",
-        flow: flowVal,
-        branch: chosenBranch,
-        date: fd.get("date"),
+        type: finalType,
+        customName: customName,
+        flow: finalFlow,
+        branch: branch,
+        date: dateVal,
         party: partyName,
         refNo: refVal,
-        desc: fd.get("desc"),
-        amount: parseFloat(fd.get("amount")) || 0
+        desc: descVal,
+        amount: amount
       });
       saveState();
       renderAll();
       closeModal();
-      showToast(tr("Entry saved!", "انٹری محفوظ ہو گئی!", "تم حفظ القيد!"));
+      showToast(tr("Saved!", "محفوظ ہو گیا!", "تم الحفظ!"));
     } else if (form.id === "createUserForm" && isOwner()) {
       const name = String(fd.get("name") || "").trim();
-      const branch = fd.get("branch");
+      const branch = String(fd.get("branch") || "").trim();
       const pin = String(fd.get("pin") || "").trim();
-      if (!name || !pin) return;
+      if (!name || !branch || !pin) return;
       state.users.push({ id: "u_" + Date.now(), name, branch, pin, canDelete: true });
       saveState();
       renderAll();
       document.getElementById("modalBody").innerHTML = buildBranchAdminsModalHtml();
-      showToast(tr(`${branch} admin created!`, `${branch} کا برانچ ایڈمن بن گیا!`, `تم إنشاء مدير فرع ${branch}!`));
+      showToast(tr("Branch admin created!", "برانچ ایڈمن بن گیا!", "تم إنشاء مدير الفرع!"));
+    } else if (form.id === "saveRecoveryContactForm" && isOwner()) {
+      state.recoveryEmail = String(fd.get("recoveryEmail") || "").trim();
+      state.recoveryPhone = String(fd.get("recoveryPhone") || "").trim();
+      saveState();
+      document.getElementById("modalBody").innerHTML = buildBranchAdminsModalHtml();
+      showToast(tr("Recovery contact saved!", "ریکوری جی میل / موبائل محفوظ ہو گیا!", "تم حفظ بيانات الاستعادة!"));
     } else if (form.id === "changeAdminPinForm" && isOwner()) {
       const newPin = String(fd.get("newPin") || "").trim();
-      if (!newPin) return;
-      state.adminPin = newPin;
-      saveState();
-      closeModal();
-      showToast(tr("Owner password / PIN updated!", "اونر کا پاسورڈ / پن اپڈیٹ ہو گیا!", "تم تحديث كلمة مرور المالك!"));
+      if (newPin) {
+        state.adminPin = newPin;
+        saveState();
+        document.getElementById("modalBody").innerHTML = buildBranchAdminsModalHtml();
+        showToast(tr("Owner password / PIN updated!", "اونر کا پاسورڈ / پن اپڈیٹ ہو گیا!", "تم تحديث كلمة مرور المالك!"));
+      }
     } else if (form.id === "staffForm") {
-      const sDate = fd.get("startDate") || todayStr();
+      const name = String(fd.get("name") || "").trim();
+      const branch = allowedBranch() || fd.get("branch");
+      const role = String(fd.get("role") || "").trim() || tr("Worker", "ورکر", "عامل");
+      const salary = parseFloat(fd.get("salary")) || 0;
+      const startDate = fd.get("startDate") || "";
+      if (!name) return;
       state.staff.push({
-        id: "st_" + Date.now(),
-        name: String(fd.get("name") || "").trim(),
-        branch: allowedBranch() || fd.get("branch"),
-        role: String(fd.get("role") || "Worker").trim(),
-        salary: parseFloat(fd.get("salary")) || 0,
+        id: "s_" + Date.now(),
+        name,
+        branch,
+        role,
+        salary,
         taken: 0,
         leaveDays: 0,
         leaveLogs: [],
-        startDate: sDate,
+        startDate,
         endDate: ""
       });
       saveState();
       renderAll();
       closeModal();
-      showToast(tr("Staff member added!", "اسٹاف ممبر شامل ہو گیا!", "تمت إضافة الموظف!"));
+      showToast(tr("Staff added!", "اسٹاف شامل ہو گیا!", "تمت إضافة الموظف!"));
     } else if (form.id === "takenForm") {
       const staffId = fd.get("staffId");
       const amt = parseFloat(fd.get("amount")) || 0;
-      const note = String(fd.get("note") || "Advance").trim();
+      const note = String(fd.get("note") || "").trim();
       const dateVal = fd.get("date") || todayStr();
       const person = state.staff.find(s => s.id === staffId);
       const locked = allowedBranch();
-      if (!person || (locked && person.branch !== locked)) { showToast(tr("Select a valid staff member in branch!", "برانچ کا درست اسٹاف منتخب کریں!", "اختر موظفاً صحيحاً في الفرع!")); return; }
-      person.taken = (Number(person.taken) || 0) + amt;
-      state.entries.push({
-        id: "e_" + Date.now(),
-        type: "expense",
-        branch: person.branch,
-        date: dateVal,
-        party: person.name,
-        desc: "Staff Taken: " + note,
-        amount: amt
-      });
-      saveState();
-      renderAll();
-      closeModal();
-      showToast(tr(`${fmt(amt)} recorded for ${person.name}`, `${person.name} کے لیے ${fmt(amt)} درج ہو گیا`, `تم تسجيل ${fmt(amt)} لـ ${person.name}`));
-    } else if (form.id === "addBranchForm" && isOwner()) {
-      const newName = String(fd.get("newBranch") || "").trim();
-      if (!newName) return;
-      state.branches = ensureValidBranches(state.branches);
-      if (!state.branches.includes(newName)) {
-        state.branches.push(newName);
+      if (person && (!locked || person.branch === locked) && amt > 0) {
+        person.taken = (Number(person.taken) || 0) + amt;
+        state.entries.push({
+          id: "e_" + Date.now(),
+          type: "expense",
+          branch: person.branch,
+          date: dateVal,
+          party: person.name,
+          desc: "Staff Taken: " + (note || "Advance"),
+          amount: amt
+        });
         saveState();
         renderAll();
         closeModal();
-        showToast(tr(`Branch "${newName}" added!`, `برانچ "${newName}" شامل ہو گئی!`, `تمت إضافة الفرع "${newName}"!`));
-      } else {
-        showToast(tr("Branch already exists", "یہ برانچ پہلے سے موجود ہے", "الفرع موجود بالفعل"));
+        showToast(tr(`Recorded ${fmt(amt)} for ${person.name}`, `${person.name} کے لیے ${fmt(amt)} محفوظ ہو گیا`, `تم تسجيل ${fmt(amt)} لـ ${person.name}`));
+      }
+    } else if (form.id === "addBranchForm" && isOwner()) {
+      const nb = String(fd.get("newBranch") || "").trim();
+      if (nb && !state.branches.includes(nb)) {
+        state.branches.push(nb);
+        saveState();
+        renderAll();
+        closeModal();
+        showToast(tr("Branch added!", "برانچ شامل ہو گئی!", "تمت إضافة الفرع!"));
       }
     } else if (form.id === "customOptForm" && isOwner()) {
-      const optName = String(fd.get("name") || "").trim();
-      const optFlow = fd.get("flow") || "out";
-      if (!optName) return;
-      state.customOptions.push({ id: "c_" + Date.now(), name: optName, flow: optFlow });
-      saveState();
-      renderAll();
-      closeModal();
-      showToast(tr(`Button "${optName}" added!`, `"${optName}" بٹن بن گیا!`, `تم إنشاء الزر "${optName}"!`));
+      const name = String(fd.get("name") || "").trim();
+      const flow = fd.get("flow") || "out";
+      if (name) {
+        state.customOptions.push({ id: "c_" + Date.now(), name, flow });
+        saveState();
+        renderAll();
+        closeModal();
+        showToast(tr("Custom option created!", "کسٹم بٹن بن گیا!", "تم إنشاء الخيار المخصص!"));
+      }
     }
   });
 
   document.addEventListener("click", function(ev) {
     if (ev.target && ev.target.id === "saveRenamesBtn" && isOwner()) {
-      const inputs = Array.from(document.querySelectorAll(".rename-branch-inp"));
-      const oldBranches = ensureValidBranches(state.branches);
-      const updatedBranches = [];
-      const renameMap = {};
-
-      inputs.forEach((inp, idx) => {
-        const cleanVal = String(inp.value || "").trim();
-        const fallback = oldBranches[idx] || `Branch ${idx + 1}`;
-        const finalName = cleanVal || fallback;
-        if (!updatedBranches.includes(finalName)) updatedBranches.push(finalName);
-        if (oldBranches[idx] && oldBranches[idx] !== finalName) {
-          renameMap[oldBranches[idx]] = finalName;
+      const inputs = document.querySelectorAll(".rename-branch-inp");
+      const oldBranches = [...state.branches];
+      const nextBranches = [];
+      inputs.forEach(inp => {
+        const val = String(inp.value || "").trim();
+        const idx = Number(inp.dataset.idx);
+        const oldName = oldBranches[idx];
+        const finalName = val || oldName;
+        if (finalName && !nextBranches.includes(finalName)) nextBranches.push(finalName);
+        if (oldName && finalName && oldName !== finalName) {
+          state.entries.forEach(e => { if (e.branch === oldName) e.branch = finalName; });
+          state.staff.forEach(s => { if (s.branch === oldName) s.branch = finalName; });
+          state.suppliers.forEach(sp => { if (sp.branch === oldName) sp.branch = finalName; });
+          state.users.forEach(u => { if (u.branch === oldName) u.branch = finalName; });
         }
       });
-
-      state.branches = ensureValidBranches(updatedBranches);
-      state.entries.forEach(e => { if (renameMap[e.branch]) e.branch = renameMap[e.branch]; });
-      state.staff.forEach(s => { if (renameMap[s.branch]) s.branch = renameMap[s.branch]; });
-      state.suppliers.forEach(sp => { if (renameMap[sp.branch]) sp.branch = renameMap[sp.branch]; });
-      state.users.forEach(u => { if (renameMap[u.branch]) u.branch = renameMap[u.branch]; });
-      if (renameMap[loadSavedBranchFilter()]) saveBranchFilter(renameMap[loadSavedBranchFilter()]);
-
+      state.branches = ensureValidBranches(nextBranches);
       saveState();
       renderAll();
       closeModal();
@@ -4077,24 +4189,23 @@
     saveBranchFilter(this.value);
     renderKPIsAndTables();
   });
-
   document.getElementById("typeFilter").addEventListener("change", renderKPIsAndTables);
 
   document.getElementById("importFile").addEventListener("change", function(ev) {
-    if (!isOwner()) return;
+    if (!isOwner()) { showToast(tr("Owner permission required", "صرف اونر بیک اپ بحال کر سکتا ہے", "يتطلب صلاحية المالك")); return; }
     const file = ev.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = function(e) {
+    reader.onload = function() {
       try {
-        const imported = JSON.parse(e.target.result);
-        if (imported && typeof imported === "object") {
-          const normEntries = Array.isArray(imported.entries)
-            ? imported.entries.map(en => ({ ...en, type: normalizeEntryType(en.type) }))
-            : [];
+        const imported = JSON.parse(reader.result);
+        if (imported && Array.isArray(imported.entries)) {
+          const normEntries = imported.entries.map(en => ({ ...en, type: normalizeEntryType(en.type) }));
           state = {
+            ...defaultState,
+            ...imported,
             lang: normalizeLang(imported.lang || "en"),
-            adminPin: imported.adminPin || "1234",
+            adminPin: (imported.adminPin !== undefined && String(imported.adminPin).trim() !== "") ? String(imported.adminPin).trim() : "1234",
             recoveryEmail: imported.recoveryEmail || "",
             recoveryPhone: imported.recoveryPhone || "",
             branches: ensureValidBranches(imported.branches),
@@ -4105,80 +4216,75 @@
             entries: normEntries,
             staff: Array.isArray(imported.staff) ? imported.staff : [],
             letterheadNote: typeof imported.letterheadNote === "string" ? imported.letterheadNote : "",
-            appVersion: APP_VERSION,
-            updatedAt: Date.now()
+            appVersion: APP_VERSION
           };
           syncSuppliersFromEntries(false);
           saveState();
           renderAll();
           showToast(tr("Backup restored!", "بیک اپ بحال ہو گیا!", "تمت استعادة النسخة الاحتياطية!"));
         }
-      } catch (err) {
+      } catch (e) {
         showToast(tr("Invalid JSON file", "غلط JSON فائل", "ملف JSON غير صالح"));
       }
     };
     reader.readAsText(file);
   });
 
-  function downloadFile(content, filename, mime) {
-    const blob = new Blob(["\uFEFF" + content], { type: mime });
+  function downloadFile(content, filename, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url; a.download = filename; a.click();
+    a.href = url;
+    a.download = filename;
+    a.click();
     URL.revokeObjectURL(url);
   }
 
-  function setupAppIconAndManifest() {
+  function setupPwaManifestAndIcons() {
+    const svgBlobUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(PALM_ICON_SVG.trim());
+    const png192 = createPngIconDataUrl(192) || svgBlobUrl;
+    const png512 = createPngIconDataUrl(512) || svgBlobUrl;
+
+    const iconLink = document.createElement("link");
+    iconLink.rel = "icon";
+    iconLink.type = "image/png";
+    iconLink.href = png192;
+    document.head.appendChild(iconLink);
+
+    const appleTouchIcon = document.createElement("link");
+    appleTouchIcon.rel = "apple-touch-icon";
+    appleTouchIcon.sizes = "192x192";
+    appleTouchIcon.href = png192;
+    document.head.appendChild(appleTouchIcon);
+
+    const manifestObj = {
+      name: "Jam Muhammad Murad Trading",
+      short_name: "JMM Trading",
+      description: "Jam Muhammad Murad Trading — جام محمد مراد ٹریڈنگ",
+      start_url: window.location.pathname || "./",
+      scope: "./",
+      display: "standalone",
+      background_color: "#043927",
+      theme_color: "#043927",
+      orientation: "portrait-primary",
+      icons: [
+        { src: png192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+        { src: png512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+      ]
+    };
+
     try {
-      const png192 = createPngIconDataUrl(192);
-      const png512 = createPngIconDataUrl(512);
-      const fallbackSvg = "data:image/svg+xml," + encodeURIComponent(PALM_ICON_SVG.trim());
-      const icon192 = png192 || fallbackSvg;
-      const icon512 = png512 || fallbackSvg;
-
-      let appleLink = document.querySelector('link[rel="apple-touch-icon"]');
-      if (!appleLink) {
-        appleLink = document.createElement("link");
-        appleLink.rel = "apple-touch-icon";
-        document.head.appendChild(appleLink);
-      }
-      appleLink.href = icon192;
-
-      let favLink = document.querySelector('link[rel="icon"]');
-      if (!favLink) {
-        favLink = document.createElement("link");
-        favLink.rel = "icon";
-        document.head.appendChild(favLink);
-      }
-      favLink.type = png192 ? "image/png" : "image/svg+xml";
-      favLink.href = icon192;
-
-      const manifestObj = {
-        name: "Jam Muhammad Murad Trading",
-        short_name: "JMM Trading",
-        start_url: window.location.pathname || "./",
-        display: "standalone",
-        background_color: "#043927",
-        theme_color: "#043927",
-        icons: [
-          { src: icon192, sizes: "192x192", type: png192 ? "image/png" : "image/svg+xml", purpose: "any maskable" },
-          { src: icon512, sizes: "512x512", type: png512 ? "image/png" : "image/svg+xml", purpose: "any maskable" }
-        ]
-      };
-      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+      const manifestJson = JSON.stringify(manifestObj);
+      const manifestBlob = new Blob([manifestJson], { type: "application/manifest+json" });
       const manifestUrl = URL.createObjectURL(manifestBlob);
-      let manLink = document.querySelector('link[rel="manifest"]');
-      if (!manLink) {
-        manLink = document.createElement("link");
-        manLink.rel = "manifest";
-        document.head.appendChild(manLink);
-      }
-      manLink.href = manifestUrl;
+      const manifestLink = document.createElement("link");
+      manifestLink.rel = "manifest";
+      manifestLink.href = manifestUrl;
+      document.head.appendChild(manifestLink);
     } catch (e) {}
   }
 
-  setupAppIconAndManifest();
-  syncSuppliersFromEntries(false);
+  setupPwaManifestAndIcons();
   initAuthUI();
   setupBackExitGuard();
   initFirebase();
