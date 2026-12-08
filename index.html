@@ -35,21 +35,21 @@
     --wm-color: rgba(4, 120, 87, 0.14);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { background: linear-gradient(180deg, #e8f5ee 0%, #f1f7fb 55%, #fef9ec 100%); color: var(--text); padding-bottom: 32px; line-height: 1.45; }
+  body { background: linear-gradient(180deg, #e8f5ee 0%, #f1f7fb 55%, #fef9ec 100%); color: var(--text); padding-bottom: 36px; line-height: 1.45; }
+
+  .ur-part { direction: rtl; unicode-bidi: isolate; font-weight: 900; }
 
   .bilingual-lbl { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; line-height: 1.18; }
-  .bilingual-lbl .en-part { font-size: 13px; font-weight: 900; }
-  .bilingual-lbl .ur-part { font-size: 14px; font-weight: 900; direction: rtl; unicode-bidi: isolate; }
+  .bilingual-lbl .en-part { font-size: 14px; font-weight: 900; }
+  .bilingual-lbl .ur-part { font-size: 15px; font-weight: 900; }
 
   .bilingual-field-lbl { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
-  .bilingual-field-lbl .ur-part { direction: rtl; unicode-bidi: isolate; }
 
   .bilingual-stmt-small { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .bilingual-stmt-small .ur-part { direction: rtl; unicode-bidi: isolate; }
 
   .bilingual-btn-txt { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; line-height: 1.15; }
-  .bilingual-btn-txt .en-part { font-size: 12px; font-weight: 900; }
-  .bilingual-btn-txt .ur-part { font-size: 13px; font-weight: 900; direction: rtl; unicode-bidi: isolate; }
+  .bilingual-btn-txt .en-part { font-size: 13px; font-weight: 900; }
+  .bilingual-btn-txt .ur-part { font-size: 14px; font-weight: 900; }
 
   /* Profit (+) Green & Loss (-) Red Utility Classes */
   .val-plus { color: #047857 !important; font-weight: 900 !important; }
@@ -90,11 +90,11 @@
     cursor: pointer; text-decoration: underline; margin-top: 24px; display: inline-block; line-height: 1.5;
   }
 
-  /* Fixed English + Urdu Top Banner */
+  /* Fixed Top Header (Always Shows Both English & Urdu Brand Name) */
   .topbar {
     background: linear-gradient(115deg, #022418 0%, #043927 48%, #09583d 100%);
     color: #fff;
-    padding: 20px 18px;
+    padding: 18px 16px;
     position: sticky;
     top: 0;
     z-index: 50;
@@ -102,26 +102,26 @@
     border-bottom: 3px solid var(--lychee);
   }
   .topbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-  .brand { display: flex; align-items: center; gap: 16px; width: 100%; }
+  .brand { display: flex; align-items: center; gap: 15px; width: 100%; }
 
   .brand-icon {
-    width: 78px; height: 78px; border-radius: 20px;
+    width: 74px; height: 74px; border-radius: 20px;
     background: linear-gradient(135deg, rgba(253,224,71,0.22), rgba(255,255,255,0.12));
     border: 2px solid var(--lychee);
     color: var(--lychee);
     display: flex; align-items: center; justify-content: center;
-    font-size: 44px; flex-shrink: 0; box-shadow: 0 5px 14px rgba(0,0,0,0.26);
+    font-size: 42px; flex-shrink: 0; box-shadow: 0 5px 14px rgba(0,0,0,0.26);
   }
   .brand-text-wrap { flex: 1; min-width: 0; }
   .brand h1 {
-    font-size: 34px; font-weight: 900; letter-spacing: 0.3px; line-height: 1.18;
+    font-size: 32px; font-weight: 900; letter-spacing: 0.3px; line-height: 1.18;
     color: var(--lychee); text-shadow: 0 2px 8px rgba(0,0,0,0.35);
   }
   .brand-urdu-line {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 5px;
   }
   .brand p {
-    font-size: 30px; color: var(--lychee); font-weight: 900; line-height: 1.3;
+    font-size: 28px; color: var(--lychee); font-weight: 900; line-height: 1.25;
     text-shadow: 0 2px 8px rgba(0,0,0,0.32);
   }
   .role-pill {
@@ -134,87 +134,44 @@
   }
   .sync-pill.online { display: inline-block; background: #10b981; color: #fff; }
 
-  /* Sequenced Full-Width Action & Admin Grid Bar */
-  .action-bar {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #f0fdf4 100%);
-    border: 2px solid #93c5fd;
-    border-radius: 18px;
-    padding: 10px;
-    margin-bottom: 10px;
-    box-shadow: 0 4px 12px rgba(15,23,42,0.08);
-  }
-  .abtn {
-    width: 100%;
-    border: 1.5px solid rgba(255,255,255,0.45);
-    border-radius: 13px;
-    padding: 10px 12px;
-    font-size: 13px;
-    font-weight: 900;
-    color: #fff;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 8px;
-    min-height: 52px;
-    box-shadow: 0 3px 8px rgba(15,23,42,0.14);
-    transition: transform 0.12s, box-shadow 0.12s;
-    text-align: left;
-  }
-  .abtn.hidden-btn { display: none !important; }
-  .abtn:active { transform: scale(0.97); }
-  .abtn-ico { font-size: 20px; line-height: 1; flex-shrink: 0; }
-  .bg-blue { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
-  .bg-green { background: linear-gradient(135deg, #059669, #047857); }
-  .bg-emerald { background: linear-gradient(135deg, #10b981, #047857); }
-  .bg-sky { background: linear-gradient(135deg, #0284c7, #0369a1); }
-  .bg-amber { background: linear-gradient(135deg, #d97706, #b45309); }
-  .bg-slate { background: linear-gradient(135deg, #334155, #1e293b); }
-  .bg-purple { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
-  .bg-rose { background: linear-gradient(135deg, #e11d48, #be123c); }
-  .bg-teal { background: linear-gradient(135deg, #0d9488, #0f766e); }
-  .bg-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #111827; }
-  .bg-dark { background: linear-gradient(135deg, #0f172a, #334155); }
+  .container { max-width: 1080px; margin: 0 auto; padding: 14px 14px 20px; }
 
-  /* Colorful Section Switcher Bar */
+  /* Large Section Switcher Bar */
   .bottom-nav-bar {
-    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px;
     background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 50%, #fdf4ff 100%);
-    border: 2px solid #93c5fd; border-radius: 18px;
-    padding: 9px; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(15,23,42,0.08);
+    border: 2px solid #93c5fd; border-radius: 20px;
+    padding: 11px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(15,23,42,0.09);
   }
   .top-nav-btn {
-    border-radius: 14px;
-    padding: 9px 10px;
+    border-radius: 16px;
+    padding: 11px 11px;
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
-    font-size: 15px;
+    gap: 8px;
+    font-size: 16px;
     font-weight: 900;
     cursor: pointer;
-    box-shadow: 0 3px 8px rgba(15,23,42,0.1);
+    box-shadow: 0 4px 10px rgba(15,23,42,0.12);
     transition: transform 0.14s, box-shadow 0.14s;
-    min-height: 62px;
+    min-height: 76px;
   }
   .top-nav-btn.hidden-btn { display: none !important; }
   .top-nav-btn:active { transform: scale(0.96); }
   .top-nav-label {
     text-align: left;
-    line-height: 1.15;
-    font-size: 14px;
+    line-height: 1.18;
+    font-size: 15px;
     font-weight: 900;
   }
 
   .top-nav-ico {
-    width: 44px; height: 44px; border-radius: 12px;
+    width: 54px; height: 54px; border-radius: 15px;
     display: inline-flex; align-items: center; justify-content: center;
-    font-size: 24px; line-height: 1; flex-shrink: 0;
-    box-shadow: 0 4px 10px rgba(15,23,42,0.25);
+    font-size: 30px; line-height: 1; flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.28);
     border: 2px solid #ffffff;
   }
   .ico-home { background: linear-gradient(135deg, #10b981, #047857); color: #fef08a; }
@@ -231,46 +188,87 @@
 
   .top-nav-btn.nav-home.active {
     background: linear-gradient(135deg, #059669, #047857); color: #fde047; border-color: #fde047;
-    box-shadow: 0 5px 14px rgba(5,150,105,0.38);
+    box-shadow: 0 6px 16px rgba(5,150,105,0.42);
   }
   .top-nav-btn.nav-staff.active {
     background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fde047; border-color: #fde047;
-    box-shadow: 0 5px 14px rgba(37,99,235,0.38);
+    box-shadow: 0 6px 16px rgba(37,99,235,0.42);
   }
   .top-nav-btn.nav-suppliers.active {
     background: linear-gradient(135deg, #0f766e, #047857); color: #fde047; border-color: #fde047;
-    box-shadow: 0 5px 14px rgba(13,148,136,0.38);
+    box-shadow: 0 6px 16px rgba(13,148,136,0.42);
   }
   .top-nav-btn.nav-entries.active {
     background: linear-gradient(135deg, #ea580c, #b45309); color: #ffffff; border-color: #fde047;
-    box-shadow: 0 5px 14px rgba(217,119,6,0.38);
+    box-shadow: 0 6px 16px rgba(217,119,6,0.42);
   }
   .top-nav-btn.nav-explore.active {
     background: linear-gradient(135deg, #7c3aed, #6d28d9); color: #fde047; border-color: #fde047;
-    box-shadow: 0 5px 14px rgba(124,58,237,0.38);
+    box-shadow: 0 6px 16px rgba(124,58,237,0.42);
   }
 
-  .container { max-width: 1020px; margin: 0 auto; padding: 16px; }
+  /* Sequenced Full-Width Action & Admin Grid Bar */
+  .action-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #f0fdf4 100%);
+    border: 2px solid #93c5fd;
+    border-radius: 20px;
+    padding: 11px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 14px rgba(15,23,42,0.08);
+  }
+  .abtn {
+    width: 100%;
+    border: 1.5px solid rgba(255,255,255,0.5);
+    border-radius: 15px;
+    padding: 12px 13px;
+    font-size: 14px;
+    font-weight: 900;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    min-height: 64px;
+    box-shadow: 0 4px 10px rgba(15,23,42,0.15);
+    transition: transform 0.12s, box-shadow 0.12s;
+    text-align: left;
+  }
+  .abtn.hidden-btn { display: none !important; }
+  .abtn:active { transform: scale(0.97); }
+  .abtn-ico { font-size: 26px; line-height: 1; flex-shrink: 0; }
+  .bg-blue { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+  .bg-green { background: linear-gradient(135deg, #059669, #047857); }
+  .bg-emerald { background: linear-gradient(135deg, #10b981, #047857); }
+  .bg-sky { background: linear-gradient(135deg, #0284c7, #0369a1); }
+  .bg-amber { background: linear-gradient(135deg, #d97706, #b45309); }
+  .bg-slate { background: linear-gradient(135deg, #334155, #1e293b); }
+  .bg-purple { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+  .bg-rose { background: linear-gradient(135deg, #e11d48, #be123c); }
+  .bg-teal { background: linear-gradient(135deg, #0d9488, #0f766e); }
+  .bg-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #111827; }
+  .bg-dark { background: linear-gradient(135deg, #0f172a, #334155); }
 
-  .dash-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
-  .dash-title h2 { font-size: 19px; font-weight: 900; color: #047857; }
+  .dash-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .dash-title h2 { font-size: 22px; font-weight: 900; color: #047857; }
   .branch-select {
-    padding: 8px 12px; border-radius: 9px; border: 1.5px solid #10b981;
-    background: #ffffff; font-size: 13px; font-weight: 800; color: #043927;
-    box-shadow: 0 2px 5px rgba(16,185,129,0.12);
+    padding: 10px 14px; border-radius: 11px; border: 2px solid #10b981;
+    background: #ffffff; font-size: 14px; font-weight: 800; color: #043927;
+    box-shadow: 0 2px 6px rgba(16,185,129,0.14);
   }
-  .filter-bar {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-  }
+  .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .search-input {
-    padding: 8px 12px; border-radius: 9px; border: 1.5px solid #0d9488;
-    background: #ffffff; font-size: 13px; font-weight: 700; color: #0f172a;
-    min-width: 220px; flex: 1; box-shadow: 0 2px 5px rgba(13,148,136,0.1);
+    padding: 10px 14px; border-radius: 11px; border: 2px solid #0d9488;
+    background: #ffffff; font-size: 14px; font-weight: 700; color: #0f172a;
+    min-width: 220px; flex: 1; box-shadow: 0 2px 6px rgba(13,148,136,0.12);
   }
 
-  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 10px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   @media (max-width: 780px) {
     .bottom-nav-bar { grid-template-columns: repeat(2, 1fr); }
   }
@@ -281,16 +279,18 @@
     .brand-icon { width: 64px; height: 64px; font-size: 36px; border-radius: 16px; }
     .brand h1 { font-size: 26px; }
     .brand p { font-size: 24px; }
-    .top-nav-label { font-size: 13px; }
-    .top-nav-ico { width: 40px; height: 40px; font-size: 22px; }
+    .top-nav-label { font-size: 14px; }
+    .top-nav-ico { width: 48px; height: 48px; font-size: 26px; }
+    .abtn { min-height: 60px; padding: 11px 11px; font-size: 13px; }
+    .abtn-ico { font-size: 24px; }
     .login-card h2 { font-size: 30px; }
     .login-card p { font-size: 26px; }
     .login-card .field input, .login-card .field select { font-size: 19px; padding: 16px; }
   }
 
   .kpi {
-    background: var(--card); border: 1.5px solid #cbd5e1; border-radius: 15px;
-    padding: 13px; box-shadow: 0 3px 10px rgba(15,23,42,0.05);
+    background: var(--card); border: 2px solid #cbd5e1; border-radius: 18px;
+    padding: 16px; box-shadow: 0 4px 12px rgba(15,23,42,0.06);
   }
   .kpi.highlight-green { border: 2px solid #10b981; background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%); }
   .kpi.kpi-blue { border: 2px solid #60a5fa; background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%); }
@@ -300,8 +300,8 @@
   .kpi.dark-card { background: linear-gradient(135deg, #043927 0%, #065f46 100%); color: #fff; border: 2px solid #f59e0b; }
 
   .kpi-tag {
-    display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 900;
-    text-transform: uppercase; padding: 3px 9px; border-radius: 7px; margin-bottom: 7px;
+    display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 900;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 8px; margin-bottom: 9px;
     background: #e0f2fe; color: #0369a1;
   }
   .kpi.highlight-green .kpi-tag { background: #d1fae5; color: #047857; }
@@ -309,57 +309,57 @@
   .kpi.kpi-amber .kpi-tag { background: #fef3c7; color: #b45309; }
   .kpi.kpi-purple .kpi-tag { background: #ede9fe; color: #6d28d9; }
   .kpi.kpi-teal .kpi-tag { background: #ccfbf1; color: #0f766e; }
-  .kpi.dark-card .kpi-tag { background: rgba(253,224,71,0.2); color: #fde047; }
+  .kpi.dark-card .kpi-tag { background: rgba(253,224,71,0.22); color: #fde047; }
 
-  .kpi-val { font-size: 20px; font-weight: 900; margin-bottom: 2px; color: #047857; }
+  .kpi-val { font-size: 24px; font-weight: 900; margin-bottom: 4px; color: #047857; }
   .kpi.kpi-blue .kpi-val { color: #1d4ed8; }
   .kpi.kpi-amber .kpi-val { color: #b45309; }
   .kpi.kpi-purple .kpi-val { color: #6d28d9; }
   .kpi.kpi-teal .kpi-val { color: #0f766e; }
   .kpi.dark-card .kpi-val { color: #4ade80; }
 
-  .kpi-sub { font-size: 11px; font-weight: 700; color: #475569; }
+  .kpi-sub { font-size: 13px; font-weight: 700; color: #475569; }
   .kpi.dark-card .kpi-sub { color: #e2e8f0; }
 
   .panel {
-    background: var(--card); border: 1.5px solid #cbd5e1; border-radius: 15px;
-    padding: 14px; margin-bottom: 14px; box-shadow: 0 3px 10px rgba(15,23,42,0.05);
+    background: var(--card); border: 2px solid #cbd5e1; border-radius: 18px;
+    padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(15,23,42,0.06);
   }
-  .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
-  .panel-head h3 { font-size: 15px; font-weight: 900; color: #1d4ed8; display: inline-flex; align-items: center; gap: 6px; }
-  .link-btn { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 6px 11px; color: #047857; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+  .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .panel-head h3 { font-size: 17px; font-weight: 900; color: #1d4ed8; display: inline-flex; align-items: center; gap: 6px; }
+  .link-btn { background: #ecfdf5; border: 1.5px solid #6ee7b7; border-radius: 9px; padding: 7px 13px; color: #047857; font-size: 13px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
 
   .staff-page-banner {
     background: linear-gradient(135deg, #043927 0%, #059669 100%);
-    color: #fff; border-radius: 15px; padding: 14px 16px; margin-bottom: 14px;
+    color: #fff; border-radius: 18px; padding: 16px 18px; margin-bottom: 14px;
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
     border: 2px solid #fde047;
   }
-  .staff-page-banner h3 { font-size: 17px; font-weight: 900; color: #ffffff; }
-  .staff-page-banner p { font-size: 12px; color: #fde047; font-weight: 700; margin-top: 3px; }
+  .staff-page-banner h3 { font-size: 19px; font-weight: 900; color: #ffffff; }
+  .staff-page-banner p { font-size: 13px; color: #fde047; font-weight: 700; margin-top: 3px; }
 
   .branch-group-card {
-    background: #fff; border: 1.5px solid #a7f3d0; border-radius: 15px;
-    padding: 13px; margin-bottom: 14px; box-shadow: 0 3px 10px rgba(15,23,42,0.05);
+    background: #fff; border: 2px solid #a7f3d0; border-radius: 18px;
+    padding: 15px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(15,23,42,0.06);
   }
   .branch-group-head {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
-    padding-bottom: 9px; margin-bottom: 10px; border-bottom: 2px solid #d1fae5;
+    padding-bottom: 10px; margin-bottom: 12px; border-bottom: 2px solid #d1fae5;
   }
   .branch-group-title {
-    font-size: 15px; font-weight: 900; color: #047857;
+    font-size: 17px; font-weight: 900; color: #047857;
     display: inline-flex; align-items: center; gap: 6px;
   }
   .branch-count-pill {
     background: #fef3c7; color: #b45309; border: 1px solid #fcd34d;
-    font-size: 11px; font-weight: 900; padding: 3px 10px; border-radius: 99px;
+    font-size: 12px; font-weight: 900; padding: 4px 12px; border-radius: 99px;
   }
 
   .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 520px; }
-  th { text-align: left; font-size: 11px; font-weight: 900; color: #0369a1; background: #f0f9ff; text-transform: uppercase; padding: 9px 7px; border-bottom: 2px solid #bae6fd; }
-  td { padding: 9px 7px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; font-weight: 700; color: #1e293b; }
-  .badge { padding: 3px 8px; border-radius: 6px; font-size: 10px; font-weight: 900; display: inline-flex; align-items: center; gap: 3px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px; }
+  th { text-align: left; font-size: 12px; font-weight: 900; color: #0369a1; background: #f0f9ff; text-transform: uppercase; padding: 10px 8px; border-bottom: 2px solid #bae6fd; }
+  td { padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; font-weight: 700; color: #1e293b; }
+  .badge { padding: 4px 9px; border-radius: 7px; font-size: 11px; font-weight: 900; display: inline-flex; align-items: center; gap: 3px; }
   .b-sale { background: #d1fae5; color: #047857; border: 1px solid #6ee7b7; }
   .b-purchase { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
   .b-expense { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
@@ -370,24 +370,17 @@
 
   .person-link {
     background: linear-gradient(135deg, #ecfdf5, #d1fae5); color: #047857; border: 1.5px solid #34d399;
-    border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 900;
+    border-radius: 9px; padding: 7px 13px; font-size: 14px; font-weight: 900;
     cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
     transition: background 0.15s, transform 0.1s;
   }
   .person-link:hover { background: #a7f3d0; }
   .person-link:active { transform: scale(0.97); }
 
-  .stmt-mini-btn {
-    background: linear-gradient(135deg, #eff6ff, #dbeafe); color: #1d4ed8; border: 1.5px solid #93c5fd;
-    border-radius: 7px; padding: 4px 8px; font-size: 11px; font-weight: 900;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 3px;
-  }
-  .stmt-mini-btn:hover { background: #bfdbfe; }
-
-  .edit-btn { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
-  .del-btn { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
-  .copy-btn { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
-  .upd-pin-btn { background: #047857; color: #fff; border: none; border-radius: 7px; padding: 7px 11px; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .edit-btn { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; border-radius: 7px; padding: 5px 9px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .del-btn { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; border-radius: 7px; padding: 5px 9px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .copy-btn { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; border-radius: 7px; padding: 5px 9px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .upd-pin-btn { background: #047857; color: #fff; border: none; border-radius: 8px; padding: 8px 12px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
 
   .btn-mgr-card {
     border: 1.5px solid #cbd5e1; border-radius: 13px; padding: 12px; margin-bottom: 10px;
@@ -401,17 +394,17 @@
     border: 1.5px solid #94a3b8 !important; border-radius: 9px !important; font-weight: 700 !important;
   }
 
-  .sbox { padding: 11px; border-radius: 12px; background: #eff6ff; border: 1.5px solid #93c5fd; }
+  .sbox { padding: 13px; border-radius: 14px; background: #eff6ff; border: 1.5px solid #93c5fd; }
   .sbox.gold-box { background: #fffbeb; border-color: #fcd34d; }
   .sbox.purple { background: #f5f3ff; border-color: #c4b5fd; }
   .sbox.green { background: #ecfdf5; border-color: #6ee7b7; }
   .sbox.rose { background: #fff1f2; border-color: #fda4af; }
-  .sbox small { display: block; font-size: 11px; font-weight: 800; color: #1d4ed8; margin-bottom: 4px; }
+  .sbox small { display: block; font-size: 12px; font-weight: 800; color: #1d4ed8; margin-bottom: 5px; }
   .sbox.gold-box small { color: #b45309; }
   .sbox.purple small { color: #6d28d9; }
   .sbox.green small { color: #047857; }
   .sbox.rose small { color: #be123c; }
-  .sbox strong { font-size: 15px; font-weight: 900; color: #0f172a; }
+  .sbox strong { font-size: 17px; font-weight: 900; color: #0f172a; }
 
   .stmt-toolbar {
     display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-bottom: 14px;
@@ -423,7 +416,7 @@
     box-shadow: 0 4px 12px rgba(37,99,235,0.28);
   }
 
-  /* Main Screen Fixed Banner inside Statement & Letterhead */
+  /* Fixed Green Top Banner inside Statement & Letterhead */
   .stmt-top-green-banner {
     background: linear-gradient(115deg, #022418 0%, #043927 48%, #09583d 100%);
     color: #fde047;
@@ -548,6 +541,7 @@
     display: none;
   }
 
+  /* Yellow Banner inside Statement */
   .stmt-header {
     background: linear-gradient(135deg, #facc15 0%, #fde047 100%);
     color: #043927;
@@ -851,7 +845,7 @@
 <div id="toast" class="toast">Welcome / خوش آمدید</div>
 <div id="statementPrintArea"></div>
 
-<!-- Login / PIN Overlay (Fixed English + Urdu Banner, Locked by Default) -->
+<!-- Login / PIN Overlay (Fixed Brand Banner, Locked by Default) -->
 <div id="loginScreen" class="login-screen">
   <div class="login-card">
     <div class="login-logo">🌴</div>
@@ -878,7 +872,7 @@
   </div>
 </div>
 
-<!-- Top Header (Fixed English + Urdu Banner) -->
+<!-- Top Header (Always Shows Both English & Urdu Company Banner) -->
 <header class="topbar">
   <div class="topbar-row">
     <div class="brand">
@@ -886,7 +880,7 @@
       <div class="brand-text-wrap">
         <h1>
           <span id="brandTitleEn">Jam Muhammad Murad Trading</span>
-          <span id="activeRoleBadge" class="role-pill">OWNER • اونر</span>
+          <span id="activeRoleBadge" class="role-pill">OWNER</span>
           <span id="syncStatusBadge" class="sync-pill">☁️ LIVE</span>
         </h1>
         <div class="brand-urdu-line">
@@ -899,142 +893,91 @@
 
 <main class="container">
 
-  <!-- Section Switcher Bar (Always English + Urdu) -->
+  <!-- Large Section Switcher Bar -->
   <nav class="bottom-nav-bar" aria-label="Section Navigation">
     <button type="button" class="top-nav-btn nav-home active" data-btn-key="nav_home" data-action="switch-view" data-view="overview">
-      <span class="top-nav-label" id="navLblHome"><span class="bilingual-lbl"><span class="en-part">Home</span><span class="ur-part">ہوم</span></span></span><span class="top-nav-ico ico-home">🏡</span>
+      <span class="top-nav-label" id="navLblHome">Home</span><span class="top-nav-ico ico-home">🏡</span>
     </button>
     <button type="button" class="top-nav-btn nav-suppliers" data-btn-key="nav_suppliers" data-action="switch-view" data-view="suppliers">
-      <span class="top-nav-label" id="navLblSuppliers"><span class="bilingual-lbl"><span class="en-part">Suppliers</span><span class="ur-part">سپلائرز</span></span></span><span class="top-nav-ico ico-suppliers">🤝</span>
+      <span class="top-nav-label" id="navLblSuppliers">Suppliers</span><span class="top-nav-ico ico-suppliers">🤝</span>
     </button>
     <button type="button" class="top-nav-btn nav-staff" data-btn-key="nav_staff" data-action="switch-view" data-view="staff">
-      <span class="top-nav-label" id="navLblStaff"><span class="bilingual-lbl"><span class="en-part">Staff</span><span class="ur-part">اسٹاف</span></span></span><span class="top-nav-ico ico-staff">👥</span>
+      <span class="top-nav-label" id="navLblStaff">Staff</span><span class="top-nav-ico ico-staff">👥</span>
     </button>
     <button type="button" class="top-nav-btn nav-entries" data-btn-key="nav_entries" data-action="switch-view" data-view="entries">
-      <span class="top-nav-label" id="navLblEntries"><span class="bilingual-lbl"><span class="en-part">Entries</span><span class="ur-part">انٹریز</span></span></span><span class="top-nav-ico ico-entries">🧾</span>
+      <span class="top-nav-label" id="navLblEntries">Entries</span><span class="top-nav-ico ico-entries">🧾</span>
     </button>
     <button type="button" class="top-nav-btn nav-explore" data-btn-key="nav_explore" data-action="switch-view" data-view="export">
-      <span class="top-nav-label" id="navLblExplore"><span class="bilingual-lbl"><span class="en-part">Explore</span><span class="ur-part">ایکسپلور</span></span></span><span class="top-nav-ico ico-explore">🧭</span>
+      <span class="top-nav-label" id="navLblExplore">Explore</span><span class="top-nav-ico ico-explore">🧭</span>
     </button>
   </nav>
 
-  <!-- Sequenced Full-Width Action & Admin Grid Bar Below (Always English + Urdu) -->
+  <!-- Sequenced Full-Width Action & Admin Grid Bar Below -->
   <div class="action-bar" id="actionBar">
-    <button type="button" class="abtn bg-emerald" data-btn-key="act_receive" data-action="open-entry" data-type="receive"><span class="abtn-ico">📥</span> <span id="actLblReceive"><span class="bilingual-btn-txt"><span class="en-part">+ Receive</span><span class="ur-part">+ وصولی</span></span></span></button>
-    <button type="button" class="abtn bg-green" data-btn-key="act_sale" data-action="open-entry" data-type="sale"><span class="abtn-ico">📈</span> <span id="actLblSale"><span class="bilingual-btn-txt"><span class="en-part">+ New Sale</span><span class="ur-part">+ نئی سیل</span></span></span></button>
-    <button type="button" class="abtn bg-sky" data-btn-key="act_purchase" data-action="open-entry" data-type="purchase"><span class="abtn-ico">🛒</span> <span id="actLblPurchase"><span class="bilingual-btn-txt"><span class="en-part">+ Purchase</span><span class="ur-part">+ خریداری</span></span></span></button>
-    <button type="button" class="abtn bg-rose" data-btn-key="act_pay" data-action="open-supplier-pay-modal"><span class="abtn-ico">💸</span> <span id="actLblPay"><span class="bilingual-btn-txt"><span class="en-part">Pay Supplier</span><span class="ur-part">پیمنٹ سپلائر</span></span></span></button>
-    <button type="button" class="abtn bg-amber" data-btn-key="act_expense" data-action="open-entry" data-type="expense"><span class="abtn-ico">🧾</span> <span id="actLblExpense"><span class="bilingual-btn-txt"><span class="en-part">+ Expense</span><span class="ur-part">+ خرچہ</span></span></span></button>
-    <button type="button" class="abtn bg-teal" data-btn-key="act_add_sup" data-action="open-add-supplier-modal"><span class="abtn-ico">🤝</span> <span id="actLblAddSup"><span class="bilingual-btn-txt"><span class="en-part">+ Add Supplier</span><span class="ur-part">+ سپلائر ایڈ کریں</span></span></span></button>
-    <button type="button" class="abtn bg-slate" data-btn-key="act_add_staff" data-action="open-staff-modal"><span class="abtn-ico">👷‍♂️</span> <span id="actLblAddStaff"><span class="bilingual-btn-txt"><span class="en-part">+ Add Staff</span><span class="ur-part">+ اسٹاف ایڈ کریں</span></span></span></button>
-    <button type="button" class="abtn bg-purple" data-btn-key="act_taken" data-action="open-taken-modal"><span class="abtn-ico">💳</span> <span id="actLblTaken"><span class="bilingual-btn-txt"><span class="en-part">+ Staff Taken</span><span class="ur-part">+ اسٹاف لیا ہوا</span></span></span></button>
-    <button type="button" class="abtn bg-green" data-btn-key="act_invoice" data-action="open-blank-invoice-modal"><span class="abtn-ico">📄</span> <span id="actLblInvoice"><span class="bilingual-btn-txt"><span class="en-part">Invoice / Letterhead</span><span class="ur-part">انوائس / لیٹر ہیڈ</span></span></span></button>
-    <button type="button" class="abtn bg-purple admin-only" data-btn-key="act_admins" data-action="open-access-modal"><span class="abtn-ico">🔐</span> <span id="actLblAdmins"><span class="bilingual-btn-txt"><span class="en-part">Branch Admins</span><span class="ur-part">برانچ ایڈمنز</span></span></span></button>
-    <button type="button" class="abtn bg-green admin-only" data-btn-key="act_branches" data-action="open-branch-modal"><span class="abtn-ico">🏬</span> <span id="actLblBranches"><span class="bilingual-btn-txt"><span class="en-part">+ Branches</span><span class="ur-part">+ برانچز</span></span></span></button>
-    <button type="button" class="abtn bg-teal admin-only" data-btn-key="act_custom" data-action="open-custom-modal"><span class="abtn-ico">⚡</span> <span id="actLblCustom"><span class="bilingual-btn-txt"><span class="en-part">+ Custom Option</span><span class="ur-part">+ کسٹم آپشن</span></span></span></button>
-    <button type="button" class="abtn bg-blue admin-only" data-btn-key="act_btn_mgr" data-action="open-button-manager-modal"><span class="abtn-ico">⚙️</span> <span id="actLblBtnMgr"><span class="bilingual-btn-txt"><span class="en-part">Buttons Manager</span><span class="ur-part">بٹنز سیٹنگ</span></span></span></button>
-    <button type="button" class="abtn bg-gold" data-btn-key="act_lang" data-action="toggle-lang" id="langBtn"><span class="abtn-ico">🌐</span> <span id="actLblLang"><span class="bilingual-btn-txt"><span class="en-part">English + Urdu</span><span class="ur-part">انگریزی + اردو</span></span></span></button>
-    <button type="button" class="abtn bg-dark" data-btn-key="act_lock" data-action="logout"><span class="abtn-ico">🔒</span> <span id="actLblLock"><span class="bilingual-btn-txt"><span class="en-part">Lock</span><span class="ur-part">لاک کریں</span></span></span></button>
+    <button type="button" class="abtn bg-emerald" data-btn-key="act_receive" data-action="open-entry" data-type="receive"><span class="abtn-ico">📥</span> <span id="actLblReceive">+ Receive</span></button>
+    <button type="button" class="abtn bg-green" data-btn-key="act_sale" data-action="open-entry" data-type="sale"><span class="abtn-ico">📈</span> <span id="actLblSale">+ New Sale</span></button>
+    <button type="button" class="abtn bg-sky" data-btn-key="act_purchase" data-action="open-entry" data-type="purchase"><span class="abtn-ico">🛒</span> <span id="actLblPurchase">+ Purchase</span></button>
+    <button type="button" class="abtn bg-rose" data-btn-key="act_pay" data-action="open-supplier-pay-modal"><span class="abtn-ico">💸</span> <span id="actLblPay">Pay Supplier</span></button>
+    <button type="button" class="abtn bg-amber" data-btn-key="act_expense" data-action="open-entry" data-type="expense"><span class="abtn-ico">🧾</span> <span id="actLblExpense">+ Expense</span></button>
+    <button type="button" class="abtn bg-teal" data-btn-key="act_add_sup" data-action="open-add-supplier-modal"><span class="abtn-ico">🤝</span> <span id="actLblAddSup">+ Add Supplier</span></button>
+    <button type="button" class="abtn bg-slate" data-btn-key="act_add_staff" data-action="open-staff-modal"><span class="abtn-ico">👷‍♂️</span> <span id="actLblAddStaff">+ Add Staff</span></button>
+    <button type="button" class="abtn bg-purple" data-btn-key="act_taken" data-action="open-taken-modal"><span class="abtn-ico">💳</span> <span id="actLblTaken">+ Staff Taken</span></button>
+    <button type="button" class="abtn bg-green" data-btn-key="act_invoice" data-action="open-blank-invoice-modal"><span class="abtn-ico">📄</span> <span id="actLblInvoice">Invoice / Letterhead</span></button>
+    <button type="button" class="abtn bg-purple admin-only" data-btn-key="act_admins" data-action="open-access-modal"><span class="abtn-ico">🔐</span> <span id="actLblAdmins">Branch Admins</span></button>
+    <button type="button" class="abtn bg-green admin-only" data-btn-key="act_branches" data-action="open-branch-modal"><span class="abtn-ico">🏬</span> <span id="actLblBranches">+ Branches</span></button>
+    <button type="button" class="abtn bg-teal admin-only" data-btn-key="act_custom" data-action="open-custom-modal"><span class="abtn-ico">⚡</span> <span id="actLblCustom">+ Custom Option</span></button>
+    <button type="button" class="abtn bg-blue admin-only" data-btn-key="act_btn_mgr" data-action="open-button-manager-modal"><span class="abtn-ico">⚙️</span> <span id="actLblBtnMgr">Buttons Manager</span></button>
+    <button type="button" class="abtn bg-gold" data-btn-key="act_lang" data-action="toggle-lang" id="langBtn"><span class="abtn-ico">🌐</span> <span id="actLblLang">English + Urdu</span></button>
+    <button type="button" class="abtn bg-dark" data-btn-key="act_lock" data-action="logout"><span class="abtn-ico">🔒</span> <span id="actLblLock">Lock</span></button>
   </div>
 
-  <!-- VIEW 1: HOME -->
+  <!-- VIEW 1: HOME (Clean KPIs Only — No Branches Table or Bottom Extra Sections) -->
   <section id="view-overview" class="view active">
     <div class="dash-head">
       <div class="dash-title">
-        <h2 id="dashHeading">📊 Main Dashboard • مین ڈیش بورڈ</h2>
+        <h2 id="dashHeading">📊 Main Dashboard</h2>
       </div>
       <select id="branchFilter" class="branch-select" aria-label="Filter by branch"></select>
     </div>
 
     <div class="grid-2">
       <div class="kpi highlight-green">
-        <span class="kpi-tag" id="lblDailySale">🗓️ DAILY SALE • آج کی سیل</span>
+        <span class="kpi-tag" id="lblDailySale">🗓️ DAILY SALE</span>
         <div class="kpi-val" id="valDailySale">SAR 0.00</div>
-        <div class="kpi-sub" id="subDailySale">Today • آج</div>
+        <div class="kpi-sub" id="subDailySale">Today</div>
       </div>
       <div class="kpi kpi-blue">
-        <span class="kpi-tag" id="lblTotalSale">📈 TOTAL SALE • کل سیل</span>
+        <span class="kpi-tag" id="lblTotalSale">📈 TOTAL SALE</span>
         <div class="kpi-val" id="valTotalSale">SAR 0.00</div>
-        <div class="kpi-sub" id="subTotalSale">0 entries • انٹریز</div>
+        <div class="kpi-sub" id="subTotalSale">0 entries</div>
       </div>
     </div>
 
     <div class="grid-2">
       <div class="kpi kpi-amber">
-        <span class="kpi-tag" id="lblTotalPurchase">🛒 TOTAL PURCHASE • کل خریداری</span>
+        <span class="kpi-tag" id="lblTotalPurchase">🛒 TOTAL PURCHASE</span>
         <div class="kpi-val" id="valTotalPurchase">SAR 0.00</div>
-        <div class="kpi-sub" id="subTotalPurchase">0 entries • انٹریز</div>
+        <div class="kpi-sub" id="subTotalPurchase">0 entries</div>
       </div>
       <div class="kpi dark-card">
-        <span class="kpi-tag" id="lblProfit">💎 PROFIT / LOSS • منافع / نقصان</span>
+        <span class="kpi-tag" id="lblProfit">💎 PROFIT / LOSS</span>
         <div class="kpi-val val-plus" id="valProfit">+SAR 0.00</div>
-        <div class="kpi-sub" id="subProfit">Sales - (Purchases + Expenses + Custom Out) • سیل - (خریداری + خرچہ + کسٹم آؤٹ)</div>
+        <div class="kpi-sub" id="subProfit">Sales - (Purchases + Expenses + Custom Out)</div>
       </div>
     </div>
 
     <div class="grid-3">
       <div class="kpi kpi-purple">
-        <span class="kpi-tag" id="lblReceive">📥 RECEIVE • وصولی</span>
+        <span class="kpi-tag" id="lblReceive">📥 RECEIVE</span>
         <div class="kpi-val" id="valReceive">SAR 0.00</div>
       </div>
       <div class="kpi kpi-amber">
-        <span class="kpi-tag" id="lblExpenses">🧾 TOTAL EXPENSES • کل خرچہ</span>
+        <span class="kpi-tag" id="lblExpenses">🧾 TOTAL EXPENSES</span>
         <div class="kpi-val" id="valExpenses">SAR 0.00</div>
       </div>
       <div class="kpi kpi-teal">
-        <span class="kpi-tag" id="lblNetCash">🏦 NET CASH POSITION • نیٹ کیش پوزیشن</span>
+        <span class="kpi-tag" id="lblNetCash">🏦 NET CASH POSITION</span>
         <div class="kpi-val val-plus" id="valNetCash">+SAR 0.00</div>
-      </div>
-    </div>
-
-    <!-- Branches Summary -->
-    <div class="panel">
-      <div class="panel-head">
-        <h3 id="lblBranchSummary">🏬 Branches Summary • برانچ کا حساب</h3>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr id="branchSummaryHeadRow">
-              <th>🏬 BRANCH • برانچ</th>
-              <th>🗓️ DAILY SALE • آج کی سیل</th>
-              <th>📈 TOTAL SALE • کل سیل</th>
-              <th>🛒 PURCHASES • خریداری</th>
-              <th>🧾 EXPENSES • خرچہ</th>
-              <th>💎 PROFIT / LOSS • منافع / نقصان</th>
-              <th>📄 STATEMENT • اسٹیٹمنٹ</th>
-            </tr>
-          </thead>
-          <tbody id="branchSummaryBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- Supplier / Party Totals Summary -->
-    <div class="panel">
-      <div class="panel-head">
-        <h3 id="lblSupSummaryTitle">🤝 Suppliers &amp; Accounts Totals • سپلائرز اور کھاتوں کا مجموعہ</h3>
-        <button type="button" class="link-btn" id="btnOpenSuppliersFromHome" data-action="switch-view" data-view="suppliers">🤝 Open Suppliers &amp; Pay • سپلائرز اور پیمنٹ →</button>
-      </div>
-      <div class="grid-4">
-        <div class="sbox"><small id="lblSupCount">🤝 Registered Accounts • رجسٹرڈ کھاتے</small><strong id="supCount" style="color:#1d4ed8;">0</strong></div>
-        <div class="sbox gold-box"><small id="lblSupCredit">📈 Sale Credit • وصول طلب سیل</small><strong id="supSaleCredit" style="color:#047857;">SAR 0.00</strong></div>
-        <div class="sbox rose"><small id="lblSupDue">🛒 Purchase Due • واجب الادا خرید</small><strong id="supPurchaseDue" style="color:#dc2626;">SAR 0.00</strong></div>
-        <div class="sbox green"><small id="lblSupCollected">📥 Total Receive • کل وصولی</small><strong id="supCollected" style="color:#0f766e;">SAR 0.00</strong></div>
-      </div>
-    </div>
-
-    <!-- Staff Totals -->
-    <div class="panel">
-      <div class="panel-head">
-        <h3 id="lblStaffTotals">👷‍♂️ Staff Totals • اسٹاف کا مجموعی حساب</h3>
-        <button type="button" class="link-btn" id="btnOpenStaffFromHome" data-action="switch-view" data-view="staff">👥 View Individual Staff • انفرادی اسٹاف دیکھیں →</button>
-      </div>
-      <div class="grid-4">
-        <div class="sbox gold-box"><small id="lblStCount">👷‍♂️ Staff Count • کل اسٹاف</small><strong id="stCount" style="color:#b45309;">0</strong></div>
-        <div class="sbox"><small id="lblStSalary">💼 Total Earned Salary • کل بنی تنخواہ</small><strong id="stSalary" style="color:#1d4ed8;">SAR 0.00</strong></div>
-        <div class="sbox purple"><small id="lblStTaken">💸 Total Taken • کل لیا ہوا</small><strong id="stTaken" style="color:#6d28d9;">SAR 0.00</strong></div>
-        <div class="sbox green"><small id="lblStRemain">💵 Total Remaining • کل باقی</small><strong id="stRemain" class="val-plus">SAR 0.00</strong></div>
       </div>
     </div>
   </section>
@@ -1043,25 +986,25 @@
   <section id="view-suppliers" class="view">
     <div class="staff-page-banner">
       <div>
-        <h3 id="supPageTitle">🤝 Suppliers &amp; Party Accounts • سپلائرز اور پارٹی کھاتے</h3>
-        <p id="supPageSub">Tap any name to open their full statement • مکمل اسٹیٹمنٹ دیکھنے کے لیے کسی بھی نام پر کلک کریں</p>
+        <h3 id="supPageTitle">🤝 Suppliers &amp; Party Accounts</h3>
+        <p id="supPageSub">Tap any name to open their full statement</p>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
-        <button type="button" class="abtn bg-emerald" data-action="open-entry" data-type="receive"><span class="abtn-ico">📥</span> <span id="supBtnReceive">+ Receive • + وصولی</span></button>
-        <button type="button" class="abtn bg-rose" data-action="open-supplier-pay-modal"><span class="abtn-ico">💸</span> <span id="supBtnPay">Pay Supplier • پیمنٹ سپلائر</span></button>
-        <button type="button" class="abtn bg-teal" data-action="open-add-supplier-modal"><span class="abtn-ico">🤝</span> <span id="supBtnAdd">+ Add Supplier • + سپلائر ایڈ کریں</span></button>
+        <button type="button" class="abtn bg-emerald" data-action="open-entry" data-type="receive"><span class="abtn-ico">📥</span> <span id="supBtnReceive">+ Receive</span></button>
+        <button type="button" class="abtn bg-rose" data-action="open-supplier-pay-modal"><span class="abtn-ico">💸</span> <span id="supBtnPay">Pay Supplier</span></button>
+        <button type="button" class="abtn bg-teal" data-action="open-add-supplier-modal"><span class="abtn-ico">🤝</span> <span id="supBtnAdd">+ Add Supplier</span></button>
       </div>
     </div>
 
     <div class="panel">
       <div class="panel-head">
-        <h3 id="supListHeading">📋 Registered Supplier &amp; Party Accounts • رجسٹرڈ سپلائرز اور پارٹی کھاتے</h3>
+        <h3 id="supListHeading">📋 Registered Supplier &amp; Party Accounts</h3>
         <div class="filter-bar">
-          <input type="search" id="supplierSearchInput" class="search-input" placeholder="🔍 Search name, phone or note • نام، فون یا نوٹ تلاش کریں..." aria-label="Search suppliers">
+          <input type="search" id="supplierSearchInput" class="search-input" placeholder="🔍 Search name, phone or note..." aria-label="Search suppliers">
           <select id="supplierBalanceFilter" class="branch-select" aria-label="Filter suppliers by balance due">
-            <option value="ALL">⚖️ All Accounts • تمام کھاتے</option>
-            <option value="SALE_CREDIT_ONLY">📈 Receivable (&gt; 0) • وصول طلب (&gt; 0)</option>
-            <option value="DUE_ONLY">🔴 Non-Zero Balance • غیر صفر بیلنس</option>
+            <option value="ALL">⚖️ All Accounts</option>
+            <option value="SALE_CREDIT_ONLY">📈 Receivable (&gt; 0)</option>
+            <option value="DUE_ONLY">🔴 Non-Zero Balance</option>
           </select>
           <select id="supplierBranchFilter" class="branch-select" aria-label="Filter suppliers by branch"></select>
         </div>
@@ -1071,11 +1014,11 @@
           <thead>
             <tr id="suppliersTableHeadRow">
               <th>#</th>
-              <th>🤝 NAME / COMPANY • نام / کمپنی</th>
-              <th>🏬 BRANCH • برانچ</th>
-              <th>📥 GIVEN IN • اس نے دیا</th>
-              <th>💸 GIVEN OUT • ہم نے دیا</th>
-              <th>⚖️ BALANCE • باقی بیلنس</th>
+              <th>🤝 NAME / COMPANY</th>
+              <th>🏬 BRANCH</th>
+              <th>📥 GIVEN IN</th>
+              <th>💸 GIVEN OUT</th>
+              <th>⚖️ BALANCE</th>
               <th>🗑️</th>
             </tr>
           </thead>
@@ -1089,12 +1032,12 @@
   <section id="view-staff" class="view">
     <div class="staff-page-banner">
       <div>
-        <h3 id="staffPageTitle">👥 Staff Directory by Branch • برانچ کے مطابق اسٹاف لسٹ</h3>
-        <p id="staffPageSub">Tap any person's name to open their full tenure statement • مکمل اسٹیٹمنٹ دیکھنے کے لیے کسی بھی نام پر کلک کریں</p>
+        <h3 id="staffPageTitle">👥 Staff Directory by Branch</h3>
+        <p id="staffPageSub">Tap any person's name to open their full tenure statement</p>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
-        <button type="button" class="abtn bg-slate" data-action="open-staff-modal"><span class="abtn-ico">👷‍♂️</span> <span id="staffBtnAdd">+ Add Staff • + اسٹاف ایڈ کریں</span></button>
-        <button type="button" class="abtn bg-purple" data-action="open-taken-modal"><span class="abtn-ico">💳</span> <span id="staffBtnTaken">+ Staff Taken • + اسٹاف لیا ہوا</span></button>
+        <button type="button" class="abtn bg-slate" data-action="open-staff-modal"><span class="abtn-ico">👷‍♂️</span> <span id="staffBtnAdd">+ Add Staff</span></button>
+        <button type="button" class="abtn bg-purple" data-action="open-taken-modal"><span class="abtn-ico">💳</span> <span id="staffBtnTaken">+ Staff Taken</span></button>
       </div>
     </div>
 
@@ -1105,29 +1048,29 @@
   <section id="view-entries" class="view">
     <div class="panel">
       <div class="panel-head">
-        <h3 id="entriesHeading">🧾 All Ledger Entries • مکمل کھاتہ</h3>
+        <h3 id="entriesHeading">🧾 All Ledger Entries</h3>
         <select id="typeFilter" class="branch-select">
-          <option value="ALL">All Types • تمام اقسام</option>
-          <option value="sale">📈 Sales • سیل</option>
-          <option value="purchase">🛒 Purchases • خریداری</option>
-          <option value="receive">📥 Receive • وصولی</option>
-          <option value="payment">💸 Supplier Payments • سپلائر پیمنٹ</option>
-          <option value="expense">🧾 Expenses • خرچہ</option>
-          <option value="custom">⚡ Custom Options • کسٹم آپشنز</option>
+          <option value="ALL">All Types</option>
+          <option value="sale">📈 Sales</option>
+          <option value="purchase">🛒 Purchases</option>
+          <option value="receive">📥 Receive</option>
+          <option value="payment">💸 Supplier Payments</option>
+          <option value="expense">🧾 Expenses</option>
+          <option value="custom">⚡ Custom Options</option>
         </select>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr id="entriesTableHeadRow">
-              <th>📅 DATE • تاریخ</th>
-              <th>🏬 BRANCH • برانچ</th>
-              <th>🏷️ TYPE / OPTION • قسم / آپشن</th>
-              <th>👤 WHO / COMPANY • نام / کمپنی</th>
-              <th>🧾 RECEIPT / CHEQUE # • رسید / چیک #</th>
-              <th>📝 DESCRIPTION • تفصیل</th>
-              <th>💵 AMOUNT (SAR) • رقم (SAR)</th>
-              <th>⚙️ ACTION • عمل</th>
+              <th>📅 DATE</th>
+              <th>🏬 BRANCH</th>
+              <th>🏷️ TYPE / OPTION</th>
+              <th>👤 WHO / COMPANY</th>
+              <th>🧾 RECEIPT / CHEQUE #</th>
+              <th>📝 DESCRIPTION</th>
+              <th>💵 AMOUNT (SAR)</th>
+              <th>⚙️ ACTION</th>
             </tr>
           </thead>
           <tbody id="allEntriesBody"></tbody>
@@ -1140,19 +1083,19 @@
   <section id="view-export" class="view">
     <div class="panel">
       <div class="panel-head">
-        <h3 id="exploreHeading">🧭 Explore Reports, CSV Export &amp; Backup • رپورٹس، CSV ایکسپورٹ اور بیک اپ</h3>
+        <h3 id="exploreHeading">🧭 Explore Reports, CSV Export &amp; Backup</h3>
       </div>
-      <p id="exploreDesc" style="font-size:13px; font-weight:700; color:#0369a1; margin-bottom:14px;">
-        Export visible branch accounts to Excel (CSV) or manage cloud sync and backups. • برانچ کا کھاتہ ایکسل (CSV) میں ایکسپورٹ کریں یا کلاؤڈ سنک اور بیک اپ سنبھالیں۔
+      <p id="exploreDesc" style="font-size:14px; font-weight:700; color:#0369a1; margin-bottom:14px;">
+        Export visible branch accounts to Excel (CSV) or manage cloud sync and backups.
       </p>
       <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
-        <button type="button" class="abtn bg-green" data-action="export-csv"><span class="abtn-ico">📊</span> <span id="btnExpCsv">Download CSV (Excel) • CSV ڈاؤن لوڈ کریں</span></button>
-        <button type="button" class="abtn bg-blue admin-only" data-action="export-json"><span class="abtn-ico">💾</span> <span id="btnExpJson">Full Backup (.JSON) • مکمل بیک اپ (.JSON)</span></button>
-        <button type="button" class="abtn bg-purple admin-only" data-action="force-cloud-push"><span class="abtn-ico">☁️</span> <span id="btnCloudPush">Push Local to Cloud • کلاؤڈ پر بھیجیں</span></button>
-        <button type="button" class="abtn admin-only" style="background:#dc2626;" data-action="ask-reset-data"><span class="abtn-ico">🗑️</span> <span id="btnResetAll">Clear All Data • تمام ڈیٹا صاف کریں</span></button>
+        <button type="button" class="abtn bg-green" data-action="export-csv"><span class="abtn-ico">📊</span> <span id="btnExpCsv">Download CSV (Excel)</span></button>
+        <button type="button" class="abtn bg-blue admin-only" data-action="export-json"><span class="abtn-ico">💾</span> <span id="btnExpJson">Full Backup (.JSON)</span></button>
+        <button type="button" class="abtn bg-purple admin-only" data-action="force-cloud-push"><span class="abtn-ico">☁️</span> <span id="btnCloudPush">Push Local to Cloud</span></button>
+        <button type="button" class="abtn admin-only" style="background:#dc2626;" data-action="ask-reset-data"><span class="abtn-ico">🗑️</span> <span id="btnResetAll">Clear All Data</span></button>
       </div>
       <div class="field admin-only">
-        <label id="lblRestoreJson">📥 Restore Backup from JSON File (Owner Only) • JSON فائل سے بیک اپ بحال کریں</label>
+        <label id="lblRestoreJson">📥 Restore Backup from JSON File (Owner Only)</label>
         <input type="file" id="importFile" accept=".json">
       </div>
     </div>
@@ -1186,19 +1129,12 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  const APP_VERSION = "jmmt_v44_2026_12_08_always_both_en_ur";
+  const APP_VERSION = "jmmt_v45_2026_12_09_clean_home_lang_switch";
   const SEEN_VERSION_KEY = "jmmt_seen_app_version_v1";
   const RELOAD_GUARD_KEY = "jmmt_reload_guard_ver";
 
   const EMERGENCY_RECOVERY_CODE = "JMMT-RESET-2026";
   const PALM_EMOJI = "🌴";
-
-  const PALM_ICON_SVG = `
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-      <rect width="120" height="120" rx="26" fill="#043927"/>
-      <text x="60" y="82" font-size="68" fill="#fde047" text-anchor="middle" dominant-baseline="middle">${PALM_EMOJI}</text>
-    </svg>
-  `;
 
   const STORAGE_KEY = "jmmt_erp_cloud_v7";
   const SESSION_KEY = "jmmt_active_session_v11";
@@ -1266,7 +1202,8 @@
     return clean.length ? clean : [...DEFAULT_BRANCHES];
   }
 
-  function normalizeLang() {
+  function normalizeLang(l) {
+    if (l === "en" || l === "ur" || l === "both") return l;
     return "both";
   }
 
@@ -1275,10 +1212,12 @@
     return typeVal;
   }
 
-  // Always returns both English and Urdu together
   function tr(en, ur) {
     const e = String(en || "").trim();
     const u = String(ur || "").trim();
+    const lang = normalizeLang(state.lang);
+    if (lang === "en") return e;
+    if (lang === "ur") return u || e;
     if (!u || e === u) return e;
     return `${e} • ${u}`;
   }
@@ -1286,6 +1225,9 @@
   function trHtml(en, ur, mode) {
     const e = esc(en || "");
     const u = esc(ur || "");
+    const lang = normalizeLang(state.lang);
+    if (lang === "en") return e;
+    if (lang === "ur") return `<span class="ur-part">${u || e}</span>`;
     if (!u || en === ur) return e;
     if (mode === "nav") {
       return `<span class="bilingual-lbl"><span class="en-part">${e}</span><span class="ur-part">${u}</span></span>`;
@@ -1299,10 +1241,13 @@
     if (mode === "stmt") {
       return `<span class="bilingual-stmt-small"><span class="en-part">${e}</span><span class="ur-part">${u}</span></span>`;
     }
-    return `${e} • <span class="ur-part" style="direction:rtl; unicode-bidi:isolate;">${u}</span>`;
+    return `${e} • <span class="ur-part">${u}</span>`;
   }
 
-  function getDefaultBtnTextForLang(def) {
+  function getDefaultBtnTextForLang(def, langOverride) {
+    const lang = normalizeLang(langOverride || state.lang);
+    if (lang === "en") return def.en;
+    if (lang === "ur") return def.ur || def.en;
     if (!def.ur || def.en === def.ur) return def.en;
     return `${def.en} • ${def.ur}`;
   }
@@ -1310,15 +1255,16 @@
   function getBtnSetting(key) {
     const def = BUTTON_DEFAULTS.find(b => b.key === key) || { key, group: "action", icon: "🔘", en: key, ur: key };
     const cfg = (state.buttonConfig && state.buttonConfig[key]) || {};
+    const lang = normalizeLang(state.lang);
     const perLangLabels = (cfg.labels && typeof cfg.labels === "object") ? cfg.labels : {};
-    const customLabel = typeof perLangLabels.both === "string"
-      ? perLangLabels.both
+    const customLabel = typeof perLangLabels[lang] === "string"
+      ? perLangLabels[lang]
       : (typeof cfg.customLabel === "string" ? cfg.customLabel : "");
     return {
       key: def.key,
       group: def.group,
       defaultIcon: def.icon,
-      defaultText: getDefaultBtnTextForLang(def),
+      defaultText: getDefaultBtnTextForLang(def, lang),
       icon: (cfg.icon !== undefined && String(cfg.icon).trim() !== "") ? String(cfg.icon).trim() : def.icon,
       customLabel: customLabel,
       removed: Boolean(cfg.removed)
@@ -1341,6 +1287,17 @@
     const s = getBtnSetting(key);
     if (s.customLabel && s.customLabel.trim() !== "") return s.customLabel.trim();
     return s.defaultText;
+  }
+
+  function getLanguageToggleLabelHtml() {
+    const lang = normalizeLang(state.lang);
+    if (lang === "both") {
+      return `<span class="bilingual-btn-txt"><span class="en-part">Language: Both</span><span class="ur-part">زبان: دونوں (کلک کریں)</span></span>`;
+    }
+    if (lang === "en") {
+      return `<span class="bilingual-btn-txt"><span class="en-part">Language: English</span><span class="ur-part">اردو کے لیے کلک کریں</span></span>`;
+    }
+    return `<span class="bilingual-btn-txt"><span class="en-part">Click for English</span><span class="ur-part">زبان: اردو</span></span>`;
   }
 
   function applyButtonConfigToDOM() {
@@ -1372,7 +1329,7 @@
     document.getElementById("actLblBranches").innerHTML = getBtnDisplayHtml("act_branches", "btn");
     document.getElementById("actLblCustom").innerHTML = getBtnDisplayHtml("act_custom", "btn");
     document.getElementById("actLblBtnMgr").innerHTML = getBtnDisplayHtml("act_btn_mgr", "btn");
-    document.getElementById("actLblLang").innerHTML = getBtnDisplayHtml("act_lang", "btn");
+    document.getElementById("actLblLang").innerHTML = getLanguageToggleLabelHtml();
     document.getElementById("actLblLock").innerHTML = getBtnDisplayHtml("act_lock", "btn");
 
     const activeNavBtn = document.querySelector(`.top-nav-btn[data-view="${activeView}"]`);
@@ -1762,7 +1719,7 @@
               ? remote.entries.map(en => ({ ...en, type: normalizeEntryType(en.type) }))
               : [];
             state = {
-              lang: "both",
+              lang: normalizeLang(remote.lang || state.lang || "both"),
               adminPin: remote.adminPin || state.adminPin || "1234",
               recoveryEmail: remote.recoveryEmail || state.recoveryEmail || "",
               recoveryPhone: remote.recoveryPhone || state.recoveryPhone || "",
@@ -1824,7 +1781,7 @@
         ? parsed.entries.map(en => ({ ...en, type: normalizeEntryType(en.type) }))
         : [];
       return {
-        lang: "both",
+        lang: normalizeLang(parsed.lang || "both"),
         adminPin: parsed.adminPin || "1234",
         recoveryEmail: parsed.recoveryEmail || "",
         recoveryPhone: parsed.recoveryPhone || "",
@@ -1845,7 +1802,7 @@
   }
 
   function saveState() {
-    state.lang = "both";
+    state.lang = normalizeLang(state.lang);
     state.branches = ensureValidBranches(state.branches);
     state.appVersion = APP_VERSION;
     state.updatedAt = Date.now();
@@ -2121,7 +2078,7 @@
             <div class="stmt-top-brand-ur">جام محمد مراد ٹریڈنگ</div>
           </div>
         </div>
-        <div class="stmt-top-date">Date • تاریخ: ${esc(formatDMY(todayStr()))}</div>
+        <div class="stmt-top-date">${esc(tr("Date", "تاریخ"))}: ${esc(formatDMY(todayStr()))}</div>
       </div>
     `;
   }
@@ -2264,7 +2221,7 @@
             </div>
             <div style="display:flex; gap:6px; margin-bottom:8px;">
               <input type="text" id="branchPinInput_${esc(u.id)}" placeholder="${esc(tr("Enter new password or PIN", "نیا پاسورڈ یا پن کوڈ لکھیں"))}" style="flex:1; padding:8px 10px; border:1.5px solid #94a3b8; border-radius:8px; font-size:13px; font-weight:700;">
-              <button type="button" class="upd-pin-btn" data-action="update-branch-user-pin" data-uid="${esc(u.id)}">🔑 ${esc(tr("Update PIN", "پن اپڈیٹ"))}</button>
+              <button type="button" class="upd-pin-btn" data-action="update-branch-user-pin" data-uid="${esc(u.id)}">🔑 ${tr("Update PIN", "پن اپڈیٹ")}</button>
             </div>
             <div style="display:flex; gap:6px;">
               <button type="button" class="copy-btn" data-action="copy-user-link" data-uid="${esc(u.id)}">🔗 ${esc(tr("Copy Locked Link", "لنک کاپی کریں"))}</button>
@@ -2553,7 +2510,6 @@
     const locked = allowedBranch();
     const selEl = document.getElementById("branchFilter");
     const branchVal = locked || (selEl && selEl.value) || loadSavedBranchFilter() || "ALL";
-    const branches = ensureValidBranches(state.branches);
     const today = todayStr();
 
     document.getElementById("dashHeading").textContent =
@@ -2610,64 +2566,6 @@
     document.getElementById("subTotalPurchase").textContent = `${purchaseCount} ${tr("entries", "انٹریز")}`;
     document.getElementById("valReceive").textContent = fmt(totalReceiveIn);
     document.getElementById("valExpenses").textContent = fmt(totalExpense + totalPaymentOut + customOut);
-
-    const visibleBranches = locked ? [locked] : (branchVal === "ALL" ? branches : [branchVal]);
-
-    const bBody = document.getElementById("branchSummaryBody");
-    bBody.innerHTML = visibleBranches.map(bName => {
-      const bEntries = state.entries.filter(e => e.branch === bName);
-      let bDaily = 0, bSale = 0, bPur = 0, bExp = 0, bPay = 0, bCIn = 0, bCOut = 0;
-      bEntries.forEach(e => {
-        const a = Number(e.amount) || 0;
-        const t = normalizeEntryType(e.type);
-        if (t === "sale") { bSale += a; if (e.date === today) bDaily += a; }
-        else if (t === "purchase") bPur += a;
-        else if (t === "expense") bExp += a;
-        else if (t === "payment") bPay += a;
-        else if (t === "custom") { if (e.flow === "in") bCIn += a; else bCOut += a; }
-      });
-      const bProf = (bSale + bCIn) - (bPur + bExp + bCOut);
-      return `<tr>
-        <td>
-          <button type="button" class="person-link" data-action="open-branch-statement" data-branch="${esc(bName)}">
-            🏬 ${esc(bName)} 📄
-          </button>
-        </td>
-        <td style="color:#047857; font-weight:900;">${fmt(bDaily)}</td>
-        <td style="color:#1d4ed8; font-weight:900;">${fmt(bSale)}</td>
-        <td style="color:#0f766e; font-weight:800;">${fmt(bPur)}</td>
-        <td style="color:#b45309; font-weight:800;">${fmt(bExp + bPay + bCOut)}</td>
-        <td class="${bProf >= 0 ? 'val-plus' : 'val-minus'}">${formatSignedSar(bProf)}</td>
-        <td><button type="button" class="stmt-mini-btn" data-action="open-branch-statement" data-branch="${esc(bName)}">📄 ${esc(tr("Statement", "اسٹیٹمنٹ"))}</button></td>
-      </tr>`;
-    }).join("");
-
-    const visSuppliers = branchVal === "ALL" ? state.suppliers : state.suppliers.filter(sp => sp.branch === branchVal);
-    let supSaleCredit = 0, supPurchaseDue = 0, supColl = 0;
-    visSuppliers.forEach(sp => {
-      const st = getSupplierAccountStats(sp);
-      supSaleCredit += st.saleCreditReceivable;
-      supPurchaseDue += st.purchaseDuePayable;
-      supColl += st.receivedIn;
-    });
-    document.getElementById("supCount").textContent = visSuppliers.length;
-    document.getElementById("supSaleCredit").textContent = fmt(supSaleCredit);
-    document.getElementById("supPurchaseDue").textContent = fmt(supPurchaseDue);
-    document.getElementById("supCollected").textContent = fmt(supColl);
-
-    const visibleStaff = branchVal === "ALL" ? state.staff : state.staff.filter(s => s.branch === branchVal);
-    let totalEarned = 0, totalTak = 0, totalRem = 0;
-    visibleStaff.forEach(s => {
-      totalEarned += getStaffEarnedSalary(s);
-      totalTak += Number(s.taken) || 0;
-      totalRem += getStaffRemaining(s);
-    });
-    document.getElementById("stCount").textContent = visibleStaff.length;
-    document.getElementById("stSalary").textContent = fmt(totalEarned);
-    document.getElementById("stTaken").textContent = fmt(totalTak);
-    const stRemEl = document.getElementById("stRemain");
-    stRemEl.textContent = formatSignedSar(totalRem);
-    stRemEl.className = totalRem >= 0 ? "val-plus" : "val-minus";
 
     const typeVal = document.getElementById("typeFilter").value || "ALL";
     const allList = typeVal === "ALL"
@@ -2932,6 +2830,7 @@
     `;
   }
 
+  // Supplier / Party Statement: Green Banner + Yellow Banner + Table (No extra Profit/Loss box below banners)
   function buildPartyStatementHtml(partyName, branchName) {
     const st = getSupplierAccountStats({ name: partyName, branch: branchName });
     const matches = st.matches;
@@ -2986,11 +2885,6 @@
           <h4>🤝 ${esc(partyName)} — ${esc(tr("Account Statement", "کھاتہ اسٹیٹمنٹ"))}</h4>
           <p>🏬 ${esc(tr("Branch", "برانچ"))}: ${esc(branchName || tr("All", "تمام"))} • 📋 ${esc(tr("Transactions", "انٹریز"))}: ${matches.length}</p>
         </div>
-      </div>
-
-      <div class="stmt-box ${st.netOursMinusTheirs >= 0 ? 'c-green' : 'c-red'}" style="margin-bottom:14px;">
-        <small>⚖️ ${esc(tr("Net Balance (+ / -)", "باقی بیلنس (+ / -)"))}</small>
-        <strong class="${st.netOursMinusTheirs >= 0 ? 'val-plus' : 'val-minus'}">${formatNetBalance(st.netOursMinusTheirs)}</strong>
       </div>
 
       <div class="table-wrap">
@@ -3237,8 +3131,8 @@
   }
 
   function applyLanguageLabels() {
-    state.lang = "both";
-    document.documentElement.lang = "en";
+    const lang = normalizeLang(state.lang);
+    document.documentElement.lang = lang === "ur" ? "ur" : "en";
 
     document.getElementById("lblLoginAccount").innerHTML = trHtml("🔐 Select Account / Branch", "اکاؤنٹ یا برانچ منتخب کریں", "field");
     document.getElementById("lblLoginPin").innerHTML = trHtml("🔑 Enter Password / PIN", "پاسورڈ یا پن کوڈ درج کریں", "field");
@@ -3257,31 +3151,6 @@
 
     document.getElementById("subDailySale").textContent = tr("Today", "آج");
     document.getElementById("subProfit").textContent = tr("Sales - (Purchases + Expenses + Custom Out)", "سیل - (خریداری + خرچہ + کسٹم آؤٹ)");
-
-    document.getElementById("lblBranchSummary").textContent = `🏬 ${tr("Branches Summary", "برانچ کا حساب")}`;
-    document.getElementById("branchSummaryHeadRow").innerHTML = `
-      <th>🏬 ${esc(tr("BRANCH", "برانچ"))}</th>
-      <th>🗓️ ${esc(tr("DAILY SALE", "آج کی سیل"))}</th>
-      <th>📈 ${esc(tr("TOTAL SALE", "کل سیل"))}</th>
-      <th>🛒 ${esc(tr("PURCHASES", "خریداری"))}</th>
-      <th>🧾 ${esc(tr("EXPENSES", "خرچہ"))}</th>
-      <th>💎 ${esc(tr("PROFIT / LOSS", "منافع / نقصان"))}</th>
-      <th>📄 ${esc(tr("STATEMENT", "اسٹیٹمنٹ"))}</th>
-    `;
-
-    document.getElementById("lblSupSummaryTitle").textContent = `🤝 ${tr("Suppliers & Accounts Totals", "سپلائرز اور کھاتوں کا مجموعہ")}`;
-    document.getElementById("btnOpenSuppliersFromHome").textContent = `🤝 ${tr("Open Suppliers & Pay", "سپلائرز اور پیمنٹ")} →`;
-    document.getElementById("lblSupCount").innerHTML = trHtml("🤝 Registered Accounts", "رجسٹرڈ کھاتے", "stmt");
-    document.getElementById("lblSupCredit").innerHTML = trHtml("📈 Sale Credit", "وصول طلب سیل", "stmt");
-    document.getElementById("lblSupDue").innerHTML = trHtml("🛒 Purchase Due", "واجب الادا خرید", "stmt");
-    document.getElementById("lblSupCollected").innerHTML = trHtml("📥 Total Receive", "کل وصولی", "stmt");
-
-    document.getElementById("lblStaffTotals").textContent = `👷‍♂️ ${tr("Staff Totals", "اسٹاف کا مجموعی حساب")}`;
-    document.getElementById("btnOpenStaffFromHome").textContent = `👥 ${tr("View Individual Staff", "انفرادی اسٹاف دیکھیں")} →`;
-    document.getElementById("lblStCount").innerHTML = trHtml("👷‍♂️ Staff Count", "کل اسٹاف", "stmt");
-    document.getElementById("lblStSalary").innerHTML = trHtml("💼 Total Earned Salary", "کل بنی تنخواہ", "stmt");
-    document.getElementById("lblStTaken").innerHTML = trHtml("💸 Total Taken", "کل لیا ہوا", "stmt");
-    document.getElementById("lblStRemain").innerHTML = trHtml("💵 Total Remaining", "کل باقی", "stmt");
 
     document.getElementById("supPageTitle").textContent = `🤝 ${tr("Suppliers & Party Accounts", "سپلائرز اور پارٹی کھاتے")}`;
     document.getElementById("supPageSub").textContent = tr("Tap any name to open their full statement", "مکمل اسٹیٹمنٹ دیکھنے کے لیے کسی بھی نام پر کلک کریں");
@@ -3442,8 +3311,9 @@
       const prev = getBtnSetting(bkey);
       const rawPrevCfg = (state.buttonConfig && state.buttonConfig[bkey]) || {};
       const nextLabels = (rawPrevCfg.labels && typeof rawPrevCfg.labels === "object") ? { ...rawPrevCfg.labels } : {};
+      const lang = normalizeLang(state.lang);
       const newVal = lblInp ? lblInp.value.trim() : "";
-      nextLabels.both = newVal;
+      nextLabels[lang] = newVal;
       if (!state.buttonConfig) state.buttonConfig = {};
       state.buttonConfig[bkey] = {
         icon: (iconInp && iconInp.value.trim()) ? iconInp.value.trim() : prev.defaultIcon,
@@ -3607,10 +3477,14 @@
     } else if (action === "logout") {
       lockScreen(tr("Locked", "لاک ہو گیا"));
     } else if (action === "toggle-lang") {
-      state.lang = "both";
+      const cur = normalizeLang(state.lang);
+      const next = cur === "both" ? "en" : (cur === "en" ? "ur" : "both");
+      state.lang = next;
       saveState();
       renderAll();
-      showToast(tr("English + Urdu Active", "انگریزی + اردو فعال ہے"));
+      if (next === "en") showToast("Language switched to English");
+      else if (next === "ur") showToast("زبان اردو میں تبدیل ہو گئی");
+      else showToast("English + Urdu Active • انگریزی + اردو فعال");
     } else if (action === "switch-view") {
       const target = btn.dataset.view;
       saveActiveView(target);
@@ -4127,7 +4001,7 @@
           state = {
             ...defaultState,
             ...imported,
-            lang: "both",
+            lang: normalizeLang(imported.lang || "both"),
             branches: ensureValidBranches(imported.branches),
             users: Array.isArray(imported.users) ? imported.users : [],
             customOptions: Array.isArray(imported.customOptions) ? imported.customOptions : [],
