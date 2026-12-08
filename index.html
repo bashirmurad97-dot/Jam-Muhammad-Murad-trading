@@ -365,8 +365,21 @@
     text-align: right !important;
     padding-right: 12px !important;
   }
-  /* PAID column shifted toward left (reverse hand) */
-  th.stmt-col-paid, td.stmt-col-paid {
+  /* PAID header centered above PAID column; PAID amount at far right */
+  th.stmt-col-paid {
+    text-align: center !important;
+    padding-right: 12px !important;
+    direction: ltr !important;
+    unicode-bidi: isolate !important;
+  }
+  td.stmt-col-paid {
+    text-align: right !important;
+    padding-right: 12px !important;
+    direction: ltr !important;
+    unicode-bidi: isolate !important;
+  }
+  /* Bottom BALANCE aligned toward left side */
+  td.stmt-col-bal-left {
     text-align: left !important;
     padding-left: 16px !important;
     direction: ltr !important;
@@ -484,10 +497,10 @@
 
   .blank-lh-sheet-wm-grid {
     position: absolute;
-    inset: -35%;
+    inset: -25%;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 44px 48px;
+    gap: 30px 34px;
     align-items: center;
     justify-items: center;
     transform: rotate(-28deg);
@@ -501,14 +514,14 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    gap: 10px;
+    gap: 8px;
     font-size: 13px;
     font-weight: 900;
     color: var(--wm-color);
     white-space: nowrap;
     user-select: none;
-    line-height: 1.3;
-    padding: 6px 8px;
+    line-height: 1.25;
+    padding: 5px 6px;
   }
   .blank-lh-wm-palm {
     font-size: 20px;
@@ -752,13 +765,13 @@
     }
     .print-watermark-grid {
       position: absolute;
-      top: -20%;
-      left: -20%;
-      width: 140%;
-      height: 140%;
+      top: -12%;
+      left: -12%;
+      width: 124%;
+      height: 124%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 44px 48px;
+      gap: 30px 34px;
       align-items: center;
       justify-items: center;
       transform: rotate(-28deg);
@@ -770,14 +783,14 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 10px;
+      gap: 8px;
       font-size: 13px;
       font-weight: 900;
       color: var(--wm-color) !important;
       white-space: nowrap;
       user-select: none;
-      line-height: 1.3;
-      padding: 6px 8px;
+      line-height: 1.25;
+      padding: 5px 6px;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
@@ -813,12 +826,12 @@
     #statementPrintArea .blank-lh-sheet-wm-grid {
       display: grid !important;
       position: absolute !important;
-      top: -20% !important;
-      left: -20% !important;
-      width: 140% !important;
-      height: 140% !important;
+      top: -12% !important;
+      left: -12% !important;
+      width: 124% !important;
+      height: 124% !important;
       grid-template-columns: repeat(3, 1fr) !important;
-      gap: 44px 48px !important;
+      gap: 30px 34px !important;
       transform: rotate(-28deg) !important;
       transform-origin: center center !important;
       z-index: 1 !important;
@@ -826,7 +839,7 @@
     #statementPrintArea .blank-lh-sheet-wm-item {
       font-size: 13px !important;
       color: var(--wm-color) !important;
-      padding: 6px 8px !important;
+      padding: 5px 6px !important;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
@@ -863,9 +876,21 @@
       text-align: right !important;
       padding-right: 12px !important;
     }
-    /* PAID shifted toward left (reverse hand) in print */
-    #statementPrintArea th.stmt-col-paid,
+    /* PAID header centered above PAID column; PAID amount at far right in print */
+    #statementPrintArea th.stmt-col-paid {
+      text-align: center !important;
+      padding-right: 12px !important;
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+    }
     #statementPrintArea td.stmt-col-paid {
+      text-align: right !important;
+      padding-right: 12px !important;
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+    }
+    /* Bottom BALANCE aligned toward left side in print */
+    #statementPrintArea td.stmt-col-bal-left {
       text-align: left !important;
       padding-left: 16px !important;
       direction: ltr !important;
@@ -1197,7 +1222,7 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  const APP_VERSION = "jmmt_v51_2026_12_09_paid_left_amt_right_print_wm_fix_banner_locked";
+  const APP_VERSION = "jmmt_v52_2026_12_09_wm_closer_paid_center_amt_right_bal_left";
   const SEEN_VERSION_KEY = "jmmt_seen_app_version_v1";
   const RELOAD_GUARD_KEY = "jmmt_reload_guard_ver";
 
@@ -2884,8 +2909,8 @@
               <td class="stmt-col-paid stmt-summary-num-minus">${formatAmountNoCurrency(totalPaidCol)}</td>
             </tr>
             <tr class="stmt-balance-row">
-              <td colspan="3" style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
-              <td colspan="2" class="stmt-col-right"><span class="${profit >= 0 ? 'stmt-net-plus' : 'stmt-net-minus'}">${formatSignedPlainBalance(profit)}</span></td>
+              <td colspan="2" style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
+              <td colspan="3" class="stmt-col-bal-left"><span class="${profit >= 0 ? 'stmt-net-plus' : 'stmt-net-minus'}">${formatSignedPlainBalance(profit)}</span></td>
             </tr>
           </tfoot>
         </table>
@@ -2997,8 +3022,8 @@
               <td class="no-print-in-stmt"></td>
             </tr>
             <tr class="stmt-balance-row">
-              <td colspan="3" style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
-              <td colspan="2" class="stmt-col-right"><span class="${netSignClass}">${formatSignedPlainBalance(st.netOursMinusTheirs)}</span></td>
+              <td colspan="2" style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
+              <td colspan="3" class="stmt-col-bal-left"><span class="${netSignClass}">${formatSignedPlainBalance(st.netOursMinusTheirs)}</span></td>
               <td class="no-print-in-stmt"></td>
             </tr>
           </tfoot>
@@ -3009,8 +3034,8 @@
               <td class="stmt-col-paid stmt-summary-num-minus">${formatAmountNoCurrency(st.givenToParty)}</td>
             </tr>
             <tr class="stmt-balance-row">
-              <td colspan="3" style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
-              <td colspan="2" class="stmt-col-right"><span class="${netSignClass}">${formatSignedPlainBalance(st.netOursMinusTheirs)}</span></td>
+              <td colspan="2" style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
+              <td colspan="3" class="stmt-col-bal-left"><span class="${netSignClass}">${formatSignedPlainBalance(st.netOursMinusTheirs)}</span></td>
             </tr>
           </tfoot>
         </table>
@@ -3229,8 +3254,8 @@
                 <td class="stmt-col-paid stmt-summary-num-minus">${formatAmountNoCurrency(taken + leaveCut)}</td>
               </tr>
               <tr class="stmt-balance-row">
-                <td colspan="2" style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
-                <td class="stmt-col-right"><span class="${remaining >= 0 ? 'stmt-net-plus' : 'stmt-net-minus'}">${formatSignedPlainBalance(remaining)}</span></td>
+                <td style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
+                <td colspan="2" class="stmt-col-bal-left"><span class="${remaining >= 0 ? 'stmt-net-plus' : 'stmt-net-minus'}">${formatSignedPlainBalance(remaining)}</span></td>
               </tr>
             </tfoot>
           </table>
