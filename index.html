@@ -90,7 +90,7 @@
     cursor: pointer; text-decoration: underline; margin-top: 24px; display: inline-block; line-height: 1.5;
   }
 
-  /* Fixed Top Header (Always Shows Both English & Urdu Brand Name) */
+  /* Fixed Top Header */
   .topbar {
     background: linear-gradient(115deg, #022418 0%, #043927 48%, #09583d 100%);
     color: #fff;
@@ -359,6 +359,13 @@
   table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px; }
   th { text-align: left; font-size: 12px; font-weight: 900; color: #0369a1; background: #f0f9ff; text-transform: uppercase; padding: 10px 8px; border-bottom: 2px solid #bae6fd; }
   td { padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; font-weight: 700; color: #1e293b; }
+
+  /* Right-aligned RECEIVED and PAID columns in Statement Tables */
+  th.stmt-col-right, td.stmt-col-right {
+    text-align: right !important;
+    padding-right: 12px !important;
+  }
+
   .badge { padding: 4px 9px; border-radius: 7px; font-size: 11px; font-weight: 900; display: inline-flex; align-items: center; gap: 3px; }
   .b-sale { background: #d1fae5; color: #047857; border: 1px solid #6ee7b7; }
   .b-purchase { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
@@ -827,6 +834,10 @@
     #statementPrintArea .table-wrap { overflow: visible !important; width: 100% !important; }
     #statementPrintArea table { min-width: 100% !important; width: 100% !important; table-layout: auto !important; font-size: 13px !important; }
     #statementPrintArea th, #statementPrintArea td { padding: 8px 6px !important; font-size: 13px !important; }
+    #statementPrintArea th.stmt-col-right, #statementPrintArea td.stmt-col-right {
+      text-align: right !important;
+      padding-right: 10px !important;
+    }
     #statementPrintArea .stmt-top-green-banner {
       background: linear-gradient(115deg, #022418 0%, #043927 48%, #09583d 100%) !important;
       color: #fde047 !important;
@@ -869,7 +880,7 @@
 <div id="toast" class="toast">Welcome / خوش آمدید</div>
 <div id="statementPrintArea"></div>
 
-<!-- Login / PIN Overlay (Fixed Brand Banner, Locked by Default) -->
+<!-- Login / PIN Overlay -->
 <div id="loginScreen" class="login-screen">
   <div class="login-card">
     <div class="login-logo">🌴</div>
@@ -896,7 +907,7 @@
   </div>
 </div>
 
-<!-- Top Header (Always Shows Both English & Urdu Company Banner) -->
+<!-- Top Header -->
 <header class="topbar">
   <div class="topbar-row">
     <div class="brand">
@@ -1153,7 +1164,7 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  const APP_VERSION = "jmmt_v47_2026_12_09_stmt_desc_after_type_rtl_print_no_hdr_icons_bold_totals";
+  const APP_VERSION = "jmmt_v48_2026_12_09_stmt_right_rec_paid_no_signs_bal_sign_color";
   const SEEN_VERSION_KEY = "jmmt_seen_app_version_v1";
   const RELOAD_GUARD_KEY = "jmmt_reload_guard_ver";
 
@@ -1417,11 +1428,13 @@
     return `${dd}/${mm}/${yyyy}`;
   }
 
+  /* Plain amount without + or - sign */
   function formatAmountNoCurrency(num) {
-    const n = Number(num) || 0;
+    const n = Math.abs(Number(num) || 0);
     return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
+  /* Balance only: + (green) when > 0, - (red) when < 0 */
   function formatSignedPlainBalance(num) {
     const n = Number(num) || 0;
     const absStr = Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -2788,8 +2801,8 @@
           const typeStr = e.customName || (t === "receive" ? tr("RECEIVE", "وصولی") : t.toUpperCase());
           const descStr = e.desc || "-";
           const dateStr = formatDMY(e.date);
-          const recCell = `<td style="color:#047857; font-weight:900;">${recAmt > 0 ? "+" + formatAmountNoCurrency(recAmt) : "-"}</td>`;
-          const paidCell = `<td style="color:#dc2626; font-weight:900;">${paidAmt > 0 ? "-" + formatAmountNoCurrency(paidAmt) : "-"}</td>`;
+          const recCell = `<td class="stmt-col-right" style="color:#047857; font-weight:900;">${recAmt > 0 ? formatAmountNoCurrency(recAmt) : "-"}</td>`;
+          const paidCell = `<td class="stmt-col-right" style="color:#dc2626; font-weight:900;">${paidAmt > 0 ? formatAmountNoCurrency(paidAmt) : "-"}</td>`;
           const descCell = `<td style="color:#334155;">${esc(descStr)}</td>`;
           const typeCell = `<td style="color:#6d28d9; font-weight:900;">${esc(typeStr)}</td>`;
           const dateCell = `<td style="color:#0369a1; font-weight:800;">${esc(dateStr)}</td>`;
@@ -2803,11 +2816,11 @@
               ${paidCell}
             </tr>
             <tr class="stmt-row-print" style="display:none;">
-              ${paidCell}
-              ${recCell}
-              ${descCell}
-              ${typeCell}
               ${dateCell}
+              ${typeCell}
+              ${descCell}
+              ${recCell}
+              ${paidCell}
             </tr>
           `;
         }).join("")
@@ -2826,45 +2839,25 @@
       </div>
       <div class="table-wrap">
         <table style="min-width:480px;">
-          <thead class="stmt-thead-screen">
+          <thead>
             <tr>
               <th>${esc(tr("DATE", "تاریخ"))}</th>
               <th>${esc(tr("TYPE", "قسم"))}</th>
               <th>${esc(tr("DESCRIPTION", "ڈسکرپشن"))}</th>
-              <th>${esc(tr("RECEIVED (+)", "وصول شدہ (+)"))}</th>
-              <th>${esc(tr("PAID (-)", "ادا شدہ (-)"))}</th>
-            </tr>
-          </thead>
-          <thead class="stmt-thead-print" style="display:none;">
-            <tr>
-              <th>${esc(tr("PAID (-)", "ادا شدہ (-)"))}</th>
-              <th>${esc(tr("RECEIVED (+)", "وصول شدہ (+)"))}</th>
-              <th>${esc(tr("DESCRIPTION", "ڈسکرپشن"))}</th>
-              <th>${esc(tr("TYPE", "قسم"))}</th>
-              <th>${esc(tr("DATE", "تاریخ"))}</th>
+              <th class="stmt-col-right">${esc(tr("RECEIVED", "وصول شدہ"))}</th>
+              <th class="stmt-col-right">${esc(tr("PAID", "ادا شدہ"))}</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
-          <tfoot class="stmt-tfoot-screen">
+          <tfoot>
             <tr class="stmt-total-row">
               <td colspan="3" style="text-align:left; color:#043927;">${esc(tr("TOTAL", "ٹوٹل"))}</td>
-              <td class="stmt-summary-num-plus">+${formatAmountNoCurrency(totalReceivedCol)}</td>
-              <td class="stmt-summary-num-minus">-${formatAmountNoCurrency(totalPaidCol)}</td>
+              <td class="stmt-col-right stmt-summary-num-plus">${formatAmountNoCurrency(totalReceivedCol)}</td>
+              <td class="stmt-col-right stmt-summary-num-minus">${formatAmountNoCurrency(totalPaidCol)}</td>
             </tr>
             <tr class="stmt-balance-row">
-              <td colspan="4" style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
-              <td><span class="${profit >= 0 ? 'stmt-net-plus' : 'stmt-net-minus'}">${formatSignedPlainBalance(profit)}</span></td>
-            </tr>
-          </tfoot>
-          <tfoot class="stmt-tfoot-print" style="display:none;">
-            <tr class="stmt-total-row">
-              <td class="stmt-summary-num-minus">-${formatAmountNoCurrency(totalPaidCol)}</td>
-              <td class="stmt-summary-num-plus">+${formatAmountNoCurrency(totalReceivedCol)}</td>
-              <td colspan="3" style="text-align:right; color:#043927;">${esc(tr("TOTAL", "ٹوٹل"))}</td>
-            </tr>
-            <tr class="stmt-balance-row">
-              <td><span class="${profit >= 0 ? 'stmt-net-plus' : 'stmt-net-minus'}">${formatSignedPlainBalance(profit)}</span></td>
-              <td colspan="4" style="text-align:right; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
+              <td colspan="3" style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
+              <td colspan="2" class="stmt-col-right"><span class="${profit >= 0 ? 'stmt-net-plus' : 'stmt-net-minus'}">${formatSignedPlainBalance(profit)}</span></td>
             </tr>
           </tfoot>
         </table>
@@ -2898,8 +2891,8 @@
           const descStr = e.desc || "-";
           const dateStr = formatDMY(e.date);
 
-          const recCell = `<td style="color:#047857; font-weight:900;">${recAmt > 0 ? "+" + formatAmountNoCurrency(recAmt) : "-"}</td>`;
-          const paidCell = `<td style="color:#dc2626; font-weight:900;">${paidAmt > 0 ? "-" + formatAmountNoCurrency(paidAmt) : "-"}</td>`;
+          const recCell = `<td class="stmt-col-right" style="color:#047857; font-weight:900;">${recAmt > 0 ? formatAmountNoCurrency(recAmt) : "-"}</td>`;
+          const paidCell = `<td class="stmt-col-right" style="color:#dc2626; font-weight:900;">${paidAmt > 0 ? formatAmountNoCurrency(paidAmt) : "-"}</td>`;
           const descCell = `<td style="color:#334155;">${esc(descStr)}</td>`;
           const typeCell = `<td style="color:#6d28d9; font-weight:900;">${esc(typeLabel)}</td>`;
           const dateCell = `<td style="color:#0369a1; font-weight:800;">${esc(dateStr)}</td>`;
@@ -2922,11 +2915,11 @@
               ${actCell}
             </tr>
             <tr class="stmt-row-print" style="display:none;">
-              ${paidCell}
-              ${recCell}
-              ${descCell}
-              ${typeCell}
               ${dateCell}
+              ${typeCell}
+              ${descCell}
+              ${recCell}
+              ${paidCell}
             </tr>
           `;
         }).join("")
@@ -2953,43 +2946,43 @@
               <th>${esc(tr("DATE", "تاریخ"))}</th>
               <th>${esc(tr("TYPE", "قسم"))}</th>
               <th>${esc(tr("DESCRIPTION", "ڈسکرپشن"))}</th>
-              <th>${esc(tr("RECEIVED (+)", "وصول شدہ (+)"))}</th>
-              <th>${esc(tr("PAID (-)", "ادا شدہ (-)"))}</th>
+              <th class="stmt-col-right">${esc(tr("RECEIVED", "وصول شدہ"))}</th>
+              <th class="stmt-col-right">${esc(tr("PAID", "ادا شدہ"))}</th>
               <th class="no-print-in-stmt">${esc(tr("ACTION", "عمل"))}</th>
             </tr>
           </thead>
           <thead class="stmt-thead-print" style="display:none;">
             <tr>
-              <th>${esc(tr("PAID (-)", "ادا شدہ (-)"))}</th>
-              <th>${esc(tr("RECEIVED (+)", "وصول شدہ (+)"))}</th>
-              <th>${esc(tr("DESCRIPTION", "ڈسکرپشن"))}</th>
-              <th>${esc(tr("TYPE", "قسم"))}</th>
               <th>${esc(tr("DATE", "تاریخ"))}</th>
+              <th>${esc(tr("TYPE", "قسم"))}</th>
+              <th>${esc(tr("DESCRIPTION", "ڈسکرپشن"))}</th>
+              <th class="stmt-col-right">${esc(tr("RECEIVED", "وصول شدہ"))}</th>
+              <th class="stmt-col-right">${esc(tr("PAID", "ادا شدہ"))}</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
           <tfoot class="stmt-tfoot-screen">
             <tr class="stmt-total-row">
               <td colspan="3" style="text-align:left; color:#043927;">${esc(tr("TOTAL", "ٹوٹل"))}</td>
-              <td class="stmt-summary-num-plus">+${formatAmountNoCurrency(st.givenByParty)}</td>
-              <td class="stmt-summary-num-minus">-${formatAmountNoCurrency(st.givenToParty)}</td>
+              <td class="stmt-col-right stmt-summary-num-plus">${formatAmountNoCurrency(st.givenByParty)}</td>
+              <td class="stmt-col-right stmt-summary-num-minus">${formatAmountNoCurrency(st.givenToParty)}</td>
               <td class="no-print-in-stmt"></td>
             </tr>
             <tr class="stmt-balance-row">
-              <td colspan="4" style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
-              <td><span class="${netSignClass}">${formatSignedPlainBalance(st.netOursMinusTheirs)}</span></td>
+              <td colspan="3" style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
+              <td colspan="2" class="stmt-col-right"><span class="${netSignClass}">${formatSignedPlainBalance(st.netOursMinusTheirs)}</span></td>
               <td class="no-print-in-stmt"></td>
             </tr>
           </tfoot>
           <tfoot class="stmt-tfoot-print" style="display:none;">
             <tr class="stmt-total-row">
-              <td class="stmt-summary-num-minus">-${formatAmountNoCurrency(st.givenToParty)}</td>
-              <td class="stmt-summary-num-plus">+${formatAmountNoCurrency(st.givenByParty)}</td>
-              <td colspan="3" style="text-align:right; color:#043927;">${esc(tr("TOTAL", "ٹوٹل"))}</td>
+              <td colspan="3" style="text-align:left; color:#043927;">${esc(tr("TOTAL", "ٹوٹل"))}</td>
+              <td class="stmt-col-right stmt-summary-num-plus">${formatAmountNoCurrency(st.givenByParty)}</td>
+              <td class="stmt-col-right stmt-summary-num-minus">${formatAmountNoCurrency(st.givenToParty)}</td>
             </tr>
             <tr class="stmt-balance-row">
-              <td><span class="${netSignClass}">${formatSignedPlainBalance(st.netOursMinusTheirs)}</span></td>
-              <td colspan="4" style="text-align:right; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
+              <td colspan="3" style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
+              <td colspan="2" class="stmt-col-right"><span class="${netSignClass}">${formatSignedPlainBalance(st.netOursMinusTheirs)}</span></td>
             </tr>
           </tfoot>
         </table>
@@ -3106,7 +3099,7 @@
               <td style="color:#0369a1; font-weight:800;">${esc(formatDMY(l.date))}</td>
               <td style="color:#b45309; font-weight:900;">${esc(l.days)} ${esc(tr("days", "دِن"))}</td>
               <td style="color:#334155;">${esc(l.reason || tr("Leave", "چھٹی"))}</td>
-              <td style="color:#dc2626; font-weight:900;">-${fmt(cutAmt)}</td>
+              <td class="stmt-col-right" style="color:#dc2626; font-weight:900;">${formatAmountNoCurrency(cutAmt)}</td>
               <td class="no-print-in-stmt">${canDeleteAny() ? `<button type="button" class="del-btn" data-action="remove-staff-leave" data-sid="${esc(person.id)}" data-lidx="${leaveLogs.length - 1 - idx}">✕</button>` : `<span style="color:#94a3b8; font-size:10px;">🔒</span>`}</td>
             </tr>
           `;
@@ -3118,7 +3111,7 @@
           <tr>
             <td style="color:#0369a1; font-weight:800;">${esc(formatDMY(e.date))}</td>
             <td style="color:#1e293b;">${esc(e.desc || tr("Staff Taken / Advance", "اسٹاف لیا ہوا / ایڈوانس"))}</td>
-            <td><strong style="color:#dc2626; font-weight:900;">-${fmt(e.amount)}</strong></td>
+            <td class="stmt-col-right"><strong style="color:#dc2626; font-weight:900;">${formatAmountNoCurrency(e.amount)}</strong></td>
           </tr>
         `).join("")
       : `<tr><td colspan="3" style="text-align:center; color:#6d28d9; font-weight:800; padding:12px;">${esc(tr(`No taken record for ${person.name}.`, `${person.name} کے نام کی کوئی رقم درج نہیں ہے۔`))}</td></tr>`;
@@ -3136,13 +3129,13 @@
       </div>
       <div class="tenure-banner">📅 ${esc(tenure.summaryText)}</div>
       <div class="stmt-grid">
-        <div class="stmt-box c-blue"><small>💼 ${esc(tr("Total Earned Salary", "کل بنی تنخواہ"))}</small><strong style="color:#047857;">+${fmt(earnedSalary)}</strong></div>
-        <div class="stmt-box c-purple"><small>💸 ${esc(tr("Taken / Advance", "کتنے لیے"))}</small><strong style="color:#dc2626;">-${fmt(taken)}</strong></div>
+        <div class="stmt-box c-blue"><small>💼 ${esc(tr("Total Earned Salary", "کل بنی تنخواہ"))}</small><strong style="color:#047857;">${fmt(earnedSalary)}</strong></div>
+        <div class="stmt-box c-purple"><small>💸 ${esc(tr("Taken / Advance", "کتنے لیے"))}</small><strong style="color:#dc2626;">${fmt(taken)}</strong></div>
         <div class="stmt-box c-amber"><small>🏖️ ${esc(tr("Total Leaves", "کل چھٹیاں"))}</small><strong style="color:#b45309;">${leaveDays} ${esc(tr("days", "دِن"))}</strong></div>
-        <div class="stmt-box c-red"><small>✂️ ${esc(tr("Leave Deduction", "چھٹی کی کٹوتی"))}</small><strong style="color:#dc2626;">-${fmt(leaveCut)}</strong></div>
+        <div class="stmt-box c-red"><small>✂️ ${esc(tr("Leave Deduction", "چھٹی کی کٹوتی"))}</small><strong style="color:#dc2626;">${fmt(leaveCut)}</strong></div>
       </div>
       <div class="stmt-box ${remaining >= 0 ? 'c-green' : 'c-red'}" style="margin-bottom:14px;">
-        <small>💵 ${esc(tr("Remaining Balance (+ / -)", "باقی کتنے ہیں (+ / -)"))}</small>
+        <small>💵 ${esc(tr("Remaining Balance", "باقی کتنے ہیں"))}</small>
         <strong class="${remaining >= 0 ? 'val-plus' : 'val-minus'}" style="font-size:28px;">${formatSignedSar(remaining)}</strong>
       </div>
       <div class="dates-card no-print-in-stmt">
@@ -3182,7 +3175,7 @@
                 <th>${esc(tr("DATE", "تاریخ"))}</th>
                 <th>${esc(tr("DAYS", "دِن"))}</th>
                 <th>${esc(tr("DESCRIPTION", "ڈسکرپشن"))}</th>
-                <th>${esc(tr("CUT (-)", "کٹوتی (-)"))}</th>
+                <th class="stmt-col-right">${esc(tr("PAID", "ادا شدہ"))}</th>
                 <th class="no-print-in-stmt">✕</th>
               </tr>
             </thead>
@@ -3198,18 +3191,18 @@
               <tr>
                 <th>${esc(tr("DATE", "تاریخ"))}</th>
                 <th>${esc(tr("DESCRIPTION", "ڈسکرپشن"))}</th>
-                <th>${esc(tr("AMOUNT (-)", "رقم (-)"))}</th>
+                <th class="stmt-col-right">${esc(tr("PAID", "ادا شدہ"))}</th>
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
             <tfoot>
               <tr class="stmt-total-row">
                 <td colspan="2" style="text-align:left; color:#043927;">${esc(tr("TOTAL", "ٹوٹل"))}</td>
-                <td class="stmt-summary-num-minus">-${formatAmountNoCurrency(taken + leaveCut)}</td>
+                <td class="stmt-col-right stmt-summary-num-minus">${formatAmountNoCurrency(taken + leaveCut)}</td>
               </tr>
               <tr class="stmt-balance-row">
                 <td colspan="2" style="text-align:left; color:#043927;">${esc(tr("BALANCE", "بیلنس"))}</td>
-                <td><span class="${remaining >= 0 ? 'stmt-net-plus' : 'stmt-net-minus'}">${formatSignedPlainBalance(remaining)}</span></td>
+                <td class="stmt-col-right"><span class="${remaining >= 0 ? 'stmt-net-plus' : 'stmt-net-minus'}">${formatSignedPlainBalance(remaining)}</span></td>
               </tr>
             </tfoot>
           </table>
