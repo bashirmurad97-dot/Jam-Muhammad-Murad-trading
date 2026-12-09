@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="JMM Trading">
-<title>Jam Muhammad Murad Trading</title>
+<title>Jam Muhammad Murad Trading — جام محمد مراد ٹریڈنگ</title>
 
 <!-- Firebase SDKs (Compat for Single-File Offline/Online Support) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -88,7 +88,7 @@
     cursor: pointer; text-decoration: underline; margin-top: 24px; display: inline-block; line-height: 1.5;
   }
 
-  /* Fixed Top Header (Restored & Locked) */
+  /* Fixed Top Header (Always Shows Both English & Urdu) */
   .topbar {
     background: linear-gradient(115deg, #022418 0%, #043927 48%, #09583d 100%);
     color: #fff;
@@ -112,7 +112,7 @@
   }
   .brand-text-wrap { flex: 1; min-width: 0; }
   .brand h1 {
-    font-size: 32px; font-weight: 900; letter-spacing: 0.3px; line-height: 1.18;
+    font-size: 30px; font-weight: 900; letter-spacing: 0.3px; line-height: 1.18;
     color: var(--lychee); text-shadow: 0 2px 8px rgba(0,0,0,0.35);
   }
   .brand-urdu-line {
@@ -252,8 +252,8 @@
   .bg-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #111827; }
   .bg-dark { background: linear-gradient(135deg, #0f172a, #334155); }
 
-  .dash-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-  .dash-title h2 { font-size: 22px; font-weight: 900; color: #047857; }
+  .dash-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .dash-title h2 { font-size: 24px; font-weight: 900; color: #047857; }
   .branch-select {
     padding: 10px 14px; border-radius: 11px; border: 2px solid #10b981;
     background: #ffffff; font-size: 14px; font-weight: 800; color: #043927;
@@ -266,6 +266,16 @@
     min-width: 220px; flex: 1; box-shadow: 0 2px 6px rgba(13,148,136,0.12);
   }
 
+  /* Home Page 5 Large Cards Grid */
+  .home-big-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .home-big-card-span {
+    grid-column: 1 / -1;
+  }
   .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 12px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
   .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
@@ -274,10 +284,12 @@
   }
   @media (max-width: 680px) {
     .action-bar { grid-template-columns: repeat(2, 1fr); }
+    .home-big-grid { grid-template-columns: 1fr; }
+    .home-big-card-span { grid-column: auto; }
     .grid-3 { grid-template-columns: 1fr; }
     .grid-4 { grid-template-columns: repeat(2, 1fr); }
     .brand-icon { width: 64px; height: 64px; font-size: 36px; border-radius: 16px; }
-    .brand h1 { font-size: 26px; }
+    .brand h1 { font-size: 24px; }
     .brand p { font-size: 24px; }
     .top-nav-label { font-size: 14px; }
     .top-nav-ico { width: 48px; height: 48px; font-size: 26px; }
@@ -289,20 +301,21 @@
   }
 
   .kpi {
-    background: var(--card); border: 2px solid #cbd5e1; border-radius: 18px;
-    padding: 16px; box-shadow: 0 4px 12px rgba(15,23,42,0.06);
+    background: var(--card); border: 2px solid #cbd5e1; border-radius: 22px;
+    padding: 22px 20px; box-shadow: 0 6px 16px rgba(15,23,42,0.07);
+    min-height: 148px; display: flex; flex-direction: column; justify-content: center;
   }
-  .kpi.highlight-green { border: 2px solid #10b981; background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%); }
-  .kpi.kpi-blue { border: 2px solid #60a5fa; background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%); }
-  .kpi.kpi-amber { border: 2px solid #fbbf24; background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%); }
-  .kpi.kpi-purple { border: 2px solid #a78bfa; background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%); }
-  .kpi.kpi-teal { border: 2px solid #2dd4bf; background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%); }
-  .kpi.dark-card { background: linear-gradient(135deg, #043927 0%, #065f46 100%); color: #fff; border: 2px solid #f59e0b; }
+  .kpi.highlight-green { border: 2.5px solid #10b981; background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%); }
+  .kpi.kpi-blue { border: 2.5px solid #60a5fa; background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%); }
+  .kpi.kpi-amber { border: 2.5px solid #fbbf24; background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%); }
+  .kpi.kpi-purple { border: 2.5px solid #a78bfa; background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%); }
+  .kpi.kpi-teal { border: 2.5px solid #2dd4bf; background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%); }
+  .kpi.dark-card { background: linear-gradient(135deg, #043927 0%, #065f46 100%); color: #fff; border: 2.5px solid #f59e0b; }
 
   .kpi-tag {
-    display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 900;
-    text-transform: uppercase; padding: 4px 10px; border-radius: 8px; margin-bottom: 9px;
-    background: #e0f2fe; color: #0369a1;
+    display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 900;
+    text-transform: uppercase; padding: 6px 13px; border-radius: 10px; margin-bottom: 12px;
+    background: #e0f2fe; color: #0369a1; width: fit-content;
   }
   .kpi.highlight-green .kpi-tag { background: #d1fae5; color: #047857; }
   .kpi.kpi-blue .kpi-tag { background: #dbeafe; color: #1d4ed8; }
@@ -311,15 +324,15 @@
   .kpi.kpi-teal .kpi-tag { background: #ccfbf1; color: #0f766e; }
   .kpi.dark-card .kpi-tag { background: rgba(253,224,71,0.22); color: #fde047; }
 
-  .kpi-val { font-size: 24px; font-weight: 900; margin-bottom: 4px; color: #047857; }
+  .kpi-val { font-size: 32px; font-weight: 900; margin-bottom: 6px; color: #047857; line-height: 1.2; }
   .kpi.kpi-blue .kpi-val { color: #1d4ed8; }
   .kpi.kpi-amber .kpi-val { color: #b45309; }
   .kpi.kpi-purple .kpi-val { color: #6d28d9; }
   .kpi.kpi-teal .kpi-val { color: #0f766e; }
   .kpi.dark-card .kpi-val { color: #4ade80; }
 
-  .kpi-sub { font-size: 13px; font-weight: 700; color: #475569; }
-  .kpi.dark-card .kpi-sub { color: #e2e8f0; }
+  .kpi-sub { font-size: 15px; font-weight: 800; color: #475569; }
+  .kpi.dark-card .kpi-sub { color: #fde047; }
 
   .panel {
     background: var(--card); border: 2px solid #cbd5e1; border-radius: 18px;
@@ -423,18 +436,6 @@
     border: 1.5px solid #94a3b8 !important; border-radius: 9px !important; font-weight: 700 !important;
   }
 
-  .sbox { padding: 13px; border-radius: 14px; background: #eff6ff; border: 1.5px solid #93c5fd; }
-  .sbox.gold-box { background: #fffbeb; border-color: #fcd34d; }
-  .sbox.purple { background: #f5f3ff; border-color: #c4b5fd; }
-  .sbox.green { background: #ecfdf5; border-color: #6ee7b7; }
-  .sbox.rose { background: #fff1f2; border-color: #fda4af; }
-  .sbox small { display: block; font-size: 12px; font-weight: 800; color: #1d4ed8; margin-bottom: 5px; }
-  .sbox.gold-box small { color: #b45309; }
-  .sbox.purple small { color: #6d28d9; }
-  .sbox.green small { color: #047857; }
-  .sbox.rose small { color: #be123c; }
-  .sbox strong { font-size: 17px; font-weight: 900; color: #0f172a; }
-
   .stmt-toolbar {
     display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-bottom: 14px;
   }
@@ -445,7 +446,7 @@
     box-shadow: 0 4px 12px rgba(37,99,235,0.28);
   }
 
-  /* Green Top Banner inside Statement & Letterhead (Restored & Locked) */
+  /* Green Top Banner inside Statement & Letterhead (Always Shows Both English & Urdu) */
   .stmt-top-green-banner {
     background: linear-gradient(115deg, #022418 0%, #043927 48%, #09583d 100%);
     color: #fde047;
@@ -479,7 +480,7 @@
     flex-shrink: 0;
   }
   .stmt-top-brand-en { font-size: 24px; font-weight: 900; color: #fde047; line-height: 1.18; }
-  .stmt-top-brand-ur { font-size: 21px; font-weight: 900; color: #fde047; margin-top: 4px; line-height: 1.25; text-align: left; }
+  .stmt-top-brand-ur { font-size: 22px; font-weight: 900; color: #fde047; margin-top: 4px; line-height: 1.25; text-align: left; }
   .stmt-top-date {
     font-size: 13px; font-weight: 900; color: #043927;
     background: #fde047; border: 2px solid #eab308;
@@ -671,6 +672,7 @@
 
   .dates-card { background: #ecfdf5; border: 2px solid #6ee7b7; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
   .leave-card { background: #fffbeb; border: 2px solid #fcd34d; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+  .bonus-card { background: #f5f3ff; border: 2px solid #c4b5fd; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
   .dates-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .save-dates-btn {
     width: 100%; padding: 8px; border: none; border-radius: 8px;
@@ -680,6 +682,11 @@
   .leave-btn {
     width: 100%; padding: 9px; border: none; border-radius: 8px;
     background: linear-gradient(135deg, #d97706, #b45309); color: #fff; font-size: 12px; font-weight: 800;
+    cursor: pointer; margin-top: 8px;
+  }
+  .bonus-btn {
+    width: 100%; padding: 9px; border: none; border-radius: 8px;
+    background: linear-gradient(135deg, #7c3aed, #6d28d9); color: #fde047; font-size: 12px; font-weight: 800;
     cursor: pointer; margin-top: 8px;
   }
 
@@ -721,7 +728,7 @@
   .modal td { font-size: 19px; padding: 15px 10px; font-weight: 800; color: #0f172a; }
   .modal .rename-branch-inp { padding: 16px 18px !important; font-size: 22px !important; border-radius: 12px !important; border: 2px solid #94a3b8 !important; font-weight: 700; }
   .modal .edit-btn, .modal .del-btn, .modal .copy-btn, .modal .upd-pin-btn { padding: 10px 14px; font-size: 16px; border-radius: 10px; }
-  .save-dates-btn, .leave-btn { padding: 18px; font-size: 21px; border-radius: 14px; font-weight: 900; }
+  .save-dates-btn, .leave-btn, .bonus-btn { padding: 18px; font-size: 21px; border-radius: 14px; font-weight: 900; }
 
   .toast {
     position: fixed; top: 104px; left: 50%; transform: translateX(-50%);
@@ -969,7 +976,7 @@
   </div>
 </div>
 
-<!-- Top Header -->
+<!-- Top Header (Always Shows Both English & Urdu) -->
 <header class="topbar">
   <div class="topbar-row">
     <div class="brand">
@@ -1013,9 +1020,8 @@
   <div class="action-bar" id="actionBar">
     <button type="button" class="abtn bg-emerald" data-btn-key="act_receive" data-action="open-entry" data-type="receive"><span class="abtn-ico">📥</span> <span id="actLblReceive">+ Receive</span></button>
     <button type="button" class="abtn bg-green" data-btn-key="act_sale" data-action="open-entry" data-type="sale"><span class="abtn-ico">📈</span> <span id="actLblSale">+ New Sale</span></button>
-    <button type="button" class="abtn bg-sky" data-btn-key="act_purchase" data-action="open-entry" data-type="purchase"><span class="abtn-ico">🛒</span> <span id="actLblPurchase">+ Purchase</span></button>
+    <button type="button" class="abtn bg-amber" data-btn-key="act_spend" data-action="open-spend-modal"><span class="abtn-ico">🧾</span> <span id="actLblSpend">+ Spend / Purchase</span></button>
     <button type="button" class="abtn bg-rose" data-btn-key="act_pay" data-action="open-supplier-pay-modal"><span class="abtn-ico">💸</span> <span id="actLblPay">Pay Supplier</span></button>
-    <button type="button" class="abtn bg-amber" data-btn-key="act_expense" data-action="open-entry" data-type="expense"><span class="abtn-ico">🧾</span> <span id="actLblExpense">+ Expense</span></button>
     <button type="button" class="abtn bg-teal" data-btn-key="act_add_sup" data-action="open-add-supplier-modal"><span class="abtn-ico">🤝</span> <span id="actLblAddSup">+ Add Supplier</span></button>
     <button type="button" class="abtn bg-slate" data-btn-key="act_add_staff" data-action="open-staff-modal"><span class="abtn-ico">👷‍♂️</span> <span id="actLblAddStaff">+ Add Staff</span></button>
     <button type="button" class="abtn bg-purple" data-btn-key="act_taken" data-action="open-taken-modal"><span class="abtn-ico">💳</span> <span id="actLblTaken">+ Staff Taken</span></button>
@@ -1028,7 +1034,7 @@
     <button type="button" class="abtn bg-dark" data-btn-key="act_lock" data-action="logout"><span class="abtn-ico">🔒</span> <span id="actLblLock">Lock</span></button>
   </div>
 
-  <!-- VIEW 1: HOME -->
+  <!-- VIEW 1: HOME (5 Large Clean Boxes Only) -->
   <section id="view-overview" class="view active">
     <div class="dash-head">
       <div class="dash-title">
@@ -1037,44 +1043,35 @@
       <select id="branchFilter" class="branch-select" aria-label="Filter by branch"></select>
     </div>
 
-    <div class="grid-2">
-      <div class="kpi highlight-green">
-        <span class="kpi-tag" id="lblDailySale">DAILY SALE</span>
-        <div class="kpi-val" id="valDailySale">SAR 0.00</div>
-        <div class="kpi-sub" id="subDailySale">Today</div>
-      </div>
+    <div class="home-big-grid">
       <div class="kpi kpi-blue">
         <span class="kpi-tag" id="lblTotalSale">TOTAL SALE</span>
         <div class="kpi-val" id="valTotalSale">SAR 0.00</div>
         <div class="kpi-sub" id="subTotalSale">0 entries</div>
       </div>
-    </div>
 
-    <div class="grid-2">
       <div class="kpi kpi-amber">
-        <span class="kpi-tag" id="lblTotalPurchase">TOTAL PURCHASE</span>
-        <div class="kpi-val" id="valTotalPurchase">SAR 0.00</div>
-        <div class="kpi-sub" id="subTotalPurchase">0 entries</div>
+        <span class="kpi-tag" id="lblTotalSpend">TOTAL SPEND</span>
+        <div class="kpi-val" id="valTotalSpend">SAR 0.00</div>
+        <div class="kpi-sub" id="subTotalSpend">Expenses + Purchases + Payments + Staff + Bonus</div>
       </div>
+
       <div class="kpi dark-card">
         <span class="kpi-tag" id="lblProfit">PROFIT / LOSS</span>
         <div class="kpi-val val-plus" id="valProfit">+SAR 0.00</div>
-        <div class="kpi-sub" id="subProfit">Sales - (Purchases + Expenses + Custom Out)</div>
+        <div class="kpi-sub" id="subProfit">Sales - Total Spend</div>
       </div>
-    </div>
 
-    <div class="grid-3">
       <div class="kpi kpi-purple">
         <span class="kpi-tag" id="lblReceive">RECEIVE</span>
         <div class="kpi-val" id="valReceive">SAR 0.00</div>
+        <div class="kpi-sub" id="subReceive">Received Inflow</div>
       </div>
-      <div class="kpi kpi-amber">
-        <span class="kpi-tag" id="lblExpenses">TOTAL EXPENSES</span>
-        <div class="kpi-val" id="valExpenses">SAR 0.00</div>
-      </div>
-      <div class="kpi kpi-teal">
-        <span class="kpi-tag" id="lblNetCash">NET CASH POSITION</span>
-        <div class="kpi-val val-plus" id="valNetCash">+SAR 0.00</div>
+
+      <div class="kpi kpi-teal home-big-card-span">
+        <span class="kpi-tag" id="lblNetBalance">NET BALANCE</span>
+        <div class="kpi-val val-plus" id="valNetBalance">+SAR 0.00</div>
+        <div class="kpi-sub" id="subNetBalance">(Receive + Sale + Inflow) - Total Spend</div>
       </div>
     </div>
   </section>
@@ -1226,7 +1223,7 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  const APP_VERSION = "jmmt_v53_2026_12_09_pure_lang_no_ur_pass_paid_center_bal_center_wm";
+  const APP_VERSION = "jmmt_v54_2026_12_09_dual_banner_5_home_cards_merged_spend_staff_salary_bonus";
   const SEEN_VERSION_KEY = "jmmt_seen_app_version_v1";
   const RELOAD_GUARD_KEY = "jmmt_reload_guard_ver";
 
@@ -1251,9 +1248,8 @@
     { key: "nav_explore", group: "nav", icon: "🧭", en: "Explore", ur: "ایکسپلور" },
     { key: "act_receive", group: "action", icon: "📥", en: "+ Receive", ur: "+ وصولی" },
     { key: "act_sale", group: "action", icon: "📈", en: "+ New Sale", ur: "+ نئی سیل" },
-    { key: "act_purchase", group: "action", icon: "🛒", en: "+ Purchase", ur: "+ خریداری" },
+    { key: "act_spend", group: "action", icon: "🧾", en: "+ Spend / Purchase", ur: "+ خرچہ / خریداری" },
     { key: "act_pay", group: "action", icon: "💸", en: "Pay Supplier", ur: "پیمنٹ سپلائر" },
-    { key: "act_expense", group: "action", icon: "🧾", en: "+ Expense", ur: "+ خرچہ" },
     { key: "act_add_sup", group: "action", icon: "🤝", en: "+ Add Supplier", ur: "+ سپلائر ایڈ کریں" },
     { key: "act_add_staff", group: "action", icon: "👷‍♂️", en: "+ Add Staff", ur: "+ اسٹاف ایڈ کریں" },
     { key: "act_taken", group: "action", icon: "💳", en: "+ Staff Taken", ur: "+ اسٹاف لیا ہوا" },
@@ -1391,9 +1387,8 @@
 
     document.getElementById("actLblReceive").innerHTML = getBtnDisplayHtml("act_receive", "btn");
     document.getElementById("actLblSale").innerHTML = getBtnDisplayHtml("act_sale", "btn");
-    document.getElementById("actLblPurchase").innerHTML = getBtnDisplayHtml("act_purchase", "btn");
+    document.getElementById("actLblSpend").innerHTML = getBtnDisplayHtml("act_spend", "btn");
     document.getElementById("actLblPay").innerHTML = getBtnDisplayHtml("act_pay", "btn");
-    document.getElementById("actLblExpense").innerHTML = getBtnDisplayHtml("act_expense", "btn");
     document.getElementById("actLblAddSup").innerHTML = getBtnDisplayHtml("act_add_sup", "btn");
     document.getElementById("actLblAddStaff").innerHTML = getBtnDisplayHtml("act_add_staff", "btn");
     document.getElementById("actLblTaken").innerHTML = getBtnDisplayHtml("act_taken", "btn");
@@ -2067,6 +2062,13 @@
     return String(val || "").trim().toLowerCase().replace(/\s+/g, "");
   }
 
+  function getStaffBonusTotal(person) {
+    const logs = Array.isArray(person.bonusLogs) ? person.bonusLogs : [];
+    const loggedSum = logs.reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
+    const manualBonus = Number(person.bonusTotal) || 0;
+    return Math.max(loggedSum, manualBonus);
+  }
+
   function getStaffTenureInfo(person) {
     const monthlySalary = Number(person.salary) || 0;
     const dailyRate = monthlySalary / 30;
@@ -2138,16 +2140,18 @@
   function getStaffEarnedSalary(person) { return getStaffTenureInfo(person).earnedSalary; }
 
   function getStaffRemaining(person) {
-    return getStaffEarnedSalary(person) - (Number(person.taken) || 0) - getStaffLeaveDeduction(person);
+    return getStaffEarnedSalary(person) + getStaffBonusTotal(person) - (Number(person.taken) || 0) - getStaffLeaveDeduction(person);
   }
 
+  /* Always Shows Both English & Urdu on Statement and Letterhead Banners */
   function buildStatementTopGreenBanner() {
     return `
       <div class="stmt-top-green-banner">
         <div class="stmt-main-brand-row">
           <div class="stmt-main-palm-box">🌴</div>
           <div>
-            <div class="stmt-top-brand-en">${esc(tr("Jam Muhammad Murad Trading", "جام محمد مراد ٹریڈنگ"))}</div>
+            <div class="stmt-top-brand-en">Jam Muhammad Murad Trading</div>
+            <div class="stmt-top-brand-ur">جام محمد مراد ٹریڈنگ</div>
           </div>
         </div>
         <div class="stmt-top-date">${esc(tr("Date", "تاریخ"))}: ${esc(formatDMY(todayStr()))}</div>
@@ -2156,12 +2160,12 @@
   }
 
   function buildWatermarkItemHtml(itemClass, palmClass, stackClass, enClass, urClass) {
-    const labelText = esc(tr("Jam Muhammad Murad Trading", "جام محمد مراد ٹریڈنگ"));
     return `
       <div class="${itemClass}">
         <span class="${palmClass}">🌴</span>
         <span class="${stackClass}">
-          <span class="${enClass}">${labelText}</span>
+          <span class="${enClass}">Jam Muhammad Murad Trading</span>
+          <span class="${urClass}">جام محمد مراد ٹریڈنگ</span>
         </span>
       </div>
     `;
@@ -2582,7 +2586,6 @@
     const locked = allowedBranch();
     const selEl = document.getElementById("branchFilter");
     const branchVal = locked || (selEl && selEl.value) || loadSavedBranchFilter() || "ALL";
-    const today = todayStr();
 
     document.getElementById("dashHeading").textContent =
       branchVal === "ALL"
@@ -2593,10 +2596,10 @@
       ? state.entries
       : state.entries.filter(e => e.branch === branchVal);
 
-    let dailySale = 0, totalSale = 0, saleCount = 0;
-    let totalPurchase = 0, purchaseCount = 0;
-    let totalExpense = 0, totalPaymentOut = 0, totalReceiveIn = 0;
-    let customIn = 0, customOut = 0;
+    let totalSale = 0, saleCount = 0;
+    let totalSpendEntries = 0, spendCount = 0;
+    let totalReceiveIn = 0, receiveCount = 0;
+    let customIn = 0;
 
     filtered.forEach(e => {
       const amt = Number(e.amount) || 0;
@@ -2604,40 +2607,44 @@
       if (t === "sale") {
         totalSale += amt;
         saleCount++;
-        if (e.date === today) dailySale += amt;
-      } else if (t === "purchase") {
-        totalPurchase += amt;
-        purchaseCount++;
-      } else if (t === "expense") {
-        totalExpense += amt;
-      } else if (t === "payment") {
-        totalPaymentOut += amt;
+      } else if (t === "purchase" || t === "expense" || t === "payment") {
+        totalSpendEntries += amt;
+        spendCount++;
       } else if (t === "receive") {
         totalReceiveIn += amt;
+        receiveCount++;
       } else if (t === "custom") {
         if (e.flow === "in") customIn += amt;
-        else customOut += amt;
+        else {
+          totalSpendEntries += amt;
+          spendCount++;
+        }
       }
     });
 
-    const profit = (totalSale + customIn) - (totalPurchase + totalExpense + customOut);
-    const netCash = (totalReceiveIn + totalSale + customIn) - (totalPurchase + totalPaymentOut + totalExpense + customOut);
+    const branchStaff = branchVal === "ALL"
+      ? state.staff
+      : state.staff.filter(s => s.branch === branchVal);
+    const staffBonusSum = branchStaff.reduce((acc, s) => acc + getStaffBonusTotal(s), 0);
+    const totalSpend = totalSpendEntries + staffBonusSum;
+
+    const profit = (totalSale + customIn) - totalSpend;
+    const netBalance = (totalReceiveIn + totalSale + customIn) - totalSpend;
 
     const profitEl = document.getElementById("valProfit");
     profitEl.textContent = formatSignedSar(profit);
     profitEl.className = "kpi-val " + (profit >= 0 ? "val-plus" : "val-minus");
 
-    const netCashEl = document.getElementById("valNetCash");
-    netCashEl.textContent = formatSignedSar(netCash);
-    netCashEl.className = "kpi-val " + (netCash >= 0 ? "val-plus" : "val-minus");
+    const netBalEl = document.getElementById("valNetBalance");
+    netBalEl.textContent = formatSignedSar(netBalance);
+    netBalEl.className = "kpi-val " + (netBalance >= 0 ? "val-plus" : "val-minus");
 
-    document.getElementById("valDailySale").textContent = fmt(dailySale);
     document.getElementById("valTotalSale").textContent = fmt(totalSale);
     document.getElementById("subTotalSale").textContent = `${saleCount} ${tr("entries", "انٹریز")}`;
-    document.getElementById("valTotalPurchase").textContent = fmt(totalPurchase);
-    document.getElementById("subTotalPurchase").textContent = `${purchaseCount} ${tr("entries", "انٹریز")}`;
+    document.getElementById("valTotalSpend").textContent = fmt(totalSpend);
+    document.getElementById("subTotalSpend").textContent = `${spendCount} ${tr("spend entries", "خرچ / خریداری انٹریز")}${staffBonusSum > 0 ? ` + ${tr("Bonus", "بونس")}: ${fmt(staffBonusSum)}` : ""}`;
     document.getElementById("valReceive").textContent = fmt(totalReceiveIn);
-    document.getElementById("valExpenses").textContent = fmt(totalExpense + totalPaymentOut + customOut);
+    document.getElementById("subReceive").textContent = `${receiveCount} ${tr("entries", "انٹریز")}`;
 
     const typeVal = document.getElementById("typeFilter").value || "ALL";
     const allList = typeVal === "ALL"
@@ -2830,7 +2837,9 @@
       else if (t === "receive") receiveIn += a;
       else if (t === "custom") { if (e.flow === "in") cIn += a; else cOut += a; }
     });
-    const profit = (sale + cIn) - (purchase + expense + cOut);
+    const staffBonusSum = bStaff.reduce((acc, s) => acc + getStaffBonusTotal(s), 0);
+    totalPaidCol += staffBonusSum;
+    const profit = (sale + cIn) - (purchase + expense + paymentOut + cOut + staffBonusSum);
 
     const rowsHtml = bEntries.length
       ? bEntries.slice().reverse().map(e => {
@@ -3065,6 +3074,7 @@
       const rowsHtml = branchPeople.length
         ? branchPeople.map((s, pIdx) => {
             const earned = getStaffEarnedSalary(s);
+            const bonusAmt = getStaffBonusTotal(s);
             const rem = getStaffRemaining(s);
             const lDays = getStaffLeaveDays(s);
             return `<tr>
@@ -3075,7 +3085,7 @@
                 </button>
               </td>
               <td style="color:#0f766e; font-weight:800;">🛠️ ${esc(s.role || tr("Worker", "ورکر"))}</td>
-              <td style="color:#1d4ed8; font-weight:900;">${fmt(earned)} <span style="color:#475569; font-size:10px;">(${fmt(s.salary)}/${esc(tr("mo", "ماہ"))})</span></td>
+              <td style="color:#1d4ed8; font-weight:900;">${fmt(earned)} <span style="color:#475569; font-size:10px;">(${fmt(s.salary)}/${esc(tr("mo", "ماہ"))})</span>${bonusAmt > 0 ? `<div style="color:#6d28d9; font-size:11px;">🎁 +${fmt(bonusAmt)}</div>` : ""}</td>
               <td style="color:#b45309; font-weight:900;">${lDays} ${esc(tr("days", "دِن"))}</td>
               <td style="color:#6d28d9; font-weight:900;">${fmt(s.taken)}</td>
               <td class="${rem >= 0 ? 'val-plus' : 'val-minus'}">${formatSignedSar(rem)}</td>
@@ -3119,18 +3129,32 @@
     const monthlySalary = Number(person.salary) || 0;
     const tenure = getStaffTenureInfo(person);
     const earnedSalary = tenure.earnedSalary;
+    const bonusTotal = getStaffBonusTotal(person);
     const taken = Number(person.taken) || 0;
     const leaveDays = getStaffLeaveDays(person);
     const leaveCut = getStaffLeaveDeduction(person);
-    const remaining = earnedSalary - taken - leaveCut;
+    const remaining = earnedSalary + bonusTotal - taken - leaveCut;
     const startDateVal = person.startDate || "";
     const endDateVal = person.endDate || "";
     const leaveLogs = Array.isArray(person.leaveLogs) ? person.leaveLogs : [];
+    const bonusLogs = Array.isArray(person.bonusLogs) ? person.bonusLogs : [];
 
     const personEntries = state.entries.filter(e =>
       String(e.party || "").trim().toLowerCase() === String(person.name || "").trim().toLowerCase() &&
       e.branch === person.branch
     );
+
+    const bonusRowsHtml = bonusLogs.length
+      ? bonusLogs.slice().reverse().map((b, idx) => `
+          <tr>
+            <td style="color:#0369a1; font-weight:800;">${esc(formatDMY(b.date))}</td>
+            <td style="color:#6d28d9; font-weight:900;">${esc(b.kind || tr("Bonus / Tip", "بونس / ٹپ"))}</td>
+            <td style="color:#334155;">${esc(b.reason || "-")}</td>
+            <td class="stmt-col-right" style="color:#047857; font-weight:900;">+${formatAmountNoCurrency(b.amount)}</td>
+            <td class="no-print-in-stmt">${canDeleteAny() ? `<button type="button" class="del-btn" data-action="remove-staff-bonus" data-sid="${esc(person.id)}" data-bidx="${bonusLogs.length - 1 - idx}">✕</button>` : `<span style="color:#94a3b8; font-size:10px;">🔒</span>`}</td>
+          </tr>
+        `).join("")
+      : `<tr><td colspan="5" style="text-align:center; color:#6d28d9; font-weight:800; padding:10px;">${esc(tr("No bonus or extra added.", "کوئی بونس یا ایکسٹرا رقم ایڈ نہیں ہوئی۔"))}</td></tr>`;
 
     const leaveRowsHtml = leaveLogs.length
       ? leaveLogs.slice().reverse().map((l, idx) => {
@@ -3171,15 +3195,21 @@
       <div class="tenure-banner">📅 ${esc(tenure.summaryText)}</div>
       <div class="stmt-grid">
         <div class="stmt-box c-blue"><small>💼 ${esc(tr("Total Earned Salary", "کل بنی تنخواہ"))}</small><strong style="color:#047857;">${fmt(earnedSalary)}</strong></div>
+        <div class="stmt-box c-teal"><small>🎁 ${esc(tr("Bonus / Tip / Extra", "بونس / ٹپ / ایکسٹرا"))}</small><strong style="color:#047857;">+${fmt(bonusTotal)}</strong></div>
         <div class="stmt-box c-purple"><small>💸 ${esc(tr("Taken / Advance", "کتنے لیے"))}</small><strong style="color:#dc2626;">${fmt(taken)}</strong></div>
-        <div class="stmt-box c-amber"><small>🏖️ ${esc(tr("Total Leaves", "کل چھٹیاں"))}</small><strong style="color:#b45309;">${leaveDays} ${esc(tr("days", "دِن"))}</strong></div>
         <div class="stmt-box c-red"><small>✂️ ${esc(tr("Leave Deduction", "چھٹی کی کٹوتی"))}</small><strong style="color:#dc2626;">${fmt(leaveCut)}</strong></div>
       </div>
       <div class="stmt-box ${remaining >= 0 ? 'c-green' : 'c-red'}" style="margin-bottom:14px;">
         <small>💵 ${esc(tr("Remaining Balance", "باقی کتنے ہیں"))}</small>
         <strong class="${remaining >= 0 ? 'val-plus' : 'val-minus'}" style="font-size:28px;">${formatSignedSar(remaining)}</strong>
       </div>
+
+      <!-- Edit Monthly Salary & Tenure Dates -->
       <div class="dates-card no-print-in-stmt">
+        <div class="field" style="margin-bottom:12px;">
+          <label style="color:#047857;">💼 ${esc(tr("Agreed Monthly Salary (SAR) — Edit Anytime", "طے شدہ ماہانہ تنخواہ (SAR) — ایڈٹ کریں"))}</label>
+          <input type="number" step="0.01" min="0" id="stmtMonthlySalaryInput" value="${esc(String(monthlySalary))}">
+        </div>
         <div class="dates-grid">
           <div class="field" style="margin-bottom:0;">
             <label style="color:#047857;">🟢 ${esc(tr("Start Date", "شروع کی تاریخ"))}</label>
@@ -3190,8 +3220,54 @@
             <input type="date" id="stmtEndDate" value="${esc(endDateVal)}">
           </div>
         </div>
-        <button type="button" class="save-dates-btn" data-action="save-staff-dates" data-sid="${esc(person.id)}">💾 ${esc(tr("Save Dates & Calculate", "تاریخ محفوظ کریں اور کل حساب نکالیں"))}</button>
+        <button type="button" class="save-dates-btn" data-action="save-staff-dates" data-sid="${esc(person.id)}">💾 ${esc(tr("Save Salary & Dates", "تنخواہ اور تاریخ محفوظ کریں"))}</button>
       </div>
+
+      <!-- Add Bonus / Tip / Extra -->
+      <div class="bonus-card">
+        <div class="no-print-in-stmt" style="font-size:15px; font-weight:900; color:#6d28d9; margin-bottom:10px;">🎁 ${esc(tr("Add Bonus / Tip / Extra", "بونس / ٹپ / ایکسٹرا ایڈ کریں"))}</div>
+        <div class="dates-grid no-print-in-stmt">
+          <div class="field" style="margin-bottom:0;">
+            <label style="color:#6d28d9;">🏷️ ${esc(tr("Type", "قسم"))}</label>
+            <select id="bonusKindSelect">
+              <option value="Bonus">${esc(tr("Bonus", "بونس"))}</option>
+              <option value="Tip">${esc(tr("Tip", "ٹپ"))}</option>
+              <option value="Extra">${esc(tr("Extra", "ایکسٹرا"))}</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label style="color:#047857;">💵 ${esc(tr("Amount (SAR)", "رقم (SAR)"))}</label>
+            <input type="number" step="0.01" min="0.01" id="bonusAmountInput" placeholder="100.00">
+          </div>
+        </div>
+        <div class="dates-grid no-print-in-stmt" style="margin-top:10px;">
+          <div class="field" style="margin-bottom:0;">
+            <label style="color:#0369a1;">📅 ${esc(tr("Date", "تاریخ"))}</label>
+            <input type="date" id="bonusDateInput" value="${todayStr()}">
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label style="color:#6d28d9;">📝 ${esc(tr("Note / Reason", "وجہ / تفصیل"))}</label>
+            <input type="text" id="bonusReasonInput" placeholder="${esc(tr("Good work / Eid / Extra", "اچھا کام / عیدی / ایکسٹرا"))}">
+          </div>
+        </div>
+        <button type="button" class="bonus-btn no-print-in-stmt" data-action="add-staff-bonus" data-sid="${esc(person.id)}">🎁 ${esc(tr("Add Bonus / Tip / Extra", "بونس / ٹپ / ایکسٹرا شامل کریں"))}</button>
+        <div class="table-wrap" style="margin-top:12px;">
+          <table style="min-width:360px;">
+            <thead>
+              <tr>
+                <th>${esc(tr("DATE", "تاریخ"))}</th>
+                <th>${esc(tr("TYPE", "قسم"))}</th>
+                <th>${esc(tr("DESCRIPTION", "ڈسکرپشن"))}</th>
+                <th class="stmt-col-right">${esc(tr("AMOUNT", "رقم"))}</th>
+                <th class="no-print-in-stmt">✕</th>
+              </tr>
+            </thead>
+            <tbody>${bonusRowsHtml}</tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Add Leave -->
       <div class="leave-card">
         <div class="no-print-in-stmt" style="font-size:15px; font-weight:900; color:#b45309; margin-bottom:10px;">🏖️ ${esc(tr("Add Leave", "چھٹی ایڈ کریں"))}</div>
         <div class="dates-grid no-print-in-stmt">
@@ -3224,6 +3300,7 @@
           </table>
         </div>
       </div>
+
       <div style="margin-bottom:0;">
         <span class="stmt-section-title">📋 ${esc(person.name)} — ${esc(tr("Taken History", "لی گئی رقوم کی تفصیل"))}</span>
         <div class="table-wrap">
@@ -3238,7 +3315,7 @@
             <tbody>${rowsHtml}</tbody>
             <tfoot>
               <tr class="stmt-total-row">
-                <td colspan="2" style="text-align:left; color:#043927;">${esc(tr("TOTAL", "ٹوٹل"))}</td>
+                <td colspan="2" style="text-align:left; color:#043927;">${esc(tr("TOTAL SPEND / DEDUCTION", "ٹوٹل کٹوتی / لیا ہوا"))}</td>
                 <td class="stmt-col-paid stmt-summary-num-minus">${formatAmountNoCurrency(taken + leaveCut)}</td>
               </tr>
               <tr class="stmt-balance-row">
@@ -3255,21 +3332,14 @@
   function applyLanguageLabels() {
     const lang = normalizeLang(state.lang);
     document.documentElement.lang = lang === "ur" ? "ur" : "en";
-    document.title = tr("Jam Muhammad Murad Trading", "جام محمد مراد ٹریڈنگ");
+    document.title = "Jam Muhammad Murad Trading — جام محمد مراد ٹریڈنگ";
 
-    if (lang === "ur") {
-      document.getElementById("loginTitleEn").textContent = "";
-      document.getElementById("loginTitleEn").style.display = "none";
-      document.getElementById("loginTitleUr").textContent = "جام محمد مراد ٹریڈنگ";
-      document.getElementById("brandTitleEn").textContent = "";
-      document.getElementById("subBrand").textContent = "جام محمد مراد ٹریڈنگ";
-    } else {
-      document.getElementById("loginTitleEn").style.display = "block";
-      document.getElementById("loginTitleEn").textContent = "Jam Muhammad Murad Trading";
-      document.getElementById("loginTitleUr").textContent = "";
-      document.getElementById("brandTitleEn").textContent = "Jam Muhammad Murad Trading";
-      document.getElementById("subBrand").textContent = "";
-    }
+    /* Top & Login Banners Always Show Both English & Urdu */
+    document.getElementById("loginTitleEn").style.display = "block";
+    document.getElementById("loginTitleEn").textContent = "Jam Muhammad Murad Trading";
+    document.getElementById("loginTitleUr").textContent = "جام محمد مراد ٹریڈنگ";
+    document.getElementById("brandTitleEn").textContent = "Jam Muhammad Murad Trading";
+    document.getElementById("subBrand").textContent = "جام محمد مراد ٹریڈنگ";
 
     document.getElementById("lblLoginAccount").innerHTML = trHtml("Select Account / Branch", "اکاؤنٹ یا برانچ منتخب کریں", "field");
     document.getElementById("lblLoginPin").innerHTML = trHtml("Password / PIN", "Password / PIN", "field");
@@ -3279,16 +3349,16 @@
 
     applyButtonConfigToDOM();
 
-    document.getElementById("lblDailySale").textContent = `🗓️ ${tr("DAILY SALE", "آج کی سیل")}`;
+    /* 5 Home Page Big Cards */
     document.getElementById("lblTotalSale").textContent = `📈 ${tr("TOTAL SALE", "کل سیل")}`;
-    document.getElementById("lblTotalPurchase").textContent = `🛒 ${tr("TOTAL PURCHASE", "کل خریداری")}`;
+    document.getElementById("lblTotalSpend").textContent = `🧾 ${tr("TOTAL SPEND", "کل خرچہ / خریداری")}`;
     document.getElementById("lblProfit").textContent = `💎 ${tr("PROFIT / LOSS", "منافع / نقصان")}`;
     document.getElementById("lblReceive").textContent = `📥 ${tr("RECEIVE", "وصولی")}`;
-    document.getElementById("lblExpenses").textContent = `🧾 ${tr("TOTAL EXPENSES", "کل خرچہ")}`;
-    document.getElementById("lblNetCash").textContent = `🏦 ${tr("NET CASH POSITION", "نیٹ کیش پوزیشن")}`;
+    document.getElementById("lblNetBalance").textContent = `🏦 ${tr("NET BALANCE", "نیٹ بیلنس")}`;
 
-    document.getElementById("subDailySale").textContent = tr("Today", "آج");
-    document.getElementById("subProfit").textContent = tr("Sales - (Purchases + Expenses + Custom Out)", "سیل - (خریداری + خرچہ + کسٹم آؤٹ)");
+    document.getElementById("subTotalSpend").textContent = tr("Expenses + Purchases + Payments + Staff + Bonus", "خرچہ + خریداری + سپلائر پیمنٹ + اسٹاف + بونس");
+    document.getElementById("subProfit").textContent = tr("Sales - Total Spend", "سیل - کل خرچہ / خریداری");
+    document.getElementById("subNetBalance").textContent = tr("(Receive + Sale + Inflow) - Total Spend", "(وصولی + سیل + ان فلو) - کل خرچہ / خریداری");
 
     document.getElementById("supPageTitle").textContent = `🤝 ${tr("Suppliers & Party Accounts", "سپلائرز اور پارٹی کھاتے")}`;
     document.getElementById("supPageSub").textContent = tr("Tap any name to open their full statement", "مکمل اسٹیٹمنٹ دیکھنے کے لیے کسی بھی نام پر کلک کریں");
@@ -3573,6 +3643,34 @@
       openModal("", buildPartyStatementHtml(btn.dataset.party || "", btn.dataset.branch || ""), true);
     } else if (action === "open-edit-entry" && canDeleteAny()) {
       openEditEntryModal(btn.dataset.id, btn.dataset.rparty || "", btn.dataset.rbranch || "");
+    } else if (action === "add-staff-bonus") {
+      const sid = btn.dataset.sid;
+      const person = state.staff.find(s => s.id === sid);
+      const locked = allowedBranch();
+      if (!person || (locked && person.branch !== locked)) return;
+      const amtVal = parseFloat((document.getElementById("bonusAmountInput") || {}).value);
+      const kindVal = ((document.getElementById("bonusKindSelect") || {}).value || "Bonus").trim();
+      const dateVal = (document.getElementById("bonusDateInput") || {}).value || todayStr();
+      const reasonVal = ((document.getElementById("bonusReasonInput") || {}).value || "").trim();
+      if (!amtVal || amtVal <= 0) { showToast(tr("Enter bonus / tip / extra amount!", "بونس / ٹپ / ایکسٹرا کی رقم لکھیں!")); return; }
+      if (!Array.isArray(person.bonusLogs)) person.bonusLogs = [];
+      person.bonusLogs.push({ date: dateVal, kind: kindVal, amount: amtVal, reason: reasonVal || kindVal });
+      person.bonusTotal = getStaffBonusTotal(person);
+      saveState();
+      renderAll();
+      document.getElementById("modalBody").innerHTML = buildStaffStatementHtml(sid);
+      showToast(tr(`${fmt(amtVal)} ${kindVal} added!`, `${fmt(amtVal)} ${kindVal} شامل ہو گیا!`));
+    } else if (action === "remove-staff-bonus" && canDeleteAny()) {
+      const sid = btn.dataset.sid;
+      const bidx = Number(btn.dataset.bidx);
+      const person = state.staff.find(s => s.id === sid);
+      if (!person || !Array.isArray(person.bonusLogs)) return;
+      person.bonusLogs.splice(bidx, 1);
+      person.bonusTotal = person.bonusLogs.reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
+      saveState();
+      renderAll();
+      document.getElementById("modalBody").innerHTML = buildStaffStatementHtml(sid);
+      showToast(tr("Bonus entry removed", "بونس انٹری ہٹا دی گئی"));
     } else if (action === "add-staff-leave") {
       const sid = btn.dataset.sid;
       const person = state.staff.find(s => s.id === sid);
@@ -3605,12 +3703,16 @@
       const person = state.staff.find(s => s.id === sid);
       const locked = allowedBranch();
       if (person && (!locked || person.branch === locked)) {
+        const salInp = document.getElementById("stmtMonthlySalaryInput");
+        if (salInp && salInp.value !== "") {
+          person.salary = Math.max(0, parseFloat(salInp.value) || 0);
+        }
         person.startDate = (document.getElementById("stmtStartDate") || {}).value || "";
         person.endDate = (document.getElementById("stmtEndDate") || {}).value || "";
         saveState();
         renderAll();
         document.getElementById("modalBody").innerHTML = buildStaffStatementHtml(sid);
-        showToast(tr("Dates saved & updated!", "مدت محفوظ اور کل حساب اپڈیٹ ہو گیا!"));
+        showToast(tr("Salary & dates saved!", "تنخواہ اور مدت محفوظ ہو گئی!"));
       }
     } else if (action === "logout") {
       lockScreen(tr("Locked", "لاک ہو گیا"));
@@ -3625,6 +3727,59 @@
       const target = btn.dataset.view;
       saveActiveView(target);
       applyActiveViewUI(true);
+    } else if (action === "open-spend-modal") {
+      const supDatalist = state.suppliers.map(sp => `<option value="${esc(sp.name)}"></option>`).join("");
+      const supPickerOptions = state.suppliers.length
+        ? `<option value="">-- ${esc(tr("Select Pre-Added Supplier / Account (Optional)", "پہلے سے موجود سپلائر / کھاتہ منتخب کریں (اختیاری)"))} --</option>` +
+          state.suppliers.map(sp => `<option value="${esc(sp.name)}">🤝 ${esc(sp.name)} (${esc(sp.branch)})</option>`).join("")
+        : "";
+      const supPickerHtml = supPickerOptions
+        ? `<div class="field">
+            <label>📋 ${esc(tr("Pre-Added Supplier / Account", "موجودہ سپلائر / کھاتہ"))}</label>
+            <select id="entryPartyPickerSelect">${supPickerOptions}</select>
+          </div>`
+        : "";
+
+      openModal(`🧾 ${tr("Add Spend / Purchase", "خرچہ / خریداری شامل کریں")}`, `
+        <form id="entryForm">
+          <input type="hidden" name="customName" value="">
+          <input type="hidden" name="flow" value="out">
+          <div class="field">
+            <label>🏷️ ${esc(tr("Spend Category", "خرچے کی قسم"))}</label>
+            <select name="type" required>
+              <option value="expense">🧾 ${esc(tr("Expense", "خرچہ"))}</option>
+              <option value="purchase">🛒 ${esc(tr("Purchase", "خریداری"))}</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>🏬 ${esc(tr("Branch", "برانچ"))}</label>
+            <select name="branch" required>${branchOptionsHtml()}</select>
+          </div>
+          <div class="field">
+            <label>📅 ${esc(tr("Date", "تاریخ"))}</label>
+            <input type="date" name="date" value="${todayStr()}" required>
+          </div>
+          ${supPickerHtml}
+          <div class="field">
+            <label>🤝 ${esc(tr("Who / Supplier / Company", "کس سے / سپلائر / کمپنی"))}</label>
+            <input type="text" id="entryPartyInput" name="party" list="registeredSuppliersList" placeholder="Name" required>
+            <datalist id="registeredSuppliersList">${supDatalist}</datalist>
+          </div>
+          <div class="field">
+            <label>🧾 ${esc(tr("Receipt / Cheque #", "رسید / چیک نمبر"))}</label>
+            <input type="text" name="refNo" placeholder="RCP-101">
+          </div>
+          <div class="field">
+            <label>📝 ${esc(tr("Description / Where", "ڈسکرپشن / تفصیل"))}</label>
+            <input type="text" name="desc" placeholder="${esc(tr("Description / Details", "ڈسکرپشن / تفصیل لکھیں"))}">
+          </div>
+          <div class="field">
+            <label>💵 ${esc(tr("Amount in SAR", "رقم (SAR)"))}</label>
+            <input type="number" step="0.01" min="0.01" name="amount" placeholder="0.00" required>
+          </div>
+          <button type="submit" class="submit-btn">💾 ${esc(tr("Save Entry", "انٹری محفوظ کریں"))}</button>
+        </form>
+      `);
     } else if (action === "open-entry") {
       const type = normalizeEntryType(btn.dataset.type);
       const customName = btn.dataset.customName || "";
@@ -3806,7 +3961,7 @@
           <div class="field">
             <label>📊 ${esc(tr("Account Effect", "حساب میں اثر"))}</label>
             <select name="flow">
-              <option value="out">📤 ${esc(tr("Expense / Outflow", "خرچہ / رقم نکلنا"))}</option>
+              <option value="out">📤 ${esc(tr("Spend / Outflow", "خرچہ / رقم نکلنا"))}</option>
               <option value="in">📥 ${esc(tr("Receive / Inflow", "وصولی / رقم آنا"))}</option>
               <option value="payment">💸 ${esc(tr("Supplier Payment", "سپلائر پیمنٹ"))}</option>
               <option value="receive">🤝 ${esc(tr("Party Receive", "پارٹی / کسٹمر وصولی"))}</option>
@@ -4026,24 +4181,27 @@
         branch: allowedBranch() || fd.get("branch"),
         role: String(fd.get("role") || "Worker").trim(),
         salary: parseFloat(fd.get("salary")) || 0,
-        taken: 0,
+        startDate: sDate,
+        endDate: "",
+        bonusTotal: 0,
+        bonusLogs: [],
         leaveDays: 0,
         leaveLogs: [],
-        startDate: sDate,
-        endDate: ""
+        taken: 0
       });
       saveState();
       renderAll();
       closeModal();
-      showToast(tr("Staff member added!", "اسٹاف ممبر شامل ہو گیا!"));
+      showToast(tr("Staff member added!", "اسٹاف شامل ہو گیا!"));
     } else if (form.id === "takenForm") {
       const staffId = fd.get("staffId");
       const amt = parseFloat(fd.get("amount")) || 0;
       const note = String(fd.get("note") || "Advance").trim();
-      const dateVal = fd.get("date") || todayStr();
+      const dateVal = fd.get("date");
       const person = state.staff.find(s => s.id === staffId);
       const locked = allowedBranch();
-      if (!person || (locked && person.branch !== locked)) { showToast(tr("Select a valid staff member in branch!", "برانچ کا درست اسٹاف منتخب کریں!")); return; }
+      if (!person) { showToast(tr("Please select a staff member!", "براہِ کرم ملازم منتخب کریں!")); return; }
+      if (locked && person.branch !== locked) { showToast(tr("Not allowed for other branch", "دوسری برانچ کی اجازت نہیں")); return; }
       person.taken = (Number(person.taken) || 0) + amt;
       state.entries.push({
         id: "e_" + Date.now(),
@@ -4051,7 +4209,8 @@
         branch: person.branch,
         date: dateVal,
         party: person.name,
-        desc: "Staff Taken: " + note,
+        refNo: "",
+        desc: `${tr("Staff Taken", "اسٹاف لیا ہوا")} (${person.name}) — ${note}`,
         amount: amt
       });
       saveState();
@@ -4059,58 +4218,47 @@
       closeModal();
       showToast(tr(`${fmt(amt)} recorded for ${person.name}`, `${person.name} کے لیے ${fmt(amt)} درج ہو گیا`));
     } else if (form.id === "addBranchForm" && isOwner()) {
-      const newName = String(fd.get("newBranch") || "").trim();
-      if (!newName) return;
-      state.branches = ensureValidBranches(state.branches);
-      if (!state.branches.includes(newName)) {
-        state.branches.push(newName);
-        saveState();
-        renderAll();
-        closeModal();
-        showToast(tr(`Branch "${newName}" added!`, `برانچ "${newName}" شامل ہو گئی!`));
-      } else {
-        showToast(tr("Branch already exists", "یہ برانچ پہلے سے موجود ہے"));
-      }
-    } else if (form.id === "customOptForm" && isOwner()) {
-      const optName = String(fd.get("name") || "").trim();
-      const optFlow = fd.get("flow") || "out";
-      if (!optName) return;
-      state.customOptions.push({ id: "c_" + Date.now(), name: optName, flow: optFlow });
+      const nb = String(fd.get("newBranch") || "").trim();
+      if (!nb) return;
+      if (!state.branches.includes(nb)) state.branches.push(nb);
       saveState();
       renderAll();
       closeModal();
-      showToast(tr(`Button "${optName}" added!`, `"${optName}" بٹن بن گیا!`));
+      showToast(tr(`Branch "${nb}" added!`, `برانچ "${nb}" شامل ہو گئی!`));
+    } else if (form.id === "customOptForm" && isOwner()) {
+      const name = String(fd.get("name") || "").trim();
+      const flow = fd.get("flow");
+      if (!name) return;
+      state.customOptions.push({ id: "c_" + Date.now(), name, flow });
+      saveState();
+      renderAll();
+      closeModal();
+      showToast(tr(`Custom button "${name}" created!`, `کسٹم بٹن "${name}" بن گیا!`));
     }
   });
 
   document.addEventListener("click", function(ev) {
     if (ev.target && ev.target.id === "saveRenamesBtn" && isOwner()) {
-      const inputs = Array.from(document.querySelectorAll(".rename-branch-inp"));
-      const oldBranches = ensureValidBranches(state.branches);
-      const updatedBranches = [];
-      const renameMap = {};
-
-      inputs.forEach((inp, idx) => {
-        const cleanVal = String(inp.value || "").trim();
-        const fallback = oldBranches[idx] || `Branch ${idx + 1}`;
-        const finalName = cleanVal || fallback;
-        if (!updatedBranches.includes(finalName)) updatedBranches.push(finalName);
-        if (oldBranches[idx] && oldBranches[idx] !== finalName) {
-          renameMap[oldBranches[idx]] = finalName;
+      const inputs = document.querySelectorAll(".rename-branch-inp");
+      const updated = [];
+      inputs.forEach((inp, i) => {
+        const val = String(inp.value || "").trim();
+        const oldName = state.branches[i];
+        const finalName = val || oldName;
+        updated.push(finalName);
+        if (oldName && finalName !== oldName) {
+          state.entries.forEach(e => { if (e.branch === oldName) e.branch = finalName; });
+          state.staff.forEach(s => { if (s.branch === oldName) s.branch = finalName; });
+          state.suppliers.forEach(sp => { if (sp.branch === oldName) sp.branch = finalName; });
+          state.users.forEach(u => { if (u.branch === oldName) u.branch = finalName; });
+          if (loadSavedBranchFilter() === oldName) saveBranchFilter(finalName);
         }
       });
-
-      state.branches = ensureValidBranches(updatedBranches);
-      state.entries.forEach(e => { if (renameMap[e.branch]) e.branch = renameMap[e.branch]; });
-      state.staff.forEach(s => { if (renameMap[s.branch]) s.branch = renameMap[s.branch]; });
-      state.suppliers.forEach(sp => { if (renameMap[sp.branch]) sp.branch = renameMap[sp.branch]; });
-      state.users.forEach(u => { if (renameMap[u.branch]) u.branch = renameMap[u.branch]; });
-      if (renameMap[loadSavedBranchFilter()]) saveBranchFilter(renameMap[loadSavedBranchFilter()]);
-
+      state.branches = ensureValidBranches(updated);
       saveState();
       renderAll();
       closeModal();
-      showToast(tr("Branch names updated!", "برانچ کے نام اپڈیٹ ہو گئے!"));
+      showToast(tr("Branch names updated!", "برانچ نام اپڈیٹ ہو گئے!"));
     }
   });
 
@@ -4119,7 +4267,6 @@
     saveBranchFilter(this.value);
     renderKPIsAndTables();
   });
-
   document.getElementById("typeFilter").addEventListener("change", renderKPIsAndTables);
 
   document.getElementById("importFile").addEventListener("change", function(ev) {
@@ -4127,13 +4274,11 @@
     const file = ev.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = function(e) {
+    reader.onload = function() {
       try {
-        const imported = JSON.parse(e.target.result);
-        if (imported && typeof imported === "object") {
-          const normEntries = Array.isArray(imported.entries)
-            ? imported.entries.map(en => ({ ...en, type: normalizeEntryType(en.type) }))
-            : [];
+        const imported = JSON.parse(reader.result);
+        if (imported && Array.isArray(imported.entries)) {
+          const normImpEntries = imported.entries.map(en => ({ ...en, type: normalizeEntryType(en.type) }));
           state = {
             ...defaultState,
             ...imported,
@@ -4143,19 +4288,16 @@
             customOptions: Array.isArray(imported.customOptions) ? imported.customOptions : [],
             buttonConfig: (imported.buttonConfig && typeof imported.buttonConfig === "object") ? imported.buttonConfig : {},
             suppliers: Array.isArray(imported.suppliers) ? imported.suppliers : [],
-            entries: normEntries,
+            entries: normImpEntries,
             staff: Array.isArray(imported.staff) ? imported.staff : [],
-            letterheadNote: typeof imported.letterheadNote === "string" ? imported.letterheadNote : "",
-            appVersion: APP_VERSION
+            letterheadNote: typeof imported.letterheadNote === "string" ? imported.letterheadNote : ""
           };
           syncSuppliersFromEntries(false);
           saveState();
           renderAll();
           showToast(tr("Backup restored!", "بیک اپ بحال ہو گیا!"));
         }
-      } catch (err) {
-        showToast(tr("Invalid JSON file", "غلط JSON فائل"));
-      }
+      } catch (e) { showToast(tr("Invalid JSON file", "غلط JSON فائل")); }
     };
     reader.readAsText(file);
   });
@@ -4166,55 +4308,61 @@
     const a = document.createElement("a");
     a.href = url;
     a.download = filename;
-    document.body.appendChild(a);
     a.click();
-    document.body.removeChild(a);
     URL.revokeObjectURL(url);
   }
 
-  function setupPwaManifest() {
+  function setupPwaIcons() {
+    const icon192 = createPngIconDataUrl(192);
+    const icon512 = createPngIconDataUrl(512);
+    if (!icon192) return;
+
+    let appleLink = document.querySelector('link[rel="apple-touch-icon"]');
+    if (!appleLink) {
+      appleLink = document.createElement("link");
+      appleLink.rel = "apple-touch-icon";
+      document.head.appendChild(appleLink);
+    }
+    appleLink.href = icon192;
+
+    let favLink = document.querySelector('link[rel="icon"]');
+    if (!favLink) {
+      favLink = document.createElement("link");
+      favLink.rel = "icon";
+      document.head.appendChild(favLink);
+    }
+    favLink.type = "image/png";
+    favLink.href = icon192;
+
+    const manifestObj = {
+      name: "Jam Muhammad Murad Trading",
+      short_name: "JMM Trading",
+      start_url: "./",
+      scope: "./",
+      display: "standalone",
+      background_color: "#043927",
+      theme_color: "#043927",
+      icons: [
+        { src: icon192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+        { src: icon512 || icon192, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+      ]
+    };
+
     try {
-      const icon192 = createPngIconDataUrl(192);
-      const icon512 = createPngIconDataUrl(512);
-      if (!icon192 || !icon512) return;
-
-      const manifest = {
-        name: "Jam Muhammad Murad Trading",
-        short_name: "JMM Trading",
-        start_url: window.location.href.split("?")[0],
-        scope: "./",
-        display: "standalone",
-        background_color: "#043927",
-        theme_color: "#043927",
-        icons: [
-          { src: icon192, sizes: "192x192", type: "image/png", purpose: "any" },
-          { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
-        ]
-      };
-      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-      const manifestUrl = URL.createObjectURL(blob);
-      const link = document.createElement("link");
-      link.rel = "manifest";
-      link.href = manifestUrl;
-      document.head.appendChild(link);
-
-      const appleIcon = document.createElement("link");
-      appleIcon.rel = "apple-touch-icon";
-      appleIcon.href = icon192;
-      document.head.appendChild(appleIcon);
-
-      const favIcon = document.createElement("link");
-      favIcon.rel = "icon";
-      favIcon.type = "image/png";
-      favIcon.href = icon192;
-      document.head.appendChild(favIcon);
+      const mBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+      const mUrl = URL.createObjectURL(mBlob);
+      let mLink = document.querySelector('link[rel="manifest"]');
+      if (!mLink) {
+        mLink = document.createElement("link");
+        mLink.rel = "manifest";
+        document.head.appendChild(mLink);
+      }
+      mLink.href = mUrl;
     } catch (e) {}
   }
 
-  setupPwaManifest();
+  setupPwaIcons();
   setupBackExitGuard();
-  syncSuppliersFromEntries(false);
-  applyActiveViewUI(false);
   initAuthUI();
   initFirebase();
 })();
