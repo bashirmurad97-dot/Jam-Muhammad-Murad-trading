@@ -177,19 +177,31 @@
   .ico-entries { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #ffffff; }
   .ico-explore { background: linear-gradient(135deg, #a855f7, #6d28d9); color: #fde047; }
 
-  .nav-home { background: linear-gradient(135deg, #059669, #047857); border: 2px solid #059669; color: #ffffff; }
-  .nav-staff { background: linear-gradient(135deg, #2563eb, #1d4ed8); border: 2px solid #2563eb; color: #ffffff; }
-  .nav-suppliers { background: linear-gradient(135deg, #0d9488, #0f766e); border: 2px solid #0d9488; color: #ffffff; }
-  .nav-entries { background: linear-gradient(135deg, #d97706, #b45309); border: 2px solid #d97706; color: #ffffff; }
-  .nav-explore { background: linear-gradient(135deg, #7c3aed, #6d28d9); border: 2px solid #7c3aed; color: #ffffff; }
+  .nav-home { background: linear-gradient(135deg, #ecfdf5, #a7f3d0); border: 2px solid #10b981; color: #065f46; }
+  .nav-staff { background: linear-gradient(135deg, #eff6ff, #bfdbfe); border: 2px solid #3b82f6; color: #1e40af; }
+  .nav-suppliers { background: linear-gradient(135deg, #f0fdfa, #99f6e4); border: 2px solid #0d9488; color: #115e59; }
+  .nav-entries { background: linear-gradient(135deg, #fffbeb, #fde68a); border: 2px solid #f59e0b; color: #92400e; }
+  .nav-explore { background: linear-gradient(135deg, #f5f3ff, #ddd6fe); border: 2px solid #8b5cf6; color: #5b21b6; }
 
-  .top-nav-btn.nav-home.active,
-  .top-nav-btn.nav-staff.active,
-  .top-nav-btn.nav-suppliers.active,
-  .top-nav-btn.nav-entries.active,
+  .top-nav-btn.nav-home.active {
+    background: linear-gradient(135deg, #059669, #047857); color: #fde047; border-color: #fde047;
+    box-shadow: 0 6px 16px rgba(5,150,105,0.42);
+  }
+  .top-nav-btn.nav-staff.active {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fde047; border-color: #fde047;
+    box-shadow: 0 6px 16px rgba(37,99,235,0.42);
+  }
+  .top-nav-btn.nav-suppliers.active {
+    background: linear-gradient(135deg, #0f766e, #047857); color: #fde047; border-color: #fde047;
+    box-shadow: 0 6px 16px rgba(13,148,136,0.42);
+  }
+  .top-nav-btn.nav-entries.active {
+    background: linear-gradient(135deg, #ea580c, #b45309); color: #ffffff; border-color: #fde047;
+    box-shadow: 0 6px 16px rgba(217,119,6,0.42);
+  }
   .top-nav-btn.nav-explore.active {
-    border-color: #fde047;
-    box-shadow: 0 6px 16px rgba(15,23,42,0.32);
+    background: linear-gradient(135deg, #7c3aed, #6d28d9); color: #fde047; border-color: #fde047;
+    box-shadow: 0 6px 16px rgba(124,58,237,0.42);
   }
 
   /* Sequenced Full-Width Action & Admin Grid Bar Below */
@@ -268,11 +280,11 @@
     min-width: 220px; flex: 1; box-shadow: 0 2px 6px rgba(13,148,136,0.12);
   }
 
-  /* Home Page 5 Cards Grid (Normal Uniform Button-Like Style) */
+  /* Home Page 5 Rich Dark Colorful Cards Grid */
   .home-big-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
+    gap: 18px;
     margin-bottom: 18px;
   }
   .home-big-card-span {
@@ -298,61 +310,90 @@
   }
 
   .kpi {
-    border-radius: 18px;
-    padding: 18px 20px;
-    min-height: 118px;
+    border-radius: 24px;
+    padding: 26px 24px;
+    min-height: 154px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    text-align: left;
-    border: 2px solid rgba(255,255,255,0.55);
-    box-shadow: 0 4px 12px rgba(15,23,42,0.14);
+    justify-content: flex-start;
     transition: transform 0.14s, box-shadow 0.14s;
   }
   .kpi.hidden-btn { display: none !important; }
 
   .kpi.kpi-blue {
-    background: linear-gradient(135deg, #2563eb, #1d4ed8);
-    border-color: #2563eb;
+    background: linear-gradient(135deg, #172554 0%, #1d4ed8 55%, #2563eb 100%);
+    border: 3.5px solid #93c5fd;
+    box-shadow: 0 10px 24px rgba(29, 78, 216, 0.34);
     color: #ffffff;
   }
   .kpi.kpi-amber {
-    background: linear-gradient(135deg, #d97706, #b45309);
-    border-color: #d97706;
+    background: linear-gradient(135deg, #451a03 0%, #9a3412 52%, #c2410c 100%);
+    border: 3.5px solid #fdba74;
+    box-shadow: 0 10px 24px rgba(154, 52, 18, 0.34);
     color: #ffffff;
   }
   .kpi.kpi-purple {
-    background: linear-gradient(135deg, #7c3aed, #6d28d9);
-    border-color: #7c3aed;
+    background: linear-gradient(135deg, #2e1065 0%, #5b21b6 55%, #6d28d9 100%);
+    border: 3.5px solid #e9d5ff;
+    box-shadow: 0 10px 24px rgba(91, 33, 182, 0.34);
     color: #ffffff;
   }
   .kpi.dark-card {
-    background: linear-gradient(135deg, #059669, #047857);
-    border-color: #059669;
+    background: linear-gradient(135deg, #022c22 0%, #064e3b 52%, #047857 100%);
     color: #ffffff;
+    border: 3.5px solid #facc15;
+    box-shadow: 0 12px 28px rgba(4, 57, 39, 0.42);
+    justify-content: flex-start;
+    align-items: flex-start;
+    text-align: left;
   }
   .kpi.kpi-teal {
-    background: linear-gradient(135deg, #0d9488, #0f766e);
-    border-color: #0d9488;
+    background: linear-gradient(135deg, #042f2e 0%, #0f766e 52%, #0d9488 100%);
+    border: 3.5px solid #fde047;
+    box-shadow: 0 12px 28px rgba(15, 118, 110, 0.38);
     color: #ffffff;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
   }
 
   .kpi-tag {
-    display: inline-flex; align-items: center; justify-content: flex-start; gap: 8px;
-    font-size: 15px; font-weight: 900; text-transform: uppercase;
-    margin-bottom: 8px; letter-spacing: 0.3px; color: #ffffff;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 16.5px; font-weight: 900;
+    text-transform: uppercase; padding: 7px 15px; border-radius: 12px; margin-bottom: 14px;
+    width: fit-content; letter-spacing: 0.3px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+  }
+  .kpi.kpi-blue .kpi-tag { background: rgba(255,255,255,0.18); color: #fde047; border: 1.5px solid #93c5fd; }
+  .kpi.kpi-amber .kpi-tag { background: rgba(255,255,255,0.18); color: #fef08a; border: 1.5px solid #fdba74; }
+  .kpi.kpi-purple .kpi-tag { background: rgba(255,255,255,0.18); color: #fde047; border: 1.5px solid #e9d5ff; }
+  .kpi.dark-card .kpi-tag { background: rgba(253,224,71,0.22); color: #fde047; border: 1.5px solid #facc15; }
+  .kpi.kpi-teal .kpi-tag {
+    background: rgba(253,224,71,0.22);
+    color: #fde047;
+    border: 1.5px solid #fde047;
+    margin-left: auto;
+    margin-right: auto;
   }
 
-  .kpi-val {
-    font-size: 30px; font-weight: 900; margin-bottom: 0; line-height: 1.2;
-    color: #ffffff; text-align: left; width: 100%; letter-spacing: 0.2px;
+  .kpi-val { font-size: 36px; font-weight: 900; margin-bottom: 0; line-height: 1.22; text-shadow: 0 2px 8px rgba(0,0,0,0.32); }
+  .kpi.kpi-blue .kpi-val { color: #ffffff; }
+  .kpi.kpi-amber .kpi-val { color: #fef08a; }
+  .kpi.kpi-purple .kpi-val { color: #ffffff; }
+  .kpi.dark-card .kpi-val {
+    color: #4ade80;
+    font-size: 38px;
+    font-weight: 900;
+    text-align: left;
+    width: 100%;
+    letter-spacing: 0.4px;
   }
-  .kpi .val-plus,
-  .kpi .val-minus,
-  .kpi.dark-card .val-plus,
-  .kpi.dark-card .val-minus {
-    color: #ffffff !important;
+  .kpi.kpi-teal .kpi-val {
+    color: #fde047;
+    font-size: 39px;
+    font-weight: 900;
+    text-align: center;
+    width: 100%;
+    letter-spacing: 0.4px;
   }
 
   .panel {
@@ -893,27 +934,27 @@
 
     <div class="home-big-grid">
       <div class="kpi kpi-blue" data-btn-key="card_sale">
-        <span class="kpi-tag" id="lblSaleCard"><span class="abtn-ico" style="font-size:20px;">📈</span> <span id="lblTotalSaleText">TOTAL SALE</span></span>
+        <span class="kpi-tag" id="lblTotalSale"><span class="abtn-ico" style="font-size:18px;">📈</span> <span id="lblTotalSaleText">TOTAL SALE</span></span>
         <div class="kpi-val" id="valTotalSale">SAR 0.00</div>
       </div>
 
       <div class="kpi kpi-amber" data-btn-key="card_spend">
-        <span class="kpi-tag" id="lblSpendCard"><span class="abtn-ico" style="font-size:20px;">🧾</span> <span id="lblTotalSpendText">TOTAL SPEND</span></span>
+        <span class="kpi-tag" id="lblTotalSpend"><span class="abtn-ico" style="font-size:18px;">🧾</span> <span id="lblTotalSpendText">TOTAL SPEND</span></span>
         <div class="kpi-val" id="valTotalSpend">SAR 0.00</div>
       </div>
 
       <div class="kpi kpi-purple" data-btn-key="card_receive">
-        <span class="kpi-tag" id="lblReceiveCard"><span class="abtn-ico" style="font-size:20px;">📥</span> <span id="lblReceiveText">RECEIVED</span></span>
+        <span class="kpi-tag" id="lblReceive"><span class="abtn-ico" style="font-size:18px;">📥</span> <span id="lblReceiveText">RECEIVED</span></span>
         <div class="kpi-val" id="valReceive">SAR 0.00</div>
       </div>
 
       <div class="kpi dark-card" data-btn-key="card_profit">
-        <span class="kpi-tag" id="lblProfitCard"><span class="abtn-ico" style="font-size:20px;">💎</span> <span id="lblProfitText">PROFIT / LOSS</span></span>
+        <span class="kpi-tag" id="lblProfit"><span class="abtn-ico" style="font-size:18px;">💎</span> <span id="lblProfitText">PROFIT / LOSS</span></span>
         <div class="kpi-val val-plus" id="valProfit">+SAR 0.00</div>
       </div>
 
       <div class="kpi kpi-teal home-big-card-span" data-btn-key="card_net_balance">
-        <span class="kpi-tag" id="lblNetBalanceCard"><span class="abtn-ico" style="font-size:20px;">🏦</span> <span id="lblNetBalanceText">NET BALANCE</span></span>
+        <span class="kpi-tag" id="lblNetBalance"><span class="abtn-ico" style="font-size:18px;">🏦</span> <span id="lblNetBalanceText">NET BALANCE</span></span>
         <div class="kpi-val val-plus" id="valNetBalance">+SAR 0.00</div>
       </div>
     </div>
@@ -1074,7 +1115,7 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  const APP_VERSION = "jmmt_v69_all_five_cards_in_btn_mgr_normal_style";
+  const APP_VERSION = "jmmt_v69_all_5_cards_in_button_manager";
   const EMERGENCY_RECOVERY_CODE = "JMMT-RESET-2026";
   const PALM_EMOJI = "🌴";
 
@@ -1111,11 +1152,11 @@
     { key: "act_btn_mgr", group: "action", icon: "⚙️", iconColor: "#fde047", textColor: "#ffffff", color: "#2563eb", en: "Buttons Manager", ur: "بٹنز مینیجر", ar: "إدارة الأزرار" },
     { key: "act_lang", group: "action", icon: "🌐", iconColor: "#111827", textColor: "#111827", color: "#f59e0b", en: "Language: English", ur: "زبان: اردو", ar: "اللغة: العربية" },
     { key: "act_lock", group: "action", icon: "🔒", iconColor: "#fde047", textColor: "#ffffff", color: "#0f172a", en: "Lock", ur: "لاک کریں", ar: "قفل" },
-    { key: "card_sale", group: "card", icon: "📈", iconColor: "#ffffff", textColor: "#ffffff", color: "#2563eb", en: "TOTAL SALE", ur: "کل سیل", ar: "إجمالي المبيعات" },
-    { key: "card_spend", group: "card", icon: "🧾", iconColor: "#ffffff", textColor: "#ffffff", color: "#d97706", en: "TOTAL SPEND", ur: "کل خرچہ", ar: "إجمالي المصروفات" },
-    { key: "card_receive", group: "card", icon: "📥", iconColor: "#ffffff", textColor: "#ffffff", color: "#7c3aed", en: "RECEIVED", ur: "وصول شدہ", ar: "المستلم" },
-    { key: "card_profit", group: "card", icon: "💎", iconColor: "#ffffff", textColor: "#ffffff", color: "#059669", en: "PROFIT / LOSS", ur: "منافع / نقصان", ar: "الربح / الخسارة" },
-    { key: "card_net_balance", group: "card", icon: "🏦", iconColor: "#ffffff", textColor: "#ffffff", color: "#0d9488", en: "NET BALANCE", ur: "نیٹ بیلنس", ar: "صافي الرصيد" },
+    { key: "card_sale", group: "card", icon: "📈", iconColor: "#fde047", textColor: "#ffffff", color: "#1d4ed8", en: "TOTAL SALE", ur: "کل سیل", ar: "إجمالي المبيعات" },
+    { key: "card_spend", group: "card", icon: "🧾", iconColor: "#fef08a", textColor: "#fef08a", color: "#9a3412", en: "TOTAL SPEND", ur: "کل خرچہ", ar: "إجمالي المصروفات" },
+    { key: "card_receive", group: "card", icon: "📥", iconColor: "#fde047", textColor: "#ffffff", color: "#5b21b6", en: "RECEIVED", ur: "وصول شدہ", ar: "المستلم" },
+    { key: "card_profit", group: "card", icon: "💎", iconColor: "#fde047", textColor: "#4ade80", color: "#047857", en: "PROFIT / LOSS", ur: "منافع و نقصان", ar: "الربح / الخسارة" },
+    { key: "card_net_balance", group: "card", icon: "🏦", iconColor: "#fde047", textColor: "#fde047", color: "#0f766e", en: "NET BALANCE", ur: "نیٹ بیلنس", ar: "صافي الرصيد" },
     { key: "stmt_print", group: "statement", icon: "🖨️", iconColor: "#fde047", textColor: "#fde047", color: "#2563eb", en: "Print Statement", ur: "پرنٹ اسٹیٹمنٹ", ar: "طباعة الكشف" },
     { key: "stmt_all_btn", group: "statement", icon: "📑", iconColor: "#fde047", textColor: "#fde047", color: "#059669", en: "All Branch Account Statement", ur: "تمام برانچز اسٹیٹمنٹ", ar: "كشف جميع الفروع" },
     { key: "stmt_single_btn", group: "statement", icon: "🏬", iconColor: "#fde047", textColor: "#fde047", color: "#059669", en: "Single Branch Statement", ur: "الگ برانچ اسٹیٹمنٹ", ar: "كشف فرع واحد" },
@@ -1280,6 +1321,16 @@
     };
   }
 
+  function hasCustomCardColor(key) {
+    const cfg = state.buttonConfig && state.buttonConfig[key];
+    return Boolean(cfg && isValidHexColor(cfg.color));
+  }
+
+  function hasCustomCardTextColor(key) {
+    const cfg = state.buttonConfig && state.buttonConfig[key];
+    return Boolean(cfg && isValidHexColor(cfg.textColor));
+  }
+
   function getBtnDisplayHtml(key, mode) {
     const def = BUTTON_DEFAULTS.find(b => b.key === key);
     const s = getBtnSetting(key);
@@ -1306,27 +1357,68 @@
     return `<span class="bilingual-btn-txt" style="${fgStyle}"><span class="ur-part">زبان: اردو</span></span>`;
   }
 
+  function applyCardConfigToElement(cardKey, cardEl, textSpanId, valElId, signedVal) {
+    if (!cardEl) return;
+    const def = BUTTON_DEFAULTS.find(b => b.key === cardKey);
+    const s = getBtnSetting(cardKey);
+    const customBg = hasCustomCardColor(cardKey);
+    const customFg = hasCustomCardTextColor(cardKey);
+
+    cardEl.classList.toggle("hidden-btn", s.removed);
+
+    const icoSpan = cardEl.querySelector(".abtn-ico");
+    if (icoSpan) {
+      icoSpan.textContent = s.icon;
+      icoSpan.style.color = s.iconColor;
+    }
+
+    const tagEl = cardEl.querySelector(".kpi-tag");
+    const lblSpan = textSpanId ? document.getElementById(textSpanId) : null;
+    if (lblSpan && def) {
+      const labelStr = (s.customLabel && s.customLabel.trim() !== "")
+        ? s.customLabel.trim()
+        : tr(def.en, def.ur, def.ar);
+      lblSpan.textContent = labelStr;
+      lblSpan.style.color = customFg ? s.textColor : "";
+    }
+    if (tagEl && customFg) {
+      tagEl.style.color = s.textColor;
+    } else if (tagEl) {
+      tagEl.style.color = "";
+    }
+
+    if (customBg) {
+      const dark = darkenHex(s.color, 28);
+      cardEl.style.background = `linear-gradient(135deg, ${dark}, ${s.color})`;
+      cardEl.style.borderColor = customFg ? s.textColor : s.iconColor;
+    } else {
+      cardEl.style.background = "";
+      cardEl.style.borderColor = "";
+    }
+
+    const valEl = valElId ? document.getElementById(valElId) : null;
+    if (valEl) {
+      if (signedVal !== undefined) {
+        const isPos = Number(signedVal) >= 0;
+        if (customFg) {
+          valEl.className = "kpi-val";
+          valEl.style.color = s.textColor;
+        } else {
+          valEl.className = "kpi-val " + (isPos ? "val-plus" : "val-minus");
+          valEl.style.color = "";
+        }
+      } else {
+        valEl.style.color = customFg ? s.textColor : "";
+      }
+    }
+  }
+
   function applyButtonConfigToDOM() {
     BUTTON_DEFAULTS.forEach(def => {
+      if (def.group === "card") return;
       const s = getBtnSetting(def.key);
       document.querySelectorAll(`[data-btn-key="${def.key}"]`).forEach(el => {
         el.classList.toggle("hidden-btn", s.removed);
-        if (s.group === "card") {
-          const icoSpan = el.querySelector(".abtn-ico");
-          if (icoSpan) {
-            icoSpan.textContent = s.icon;
-            icoSpan.style.color = s.iconColor;
-          }
-          const tagEl = el.querySelector(".kpi-tag");
-          if (tagEl) tagEl.style.color = s.textColor;
-          const valEl = el.querySelector(".kpi-val");
-          if (valEl) valEl.style.color = s.textColor;
-          const dark = darkenHex(s.color, 18);
-          el.style.background = `linear-gradient(135deg, ${s.color}, ${dark})`;
-          el.style.borderColor = s.color;
-          el.style.color = s.textColor;
-          return;
-        }
         const icoEl = el.querySelector(".abtn-ico, .top-nav-ico");
         if (icoEl) {
           icoEl.textContent = s.icon;
@@ -1387,24 +1479,17 @@
     setSpan("btnCloudPush", getBtnDisplayHtml("exp_push", "btn"));
     setSpan("btnResetAll", getBtnDisplayHtml("exp_reset", "btn"));
 
-    const cardSpecs = [
-      { key: "card_sale", elId: "lblTotalSaleText" },
-      { key: "card_spend", elId: "lblTotalSpendText" },
-      { key: "card_receive", elId: "lblReceiveText" },
-      { key: "card_profit", elId: "lblProfitText" },
-      { key: "card_net_balance", elId: "lblNetBalanceText" }
-    ];
-    cardSpecs.forEach(c => {
-      const def = BUTTON_DEFAULTS.find(b => b.key === c.key);
-      const cfg = getBtnSetting(c.key);
-      const textEl = document.getElementById(c.elId);
-      if (textEl && def) {
-        textEl.textContent = (cfg.customLabel && cfg.customLabel.trim() !== "")
-          ? cfg.customLabel.trim()
-          : tr(def.en, def.ur, def.ar);
-        textEl.style.color = cfg.textColor;
-      }
-    });
+    applyCardConfigToElement("card_sale", document.querySelector('.kpi[data-btn-key="card_sale"]'), "lblTotalSaleText", "valTotalSale");
+    applyCardConfigToElement("card_spend", document.querySelector('.kpi[data-btn-key="card_spend"]'), "lblTotalSpendText", "valTotalSpend");
+    applyCardConfigToElement("card_receive", document.querySelector('.kpi[data-btn-key="card_receive"]'), "lblReceiveText", "valReceive");
+
+    const profitValEl = document.getElementById("valProfit");
+    const profitIsNeg = profitValEl ? profitValEl.textContent.trim().startsWith("-") : false;
+    applyCardConfigToElement("card_profit", document.querySelector('.kpi[data-btn-key="card_profit"]'), "lblProfitText", "valProfit", profitIsNeg ? -1 : 1);
+
+    const netValEl = document.getElementById("valNetBalance");
+    const netIsNeg = netValEl ? netValEl.textContent.trim().startsWith("-") : false;
+    applyCardConfigToElement("card_net_balance", document.querySelector('.kpi[data-btn-key="card_net_balance"]'), "lblNetBalanceText", "valNetBalance", netIsNeg ? -1 : 1);
 
     const activeNavBtn = document.querySelector(`.top-nav-btn[data-view="${activeView}"]`);
     if (activeNavBtn && activeNavBtn.classList.contains("hidden-btn")) {
@@ -1422,7 +1507,7 @@
       const groupBadge = s.group === "nav"
         ? tr("Top Menu / Icon", "اوپر مینو / آئیکون", "القائمة العلوية / الأيقونة")
         : s.group === "card"
-        ? tr("Home Card / Box", "ہوم باکس / کارڈ", "بطاقة الرئيسية")
+        ? tr("Dashboard Card", "ڈیش بورڈ کارڈ", "بطاقة لوحة التحكم")
         : s.group === "statement"
         ? tr("Statement Button", "اسٹیٹمنٹ بٹن", "زر الكشف")
         : tr("Action / King Button", "ایکشن / بادشاہ بٹن", "زر الإجراء");
@@ -1439,7 +1524,7 @@
           </div>
           <div class="btn-mgr-row">
             <label class="btn-mgr-pick">
-              <span>${esc(tr("Box / Button Color", "باکس / بٹن کلر", "لون الصندوق / الزر"))}</span>
+              <span>${esc(tr("Color", "کلر", "اللون"))}</span>
               <input type="color" class="btn-color-picker" id="btnColorInp_${esc(def.key)}" value="${esc(s.color)}">
             </label>
             <label class="btn-mgr-pick">
@@ -1451,7 +1536,7 @@
               <input type="color" class="btn-color-picker" id="btnTextColorInp_${esc(def.key)}" value="${esc(s.textColor)}">
             </label>
             <input type="text" class="btn-mgr-inp" id="btnIconInp_${esc(def.key)}" value="${esc(s.icon)}" style="max-width:74px; min-width:68px; text-align:center;" placeholder="${esc(tr("Icon", "آئیکون", "أيقونة"))}">
-            <input type="text" class="btn-mgr-inp" id="btnLabelInp_${esc(def.key)}" value="${esc(currentNameVal)}" placeholder="${esc(tr("Edit button/box text", "بٹن یا باکس کا نام ایڈٹ کریں", "تعديل النص"))}">
+            <input type="text" class="btn-mgr-inp" id="btnLabelInp_${esc(def.key)}" value="${esc(currentNameVal)}" placeholder="${esc(tr("Edit text / font", "نام / فونٹ ایڈٹ کریں", "تعديل النص"))}">
             <button type="button" class="upd-pin-btn" data-action="save-single-button-cfg" data-bkey="${esc(def.key)}">💾 ${esc(tr("Save", "محفوظ کریں", "حفظ"))}</button>
             <button type="button" class="copy-btn" data-action="reset-single-button-cfg" data-bkey="${esc(def.key)}">🔄 ${esc(tr("Reset", "ری سیٹ", "إعادة ضبط"))}</button>
             <button type="button" class="del-btn" data-action="toggle-remove-button-cfg" data-bkey="${esc(def.key)}">
@@ -1465,14 +1550,14 @@
     return `
       <div class="tenure-banner" style="font-size:16px; margin-bottom:14px;">
         🎨 ${esc(tr(
-          "Change box/button color, icon, icon color, font color, edit text, or delete & restore any button or home box.",
-          "کسی بھی باکس یا بٹن کا کلر، آئیکن، آئیکن کلر، فونٹ کلر بدلیں، نام ایڈٹ کریں یا ڈیلیٹ اور ری اسٹور کریں۔",
-          "قم بتغيير لون الصندوق أو الزر والأيقونة والخط أو تعديل النص أو الحذف والاستعادة."
+          "Change card/button color, icon, icon color, font color, edit text, or delete & restore any item.",
+          "کسی بھی کارڈ یا بٹن کا کلر، آئیکن، آئیکن کلر، فونٹ کلر بدلیں، ٹیکسٹ ایڈٹ کریں یا ڈیلیٹ اور ری اسٹور کریں۔",
+          "قم بتغيير لون البطاقة أو الزر والأيقونة ولون الخط وتعديل النص أو الحذف والاستعادة."
         ))}
       </div>
       <div style="display:flex; gap:10px; margin-bottom:14px;">
         <button type="button" class="submit-btn" style="margin-top:0; background:linear-gradient(135deg,#2563eb,#1d4ed8); color:#fff; font-size:18px; padding:14px;" data-action="reset-all-buttons-cfg">
-          🔄 ${esc(tr("Reset All Buttons & Boxes to Default", "تمام بٹنز اور باکسز اصل حالت میں لائیں", "إعادة تعيين جميع الأزرار والصناديق"))}
+          🔄 ${esc(tr("Reset All Buttons & Cards to Default", "تمام بٹنز اور کارڈز اصل حالت میں لائیں", "إعادة تعيين جميع الأزرار والبطاقات"))}
         </button>
       </div>
       ${cardsHtml}
@@ -2677,7 +2762,11 @@
     document.getElementById("valTotalSpend").textContent = fmt(totalSpend);
     document.getElementById("valReceive").textContent = fmt(totalReceiveIn);
 
-    applyButtonConfigToDOM();
+    applyCardConfigToElement("card_sale", document.querySelector('.kpi[data-btn-key="card_sale"]'), "lblTotalSaleText", "valTotalSale");
+    applyCardConfigToElement("card_spend", document.querySelector('.kpi[data-btn-key="card_spend"]'), "lblTotalSpendText", "valTotalSpend");
+    applyCardConfigToElement("card_receive", document.querySelector('.kpi[data-btn-key="card_receive"]'), "lblReceiveText", "valReceive");
+    applyCardConfigToElement("card_profit", document.querySelector('.kpi[data-btn-key="card_profit"]'), "lblProfitText", "valProfit", profit);
+    applyCardConfigToElement("card_net_balance", document.querySelector('.kpi[data-btn-key="card_net_balance"]'), "lblNetBalanceText", "valNetBalance", netBalance);
 
     const typeVal = document.getElementById("typeFilter").value || "ALL";
     const allList = typeVal === "ALL"
@@ -3642,7 +3731,7 @@
     } else if (action === "print-all-branches-statement") {
       triggerStatementPrint(buildAllBranchesStatementHtml());
     } else if (action === "open-button-manager-modal" && isOwner()) {
-      openModal(`⚙️ ${tr("Button & Color Settings", "بٹنز، کلر اور آئیکونز کی سیٹنگ", "إعدادات الأزرار والألوان")}`, buildButtonManagerModalHtml());
+      openModal(`⚙️ ${tr("Button & Card Settings", "بٹنز، کارڈز، کلر اور آئیکونز کی سیٹنگ", "إعدادات الأزرار والبطاقات")}`, buildButtonManagerModalHtml());
     } else if (action === "save-single-button-cfg" && isOwner()) {
       const bkey = btn.dataset.bkey;
       const colorInp = document.getElementById("btnColorInp_" + bkey);
@@ -3665,276 +3754,764 @@
         iconColor: chosenIconColor,
         textColor: chosenTextColor,
         icon: (iconInp && iconInp.value.trim()) ? iconInp.value.trim() : prev.defaultIcon,
+        customLabel: nextLabels.en || "",
         labels: nextLabels,
         removed: prev.removed
       };
       saveState();
       applyButtonConfigToDOM();
+      renderKPIsAndTables();
       document.getElementById("modalBody").innerHTML = buildButtonManagerModalHtml();
-      showToast(tr("Button saved!", "بٹن محفوظ ہو گیا!", "تم حفظ الزر!"));
+      showToast(tr("Saved!", "محفوظ ہو گیا!", "تم الحفظ!"));
     } else if (action === "reset-single-button-cfg" && isOwner()) {
       const bkey = btn.dataset.bkey;
       if (state.buttonConfig && state.buttonConfig[bkey]) {
         delete state.buttonConfig[bkey];
+        saveState();
+        applyButtonConfigToDOM();
+        renderKPIsAndTables();
+        document.getElementById("modalBody").innerHTML = buildButtonManagerModalHtml();
+        showToast(tr("Reset done!", "اصل حالت میں آ گیا!", "تمت إعادة التعيين!"));
       }
-      saveState();
-      applyButtonConfigToDOM();
-      document.getElementById("modalBody").innerHTML = buildButtonManagerModalHtml();
-      showToast(tr("Button reset!", "بٹن ری سیٹ ہو گیا!", "تمت إعادة ضبط الزر!"));
     } else if (action === "toggle-remove-button-cfg" && isOwner()) {
       const bkey = btn.dataset.bkey;
       const prev = getBtnSetting(bkey);
       const rawPrevCfg = (state.buttonConfig && typeof state.buttonConfig === "object" && state.buttonConfig[bkey]) || {};
       if (!state.buttonConfig) state.buttonConfig = {};
       state.buttonConfig[bkey] = {
+        ...rawPrevCfg,
         color: prev.color,
         iconColor: prev.iconColor,
         textColor: prev.textColor,
         icon: prev.icon,
-        labels: rawPrevCfg.labels || {},
+        customLabel: prev.customLabel,
         removed: !prev.removed
       };
       saveState();
       applyButtonConfigToDOM();
+      renderKPIsAndTables();
       document.getElementById("modalBody").innerHTML = buildButtonManagerModalHtml();
-      showToast(prev.removed
-        ? tr("Button restored!", "بٹن ری اسٹور ہو گیا!", "تمت استعادة الزر!")
-        : tr("Button deleted!", "بٹن ڈیلیٹ ہو گیا!", "تم حذف الزر!"));
+      showToast(!prev.removed ? tr("Deleted!", "ڈیلیٹ ہو گیا!", "تم الحذف!") : tr("Restored!", "ری اسٹور ہو گیا!", "تمت الاستعادة!"));
     } else if (action === "reset-all-buttons-cfg" && isOwner()) {
       state.buttonConfig = {};
       saveState();
       applyButtonConfigToDOM();
+      renderKPIsAndTables();
       document.getElementById("modalBody").innerHTML = buildButtonManagerModalHtml();
-      showToast(tr("All buttons reset!", "تمام بٹنز ری سیٹ ہو گئے!", "تمت إعادة تعيين جميع الأزرار!"));
+      showToast(tr("All buttons & cards reset!", "تمام بٹنز اور کارڈز اصل حالت میں آ گئے!", "تمت إعادة تعيين الكل!"));
     } else if (action === "open-blank-invoice-modal") {
       openModal("", buildBlankLetterheadHtml(), true);
     } else if (action === "print-blank-invoice") {
-      const editorEl = document.getElementById("blankLetterheadEditor");
-      if (editorEl) {
-        state.letterheadNote = editorEl.value;
-        saveState();
-      }
+      const ed = document.getElementById("blankLetterheadEditor");
+      if (ed) state.letterheadNote = ed.value;
+      saveState();
       triggerStatementPrint(buildBlankLetterheadHtml(state.letterheadNote));
     } else if (action === "open-forgot-password") {
       openForgotPasswordModal();
     } else if (action === "send-gmail-reset") {
-      const emailInp = document.getElementById("resetGmailInput");
-      const targetEmail = (emailInp && emailInp.value) ? emailInp.value : state.recoveryEmail;
-      sendGmailResetEmail(targetEmail);
-    } else if (action === "update-branch-user-pin" && isOwner()) {
-      const uid = btn.dataset.uid;
-      const inp = document.getElementById("branchPinInput_" + uid);
-      const nextPin = inp ? String(inp.value || "").trim() : "";
-      if (!nextPin) { showToast(tr("Enter new password or PIN!", "نیا پاسورڈ یا پن کوڈ درج کریں!", "أدخل كلمة مرور أو رمز جديد!")); return; }
-      const targetUser = state.users.find(u => u.id === uid);
-      if (targetUser) {
-        targetUser.pin = nextPin;
-        saveState();
-        document.getElementById("modalBody").innerHTML = buildBranchAdminsModalHtml();
-        showToast(tr(`${targetUser.branch} admin PIN updated!`, `${targetUser.branch} ایڈمن کا پاسورڈ / پن اپڈیٹ ہو گیا!`, `تم تحديث رمز مدير ${targetUser.branch}!`));
-      }
-    } else if (action === "close-modal") {
-      closeModal();
-    } else if (action === "open-add-supplier-modal") {
-      openModal(`🤝 ${tr("Register New Supplier / Account", "نیا سپلائر / کھاتہ رجسٹر کریں", "تسجيل مورد / حساب جديد")}`, `
-        <form id="addSupplierForm">
-          <div class="field">
-            <label>🤝 ${esc(tr("Supplier / Customer / Company Name", "سپلائر / کسٹمر / کمپنی کا نام", "اسم المورد / العميل / الشركة"))}</label>
-            <input type="text" name="name" placeholder="Al-Madinah Dates Co." required>
-          </div>
-          <div class="field">
-            <label>🏬 ${esc(tr("Branch", "برانچ", "الفرع"))}</label>
-            <select name="branch" required>${branchOptionsHtml()}</select>
-          </div>
-          <div class="field">
-            <label>📱 ${esc(tr("Phone / WhatsApp (Optional)", "موبائل / واٹس ایپ نمبر (اختیاری)", "رقم الجوال / الواتساب (اختياري)"))}</label>
-            <input type="text" name="phone" placeholder="+9665XXXXXXXX">
-          </div>
-          <div class="field">
-            <label>📝 ${esc(tr("Note / Address (Optional)", "نوٹ / پتہ (اختیاری)", "ملاحظة / العنوان (اختياري)"))}</label>
-            <input type="text" name="note" placeholder="${esc(tr("Wholesale / Farm / Market", "ہول سیل / باغ / منڈی", "جملة / مزرعة / سوق"))}">
-          </div>
-          <button type="submit" class="submit-btn">🤝 ${esc(tr("Save Supplier", "سپلائر محفوظ کریں", "حفظ المورد"))}</button>
-        </form>
-      `);
-    } else if (action === "open-supplier-pay-modal") {
-      openModal(`💸 ${tr("Pay Registered Supplier", "رجسٹرڈ سپلائر کو ادائیگی", "دفع لمورد مسجل")}`, buildSupplierPayModalHtml());
-    } else if (action === "open-edit-entry" && canDeleteAny()) {
-      openEditEntryModal(btn.dataset.id, btn.dataset.rparty || "", btn.dataset.rbranch || "");
-    } else if (action === "open-branch-statement") {
-      const bName = btn.dataset.branch || getActiveBranchForStatement();
-      openModal("", buildBranchStatementHtml(bName), true);
-    } else if (action === "print-branch-statement") {
-      triggerStatementPrint(buildBranchStatementHtml(btn.dataset.branch));
-    } else if (action === "open-party-statement") {
-      const pName = btn.dataset.party;
-      const bName = btn.dataset.branch;
-      openModal("", buildPartyStatementHtml(pName, bName), true);
-    } else if (action === "print-party-statement") {
-      triggerStatementPrint(buildPartyStatementHtml(btn.dataset.party, btn.dataset.branch));
-    } else if (action === "open-staff-statement") {
-      const sid = btn.dataset.sid;
-      const p = state.staff.find(s => s.id === sid);
-      if (!p) return;
-      openModal("", buildStaffStatementHtml(sid), true);
-    } else if (action === "print-staff-statement") {
-      triggerStatementPrint(buildStaffStatementHtml(btn.dataset.sid));
-    } else if (action === "save-staff-dates") {
-      const sid = btn.dataset.sid;
-      const p = state.staff.find(s => s.id === sid);
-      if (!p) return;
-      const salEl = document.getElementById("stmtMonthlySalaryInput");
-      if (salEl) {
-        const parsedSal = parseFloat(salEl.value);
-        if (!isNaN(parsedSal) && parsedSal >= 0) p.salary = parsedSal;
-      }
-      p.startDate = document.getElementById("stmtStartDate").value || "";
-      p.endDate = document.getElementById("stmtEndDate").value || "";
-      saveState();
-      renderAll();
-      document.getElementById("modalBody").innerHTML = buildStaffStatementHtml(sid);
-      showToast(tr("Salary and dates saved!", "تنخواہ اور تاریخیں محفوظ ہو گئیں!", "تم حفظ الراتب والتواريخ!"));
-    } else if (action === "add-staff-bonus") {
-      const sid = btn.dataset.sid;
-      const p = state.staff.find(s => s.id === sid);
-      if (!p) return;
-      const bAmt = parseFloat(document.getElementById("bonusAmountInput").value);
-      const bDate = document.getElementById("bonusDateInput").value || todayStr();
-      const bKind = document.getElementById("bonusKindSelect").value || "Bonus";
-      const bReason = document.getElementById("bonusReasonInput").value.trim() || bKind;
-      if (isNaN(bAmt) || bAmt <= 0) { showToast(tr("Enter a valid bonus amount!", "درست بونس رقم درج کریں!", "أدخل مبلغ مكافأة صحيح!")); return; }
-      if (!Array.isArray(p.bonusLogs)) p.bonusLogs = [];
-      p.bonusLogs.push({ amount: bAmt, date: bDate, kind: bKind, reason: bReason });
-      p.bonusTotal = p.bonusLogs.reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
-      saveState();
-      renderAll();
-      document.getElementById("modalBody").innerHTML = buildStaffStatementHtml(sid);
-      showToast(tr("Bonus added!", "بونس شامل ہو گیا!", "تمت إضافة المكافأة!"));
-    } else if (action === "remove-staff-bonus" && canDeleteAny()) {
-      const sid = btn.dataset.sid;
-      const bIdx = Number(btn.dataset.bidx);
-      const p = state.staff.find(s => s.id === sid);
-      if (!p || !Array.isArray(p.bonusLogs) || isNaN(bIdx) || !p.bonusLogs[bIdx]) return;
-      p.bonusLogs.splice(bIdx, 1);
-      p.bonusTotal = p.bonusLogs.reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
-      saveState();
-      renderAll();
-      document.getElementById("modalBody").innerHTML = buildStaffStatementHtml(sid);
-      showToast(tr("Bonus removed!", "بونس ہٹا دیا گیا!", "تمت إزالة المكافأة!"));
-    } else if (action === "add-staff-leave") {
-      const sid = btn.dataset.sid;
-      const p = state.staff.find(s => s.id === sid);
-      if (!p) return;
-      const lDays = parseFloat(document.getElementById("leaveDaysInput").value);
-      const lDate = document.getElementById("leaveDateInput").value || todayStr();
-      const lReason = document.getElementById("leaveReasonInput").value.trim() || tr("Leave", "چھٹی", "إجازة");
-      if (isNaN(lDays) || lDays <= 0) { showToast(tr("Enter valid leave days!", "چھٹی کے دن درج کریں!", "أدخل أيام إجازة صحيحة!")); return; }
-      if (!Array.isArray(p.leaveLogs)) p.leaveLogs = [];
-      p.leaveLogs.push({ days: lDays, date: lDate, reason: lReason });
-      p.leaveDays = p.leaveLogs.reduce((acc, item) => acc + (Number(item.days) || 0), 0);
-      saveState();
-      renderAll();
-      document.getElementById("modalBody").innerHTML = buildStaffStatementHtml(sid);
-      showToast(tr("Leave added and salary updated!", "چھٹی شامل ہو گئی اور تنخواہ اپڈیٹ ہو گئی!", "تمت إضافة الإجازة وتحديث الراتب!"));
-    } else if (action === "remove-staff-leave" && canDeleteAny()) {
-      const sid = btn.dataset.sid;
-      const lIdx = Number(btn.dataset.lidx);
-      const p = state.staff.find(s => s.id === sid);
-      if (!p || !Array.isArray(p.leaveLogs) || isNaN(lIdx) || !p.leaveLogs[lIdx]) return;
-      p.leaveLogs.splice(lIdx, 1);
-      p.leaveDays = p.leaveLogs.reduce((acc, item) => acc + (Number(item.days) || 0), 0);
-      saveState();
-      renderAll();
-      document.getElementById("modalBody").innerHTML = buildStaffStatementHtml(sid);
-      showToast(tr("Leave removed!", "چھٹی ہٹا دی گئی!", "تمت إزالة الإجازة!"));
+      const emInp = document.getElementById("resetGmailInput");
+      sendGmailResetEmail(emInp ? emInp.value : state.recoveryEmail);
     } else if (action === "switch-view") {
-      const targetView = btn.dataset.view || "overview";
-      saveActiveView(targetView);
+      const viewName = btn.dataset.view;
+      saveActiveView(viewName);
       applyActiveViewUI(true);
-      if (targetView === "suppliers") renderSuppliersTable();
-      else if (targetView === "staff") renderStaffBranchSections();
-      else if (targetView === "entries") renderKPIsAndTables();
+      renderAll();
     } else if (action === "toggle-lang") {
       const cur = normalizeLang(state.lang);
       state.lang = cur === "en" ? "ur" : cur === "ur" ? "ar" : "en";
       saveState();
+      applyLanguageLabels();
       renderAll();
-      const langNames = { en: "English", ur: "اردو", ar: "العربية" };
-      showToast(langNames[state.lang]);
+      showToast(state.lang === "en" ? "Language: English" : state.lang === "ar" ? "اللغة: العربية" : "زبان: اردو");
     } else if (action === "logout") {
-      lockScreen(tr("Dashboard locked", "ڈیش بورڈ لاک ہو گیا ہے", "تم قفل لوحة التحكم"));
+      lockScreen(tr("Locked", "لاک ہو گیا", "تم القفل"));
+    } else if (action === "close-modal") {
+      closeModal();
     } else if (action === "open-entry") {
       const type = normalizeEntryType(btn.dataset.type);
       const customName = btn.dataset.customName || "";
       const customFlow = btn.dataset.customFlow || "out";
-      const titleMap = {
-        sale: `📈 ${tr("Record New Sale", "نئی سیل درج کریں", "تسجيل بيع جديد")}`,
-        purchase: `🛒 ${tr("Record Purchase", "خریداری درج کریں", "تسجيل شراء")}`,
-        expense: `🧾 ${tr("Record Expense", "خرچہ درج کریں", "تسجيل مصروف")}`,
-        receive: `📥 ${tr("Record Received Money", "وصول شدہ رقم درج کریں", "تسجيل المبالغ المستلمة")}`,
-        custom: `⚡ ${customName}`
+      const labelMap = {
+        sale: tr("New Sale", "نئی سیل", "بيع جديد"),
+        purchase: tr("New Purchase", "نئی خریداری", "شراء جديد"),
+        receive: tr("Receive / Inflow", "وصول شدہ رقم", "استلام / وارد"),
+        expense: tr("New Expense", "نیا خرچہ", "مصروف جديد"),
+        custom: customName
       };
-      const showPartyField = (type === "sale" || type === "purchase" || type === "receive" || type === "custom");
-      const partyLabel = type === "sale"
-        ? `🤝 ${tr("Customer / Party Name", "کسٹمر / پارٹی کا نام", "اسم العميل / الطرف")}`
-        : type === "purchase"
-        ? `🤝 ${tr("Supplier Name", "سپلائر کا نام", "اسم المورد")}`
-        : `🤝 ${tr("Person / Party Name", "شخص / پارٹی کا نام", "اسم الشخص / الطرف")}`;
-
-      const activeSupList = state.suppliers.filter(sp => !isSupplierMarkedDeleted(sp.name, sp.branch));
-      const pickerHtml = showPartyField && activeSupList.length
-        ? `<div class="field">
-            <label>📋 ${esc(tr("Select Saved Supplier / Party (Optional)", "محفوظ سپلائر یا پارٹی منتخب کریں (اختیاری)", "اختر مورداً أو طرفاً محفوظاً (اختياري)"))}</label>
-            <select id="entryPartyPickerSelect">
-              <option value="">${esc(tr("-- Type new name below or pick saved --", "-- نیچے نیا نام لکھیں یا منتخب کریں --", "-- اكتب اسماً جديداً أو اختر --"))}</option>
-              ${activeSupList.map(sp => `<option value="${esc(sp.name)}">🤝 ${esc(sp.name)} (${esc(sp.branch)})</option>`).join("")}
-            </select>
-          </div>`
+      const existingSuppliers = state.suppliers.filter(sp => !isSupplierMarkedDeleted(sp.name, sp.branch));
+      const partyPickerHtml = existingSuppliers.length
+        ? `<div class="field"><label>📋 ${esc(tr("Pick Existing Party / Supplier (Optional)", "موجودہ سپلائر یا پارٹی منتخب کریں (اختیاری)", "اختر مورداً أو جهة موجودة (اختياري)"))}</label><select id="entryPartyPickerSelect"><option value="">-- ${esc(tr("Type new name below or select", "نیچے نیا نام لکھیں یا منتخب کریں", "اكتب اسماً جديداً بالأسفل أو اختر"))} --</option>${existingSuppliers.map(sp => `<option value="${esc(sp.name)}">🤝 ${esc(sp.name)} (${esc(sp.branch)})</option>`).join("")}</select></div>`
         : "";
-
-      const partyHtml = showPartyField
-        ? `${pickerHtml}<div class="field"><label>${partyLabel}</label><input type="text" id="entryPartyInput" name="party" placeholder="${esc(tr("Name / Company", "نام / کمپنی", "الاسم / الشركة"))}" required></div>`
-        : "";
-
-      const refHtml = `<div class="field"><label>🧾 ${esc(tr("Receipt / Cheque #", "رسید / چیک نمبر", "رقم الإيصال / الشيك"))}</label><input type="text" name="refNo" placeholder="RCP-101 / CHQ-502"></div>`;
-
-      openModal(titleMap[type] || tr("New Entry", "نئی انٹری", "قيد جديد"), `
+      openModal(`${tr("Add", "شامل کریں", "إضافة")} ${labelMap[type] || tr("Entry", "انٹری", "قيد")}`, `
         <form id="entryForm">
           <input type="hidden" name="type" value="${esc(type)}">
           <input type="hidden" name="customName" value="${esc(customName)}">
           <input type="hidden" name="customFlow" value="${esc(customFlow)}">
-          <div class="field"><label>🏬 ${esc(tr("Branch", "برانچ", "الفرع"))}</label><select name="branch" required>${branchOptionsHtml()}</select></div>
           <div class="field"><label>📅 ${esc(tr("Date", "تاریخ", "التاريخ"))}</label><input type="date" name="date" value="${todayStr()}" required></div>
-          ${partyHtml}
-          ${refHtml}
+          <div class="field"><label>🏬 ${esc(tr("Branch", "برانچ", "الفرع"))}</label><select name="branch" required>${branchOptionsHtml(allowedBranch())}</select></div>
           <div class="field"><label>💵 ${esc(tr("Amount in SAR", "رقم (SAR)", "المبلغ (SAR)"))}</label><input type="number" step="0.01" min="0.01" name="amount" placeholder="0.00" required></div>
-          <div class="field"><label>📝 ${esc(tr("Description", "تفصیل", "الوصف"))}</label><input type="text" name="desc" placeholder="${esc(tr("Notes / item details", "تفصیل یا نوٹ", "ملاحظات أو تفاصيل"))}"></div>
+          ${partyPickerHtml}
+          <div class="field"><label>🤝 ${esc(tr("Party / Supplier / Customer Name", "پارٹی / سپلائر / گاہک کا نام", "اسم الطرف / المورد / العميل"))}</label><input type="text" id="entryPartyInput" name="party" placeholder="${esc(tr("Name / Company", "نام / کمپنی", "الاسم / الشركة"))}"></div>
+          <div class="field"><label>🧾 ${esc(tr("Receipt / Cheque #", "رسید / چیک نمبر", "رقم الإيصال / الشيك"))}</label><input type="text" name="refNo" placeholder="REC-101"></div>
+          <div class="field"><label>📝 ${esc(tr("Description", "تفصیل", "الوصف"))}</label><input type="text" name="desc" placeholder="${esc(tr("Details / notes", "تفصیل یا نوٹ", "التفاصيل أو الملاحظات"))}"></div>
           <button type="submit" class="submit-btn">💾 ${esc(tr("Save Entry", "انٹری محفوظ کریں", "حفظ القيد"))}</button>
         </form>
       `);
     } else if (action === "open-spend-modal") {
-      openModal(`🧾 ${tr("Record Spend / Purchase", "خرچہ یا خریداری درج کریں", "تسجيل مصروف أو شراء")}`, `
-        <form id="spendChoiceForm">
-          <div class="field">
-            <label>🧾 ${esc(tr("What do you want to record?", "آپ کیا درج کرنا چاہتے ہیں؟", "ماذا تريد تسجيله؟"))}</label>
-            <select id="spendKindSelect" name="spendKind" required>
-              <option value="expense">🧾 ${esc(tr("Expense (Daily / Utility / Other)", "خرچہ (روزمرہ / بل / دیگر)", "مصروف (يومي / فواتير / آخر)"))}</option>
-              <option value="purchase">🛒 ${esc(tr("Purchase from Supplier", "سپلائر سے خریداری", "شراء من مورد"))}</option>
-            </select>
-          </div>
-          <div class="field"><label>🏬 ${esc(tr("Branch", "برانچ", "الفرع"))}</label><select name="branch" required>${branchOptionsHtml()}</select></div>
+      const existingSuppliers = state.suppliers.filter(sp => !isSupplierMarkedDeleted(sp.name, sp.branch));
+      const partyPickerHtml = existingSuppliers.length
+        ? `<div class="field"><label>📋 ${esc(tr("Pick Existing Supplier / Party (Optional)", "موجودہ سپلائر منتخب کریں (اختیاری)", "اختر مورداً موجوداً (اختياري)"))}</label><select id="entryPartyPickerSelect"><option value="">-- ${esc(tr("Type new name below or select", "نیچے نیا نام لکھیں یا منتخب کریں", "اكتب اسماً جديداً أو اختر"))} --</option>${existingSuppliers.map(sp => `<option value="${esc(sp.name)}">🤝 ${esc(sp.name)} (${esc(sp.branch)})</option>`).join("")}</select></div>`
+        : "";
+      openModal(`🧾 ${tr("+ Spend / Purchase", "+ خرچہ / خریداری", "+ مصروف / شراء")}`, `
+        <form id="spendForm">
+          <div class="field"><label>🏷️ ${esc(tr("Select Spend or Purchase", "خرچہ یا خریداری منتخب کریں", "اختر مصروف أو شراء"))}</label><select name="spendKind" required><option value="expense">🧾 ${esc(tr("Expense", "خرچہ", "مصروف"))}</option><option value="purchase">🛒 ${esc(tr("Purchase", "خریداری", "شراء"))}</option></select></div>
           <div class="field"><label>📅 ${esc(tr("Date", "تاریخ", "التاريخ"))}</label><input type="date" name="date" value="${todayStr()}" required></div>
-          <div class="field"><label>🤝 ${esc(tr("Supplier / Party Name", "سپلائر یا پارٹی کا نام", "اسم المورد أو الطرف"))}</label><input type="text" name="party" placeholder="${esc(tr("Supplier / Vendor name", "سپلائر یا شخص کا نام", "اسم المورد أو الجهة"))}"></div>
-          <div class="field"><label>🧾 ${esc(tr("Receipt / Cheque #", "رسید / چیک نمبر", "رقم الإيصال / الشيك"))}</label><input type="text" name="refNo" placeholder="RCP-202"></div>
+          <div class="field"><label>🏬 ${esc(tr("Branch", "برانچ", "الفرع"))}</label><select name="branch" required>${branchOptionsHtml(allowedBranch())}</select></div>
           <div class="field"><label>💵 ${esc(tr("Amount in SAR", "رقم (SAR)", "المبلغ (SAR)"))}</label><input type="number" step="0.01" min="0.01" name="amount" placeholder="0.00" required></div>
-          <div class="field"><label>📝 ${esc(tr("Description", "تفصیل", "الوصف"))}</label><input type="text" name="desc" placeholder="${esc(tr("Item / expense details", "سامان یا خرچے کی تفصیل", "تفاصيل الصنف أو المصروف"))}"></div>
-          <button type="submit" class="submit-btn">💾 ${esc(tr("Save Spend", "خرچہ محفوظ کریں", "حفظ المصروف"))}</button>
+          ${partyPickerHtml}
+          <div class="field"><label>🤝 ${esc(tr("Supplier / Party Name", "سپلائر / پارٹی کا نام", "اسم المورد / الطرف"))}</label><input type="text" id="entryPartyInput" name="party" placeholder="${esc(tr("Supplier or party name", "سپلائر یا پارٹی کا نام", "اسم المورد أو الطرف"))}"></div>
+          <div class="field"><label>🧾 ${esc(tr("Receipt / Cheque #", "رسید / چیک نمبر", "رقم الإيصال / الشيك"))}</label><input type="text" name="refNo" placeholder="INV-205"></div>
+          <div class="field"><label>📝 ${esc(tr("Description", "تفصیل", "الوصف"))}</label><input type="text" name="desc" placeholder="${esc(tr("Details / notes", "تفصیل یا نوٹ", "التفاصيل أو الملاحظات"))}"></div>
+          <button type="submit" class="submit-btn">💾 ${esc(tr("Save Entry", "انٹری محفوظ کریں", "حفظ القيد"))}</button>
         </form>
       `);
+    } else if (action === "open-add-supplier-modal") {
+      openModal(`🤝 ${tr("+ Add Supplier", "+ سپلائر شامل کریں", "+ إضافة مورد")}`, `
+        <form id="addSupplierForm">
+          <div class="field"><label>🤝 ${esc(tr("Supplier / Party Name", "سپلائر یا پارٹی کا نام", "اسم المورد أو الطرف"))}</label><input type="text" name="name" placeholder="${esc(tr("Name / Company", "نام / کمپنی", "الاسم / الشركة"))}" required></div>
+          <div class="field"><label>🏬 ${esc(tr("Branch", "برانچ", "الفرع"))}</label><select name="branch" required>${branchOptionsHtml(allowedBranch())}</select></div>
+          <div class="field"><label>📱 ${esc(tr("Phone / Mobile (Optional)", "فون / موبائل نمبر (اختیاری)", "رقم الهاتف / الجوال (اختياري)"))}</label><input type="text" name="phone" placeholder="+9665XXXXXXXX"></div>
+          <div class="field"><label>📝 ${esc(tr("Note / Goods (Optional)", "نوٹ / سامان (اختیاری)", "ملاحظة / البضاعة (اختياري)"))}</label><input type="text" name="note" placeholder="${esc(tr("Dates / cartons / notes", "کھجور / کارٹن / تفصیل", "تمور / كراتين / ملاحظات"))}"></div>
+          <button type="submit" class="submit-btn">💾 ${esc(tr("Save Supplier", "سپلائر محفوظ کریں", "حفظ المورد"))}</button>
+        </form>
+      `);
+    } else if (action === "open-supplier-pay-modal") {
+      openModal(`💸 ${tr("Pay Supplier", "سپلائر ادائیگی", "دفع للمورد")}`, buildSupplierPayModalHtml(btn.dataset.supId || ""));
     } else if (action === "open-staff-modal") {
-      openModal(`👷‍♂️ ${tr("Add Staff Member", "نیا اسٹاف شامل کریں", "إضافة موظف جديد")}`, `
+      openModal(`👷‍♂️ ${tr("+ Add Staff", "+ اسٹاف شامل کریں", "+ إضافة موظف")}`, `
         <form id="staffForm">
-          <div class="field"><label>👷‍♂️ ${esc(tr("Staff Name", "اسٹاف کا نام", "اسم الموظف"))}</label><input type="text" name="name" placeholder="Tariq Mahmood" required></div>
-          <div class="field"><label>🛠️ ${esc(tr("Job Role", "کام کی نوعیت", "المسمى الوظيفي"))}</label><input type="text" name="role" placeholder="${esc(tr("Driver / Loader / Worker", "ڈرائیور / لوڈر / ورکر", "سائق / عامل"))}"></div>
-          <div class="field"><label>🏬 ${esc(tr("Branch", "برانچ", "الفرع"))}</label><select name="branch" required>${branchOptionsHtml()}</select></div>
-          <div class="field"><label
+          <div class="field"><label>👷‍♂️ ${esc(tr("Staff Name", "اسٹاف کا نام", "اسم الموظف"))}</label><input type="text" name="name" placeholder="${esc(tr("Full name", "پورا نام", "الاسم الكامل"))}" required></div>
+          <div class="field"><label>🛠️ ${esc(tr("Role / Work", "کام کی نوعیت", "المسمى الوظيفي"))}</label><input type="text" name="role" placeholder="${esc(tr("Supervisor / Packer / Driver", "سپروزر / پیکر / ڈرائیور", "مشرف / عامل / سائق"))}"></div>
+          <div class="field"><label>🏬 ${esc(tr("Branch", "برانچ", "الفرع"))}</label><select name="branch" required>${branchOptionsHtml(allowedBranch())}</select></div>
+          <div class="field"><label>💼 ${esc(tr("Monthly Salary (SAR)", "ماہانہ تنخواہ (SAR)", "الراتب الشهري (SAR)"))}</label><input type="number" step="0.01" min="0" name="salary" placeholder="2000" required></div>
+          <div class="field"><label>🟢 ${esc(tr("Start Date", "شروع کی تاریخ", "تاريخ البداية"))}</label><input type="date" name="startDate" value="${todayStr()}"></div>
+          <button type="submit" class="submit-btn">💾 ${esc(tr("Save Staff", "اسٹاف محفوظ کریں", "حفظ الموظف"))}</button>
+        </form>
+      `);
+    } else if (action === "open-taken-modal") {
+      const locked = allowedBranch();
+      const branches = ensureValidBranches(state.branches);
+      const defaultBranch = locked || branches[0];
+      openModal(`💳 ${tr("+ Staff Taken", "+ اسٹاف ایڈوانس", "+ سلفة موظف")}`, `
+        <form id="takenForm">
+          <div class="field"><label>🏬 ${esc(tr("Select Branch", "برانچ منتخب کریں", "اختر الفرع"))}</label><select id="takenBranchSelect" name="branch" required>${branchOptionsHtml(defaultBranch)}</select></div>
+          <div class="field"><label>👷‍♂️ ${esc(tr("Select Staff Member", "اسٹاف ممبر منتخب کریں", "اختر الموظف"))}</label><select id="takenStaffSelect" name="staffId" required></select></div>
+          <div class="field"><label>📅 ${esc(tr("Date", "تاریخ", "التاريخ"))}</label><input type="date" name="date" value="${todayStr()}" required></div>
+          <div class="field"><label>💵 ${esc(tr("Amount Taken in SAR", "لی گئی رقم (SAR)", "المبلغ المسحوب (SAR)"))}</label><input type="number" step="0.01" min="0.01" name="amount" placeholder="0.00" required></div>
+          <div class="field"><label>📝 ${esc(tr("Note / Reason", "وجہ یا نوٹ", "السبب أو الملاحظة"))}</label><input type="text" name="desc" placeholder="${esc(tr("Advance / cash taken", "ایڈوانس یا نقد لیا ہوا", "سلفة / نقد مسحوب"))}"></div>
+          <button type="submit" class="submit-btn">💾 ${esc(tr("Save Taken Entry", "انٹری محفوظ کریں", "حفظ السلفة"))}</button>
+        </form>
+      `);
+      refreshTakenStaffDropdown(defaultBranch);
+    } else if (action === "open-branch-modal" && isOwner()) {
+      const branches = ensureValidBranches(state.branches);
+      const branchListHtml = branches.map(b => `
+        <div style="border:1.5px solid #cbd5e1; border-radius:11px; padding:10px; margin-bottom:9px; background:#f8fafc;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <strong style="color:#047857; font-size:14px;">🏬 ${esc(b)}</strong>
+            ${branches.length > 1 ? `<button type="button" class="del-btn" data-action="ask-delete-branch" data-bname="${esc(b)}">🗑️ ${esc(tr("Delete", "ڈیلیٹ", "حذف"))}</button>` : `<span style="font-size:11px; color:#64748b; font-weight:700;">${esc(tr("Default", "بنیادی", "افتراضي"))}</span>`}
+          </div>
+          <div style="display:flex; gap:6px;">
+            <input type="text" class="rename-branch-inp" id="renameBranchInp_${esc(b)}" value="${esc(b)}" style="flex:1; padding:8px 10px; border:1.5px solid #94a3b8; border-radius:8px; font-size:13px; font-weight:700;">
+            <button type="button" class="upd-pin-btn" data-action="rename-branch" data-oldb="${esc(b)}">✏️ ${esc(tr("Rename", "نام بدلیں", "إعادة تسمية"))}</button>
+          </div>
+        </div>
+      `).join("");
+
+      openModal(`🏬 ${tr("Manage Branches", "برانچز مینیج کریں", "إدارة الفروع")}`, `
+        <div class="field"><label>📋 ${esc(tr("Current Branches", "موجودہ برانچز", "الفروع الحالية"))}</label>${branchListHtml}</div>
+        <hr style="border:none; border-top:1.5px solid #cbd5e1; margin:12px 0;">
+        <form id="branchForm"><div class="field"><label>🏬 ${esc(tr("Add New Branch Name", "نئی برانچ کا نام لکھیں", "اسم الفرع الجديد"))}</label><input type="text" name="branchName" placeholder="Madinah Warehouse" required></div><button type="submit" class="submit-btn">➕ ${esc(tr("Add Branch", "برانچ شامل کریں", "إضافة فرع"))}</button></form>
+      `);
+    } else if (action === "rename-branch" && isOwner()) {
+      const oldB = btn.dataset.oldb;
+      const inp = document.getElementById("renameBranchInp_" + oldB);
+      const newB = inp ? inp.value.trim() : "";
+      if (!newB) { showToast(tr("Enter a branch name", "برانچ کا نام لکھیں", "أدخل اسم الفرع")); return; }
+      if (oldB === newB) return;
+      const branches = ensureValidBranches(state.branches);
+      if (branches.includes(newB)) { showToast(tr("Branch name already exists", "یہ برانچ پہلے سے موجود ہے", "اسم الفرع موجود بالفعل")); return; }
+      state.branches = branches.map(b => b === oldB ? newB : b);
+      state.entries.forEach(e => { if (e.branch === oldB) e.branch = newB; });
+      state.staff.forEach(s => { if (s.branch === oldB) s.branch = newB; });
+      state.suppliers.forEach(sp => { if (sp.branch === oldB) sp.branch = newB; });
+      state.users.forEach(u => { if (u.branch === oldB) u.branch = newB; });
+      if (Array.isArray(state.deletedSuppliers)) {
+        state.deletedSuppliers = state.deletedSuppliers.map(k => {
+          const parts = String(k).split("||");
+          return parts.length === 2 && parts[1] === oldB.toLowerCase() ? `${parts[0]}||${newB.toLowerCase()}` : k;
+        });
+      }
+      if (loadSavedBranchFilter() === oldB) saveBranchFilter(newB);
+      saveState();
+      renderAll();
+      openModal(`🏬 ${tr("Manage Branches", "برانچز مینیج کریں", "إدارة الفروع")}`, `
+        <div class="field"><label>📋 ${esc(tr("Current Branches", "موجودہ برانچز", "الفروع الحالية"))}</label>${state.branches.map(b => `<div style="border:1.5px solid #cbd5e1; border-radius:11px; padding:10px; margin-bottom:9px; background:#f8fafc;"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;"><strong style="color:#047857; font-size:14px;">🏬 ${esc(b)}</strong>${state.branches.length > 1 ? `<button type="button" class="del-btn" data-action="ask-delete-branch" data-bname="${esc(b)}">🗑️ ${esc(tr("Delete", "ڈیلیٹ", "حذف"))}</button>` : `<span style="font-size:11px; color:#64748b; font-weight:700;">${esc(tr("Default", "بنیادی", "افتراضي"))}</span>`}</div><div style="display:flex; gap:6px;"><input type="text" class="rename-branch-inp" id="renameBranchInp_${esc(b)}" value="${esc(b)}" style="flex:1; padding:8px 10px; border:1.5px solid #94a3b8; border-radius:8px; font-size:13px; font-weight:700;"><button type="button" class="upd-pin-btn" data-action="rename-branch" data-oldb="${esc(b)}">✏️ ${esc(tr("Rename", "نام بدلیں", "إعادة تسمية"))}</button></div></div>`).join("")}</div>
+        <hr style="border:none; border-top:1.5px solid #cbd5e1; margin:12px 0;">
+        <form id="branchForm"><div class="field"><label>🏬 ${esc(tr("Add New Branch Name", "نئی برانچ کا نام لکھیں", "اسم الفرع الجديد"))}</label><input type="text" name="branchName" placeholder="Madinah Warehouse" required></div><button type="submit" class="submit-btn">➕ ${esc(tr("Add Branch", "برانچ شامل کریں", "إضافة فرع"))}</button></form>
+      `);
+      showToast(tr("Branch renamed!", "برانچ کا نام بدل گیا!", "تمت إعادة تسمية الفرع!"));
+    } else if (action === "ask-delete-branch" && isOwner()) {
+      const bName = btn.dataset.bname;
+      openDeleteConfirm(tr("Delete Branch", "برانچ ڈیلیٹ کریں", "حذف الفرع"), `${tr("Branch", "برانچ", "الفرع")}: ${bName}`, "confirm-delete-branch", bName);
+    } else if (action === "confirm-delete-branch" && isOwner()) {
+      const bName = btn.dataset.target;
+      const remaining = state.branches.filter(b => b !== bName);
+      if (!remaining.length) { showToast(tr("At least one branch is required", "کم از کم ایک برانچ ضروری ہے", "مطلوب فرع واحد على الأقل")); return; }
+      const fallback = remaining[0];
+      state.branches = remaining;
+      state.entries.forEach(e => { if (e.branch === bName) e.branch = fallback; });
+      state.staff.forEach(s => { if (s.branch === bName) s.branch = fallback; });
+      state.suppliers.forEach(sp => { if (sp.branch === bName) sp.branch = fallback; });
+      state.users.forEach(u => { if (u.branch === bName) u.branch = fallback; });
+      if (loadSavedBranchFilter() === bName) saveBranchFilter("ALL");
+      saveState();
+      renderAll();
+      closeModal();
+      showToast(tr("Branch deleted!", "برانچ ڈیلیٹ ہو گئی!", "تم حذف الفرع!"));
+    } else if (action === "open-custom-modal" && isOwner()) {
+      const listHtml = state.customOptions.length
+        ? state.customOptions.map((c, idx) => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:6px;">
+              <span>⚡ <strong>${esc(c.name)}</strong> (${c.flow === "in" ? tr("Inflow", "وصولی", "وارد") : c.flow === "payment" ? tr("Payment", "ادائیگی", "دفع") : tr("Outflow", "خرچہ", "صادر")})</span>
+              <button type="button" class="del-btn" data-action="ask-delete-custom" data-idx="${idx}">✕</button>
+            </div>
+          `).join("")
+        : `<p style="font-size:12px; color:#64748b; margin-bottom:10px;">${esc(tr("No custom options yet.", "ابھی کوئی کسٹم آپشن نہیں ہے۔", "لا توجد خيارات مخصصة بعد."))}</p>`;
+      openModal(`⚡ ${tr("Custom Options", "کسٹم آپشنز", "خيارات مخصصة")}`, `
+        <div class="field"><label>${esc(tr("Existing Custom Options", "موجودہ کسٹم آپشنز", "الخيارات الحالية"))}</label>${listHtml}</div>
+        <form id="customOptForm">
+          <div class="field"><label>${esc(tr("Option Name", "آپشن کا نام", "اسم الخيار"))}</label><input type="text" name="name" placeholder="Commission / Transport" required></div>
+          <div class="field"><label>${esc(tr("Effect on Account", "کھاتے پر اثر", "التأثير على الحساب"))}</label><select name="flow"><option value="out">📤 ${esc(tr("Outflow (Expense / Spend)", "خرچہ / نکاسی", "صادر / مصروف"))}</option><option value="in">📥 ${esc(tr("Inflow (Income / Receive)", "آمدنی / وصولی", "وارد / إيراد"))}</option><option value="payment">💸 ${esc(tr("Payment (Supplier Pay)", "سپلائر ادائیگی", "دفع للمورد"))}</option></select></div>
+          <button type="submit" class="submit-btn">➕ ${esc(tr("Add Custom Button", "کسٹم بٹن شامل کریں", "إضافة زر مخصص"))}</button>
+        </form>
+      `);
+    } else if (action === "open-access-modal" && isOwner()) {
+      openModal(`👑 ${tr("Branch Admins & King", "برانچ ایڈمنز و بادشاہ", "مدراء الفروع")}`, buildBranchAdminsModalHtml());
+    } else if (action === "update-branch-user-pin" && isOwner()) {
+      const uid = btn.dataset.uid;
+      const inp = document.getElementById("branchPinInput_" + uid);
+      const newPin = inp ? inp.value.trim() : "";
+      if (!newPin) { showToast(tr("Enter a new password or PIN", "نیا پاسورڈ یا پن لکھیں", "أدخل كلمة مرور أو رمز جديد")); return; }
+      const targetUser = state.users.find(u => u.id === uid);
+      if (!targetUser) return;
+      targetUser.pin = newPin;
+      saveState();
+      document.getElementById("modalBody").innerHTML = buildBranchAdminsModalHtml();
+      showToast(`${targetUser.name} ${tr("PIN updated", "پن اپڈیٹ ہو گیا", "تم تحديث الرمز")}`);
+    } else if (action === "copy-user-link" && isOwner()) {
+      const u = state.users.find(x => x.id === btn.dataset.uid);
+      if (u) {
+        const baseUrl = window.location.href.split("?")[0];
+        const shareLink = `${baseUrl}?user=${encodeURIComponent(u.id)}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(shareLink).catch(() => {});
+        showToast(`${tr("Locked link copied for", "لنک کاپی ہو گیا برائے", "تم نسخ الرابط لـ")} ${u.name}`);
+      }
+    } else if (action === "ask-delete-user" && isOwner()) {
+      const u = state.users.find(x => x.id === btn.dataset.uid);
+      openDeleteConfirm(tr("Remove Branch Admin", "برانچ ایڈمن ہٹائیں", "إزالة مدير الفرع"), `${u ? u.name : ""} (${u ? u.branch : ""})`, "confirm-delete-user", btn.dataset.uid);
+    } else if (action === "confirm-delete-user" && isOwner()) {
+      state.users = state.users.filter(x => x.id !== btn.dataset.target);
+      saveState();
+      document.getElementById("modalBody").innerHTML = buildBranchAdminsModalHtml();
+      showToast(tr("Branch admin removed", "برانچ ایڈمن ہٹا دیا گیا", "تمت إزالة مدير الفرع"));
+    } else if (action === "open-staff-statement") {
+      openModal("", buildStaffStatementHtml(btn.dataset.sid), true);
+    } else if (action === "print-staff-statement") {
+      triggerStatementPrint(buildStaffStatementHtml(btn.dataset.sid));
+    } else if (action === "open-party-statement") {
+      openModal("", buildPartyStatementHtml(btn.dataset.party, btn.dataset.branch || ""), true);
+    } else if (action === "print-party-statement") {
+      triggerStatementPrint(buildPartyStatementHtml(btn.dataset.party, btn.dataset.branch || ""));
+    } else if (action === "open-branch-statement") {
+      openModal("", buildBranchStatementHtml(btn.dataset.branch), true);
+    } else if (action === "print-branch-statement") {
+      const picker = document.getElementById("stmtBranchPicker");
+      const targetB = (picker && picker.value) || btn.dataset.branch;
+      triggerStatementPrint(buildBranchStatementHtml(targetB));
+    } else if (action === "save-staff-dates") {
+      const person = state.staff.find(s => s.id === btn.dataset.sid);
+      if (person) {
+        const salInp = document.getElementById("stmtMonthlySalaryInput");
+        if (salInp && salInp.value !== "") {
+          const parsedSal = Number(salInp.value);
+          if (!isNaN(parsedSal) && parsedSal >= 0) person.salary = parsedSal;
+        }
+        person.startDate = document.getElementById("stmtStartDate").value || "";
+        person.endDate = document.getElementById("stmtEndDate").value || "";
+        saveState();
+        renderAll();
+        document.getElementById("modalBody").innerHTML = buildStaffStatementHtml(person.id);
+        applyButtonConfigToDOM();
+        showToast(tr("Salary & dates saved!", "تنخواہ اور تاریخیں محفوظ ہو گئیں!", "تم حفظ الراتب والتواريخ!"));
+      }
+    } else if (action === "add-staff-bonus") {
+      const person = state.staff.find(s => s.id === btn.dataset.sid);
+      const amtVal = Number(document.getElementById("bonusAmountInput").value);
+      const kindVal = document.getElementById("bonusKindSelect").value || "Bonus";
+      const dateVal = document.getElementById("bonusDateInput").value || todayStr();
+      const reasonVal = document.getElementById("bonusReasonInput").value.trim() || kindVal;
+      if (!person || !amtVal || amtVal <= 0) { showToast(tr("Enter a valid bonus amount", "صحیح بونس رقم لکھیں", "أدخل مبلغ مكافأة صحيح")); return; }
+      if (!Array.isArray(person.bonusLogs)) person.bonusLogs = [];
+      person.bonusLogs.push({ date: dateVal, kind: kindVal, amount: amtVal, reason: reasonVal });
+      person.bonusTotal = person.bonusLogs.reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
+      saveState();
+      renderAll();
+      document.getElementById("modalBody").innerHTML = buildStaffStatementHtml(person.id);
+      applyButtonConfigToDOM();
+      showToast(tr("Bonus added!", "بونس شامل ہو گیا!", "تمت إضافة المكافأة!"));
+    } else if (action === "remove-staff-bonus" && canDeleteAny()) {
+      const person = state.staff.find(s => s.id === btn.dataset.sid);
+      const bidx = Number(btn.dataset.bidx);
+      if (person && Array.isArray(person.bonusLogs) && person.bonusLogs[bidx]) {
+        person.bonusLogs.splice(bidx, 1);
+        person.bonusTotal = person.bonusLogs.reduce((acc, item) => acc + (Number(item.amount) || 0), 0);
+        saveState();
+        renderAll();
+        document.getElementById("modalBody").innerHTML = buildStaffStatementHtml(person.id);
+        applyButtonConfigToDOM();
+        showToast(tr("Bonus removed", "بونس ہٹا دیا گیا", "تمت إزالة المكافأة"));
+      }
+    } else if (action === "add-staff-leave") {
+      const person = state.staff.find(s => s.id === btn.dataset.sid);
+      const daysVal = Number(document.getElementById("leaveDaysInput").value);
+      const dateVal = document.getElementById("leaveDateInput").value || todayStr();
+      const reasonVal = document.getElementById("leaveReasonInput").value.trim() || tr("Leave", "چھٹی", "إجازة");
+      if (!person || !daysVal || daysVal <= 0) { showToast(tr("Enter valid leave days", "چھٹی کے دن لکھیں", "أدخل أيام إجازة صحيحة")); return; }
+      if (!Array.isArray(person.leaveLogs)) person.leaveLogs = [];
+      person.leaveLogs.push({ date: dateVal, days: daysVal, reason: reasonVal });
+      person.leaveDays = person.leaveLogs.reduce((acc, item) => acc + (Number(item.days) || 0), 0);
+      saveState();
+      renderAll();
+      document.getElementById("modalBody").innerHTML = buildStaffStatementHtml(person.id);
+      applyButtonConfigToDOM();
+      showToast(tr("Leave added!", "چھٹی شامل ہو گئی!", "تمت إضافة الإجازة!"));
+    } else if (action === "remove-staff-leave" && canDeleteAny()) {
+      const person = state.staff.find(s => s.id === btn.dataset.sid);
+      const lidx = Number(btn.dataset.lidx);
+      if (person && Array.isArray(person.leaveLogs) && person.leaveLogs[lidx]) {
+        person.leaveLogs.splice(lidx, 1);
+        person.leaveDays = person.leaveLogs.reduce((acc, item) => acc + (Number(item.days) || 0), 0);
+        saveState();
+        renderAll();
+        document.getElementById("modalBody").innerHTML = buildStaffStatementHtml(person.id);
+        applyButtonConfigToDOM();
+        showToast(tr("Leave removed", "چھٹی ہٹا دی گئی", "تمت إزالة الإجازة"));
+      }
+    } else if (action === "open-edit-entry" && canDeleteAny()) {
+      openEditEntryModal(btn.dataset.id, btn.dataset.rparty, btn.dataset.rbranch);
+    } else if (action === "ask-delete-entry" && canDeleteAny()) {
+      const e = state.entries.find(x => x.id === btn.dataset.id);
+      openDeleteConfirm(tr("Delete Entry", "انٹری ڈیلیٹ کریں", "حذف القيد"), `${e ? e.branch : ""} — ${e ? (e.desc || e.type) : ""} (${fmt(e ? e.amount : 0)})`, "confirm-delete-entry", btn.dataset.id, btn.dataset.rparty, btn.dataset.rbranch);
+    } else if (action === "confirm-delete-entry" && canDeleteAny()) {
+      const delEntry = state.entries.find(x => x.id === btn.dataset.target);
+      if (delEntry && delEntry.type === "payment" && delEntry.party) {
+        const targetStaff = state.staff.find(s =>
+          String(s.name || "").trim().toLowerCase() === String(delEntry.party || "").trim().toLowerCase() &&
+          s.branch === delEntry.branch
+        );
+        if (targetStaff) {
+          targetStaff.taken = Math.max(0, (Number(targetStaff.taken) || 0) - (Number(delEntry.amount) || 0));
+        }
+      }
+      state.entries = state.entries.filter(x => x.id !== btn.dataset.target);
+      saveState();
+      renderAll();
+      if (btn.dataset.rparty) {
+        document.getElementById("modalBody").innerHTML = buildPartyStatementHtml(btn.dataset.rparty, btn.dataset.rbranch || "");
+        applyButtonConfigToDOM();
+      } else {
+        closeModal();
+      }
+      showToast(tr("Entry deleted", "انٹری ڈیلیٹ ہو گئی", "تم حذف القيد"));
+    } else if (action === "ask-delete-supplier" && canDeleteAny()) {
+      const sp = state.suppliers.find(x => x.id === btn.dataset.id);
+      openDeleteConfirm(tr("Delete Supplier Account", "سپلائر اکاؤنٹ ڈیلیٹ کریں", "حذف حساب المورد"), `${sp ? sp.name : ""} (${sp ? sp.branch : ""})`, "confirm-delete-supplier", btn.dataset.id);
+    } else if (action === "confirm-delete-supplier" && canDeleteAny()) {
+      const sp = state.suppliers.find(x => x.id === btn.dataset.target);
+      if (sp) {
+        if (!Array.isArray(state.deletedSuppliers)) state.deletedSuppliers = [];
+        const key = makeDeletedSupplierKey(sp.name, sp.branch);
+        if (!state.deletedSuppliers.includes(key)) state.deletedSuppliers.push(key);
+        const pLower = String(sp.name || "").trim().toLowerCase();
+        state.entries = state.entries.filter(e =>
+          !(String(e.party || "").trim().toLowerCase() === pLower && e.branch === sp.branch)
+        );
+      }
+      state.suppliers = state.suppliers.filter(x => x.id !== btn.dataset.target);
+      saveState();
+      renderAll();
+      closeModal();
+      showToast(tr("Supplier account deleted", "سپلائر اکاؤنٹ ڈیلیٹ ہو گیا", "تم حذف حساب المورد"));
+    } else if (action === "ask-delete-staff" && canDeleteAny()) {
+      const s = state.staff.find(x => x.id === btn.dataset.id);
+      openDeleteConfirm(tr("Delete Staff", "اسٹاف ڈیلیٹ کریں", "حذف الموظف"), `${s ? s.name : ""} (${s ? s.branch : ""})`, "confirm-delete-staff", btn.dataset.id);
+    } else if (action === "confirm-delete-staff" && canDeleteAny()) {
+      state.staff = state.staff.filter(x => x.id !== btn.dataset.target);
+      saveState();
+      renderAll();
+      closeModal();
+      showToast(tr("Staff deleted", "اسٹاف ڈیلیٹ ہو گیا", "تم حذف الموظف"));
+    } else if (action === "ask-delete-custom" && isOwner()) {
+      const idx = Number(btn.dataset.idx);
+      const c = state.customOptions[idx];
+      openDeleteConfirm(tr("Delete Custom Option", "کسٹم آپشن ڈیلیٹ کریں", "حذف الخيار المخصص"), c ? c.name : "", "confirm-delete-custom", idx);
+    } else if (action === "confirm-delete-custom" && isOwner()) {
+      state.customOptions.splice(Number(btn.dataset.target), 1);
+      saveState();
+      renderAll();
+      closeModal();
+      showToast(tr("Custom option deleted", "کسٹم آپشن ڈیلیٹ ہو گیا", "تم حذف الخيار المخصص"));
+    } else if (action === "export-csv") {
+      exportCSV();
+    } else if (action === "export-json" && isOwner()) {
+      exportJSON();
+    } else if (action === "force-cloud-push" && isOwner()) {
+      saveState();
+      showToast(tr("Pushed to Cloud", "کلاؤڈ پر بھیج دیا گیا", "تم الرفع إلى السحابة"));
+    } else if (action === "ask-reset-data" && isOwner()) {
+      openDeleteConfirm(tr("Clear All Data", "تمام ڈیٹا صاف کریں", "مسح جميع البيانات"), tr("All sales, purchases, expenses, suppliers & staff will be deleted!", "تمام سیل، خریداری، خرچے، سپلائرز اور اسٹاف ڈیلیٹ ہو جائیں گے!", "سيتم حذف جميع المبيعات والمشتريات والمصروفات والموردين والموظفين!"), "confirm-reset-data", "ALL");
+    } else if (action === "confirm-reset-data" && isOwner()) {
+      state.entries = [];
+      state.staff = [];
+      state.suppliers = [];
+      state.deletedSuppliers = [];
+      saveState();
+      renderAll();
+      closeModal();
+      showToast(tr("All data cleared", "تمام ڈیٹا صاف ہو گیا", "تم مسح جميع البيانات"));
+    }
+  });
+
+  document.addEventListener("submit", function(ev) {
+    ev.preventDefault();
+    const form = ev.target;
+
+    if (form.id === "editEntryForm" && canDeleteAny()) {
+      const fd = new FormData(form);
+      const entryId = fd.get("entryId");
+      const entry = state.entries.find(e => e.id === entryId);
+      if (entry) {
+        const oldParty = entry.party || "";
+        const oldAmount = Number(entry.amount) || 0;
+        const newParty = String(fd.get("party") || "").trim();
+        const newAmount = Number(fd.get("amount")) || 0;
+        if (entry.type === "payment" && oldParty) {
+          const stObj = state.staff.find(s =>
+            String(s.name || "").trim().toLowerCase() === oldParty.toLowerCase() &&
+            s.branch === entry.branch
+          );
+          if (stObj) {
+            stObj.taken = Math.max(0, (Number(stObj.taken) || 0) - oldAmount + newAmount);
+            if (newParty) stObj.name = newParty;
+          }
+        }
+        entry.date = fd.get("date") || todayStr();
+        entry.party = newParty;
+        entry.refNo = String(fd.get("refNo") || "").trim();
+        entry.desc = String(fd.get("desc") || "").trim();
+        entry.amount = newAmount;
+        if (newParty) registerOrFindSupplier(newParty, entry.branch, "", "");
+        saveState();
+        renderAll();
+        const rParty = fd.get("returnParty");
+        const rBranch = fd.get("returnBranch");
+        if (rParty) {
+          document.getElementById("modalBody").innerHTML = buildPartyStatementHtml(rParty, rBranch || "");
+          applyButtonConfigToDOM();
+        } else {
+          closeModal();
+        }
+        showToast(tr("Entry updated!", "انٹری اپڈیٹ ہو گئی!", "تم تحديث القيد!"));
+      }
+      return;
+    }
+
+    if (form.id === "entryForm") {
+      const fd = new FormData(form);
+      const type = normalizeEntryType(fd.get("type"));
+      const partyName = String(fd.get("party") || "").trim();
+      const refNoVal = String(fd.get("refNo") || "").trim();
+      const rawDesc = String(fd.get("desc") || "").trim();
+      const combinedDesc = refNoVal ? (rawDesc ? `${rawDesc} [Ref: ${refNoVal}]` : `Ref: ${refNoVal}`) : rawDesc;
+      const amtVal = Number(fd.get("amount"));
+      const branchVal = allowedBranch() || fd.get("branch");
+      state.entries.push({
+        id: "e_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        type,
+        customName: fd.get("customName") || "",
+        flow: fd.get("customFlow") || "out",
+        date: fd.get("date") || todayStr(),
+        branch: branchVal,
+        amount: amtVal,
+        party: partyName,
+        refNo: refNoVal,
+        desc: combinedDesc
+      });
+      if (partyName) registerOrFindSupplier(partyName, branchVal, "", "");
+      saveState();
+      renderAll();
+      closeModal();
+      showToast(tr("Entry saved!", "انٹری محفوظ ہو گئی!", "تم حفظ القيد!"));
+    } else if (form.id === "spendForm") {
+      const fd = new FormData(form);
+      const type = fd.get("spendKind") === "purchase" ? "purchase" : "expense";
+      const partyName = String(fd.get("party") || "").trim();
+      const refNoVal = String(fd.get("refNo") || "").trim();
+      const rawDesc = String(fd.get("desc") || "").trim();
+      const combinedDesc = refNoVal ? (rawDesc ? `${rawDesc} [Ref: ${refNoVal}]` : `Ref: ${refNoVal}`) : rawDesc;
+      const branchVal = allowedBranch() || fd.get("branch");
+      state.entries.push({
+        id: "e_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        type,
+        date: fd.get("date") || todayStr(),
+        branch: branchVal,
+        amount: Number(fd.get("amount")),
+        party: partyName,
+        refNo: refNoVal,
+        desc: combinedDesc
+      });
+      if (partyName) registerOrFindSupplier(partyName, branchVal, "", "");
+      saveState();
+      renderAll();
+      closeModal();
+      showToast(tr("Entry saved!", "انٹری محفوظ ہو گئی!", "تم حفظ القيد!"));
+    } else if (form.id === "addSupplierForm") {
+      const fd = new FormData(form);
+      const nameVal = String(fd.get("name") || "").trim();
+      const branchVal = allowedBranch() || fd.get("branch");
+      const phoneVal = String(fd.get("phone") || "").trim();
+      const noteVal = String(fd.get("note") || "").trim();
+      if (!nameVal) return;
+      registerOrFindSupplier(nameVal, branchVal, phoneVal, noteVal);
+      saveState();
+      renderAll();
+      closeModal();
+      showToast(`${nameVal} ${tr("added", "شامل کر دیا گیا", "تمت الإضافة")}`);
+    } else if (form.id === "supplierPayForm") {
+      const fd = new FormData(form);
+      const sp = state.suppliers.find(item => item.id === fd.get("supplierId"));
+      const amt = Number(fd.get("amount"));
+      const refNoVal = String(fd.get("refNo") || "").trim();
+      const rawNote = String(fd.get("note") || "").trim();
+      const descText = rawNote || tr("Supplier Payment", "سپلائر ادائیگی", "دفع للمورد");
+      const combinedDesc = refNoVal ? `${descText} [Ref: ${refNoVal}]` : descText;
+      if (!sp || !amt || amt <= 0) return;
+      state.entries.push({
+        id: "e_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        type: "payment",
+        date: fd.get("date") || todayStr(),
+        branch: allowedBranch() || sp.branch,
+        amount: amt,
+        party: sp.name,
+        refNo: refNoVal,
+        desc: combinedDesc
+      });
+      saveState();
+      renderAll();
+      closeModal();
+      showToast(`${fmt(amt)} ${tr("paid to", "ادا کر دی گئی برائے", "تم الدفع لـ")} ${sp.name}`);
+    } else if (form.id === "staffForm") {
+      const fd = new FormData(form);
+      state.staff.push({
+        id: "s_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        name: String(fd.get("name") || "").trim(),
+        role: String(fd.get("role") || tr("Worker", "ورکر", "عامل")).trim(),
+        branch: allowedBranch() || fd.get("branch"),
+        salary: Number(fd.get("salary")) || 0,
+        taken: 0,
+        leaveDays: 0,
+        bonusTotal: 0,
+        leaveLogs: [],
+        bonusLogs: [],
+        startDate: fd.get("startDate") || todayStr(),
+        endDate: ""
+      });
+      saveState();
+      renderAll();
+      closeModal();
+      showToast(tr("Staff added!", "اسٹاف شامل ہو گیا!", "تمت إضافة الموظف!"));
+    } else if (form.id === "takenForm") {
+      const fd = new FormData(form);
+      const person = state.staff.find(s => s.id === fd.get("staffId"));
+      const amt = Number(fd.get("amount"));
+      if (!person) { showToast(tr("No staff selected", "کوئی اسٹاف منتخب نہیں ہے", "لم يتم اختيار موظف")); return; }
+      if (!amt || amt <= 0) return;
+      person.taken = (Number(person.taken) || 0) + amt;
+      const noteText = String(fd.get("desc") || "").trim() || tr("Staff Taken / Advance", "اسٹاف ایڈوانس", "سلفة موظف");
+      state.entries.push({
+        id: "e_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        type: "payment",
+        date: fd.get("date") || todayStr(),
+        branch: person.branch,
+        amount: amt,
+        party: person.name,
+        desc: `${noteText} (${person.name})`
+      });
+      saveState();
+      renderAll();
+      closeModal();
+      showToast(`${fmt(amt)} ${tr("saved for", "محفوظ ہو گیا برائے", "تم الحفظ لـ")} ${person.name}`);
+    } else if (form.id === "branchForm" && isOwner()) {
+      const fd = new FormData(form);
+      const bName = String(fd.get("branchName") || "").trim();
+      const branches = ensureValidBranches(state.branches);
+      if (bName && !branches.includes(bName)) {
+        state.branches = [...branches, bName];
+        saveState();
+        renderAll();
+        closeModal();
+        showToast(`${bName} ${tr("added", "شامل ہو گئی", "تمت الإضافة")}`);
+      } else {
+        showToast(tr("Branch already exists", "یہ برانچ پہلے سے موجود ہے", "الفرع موجود بالفعل"));
+      }
+    } else if (form.id === "customOptForm" && isOwner()) {
+      const fd = new FormData(form);
+      const name = String(fd.get("name") || "").trim();
+      if (name) {
+        state.customOptions.push({ name, flow: fd.get("flow") || "out" });
+        saveState();
+        renderAll();
+        closeModal();
+        showToast(tr("Custom button added!", "کسٹم بٹن شامل ہو گیا!", "تمت إضافة الزر المخصص!"));
+      }
+    } else if (form.id === "createUserForm" && isOwner()) {
+      const fd = new FormData(form);
+      state.users.push({
+        id: "u_" + Date.now(),
+        name: String(fd.get("name") || "").trim(),
+        branch: fd.get("branch"),
+        pin: String(fd.get("pin") || "").trim(),
+        canDelete: true
+      });
+      saveState();
+      document.getElementById("modalBody").innerHTML = buildBranchAdminsModalHtml();
+      showToast(tr("Branch admin created!", "برانچ ایڈمن بن گیا!", "تم إنشاء مدير الفرع!"));
+    } else if (form.id === "saveRecoveryContactForm" && isOwner()) {
+      const fd = new FormData(form);
+      state.recoveryEmail = String(fd.get("recoveryEmail") || "").trim();
+      state.recoveryPhone = String(fd.get("recoveryPhone") || "").trim();
+      saveState();
+      document.getElementById("modalBody").innerHTML = buildBranchAdminsModalHtml();
+      showToast(tr("Recovery contact saved!", "ریکوری جی میل / موبائل محفوظ ہو گیا!", "تم حفظ جهة الاسترداد!"));
+    } else if (form.id === "changeAdminPinForm" && isOwner()) {
+      const fd = new FormData(form);
+      const newPin = String(fd.get("newPin") || "").trim();
+      if (newPin) {
+        state.adminPin = newPin;
+        saveState();
+        closeModal();
+        showToast(tr("Owner password / PIN updated!", "اونر پاسورڈ / پن اپڈیٹ ہو گیا!", "تم تحديث رمز المالك!"));
+      }
+    } else if (form.id === "resetPasswordForm") {
+      const fd = new FormData(form);
+      const verifyRaw = String(fd.get("verifyInput") || "").trim();
+      const newPass = String(fd.get("newPassword") || "").trim();
+      const accountType = fd.get("accountType") || "ADMIN";
+      const attachEmail = String(fd.get("attachEmail") || "").trim();
+      const attachPhone = String(fd.get("attachPhone") || "").trim();
+
+      if (!newPass) { showToast(tr("Enter a new password or PIN", "نیا پاسورڈ یا پن لکھیں", "أدخل كلمة مرور أو رمز جديد")); return; }
+
+      const isEmergencyCode = verifyRaw.toUpperCase() === EMERGENCY_RECOVERY_CODE;
+      const matchesEmail = state.recoveryEmail && normalizeContact(verifyRaw) === normalizeContact(state.recoveryEmail);
+      const matchesPhone = state.recoveryPhone && normalizeContact(verifyRaw) === normalizeContact(state.recoveryPhone);
+
+      if (!isEmergencyCode && !matchesEmail && !matchesPhone) {
+        showToast(tr("Gmail, mobile or recovery code did not match!", "جی میل، موبائل نمبر یا ریکوری کوڈ درست نہیں ہے!", "البريد أو الجوال أو رمز الاسترداد غير صحيح!"));
+        return;
+      }
+
+      if (attachEmail) state.recoveryEmail = attachEmail;
+      if (attachPhone) state.recoveryPhone = attachPhone;
+
+      if (accountType === "ADMIN") {
+        state.adminPin = newPass;
+      } else if (accountType.startsWith("USER:")) {
+        const uid = accountType.slice("USER:".length);
+        const targetUser = state.users.find(u => u.id === uid);
+        if (targetUser) targetUser.pin = newPass;
+      }
+
+      saveState();
+      initAuthUI();
+      closeModal();
+      showToast(tr("Password / PIN reset successfully!", "پاسورڈ / پن کامیابی سے ری سیٹ ہو گیا!", "تمت إعادة تعيين الرمز بنجاح!"));
+    }
+  });
+
+  document.getElementById("branchFilter").addEventListener("change", function() {
+    this.dataset.userSelected = "1";
+    saveBranchFilter(this.value);
+    renderKPIsAndTables();
+  });
+  document.getElementById("typeFilter").addEventListener("change", renderKPIsAndTables);
+
+  function exportCSV() {
+    const locked = allowedBranch();
+    const branchVal = locked || document.getElementById("branchFilter").value || "ALL";
+    const rows = branchVal === "ALL" ? state.entries : state.entries.filter(e => e.branch === branchVal);
+    const lines = ["Date,Branch,Type,Party,Description,Amount (SAR)"];
+    rows.forEach(e => {
+      lines.push([e.date, e.branch, e.customName || e.type, e.party || "", e.desc || "", e.amount].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
+    });
+    const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `JMM_Trading_${branchVal}_${todayStr()}.csv`;
+    a.click();
+    showToast(tr("CSV downloaded!", "سی ایس وی ڈاؤن لوڈ ہو گئی!", "تم تحميل ملف CSV!"));
+  }
+
+  function exportJSON() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `JMM_Trading_Backup_${todayStr()}.json`;
+    a.click();
+    showToast(tr("Backup downloaded!", "بیک اپ ڈاؤن لوڈ ہو گیا!", "تم تحميل النسخة الاحتياطية!"));
+  }
+
+  document.getElementById("importFile").addEventListener("change", function(ev) {
+    if (!isOwner()) { showToast(tr("Only Owner can restore backup", "صرف اونر بیک اپ بحال کر سکتا ہے", "يمكن للمالك فقط الاستعادة")); return; }
+    const file = ev.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function() {
+      try {
+        const safe = parseSafeStateJson(reader.result);
+        if (!safe) { showToast(tr("Invalid backup file", "غلط بیک اپ فائل", "ملف نسخة احتياطية غير صالح")); return; }
+        state = { ...safe, updatedAt: Date.now() };
+        saveState();
+        renderAll();
+        showToast(tr("Backup restored!", "بیک اپ بحال ہو گیا!", "تمت استعادة النسخة الاحتياطية!"));
+      } catch (err) {
+        showToast(tr("Invalid backup file", "غلط بیک اپ فائل", "ملف نسخة احتياطية غير صالح"));
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
+
+  setupBackExitGuard();
+  initAuthUI();
+  initFirebase();
+})();
+</script>
+</body>
+</html>
