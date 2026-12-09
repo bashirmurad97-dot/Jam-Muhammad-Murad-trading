@@ -40,15 +40,15 @@
 
   .ur-part { direction: rtl; unicode-bidi: isolate; font-weight: 900; text-align: right; display: inline-block; }
 
-  .bilingual-lbl { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; line-height: 1.18; }
-  .bilingual-lbl .en-part { font-size: 14px; font-weight: 900; }
-  .bilingual-lbl .ur-part { font-size: 15px; font-weight: 900; }
+  .bilingual-lbl { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; line-height: 1.22; }
+  .bilingual-lbl .en-part { font-size: 17px; font-weight: 900; }
+  .bilingual-lbl .ur-part { font-size: 18px; font-weight: 900; }
 
   .bilingual-field-lbl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
 
-  .bilingual-btn-txt { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; line-height: 1.15; }
-  .bilingual-btn-txt .en-part { font-size: 13px; font-weight: 900; }
-  .bilingual-btn-txt .ur-part { font-size: 14px; font-weight: 900; }
+  .bilingual-btn-txt { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; line-height: 1.2; }
+  .bilingual-btn-txt .en-part { font-size: 15.5px; font-weight: 900; }
+  .bilingual-btn-txt .ur-part { font-size: 17px; font-weight: 900; }
 
   /* Profit (+) Green & Loss (-) Red Utility Classes */
   .val-plus { color: #047857 !important; font-weight: 900 !important; }
@@ -104,23 +104,23 @@
   .brand { display: flex; align-items: center; gap: 15px; width: 100%; }
 
   .brand-icon {
-    width: 74px; height: 74px; border-radius: 20px;
+    width: 82px; height: 82px; border-radius: 22px;
     background: linear-gradient(135deg, rgba(253,224,71,0.22), rgba(255,255,255,0.12));
-    border: 2px solid var(--lychee);
+    border: 2.5px solid var(--lychee);
     color: var(--lychee);
     display: flex; align-items: center; justify-content: center;
-    font-size: 42px; flex-shrink: 0; box-shadow: 0 5px 14px rgba(0,0,0,0.26);
+    font-size: 48px; flex-shrink: 0; box-shadow: 0 5px 14px rgba(0,0,0,0.26);
   }
   .brand-text-wrap { flex: 1; min-width: 0; }
   .brand h1 {
-    font-size: 30px; font-weight: 900; letter-spacing: 0.3px; line-height: 1.18;
+    font-size: 31px; font-weight: 900; letter-spacing: 0.3px; line-height: 1.18;
     color: var(--lychee); text-shadow: 0 2px 8px rgba(0,0,0,0.35);
   }
   .brand-urdu-line {
     display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 5px;
   }
   .brand p {
-    font-size: 28px; color: var(--lychee); font-weight: 900; line-height: 1.25;
+    font-size: 29px; color: var(--lychee); font-weight: 900; line-height: 1.25;
     text-shadow: 0 2px 8px rgba(0,0,0,0.32); text-align: left;
   }
   .role-pill {
@@ -137,42 +137,42 @@
 
   /* Large Section Switcher Bar */
   .bottom-nav-bar {
-    display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
     background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 50%, #fdf4ff 100%);
-    border: 2px solid #93c5fd; border-radius: 20px;
-    padding: 11px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(15,23,42,0.09);
+    border: 2.5px solid #93c5fd; border-radius: 22px;
+    padding: 12px; margin-bottom: 13px; box-shadow: 0 4px 14px rgba(15,23,42,0.09);
   }
   .top-nav-btn {
-    border-radius: 16px;
-    padding: 11px 11px;
+    border-radius: 17px;
+    padding: 12px 12px;
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    font-size: 16px;
+    gap: 9px;
+    font-size: 18px;
     font-weight: 900;
     cursor: pointer;
     box-shadow: 0 4px 10px rgba(15,23,42,0.12);
     transition: transform 0.14s, box-shadow 0.14s;
-    min-height: 76px;
+    min-height: 84px;
   }
   .top-nav-btn.hidden-btn { display: none !important; }
   .top-nav-btn:active { transform: scale(0.96); }
   .top-nav-label {
     text-align: left;
-    line-height: 1.18;
-    font-size: 15px;
+    line-height: 1.22;
+    font-size: 17px;
     font-weight: 900;
     flex: 1;
   }
 
   .top-nav-ico {
-    width: 54px; height: 54px; border-radius: 15px;
+    width: 62px; height: 62px; border-radius: 17px;
     display: inline-flex; align-items: center; justify-content: center;
-    font-size: 30px; line-height: 1; flex-shrink: 0;
+    font-size: 35px; line-height: 1; flex-shrink: 0;
     box-shadow: 0 4px 12px rgba(15,23,42,0.28);
-    border: 2px solid #ffffff;
+    border: 2.5px solid #ffffff;
   }
   .ico-home { background: linear-gradient(135deg, #10b981, #047857); color: #fef08a; }
   .ico-staff { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #ffffff; }
@@ -211,28 +211,28 @@
   .action-bar {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 9px;
+    gap: 10px;
     background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #f0fdf4 100%);
-    border: 2px solid #93c5fd;
-    border-radius: 20px;
-    padding: 11px;
-    margin-bottom: 14px;
+    border: 2.5px solid #93c5fd;
+    border-radius: 22px;
+    padding: 12px;
+    margin-bottom: 15px;
     box-shadow: 0 4px 14px rgba(15,23,42,0.08);
   }
   .abtn {
     width: 100%;
-    border: 1.5px solid rgba(255,255,255,0.5);
-    border-radius: 15px;
-    padding: 12px 13px;
-    font-size: 14px;
+    border: 2px solid rgba(255,255,255,0.55);
+    border-radius: 16px;
+    padding: 13px 14px;
+    font-size: 16px;
     font-weight: 900;
     color: #fff;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    gap: 10px;
-    min-height: 64px;
+    gap: 11px;
+    min-height: 70px;
     box-shadow: 0 4px 10px rgba(15,23,42,0.15);
     transition: transform 0.12s, box-shadow 0.12s;
     text-align: left;
@@ -240,7 +240,7 @@
   .abtn > span:not(.abtn-ico) { flex: 1; }
   .abtn.hidden-btn { display: none !important; }
   .abtn:active { transform: scale(0.97); }
-  .abtn-ico { font-size: 26px; line-height: 1; flex-shrink: 0; }
+  .abtn-ico { font-size: 31px; line-height: 1; flex-shrink: 0; }
   .bg-blue { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
   .bg-green { background: linear-gradient(135deg, #059669, #047857); }
   .bg-emerald { background: linear-gradient(135deg, #10b981, #047857); }
@@ -254,10 +254,10 @@
   .bg-dark { background: linear-gradient(135deg, #0f172a, #334155); }
 
   .dash-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
-  .dash-title h2 { font-size: 24px; font-weight: 900; color: #047857; }
+  .dash-title h2 { font-size: 26px; font-weight: 900; color: #047857; }
   .branch-select {
     padding: 10px 14px; border-radius: 11px; border: 2px solid #10b981;
-    background: #ffffff; font-size: 14px; font-weight: 800; color: #043927;
+    background: #ffffff; font-size: 15px; font-weight: 800; color: #043927;
     box-shadow: 0 2px 6px rgba(16,185,129,0.14);
   }
   .date-filter-inp {
@@ -283,12 +283,12 @@
     min-width: 220px; flex: 1; box-shadow: 0 2px 6px rgba(13,148,136,0.12);
   }
 
-  /* Home Page 5 Large Cards Grid */
+  /* Home Page 5 Large Colorful Cards Grid */
   .home-big-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-    margin-bottom: 16px;
+    gap: 18px;
+    margin-bottom: 18px;
   }
   .home-big-card-span {
     grid-column: 1 / -1;
@@ -300,48 +300,91 @@
     .action-bar { grid-template-columns: repeat(2, 1fr); }
     .home-big-grid { grid-template-columns: 1fr; }
     .home-big-card-span { grid-column: auto; }
-    .brand-icon { width: 64px; height: 64px; font-size: 36px; border-radius: 16px; }
-    .brand h1 { font-size: 24px; }
-    .brand p { font-size: 24px; }
-    .top-nav-label { font-size: 14px; }
-    .top-nav-ico { width: 48px; height: 48px; font-size: 26px; }
-    .abtn { min-height: 60px; padding: 11px 11px; font-size: 13px; }
-    .abtn-ico { font-size: 24px; }
+    .brand-icon { width: 70px; height: 70px; font-size: 42px; border-radius: 18px; }
+    .brand h1 { font-size: 25px; }
+    .brand p { font-size: 25px; }
+    .top-nav-label { font-size: 16px; }
+    .top-nav-ico { width: 54px; height: 54px; font-size: 31px; }
+    .abtn { min-height: 66px; padding: 12px 12px; font-size: 15px; }
+    .abtn-ico { font-size: 28px; }
     .login-card h2 { font-size: 30px; }
     .login-card p { font-size: 26px; }
     .login-card .field input, .login-card .field select { font-size: 19px; padding: 16px; }
   }
 
   .kpi {
-    background: var(--card); border: 2px solid #cbd5e1; border-radius: 22px;
-    padding: 24px 22px; box-shadow: 0 6px 16px rgba(15,23,42,0.07);
-    min-height: 136px; display: flex; flex-direction: column; justify-content: center;
+    background: var(--card); border: 3px solid #cbd5e1; border-radius: 24px;
+    padding: 26px 24px; box-shadow: 0 8px 22px rgba(15,23,42,0.10);
+    min-height: 146px; display: flex; flex-direction: column; justify-content: center;
+    transition: transform 0.14s, box-shadow 0.14s;
   }
-  .kpi.highlight-green { border: 2.5px solid #10b981; background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%); }
-  .kpi.kpi-blue { border: 2.5px solid #60a5fa; background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%); }
-  .kpi.kpi-amber { border: 2.5px solid #fbbf24; background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%); }
-  .kpi.kpi-purple { border: 2.5px solid #a78bfa; background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%); }
-  .kpi.kpi-teal { border: 2.5px solid #2dd4bf; background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%); }
-  .kpi.dark-card { background: linear-gradient(135deg, #043927 0%, #065f46 100%); color: #fff; border: 2.5px solid #f59e0b; }
+  .kpi.highlight-green {
+    border: 3.5px solid #10b981;
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 55%, #a7f3d0 100%);
+    box-shadow: 0 8px 22px rgba(16,185,129,0.20);
+  }
+  .kpi.kpi-blue {
+    border: 3.5px solid #2563eb;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 55%, #bfdbfe 100%);
+    box-shadow: 0 8px 22px rgba(37,99,235,0.20);
+  }
+  .kpi.kpi-amber {
+    border: 3.5px solid #d97706;
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 55%, #fde68a 100%);
+    box-shadow: 0 8px 22px rgba(217,119,6,0.20);
+  }
+  .kpi.kpi-purple {
+    border: 3.5px solid #7c3aed;
+    background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 55%, #ddd6fe 100%);
+    box-shadow: 0 8px 22px rgba(124,58,237,0.20);
+  }
+  .kpi.kpi-teal {
+    border: 3.5px solid #0d9488;
+    background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 55%, #99f6e4 100%);
+    box-shadow: 0 8px 22px rgba(13,148,136,0.22);
+  }
+  .kpi.dark-card {
+    background: linear-gradient(135deg, #022c22 0%, #064e3b 50%, #047857 100%);
+    color: #fff;
+    border: 3.5px solid #facc15;
+    box-shadow: 0 10px 26px rgba(4,57,39,0.32);
+    align-items: center;
+    text-align: center;
+  }
 
   .kpi-tag {
-    display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 900;
-    text-transform: uppercase; padding: 6px 13px; border-radius: 10px; margin-bottom: 12px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 16.5px; font-weight: 900;
+    text-transform: uppercase; padding: 7px 15px; border-radius: 12px; margin-bottom: 13px;
     background: #e0f2fe; color: #0369a1; width: fit-content;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.08);
   }
-  .kpi.highlight-green .kpi-tag { background: #d1fae5; color: #047857; }
-  .kpi.kpi-blue .kpi-tag { background: #dbeafe; color: #1d4ed8; }
-  .kpi.kpi-amber .kpi-tag { background: #fef3c7; color: #b45309; }
-  .kpi.kpi-purple .kpi-tag { background: #ede9fe; color: #6d28d9; }
-  .kpi.kpi-teal .kpi-tag { background: #ccfbf1; color: #0f766e; }
-  .kpi.dark-card .kpi-tag { background: rgba(253,224,71,0.22); color: #fde047; }
+  .kpi.highlight-green .kpi-tag { background: #047857; color: #fde047; }
+  .kpi.kpi-blue .kpi-tag { background: #1d4ed8; color: #ffffff; }
+  .kpi.kpi-amber .kpi-tag { background: #b45309; color: #ffffff; }
+  .kpi.kpi-purple .kpi-tag { background: #6d28d9; color: #fde047; }
+  .kpi.kpi-teal .kpi-tag { background: #0f766e; color: #fde047; }
+  .kpi.dark-card .kpi-tag {
+    background: rgba(253,224,71,0.22);
+    color: #fde047;
+    border: 1.5px solid rgba(253,224,71,0.55);
+    margin-left: auto;
+    margin-right: auto;
+  }
 
-  .kpi-val { font-size: 34px; font-weight: 900; margin-bottom: 0; color: #047857; line-height: 1.2; }
-  .kpi.kpi-blue .kpi-val { color: #1d4ed8; }
-  .kpi.kpi-amber .kpi-val { color: #b45309; }
-  .kpi.kpi-purple .kpi-val { color: #6d28d9; }
-  .kpi.kpi-teal .kpi-val { color: #0f766e; }
-  .kpi.dark-card .kpi-val { color: #4ade80; }
+  .kpi-val { font-size: 36px; font-weight: 900; margin-bottom: 0; color: #047857; line-height: 1.2; }
+  .kpi.kpi-blue .kpi-val { color: #1e3a8a; }
+  .kpi.kpi-amber .kpi-val { color: #92400e; }
+  .kpi.kpi-purple .kpi-val { color: #5b21b6; }
+  .kpi.kpi-teal .kpi-val { color: #115e59; }
+  .kpi.dark-card .kpi-val {
+    color: #4ade80;
+    font-size: 38px;
+    font-weight: 900;
+    text-align: center;
+    width: 100%;
+    letter-spacing: 0.4px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+  }
 
   .panel {
     background: var(--card); border: 2px solid #cbd5e1; border-radius: 18px;
@@ -856,7 +899,7 @@
     <button type="button" class="abtn bg-dark" data-btn-key="act_lock" data-action="logout"><span class="abtn-ico">🔒</span> <span id="actLblLock">Lock</span></button>
   </div>
 
-  <!-- VIEW 1: HOME (5 Large Clean Boxes Only) -->
+  <!-- VIEW 1: HOME (5 Large Clean Colorful Boxes) -->
   <section id="view-overview" class="view active">
     <div class="dash-head">
       <div class="dash-title">
@@ -864,11 +907,11 @@
       </div>
       <div class="filter-bar">
         <select id="branchFilter" class="branch-select" aria-label="Filter by branch"></select>
-        <button type="button" class="abtn bg-blue" style="min-height:44px; padding:9px 14px; font-size:13px;" data-action="open-selected-branch-statement">
-          <span class="abtn-ico" style="font-size:20px;">🖨️</span> <span id="homeBtnBranchStmt">Branch Statement</span>
+        <button type="button" class="abtn bg-blue" style="min-height:48px; padding:10px 15px; font-size:15px;" data-action="open-selected-branch-statement">
+          <span class="abtn-ico" style="font-size:24px;">🖨️</span> <span id="homeBtnBranchStmt">Branch Statement</span>
         </button>
-        <button type="button" class="abtn bg-teal" style="min-height:44px; padding:9px 14px; font-size:13px;" data-action="open-all-branches-statement">
-          <span class="abtn-ico" style="font-size:20px;">📑</span> <span id="homeBtnAllStmt">All Branch Account Statement</span>
+        <button type="button" class="abtn bg-teal" style="min-height:48px; padding:10px 15px; font-size:15px;" data-action="open-all-branches-statement">
+          <span class="abtn-ico" style="font-size:24px;">📑</span> <span id="homeBtnAllStmt">All Branch Account Statement</span>
         </button>
       </div>
     </div>
@@ -969,11 +1012,11 @@
       <div class="panel-head">
         <h3 id="entriesHeading">All Ledger Entries</h3>
         <div class="filter-bar">
-          <button type="button" class="abtn bg-blue" style="min-height:42px; padding:8px 13px; font-size:13px;" data-action="open-selected-branch-statement">
-            <span class="abtn-ico" style="font-size:18px;">🖨️</span> <span id="entriesBtnBranchStmt">Branch Statement</span>
+          <button type="button" class="abtn bg-blue" style="min-height:46px; padding:9px 14px; font-size:15px;" data-action="open-selected-branch-statement">
+            <span class="abtn-ico" style="font-size:22px;">🖨️</span> <span id="entriesBtnBranchStmt">Branch Statement</span>
           </button>
-          <button type="button" class="abtn bg-teal" style="min-height:42px; padding:8px 13px; font-size:13px;" data-action="open-all-branches-statement">
-            <span class="abtn-ico" style="font-size:18px;">📑</span> <span id="entriesBtnAllStmt">All Branch Account Statement</span>
+          <button type="button" class="abtn bg-teal" style="min-height:46px; padding:9px 14px; font-size:15px;" data-action="open-all-branches-statement">
+            <span class="abtn-ico" style="font-size:22px;">📑</span> <span id="entriesBtnAllStmt">All Branch Account Statement</span>
           </button>
           <select id="typeFilter" class="branch-select">
             <option value="ALL">All Types</option>
@@ -1056,7 +1099,7 @@
     measurementId: "G-9R1DRYBR0Y"
   };
 
-  const APP_VERSION = "jmmt_v63_clean_boxes_no_subtext";
+  const APP_VERSION = "jmmt_v64_home_icons_fonts_colorful_boxes";
   const EMERGENCY_RECOVERY_CODE = "JMMT-RESET-2026";
   const PALM_EMOJI = "🌴";
 
@@ -3936,123 +3979,108 @@
       const branches = ensureValidBranches(state.branches);
       const listHtml = branches.map((b, i) => `
         <div style="display:flex; gap:6px; margin-bottom:8px;">
-          <input type="text" class="rename-branch-inp" data-idx="${i}" value="${esc(b)}" style="flex:1; padding:8px; border:1px solid #cbd5e1; border-radius:7px;">
-          ${branches.length > 1 ? `<button type="button" class="del-btn" data-action="ask-remove-branch" data-idx="${i}">✕</button>` : ""}
+          <input type="text" class="rename-branch-inp" data-idx="${i}" value="${esc(b)}" style="flex:1; padding:8px; border:1.5px solid #93c5fd; border-radius:8px; font-weight:700;">
+          <button type="button" class="abtn bg-blue" style="padding:8px 10px; min-height:auto;" data-action="save-branch-name" data-idx="${i}">💾 ${esc(tr("Rename", "نام بدلیں"))}</button>
+          ${branches.length > 1 ? `<button type="button" class="del-btn" data-action="ask-delete-branch" data-idx="${i}">✕</button>` : ""}
         </div>
       `).join("");
-      openModal(`🏬 ${tr("Add / Rename Branches", "برانچ مینجمنٹ")}`, `
-        <div class="field">
-          <label>🏬 ${esc(tr("Existing Branches", "موجودہ برانچز (نام تبدیل کریں)"))}</label>
-          ${listHtml}
-          <button type="button" id="saveRenamesBtn" class="submit-btn" style="background:linear-gradient(135deg,#2563eb,#1d4ed8); color:#fff; margin-bottom:14px;">🔄 ${esc(tr("Update Branch Names", "برانچ نام اپڈیٹ کریں"))}</button>
-        </div>
-        <form id="addBranchForm">
-          <div class="field">
-            <label>➕ ${esc(tr("Add New Branch", "نئی برانچ شامل کریں"))}</label>
-            <input type="text" name="branchName" placeholder="Madinah Store" required>
-          </div>
+      openModal(`🏬 ${tr("Manage & Rename Branches", "برانچز کا انتظام اور نام تبدیلی")}`, `
+        <div class="field"><label>🏬 ${esc(tr("Existing Branches", "موجودہ برانچز"))}</label>${listHtml}</div>
+        <form id="branchForm">
+          <div class="field"><label>➕ ${esc(tr("Add New Branch", "نئی برانچ شامل کریں"))}</label><input type="text" name="branchName" placeholder="Al-Qassim Branch" required></div>
           <button type="submit" class="submit-btn">➕ ${esc(tr("Add Branch", "برانچ ایڈ کریں"))}</button>
         </form>
       `);
-      document.getElementById("saveRenamesBtn").addEventListener("click", function() {
-        const inputs = Array.from(document.querySelectorAll(".rename-branch-inp"));
-        const nextNames = inputs.map(inp => inp.value.trim()).filter(Boolean);
-        if (!nextNames.length) { showToast(tr("At least 1 branch name is required!", "کم از کم ایک برانچ کا نام ضروری ہے!")); return; }
-        const oldBranches = ensureValidBranches(state.branches);
-        oldBranches.forEach((oldB, idx) => {
-          const newB = nextNames[idx] || oldB;
-          if (oldB !== newB) {
-            state.entries.forEach(e => { if (e.branch === oldB) e.branch = newB; });
-            state.staff.forEach(s => { if (s.branch === oldB) s.branch = newB; });
-            state.suppliers.forEach(sp => { if (sp.branch === oldB) sp.branch = newB; });
-            state.users.forEach(u => { if (u.branch === oldB) u.branch = newB; });
-            if (session && session.branch === oldB) {
-              session.branch = newB;
-              saveSession(session);
-            }
-          }
-        });
-        state.branches = nextNames;
-        saveState();
-        renderAll();
-        closeModal();
-        showToast(tr("Branch names updated!", "برانچز کے نام اپڈیٹ ہو گئے!"));
-      });
-    } else if (action === "ask-remove-branch" && isOwner()) {
+    } else if (action === "save-branch-name" && isOwner()) {
       const idx = Number(btn.dataset.idx);
-      const branches = ensureValidBranches(state.branches);
-      const bName = branches[idx];
-      openDeleteConfirm(`🗑️ ${tr("Confirm Remove Branch", "برانچ ہٹانے کی تصدیق")}`, `${tr("Branch", "برانچ")}: ${bName}`, "confirm-remove-branch", idx);
-    } else if (action === "confirm-remove-branch" && isOwner()) {
+      const inp = document.querySelector(`.rename-branch-inp[data-idx="${idx}"]`);
+      const newName = inp ? inp.value.trim() : "";
+      const oldName = state.branches[idx];
+      if (!newName) { showToast(tr("Name cannot be empty!", "نام خالی نہیں ہو سکتا!")); return; }
+      if (newName === oldName) { showToast(tr("No change made", "کوئی تبدیلی نہیں کی گئی")); return; }
+      state.branches[idx] = newName;
+      state.entries.forEach(e => { if (e.branch === oldName) e.branch = newName; });
+      state.staff.forEach(s => { if (s.branch === oldName) s.branch = newName; });
+      state.users.forEach(u => { if (u.branch === oldName) u.branch = newName; });
+      state.suppliers.forEach(sp => { if (sp.branch === oldName) sp.branch = newName; });
+      saveState();
+      renderAll();
+      closeModal();
+      showToast(tr("Branch renamed!", "برانچ کا نام بدل گیا!"));
+    } else if (action === "ask-delete-branch" && isOwner()) {
+      const idx = Number(btn.dataset.idx);
+      const bName = state.branches[idx] || "";
+      openDeleteConfirm(`🗑️ ${tr("Confirm Delete Branch", "برانچ ڈیلیٹ کرنے کی تصدیق")}`, `${tr("Branch", "برانچ")}: ${bName}`, "confirm-delete-branch", idx);
+    } else if (action === "confirm-delete-branch" && isOwner()) {
       const idx = Number(btn.dataset.target);
-      const branches = ensureValidBranches(state.branches);
-      const removed = branches[idx];
-      branches.splice(idx, 1);
-      state.branches = ensureValidBranches(branches);
-      if (loadSavedBranchFilter() === removed) saveBranchFilter("ALL");
+      state.branches.splice(idx, 1);
+      state.branches = ensureValidBranches(state.branches);
       saveState();
       renderAll();
       closeModal();
       showToast(tr("Branch removed", "برانچ ہٹا دی گئی"));
     } else if (action === "open-custom-modal" && isOwner()) {
-      const listHtml = state.customOptions.length
+      const existingHtml = state.customOptions.length
         ? state.customOptions.map((o, i) => `
-            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:6px;">
-              <div><strong>⚡ ${esc(o.name)}</strong> <span class="badge ${o.flow === 'in' ? 'b-receive' : o.flow === 'payment' ? 'b-payment' : 'b-custom'}">${o.flow === "in" ? tr("Cash In", "آمدنی") : o.flow === "payment" ? tr("Payment Out", "ادائیگی") : tr("Expense Out", "خرچہ")}</span></div>
-              <button type="button" class="del-btn" data-action="ask-remove-custom" data-idx="${i}">✕</button>
-            </div>
-          `).join("")
-        : `<p style="font-size:12px; color:#64748b; margin-bottom:10px;">${esc(tr("No custom options created yet.", "ابھی کوئی کسٹم آپشن نہیں بنایا گیا۔"))}</p>`;
-      openModal(`⚡ ${tr("Custom Options", "کسٹم آپشنز")}`, `
-        <div class="field"><label>⚡ ${esc(tr("Current Custom Options", "موجودہ کسٹم آپشنز"))}</label>${listHtml}</div>
-        <form id="addCustomForm">
-          <div class="field"><label>🏷️ ${esc(tr("New Option Name", "نئے آپشن کا نام"))}</label><input type="text" name="name" placeholder="Transport / Packing" required></div>
-          <div class="field"><label>🔄 ${esc(tr("Money Effect", "رقم کا اثر"))}</label><select name="flow"><option value="out">🧾 ${esc(tr("Expense / Spend Out", "خرچہ / رقم نکلنا"))}</option><option value="payment">💸 ${esc(tr("Supplier Payment Out", "سپلائر پیمنٹ"))}</option><option value="in">📥 ${esc(tr("Receive / Income In", "وصولی / رقم آنا"))}</option></select></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:8px; border:1.5px solid #cbd5e1; border-radius:9px; margin-bottom:6px; background:#f8fafc;">
+              <span style="font-size:13px; font-weight:800; color:#6d28d9;">⚡ ${esc(o.name)} (${o.flow === "in" ? "IN" : o.flow === "payment" ? "PAYMENT" : "OUT"})</span>
+              <button type="button" class="del-btn" data-action="ask-delete-custom" data-idx="${i}">✕</button>
+            </div>`).join("")
+        : `<p style="font-size:12px; color:#64748b; margin-bottom:8px;">${esc(tr("No custom options added yet.", "ابھی کوئی کسٹم آپشن شامل نہیں کیا گیا۔"))}</p>`;
+      openModal(`⚡ ${tr("Add Custom Button / Option", "نیا کسٹم بٹن / آپشن")}`, `
+        <div class="field"><label>📋 ${esc(tr("Your Custom Buttons", "آپ کے کسٹم بٹن"))}</label>${existingHtml}</div>
+        <form id="customOptForm">
+          <div class="field"><label>🏷️ ${esc(tr("Option Name", "آپشن کا نام"))}</label><input type="text" name="optName" placeholder="Transport / Packaging" required></div>
+          <div class="field">
+            <label>🔄 ${esc(tr("Calculation Type", "حساب کی قسم"))}</label>
+            <select name="flow">
+              <option value="out">📤 ${esc(tr("Outflow / Expense (Subtract)", "خرچہ / آؤٹ فلو (منفی)"))}</option>
+              <option value="payment">💸 ${esc(tr("Supplier Payment (Subtract)", "سپلائر پیمنٹ (منفی)"))}</option>
+              <option value="in">📥 ${esc(tr("Inflow / Income (Add)", "آمدن / ان فلو (جمع)"))}</option>
+            </select>
+          </div>
           <button type="submit" class="submit-btn">➕ ${esc(tr("Create Button", "بٹن بنائیں"))}</button>
         </form>
       `);
-    } else if (action === "ask-remove-custom" && isOwner()) {
+    } else if (action === "ask-delete-custom" && isOwner()) {
       const idx = Number(btn.dataset.idx);
       const opt = state.customOptions[idx];
-      openDeleteConfirm(`🗑️ ${tr("Confirm Remove Option", "آپشن ہٹانے کی تصدیق")}`, `${tr("Custom Option", "کسٹم آپشن")}: ${opt ? opt.name : ""}`, "confirm-remove-custom", idx);
-    } else if (action === "confirm-remove-custom" && isOwner()) {
+      openDeleteConfirm(`🗑️ ${tr("Confirm Delete Option", "آپشن ڈیلیٹ کرنے کی تصدیق")}`, opt ? opt.name : "", "confirm-delete-custom", idx);
+    } else if (action === "confirm-delete-custom" && isOwner()) {
       state.customOptions.splice(Number(btn.dataset.target), 1);
       saveState();
-      renderCustomButtons();
+      renderAll();
       closeModal();
-      showToast(tr("Custom option removed", "کسٹم آپشن ہٹا دیا گیا"));
+      showToast(tr("Option removed", "آپشن ہٹا دیا گیا"));
     } else if (action === "ask-delete-entry" && canDeleteAny()) {
       const id = btn.dataset.id;
+      const rParty = btn.dataset.rparty || "";
+      const rBranch = btn.dataset.rbranch || "";
       const entry = state.entries.find(e => e.id === id);
-      const info = entry ? `${formatDMY(entry.date)} | ${entry.branch} | ${entry.party || entry.desc || ""} | ${fmt(entry.amount)}` : tr("Entry", "انٹری");
-      openDeleteConfirm(`🗑️ ${tr("Confirm Delete Entry", "انٹری ڈیلیٹ کرنے کی تصدیق")}`, info, "confirm-delete-entry", id, btn.dataset.rparty, btn.dataset.rbranch);
+      const info = entry
+        ? `${formatDMY(entry.date)} | ${entry.branch} | ${(entry.customName || normalizeEntryType(entry.type)).toUpperCase()} | ${fmt(entry.amount)}`
+        : tr("Entry", "انٹری");
+      openDeleteConfirm(`🗑️ ${tr("Confirm Delete Entry", "انٹری ڈیلیٹ کرنے کی تصدیق")}`, info, "confirm-delete-entry", id, rParty, rBranch);
     } else if (action === "confirm-delete-entry" && canDeleteAny()) {
       const id = btn.dataset.target;
-      const rParty = btn.dataset.rparty;
-      const rBranch = btn.dataset.rbranch;
-      const entry = state.entries.find(e => e.id === id);
-      if (entry && entry.type === "taken" && entry.staffId) {
-        const person = state.staff.find(s => s.id === entry.staffId);
-        if (person) person.taken = Math.max(0, (Number(person.taken) || 0) - (Number(entry.amount) || 0));
-      }
+      const rParty = btn.dataset.rparty || "";
+      const rBranch = btn.dataset.rbranch || "";
       state.entries = state.entries.filter(e => e.id !== id);
       saveState();
       renderAll();
-      if (rParty !== undefined && rBranch !== undefined && rParty !== "") {
-        document.getElementById("modalBody").innerHTML = buildPartyStatementHtml(rParty, rBranch);
-        showToast(tr("Entry deleted", "انٹری ڈیلیٹ ہو گئی"));
+      if (rParty) {
+        openModal("", buildPartyStatementHtml(rParty, rBranch), true);
       } else {
         closeModal();
-        showToast(tr("Entry deleted", "انٹری ڈیلیٹ ہو گئی"));
       }
+      showToast(tr("Entry deleted", "انٹری ڈیلیٹ ہو گئی"));
     } else if (action === "ask-delete-staff" && canDeleteAny()) {
       const id = btn.dataset.id;
       const person = state.staff.find(s => s.id === id);
-      openDeleteConfirm(`🗑️ ${tr("Confirm Delete Staff", "اسٹاف ڈیلیٹ کرنے کی تصدیق")}`, `${tr("Staff", "اسٹاف")}: ${person ? person.name : ""} (${person ? person.branch : ""})`, "confirm-delete-staff", id);
+      const info = person ? `${tr("Staff", "اسٹاف")}: ${person.name} (${person.branch})` : tr("Staff", "اسٹاف");
+      openDeleteConfirm(`🗑️ ${tr("Confirm Delete Staff", "اسٹاف ڈیلیٹ کرنے کی تصدیق")}`, info, "confirm-delete-staff", id);
     } else if (action === "confirm-delete-staff" && canDeleteAny()) {
-      const id = btn.dataset.target;
-      state.staff = state.staff.filter(s => s.id !== id);
-      state.entries = state.entries.filter(e => e.staffId !== id);
+      state.staff = state.staff.filter(s => s.id !== btn.dataset.target);
       saveState();
       renderAll();
       closeModal();
@@ -4060,32 +4088,21 @@
     } else if (action === "export-csv") {
       exportCSV();
     } else if (action === "export-json" && isOwner()) {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `JMM_Trading_Backup_${todayStr()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast(tr("JSON backup downloaded", "JSON بیک اپ ڈاؤن لوڈ ہو گیا"));
+      exportJSON();
     } else if (action === "force-cloud-push" && isOwner()) {
       saveState();
-      showToast(tr("Data pushed to cloud", "ڈیٹا کلاؤڈ پر محفوظ کر دیا گیا"));
+      showToast(tr("Pushed local data to cloud!", "مقامی ڈیٹا کلاؤڈ پر اپلوڈ ہو گیا!"));
     } else if (action === "ask-reset-data" && isOwner()) {
-      openDeleteConfirm(`⚠️ ${tr("Confirm Clear All Data", "تمام ڈیٹا صاف کرنے کی تصدیق")}`, tr("This will clear all entries, suppliers, staff, and branch admins.", "اس سے تمام انٹریز، سپلائرز، اسٹاف اور برانچ ایڈمنز مٹ جائیں گے۔"), "confirm-reset-data", "ALL");
+      openDeleteConfirm(`🗑️ ${tr("Confirm Clear All Data", "تمام ڈیٹا صاف کرنے کی تصدیق")}`, tr("All entries and staff records will be cleared!", "تمام انٹریز اور اسٹاف ریکارڈ صاف ہو جائیں گے!"), "confirm-reset-data", "ALL");
     } else if (action === "confirm-reset-data" && isOwner()) {
       state.entries = [];
       state.staff = [];
-      state.users = [];
       state.suppliers = [];
       state.deletedSuppliers = [];
-      state.customOptions = [];
-      state.buttonConfig = {};
-      state.letterheadNote = "";
       saveState();
       renderAll();
       closeModal();
-      showToast(tr("All data cleared", "تمام ڈیٹا صاف کر دیا گیا"));
+      showToast(tr("All data cleared", "تمام ڈیٹا صاف ہو گیا"));
     }
   });
 
@@ -4093,60 +4110,95 @@
     ev.preventDefault();
     const form = ev.target;
     const fd = new FormData(form);
+    const locked = allowedBranch();
 
     if (form.id === "editEntryForm" && canDeleteAny()) {
-      const entryId = fd.get("entryId");
-      const rParty = fd.get("returnParty") || "";
-      const rBranch = fd.get("returnBranch") || "";
-      const idx = state.entries.findIndex(e => e.id === entryId);
-      if (idx !== -1) {
-        const oldEntry = state.entries[idx];
-        const newAmt = parseFloat(fd.get("amount")) || 0;
-        const oldAmt = Number(oldEntry.amount) || 0;
-        if (oldEntry.type === "taken" && oldEntry.staffId) {
-          const person = state.staff.find(s => s.id === oldEntry.staffId);
-          if (person) {
-            person.taken = Math.max(0, (Number(person.taken) || 0) - oldAmt + newAmt);
-          }
-        }
-        state.entries[idx] = {
-          ...oldEntry,
-          date: fd.get("date") || todayStr(),
-          party: (fd.get("party") || "").trim(),
-          refNo: (fd.get("refNo") || "").trim(),
-          desc: (fd.get("desc") || "").trim(),
-          amount: newAmt
-        };
-        if (state.entries[idx].party) {
-          registerOrFindSupplier(state.entries[idx].party, state.entries[idx].branch, "", "");
-        }
-        saveState();
-        renderAll();
-        if (rParty) {
-          document.getElementById("modalBody").innerHTML = buildPartyStatementHtml(rParty, rBranch);
-        } else {
-          closeModal();
-        }
-        showToast(tr("Entry updated!", "انٹری اپڈیٹ ہو گئی!"));
+      const entryId = String(fd.get("entryId") || "");
+      const returnParty = String(fd.get("returnParty") || "").trim();
+      const returnBranch = String(fd.get("returnBranch") || "").trim();
+      const target = state.entries.find(e => e.id === entryId);
+      if (!target) return;
+      const newParty = String(fd.get("party") || "").trim();
+      const newAmount = parseFloat(fd.get("amount")) || 0;
+      if (!newParty || newAmount <= 0) {
+        showToast(tr("Enter valid name and amount!", "درست نام اور رقم درج کریں!"));
+        return;
       }
-      return;
-    }
+      target.date = String(fd.get("date") || todayStr());
+      target.party = newParty;
+      target.refNo = String(fd.get("refNo") || "").trim();
+      target.desc = String(fd.get("desc") || "").trim();
+      target.amount = newAmount;
 
-    if (form.id === "resetPasswordForm") {
-      const accountType = fd.get("accountType") || "ADMIN";
-      const verifyRaw = String(fd.get("verifyInput") || "").trim();
-      const newPass = String(fd.get("newPassword") || "").trim();
+      const t = normalizeEntryType(target.type);
+      if (t === "purchase" || t === "sale" || t === "payment" || t === "receive") {
+        registerOrFindSupplier(newParty, target.branch, "", "");
+      }
+
+      saveState();
+      renderAll();
+      if (returnParty) {
+        openModal("", buildPartyStatementHtml(newParty, returnBranch || target.branch), true);
+      } else {
+        closeModal();
+      }
+      showToast(tr("Entry updated!", "انٹری اپڈیٹ ہو گئی!"));
+    } else if (form.id === "addSupplierForm") {
+      const name = String(fd.get("name") || "").trim();
+      const branch = locked || String(fd.get("branch") || ensureValidBranches(state.branches)[0]);
+      const phone = String(fd.get("phone") || "").trim();
+      const note = String(fd.get("note") || "").trim();
+      if (!name) return;
+      registerOrFindSupplier(name, branch, phone, note);
+      saveState();
+      renderAll();
+      closeModal();
+      showToast(tr(`${name} saved!`, `${name} محفوظ ہو گیا!`));
+    } else if (form.id === "supplierPayForm") {
+      const supId = String(fd.get("supplierId") || "");
+      const sp = state.suppliers.find(s => s.id === supId);
+      if (!sp) { showToast(tr("Select a supplier first!", "پہلے سپلائر منتخب کریں!")); return; }
+      const amount = parseFloat(fd.get("amount")) || 0;
+      if (amount <= 0) { showToast(tr("Enter valid payment amount!", "درست رقم لکھیں!")); return; }
+      const dateVal = String(fd.get("date") || todayStr());
+      const refNo = String(fd.get("refNo") || "").trim();
+      const note = String(fd.get("note") || "").trim();
+      const branch = locked || sp.branch;
+
+      state.entries.push({
+        id: "ent_" + Date.now(),
+        branch,
+        type: "payment",
+        customName: "",
+        flow: "out",
+        date: dateVal,
+        party: sp.name,
+        refNo,
+        desc: note || tr("Supplier Payment", "سپلائر پیمنٹ"),
+        amount
+      });
+      saveState();
+      renderAll();
+      closeModal();
+      showToast(tr(`Payment of ${fmt(amount)} recorded for ${sp.name}!`, `${sp.name} کو ${fmt(amount)} پیمنٹ درج ہو گئی!`));
+    } else if (form.id === "resetPasswordForm") {
+      const accountType = String(fd.get("accountType") || "ADMIN");
+      const verifyInput = String(fd.get("verifyInput") || "").trim();
+      const newPassword = String(fd.get("newPassword") || "").trim();
       const attachEmail = String(fd.get("attachEmail") || "").trim();
       const attachPhone = String(fd.get("attachPhone") || "").trim();
 
-      if (!newPass) { showToast(tr("Enter a new password or PIN!", "نیا پاسورڈ یا پن کوڈ لکھیں!")); return; }
+      if (!newPassword) { showToast(tr("Enter new password or PIN!", "نیا پاسورڈ یا پن درج کریں!")); return; }
 
-      const isEmergencyMatch = verifyRaw.toUpperCase() === EMERGENCY_RECOVERY_CODE;
-      const isEmailMatch = state.recoveryEmail && normalizeContact(verifyRaw) === normalizeContact(state.recoveryEmail);
-      const isPhoneMatch = state.recoveryPhone && normalizeContact(verifyRaw) === normalizeContact(state.recoveryPhone);
+      const normInput = normalizeContact(verifyInput);
+      const normSavedEmail = normalizeContact(state.recoveryEmail);
+      const normSavedPhone = normalizeContact(state.recoveryPhone);
+      const isMasterCode = verifyInput.toUpperCase() === EMERGENCY_RECOVERY_CODE;
+      const isEmailMatch = Boolean(normSavedEmail && normInput === normSavedEmail);
+      const isPhoneMatch = Boolean(normSavedPhone && normInput === normSavedPhone);
 
-      if (!isEmergencyMatch && !isEmailMatch && !isPhoneMatch) {
-        showToast(tr(`Invalid Gmail, mobile or recovery code (${EMERGENCY_RECOVERY_CODE})!`, `غلط جی میل، موبائل نمبر یا ریکوری کوڈ (${EMERGENCY_RECOVERY_CODE})!`));
+      if (!isMasterCode && !isEmailMatch && !isPhoneMatch) {
+        showToast(tr(`Verification failed! Use attached Gmail/Mobile or ${EMERGENCY_RECOVERY_CODE}.`, `تصدیق نہیں ہو سکی! اٹیچ شدہ جی میل/موبائل یا کوڈ ${EMERGENCY_RECOVERY_CODE} لکھیں۔`));
         return;
       }
 
@@ -4154,192 +4206,129 @@
       if (attachPhone) state.recoveryPhone = attachPhone;
 
       if (accountType === "ADMIN") {
-        state.adminPin = newPass;
-        saveState();
-        closeModal();
-        initAuthUI();
-        showToast(tr("Owner password / PIN reset!", "اونر پاسورڈ / پن ری سیٹ ہو گیا!"));
+        state.adminPin = newPassword;
       } else if (accountType.startsWith("USER:")) {
-        const uid = accountType.slice("USER:".length);
-        const targetUser = state.users.find(u => u.id === uid);
-        if (targetUser) {
-          targetUser.pin = newPass;
-          saveState();
-          closeModal();
-          initAuthUI();
-          showToast(tr(`${targetUser.name} password / PIN reset!`, `${targetUser.name} کا پاسورڈ / پن ری سیٹ ہو گیا!`));
-        }
+        const uid = accountType.slice(5);
+        const u = state.users.find(item => item.id === uid);
+        if (u) u.pin = newPassword;
       }
-      return;
-    }
 
-    if (form.id === "saveRecoveryContactForm" && isOwner()) {
+      saveState();
+      closeModal();
+      showToast(tr("Password / PIN updated successfully!", "نیا پاسورڈ / پن کامیابی سے سیٹ ہو گیا!"));
+    } else if (form.id === "saveRecoveryContactForm" && isOwner()) {
       state.recoveryEmail = String(fd.get("recoveryEmail") || "").trim();
       state.recoveryPhone = String(fd.get("recoveryPhone") || "").trim();
       saveState();
-      closeModal();
-      showToast(tr("Gmail & mobile saved!", "جی میل اور موبائل محفوظ ہو گئے!"));
-      return;
-    }
-
-    if (form.id === "addSupplierForm") {
-      const supName = String(fd.get("name") || "").trim();
-      const supBranch = fd.get("branch") || allowedBranch() || state.branches[0];
-      const supPhone = String(fd.get("phone") || "").trim();
-      const supNote = String(fd.get("note") || "").trim();
-      if (!supName) return;
-      registerOrFindSupplier(supName, supBranch, supPhone, supNote);
-      saveState();
-      renderAll();
-      closeModal();
-      showToast(tr(`${supName} registered!`, `${supName} رجسٹر ہو گیا!`));
-      return;
-    }
-
-    if (form.id === "supplierPayForm") {
-      const supId = fd.get("supplierId");
-      const sp = state.suppliers.find(item => item.id === supId);
-      if (!sp) return;
-      const amt = parseFloat(fd.get("amount")) || 0;
-      if (amt <= 0) { showToast(tr("Enter a valid amount!", "درست رقم لکھیں!")); return; }
-      const refNo = String(fd.get("refNo") || "").trim();
-      const note = String(fd.get("note") || "").trim();
-      const descText = refNo
-        ? `${note || tr("Supplier Payment", "سپلائر پیمنٹ")} (${refNo})`
-        : (note || tr("Supplier Payment", "سپلائر پیمنٹ"));
-
-      state.entries.push({
-        id: "e_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
-        type: "payment",
-        branch: sp.branch,
-        date: fd.get("date") || todayStr(),
-        party: sp.name,
-        refNo,
-        desc: descText,
-        amount: amt
-      });
-      saveState();
-      renderAll();
-      closeModal();
-      showToast(tr(`${fmt(amt)} paid to ${sp.name}!`, `${sp.name} کو ${fmt(amt)} پیمنٹ محفوظ ہو گئی!`));
-      return;
-    }
-
-    if (form.id === "entryForm") {
-      const rawType = normalizeEntryType(fd.get("type") || "expense");
+      document.getElementById("modalBody").innerHTML = buildBranchAdminsModalHtml();
+      showToast(tr("Gmail & Mobile saved for password reset!", "پاسورڈ ری سیٹ کے لیے جی میل اور موبائل محفوظ ہو گئے!"));
+    } else if (form.id === "entryForm") {
+      const branch = locked || String(fd.get("branch"));
+      const amount = parseFloat(fd.get("amount")) || 0;
+      if (amount <= 0) return;
+      const entryType = normalizeEntryType(String(fd.get("type")));
       const partyName = String(fd.get("party") || "").trim();
-      const chosenBranch = fd.get("branch") || allowedBranch() || state.branches[0];
-      const amt = parseFloat(fd.get("amount")) || 0;
-      if (amt <= 0) { showToast(tr("Enter a valid amount!", "درست رقم لکھیں!")); return; }
+      const descText = String(fd.get("desc") || "").trim();
+      const refNo = String(fd.get("refNo") || "").trim();
 
-      const newEntry = {
-        id: "e_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
-        type: rawType,
-        customName: fd.get("customName") || "",
-        flow: fd.get("flow") || "out",
-        branch: chosenBranch,
-        date: fd.get("date") || todayStr(),
-        party: partyName,
-        refNo: String(fd.get("refNo") || "").trim(),
-        desc: String(fd.get("desc") || "").trim(),
-        amount: amt
-      };
-      state.entries.push(newEntry);
-
-      if (partyName && (rawType === "purchase" || rawType === "sale" || rawType === "payment" || rawType === "receive")) {
-        registerOrFindSupplier(partyName, chosenBranch, "", "");
+      if (partyName && (entryType === "purchase" || entryType === "sale" || entryType === "payment" || entryType === "receive")) {
+        registerOrFindSupplier(partyName, branch, "", "");
       }
 
+      state.entries.push({
+        id: "ent_" + Date.now(),
+        branch,
+        type: entryType,
+        customName: String(fd.get("customName") || ""),
+        flow: String(fd.get("flow") || "out"),
+        date: String(fd.get("date") || todayStr()),
+        party: partyName,
+        refNo,
+        desc: descText,
+        amount
+      });
       saveState();
       renderAll();
       closeModal();
       showToast(tr("Entry saved!", "انٹری محفوظ ہو گئی!"));
+    } else if (form.id === "createUserForm" && isOwner()) {
+      const name = String(fd.get("name")).trim();
+      const branch = String(fd.get("branch"));
+      const pin = String(fd.get("pin")).trim();
+      if (!name || !pin) return;
+      state.users.push({ id: "usr_" + Date.now(), name, branch, pin, canDelete: true });
+      saveState();
+      document.getElementById("modalBody").innerHTML = buildBranchAdminsModalHtml();
+      showToast(tr(`Branch Admin ${name} created!`, `برانچ ایڈمن ${name} بن گیا!`));
+    } else if (form.id === "changeAdminPinForm" && isOwner()) {
+      const newPin = String(fd.get("newPin")).trim();
+      if (!newPin) return;
+      state.adminPin = newPin;
+      saveState();
+      document.getElementById("modalBody").innerHTML = buildBranchAdminsModalHtml();
+      showToast(tr("Owner password / PIN updated!", "اونر کا پاسورڈ / پن تبدیل ہو گیا!"));
     } else if (form.id === "staffForm") {
-      const sName = String(fd.get("name") || "").trim();
-      const sBranch = fd.get("branch") || allowedBranch() || state.branches[0];
+      const branch = locked || String(fd.get("branch"));
       state.staff.push({
-        id: "s_" + Date.now(),
-        name: sName,
-        branch: sBranch,
-        role: String(fd.get("role") || "").trim() || tr("Worker", "ورکر"),
+        id: "stf_" + Date.now(),
+        name: String(fd.get("name")).trim(),
+        branch,
+        role: String(fd.get("role")).trim(),
         salary: parseFloat(fd.get("salary")) || 0,
-        startDate: fd.get("startDate") || todayStr(),
-        endDate: "",
         bonusTotal: 0,
         bonusLogs: [],
+        startDate: String(fd.get("startDate") || todayStr()),
+        endDate: "",
+        taken: 0,
         leaveDays: 0,
-        leaveLogs: [],
-        taken: 0
+        leaveLogs: []
       });
       saveState();
       renderAll();
       closeModal();
-      showToast(tr(`${sName} added to ${sBranch}!`, `${sName} (${sBranch}) میں شامل ہو گئے!`));
+      showToast(tr("Staff member added!", "نیا اسٹاف شامل ہو گیا!"));
     } else if (form.id === "takenForm") {
-      const sid = fd.get("staffId");
+      const chosenBranch = locked || String(fd.get("branch") || "");
+      const person = state.staff.find(s => s.id === fd.get("staffId"));
       const amt = parseFloat(fd.get("amount")) || 0;
-      const person = state.staff.find(s => s.id === sid);
-      if (!person || amt <= 0) { showToast(tr("Select staff and enter amount!", "ملازم منتخب کریں اور رقم لکھیں!")); return; }
-      const note = String(fd.get("note") || "").trim() || tr("Staff Taken / Advance", "اسٹاف لیا ہوا / ایڈوانس");
+      if (!person || amt <= 0) { showToast(tr("Select branch and staff member!", "برانچ اور ملازم منتخب کریں!")); return; }
+      if (chosenBranch && person.branch !== chosenBranch) { showToast(tr("Staff belongs to another branch!", "یہ ملازم دوسری برانچ کا ہے!")); return; }
+      if (locked && person.branch !== locked) return;
       person.taken = (Number(person.taken) || 0) + amt;
       state.entries.push({
-        id: "e_" + Date.now(),
-        type: "taken",
-        staffId: person.id,
+        id: "ent_" + Date.now(),
         branch: person.branch,
-        date: fd.get("date") || todayStr(),
+        type: "expense",
+        customName: "",
+        flow: "out",
+        date: String(fd.get("date") || todayStr()),
         party: person.name,
         refNo: "",
-        desc: `${note} (${person.name})`,
+        desc: `${tr("Staff Taken", "اسٹاف لیا ہوا")}: ${fd.get("note") || "Advance"}`,
         amount: amt
       });
       saveState();
       renderAll();
       closeModal();
-      showToast(tr(`${fmt(amt)} recorded for ${person.name}!`, `${person.name} کے لیے ${fmt(amt)} محفوظ ہو گیا!`));
-    } else if (form.id === "addBranchForm" && isOwner()) {
-      const name = String(fd.get("branchName") || "").trim();
-      const branches = ensureValidBranches(state.branches);
-      if (name && !branches.includes(name)) {
-        branches.push(name);
-        state.branches = branches;
+      showToast(tr(`${fmt(amt)} recorded for ${person.name}`, `${person.name} کے کھاتے میں ${fmt(amt)} درج ہو گئے`));
+    } else if (form.id === "branchForm" && isOwner()) {
+      const name = String(fd.get("branchName")).trim();
+      if (name && !state.branches.includes(name)) {
+        state.branches.push(name);
         saveState();
         renderAll();
         closeModal();
-        showToast(tr(`${name} branch added!`, `${name} برانچ شامل ہو گئی!`));
+        showToast(tr(`Branch "${name}" added!`, `نئی برانچ "${name}" بن گئی!`));
       }
-    } else if (form.id === "createUserForm" && isOwner()) {
-      const uName = String(fd.get("name") || "").trim();
-      const uBranch = fd.get("branch");
-      const uPin = String(fd.get("pin") || "").trim();
-      if (!uName || !uPin || !uBranch) return;
-      state.users.push({
-        id: "u_" + Date.now(),
-        name: uName,
-        branch: uBranch,
-        pin: uPin,
-        canDelete: true
-      });
-      saveState();
-      closeModal();
-      showToast(tr(`${uName} created for ${uBranch}!`, `${uName} (${uBranch}) کے لیے بن گئے!`));
-    } else if (form.id === "changeAdminPinForm" && isOwner()) {
-      const nextPin = String(fd.get("newPin") || "").trim();
-      if (nextPin) {
-        state.adminPin = nextPin;
+    } else if (form.id === "customOptForm" && isOwner()) {
+      const optName = String(fd.get("optName")).trim();
+      const flow = String(fd.get("flow") || "out");
+      if (optName) {
+        state.customOptions.push({ name: optName, flow });
         saveState();
+        renderAll();
         closeModal();
-        showToast(tr("Owner password / PIN updated!", "اونر پاسورڈ / پن اپڈیٹ ہو گیا!"));
-      }
-    } else if (form.id === "addCustomForm" && isOwner()) {
-      const name = String(fd.get("name") || "").trim();
-      const flow = fd.get("flow") || "out";
-      if (name) {
-        state.customOptions.push({ name, flow });
-        saveState();
-        renderCustomButtons();
-        closeModal();
-        showToast(tr(`${name} button added!`, `${name} بٹن شامل ہو گیا!`));
+        showToast(tr(`Custom button "${optName}" created!`, `کسٹم بٹن "${optName}" بن گیا!`));
       }
     }
   });
@@ -4349,7 +4338,6 @@
     saveBranchFilter(this.value);
     renderKPIsAndTables();
   });
-
   document.getElementById("typeFilter").addEventListener("change", renderKPIsAndTables);
 
   document.getElementById("importFile").addEventListener("change", function(ev) {
@@ -4357,17 +4345,19 @@
     const file = ev.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = function() {
+    reader.onload = function(e) {
       try {
-        const imported = parseSafeStateJson(reader.result);
-        if (imported) {
-          state = imported;
+        const parsed = parseSafeStateJson(String(e.target.result || ""));
+        if (parsed) {
+          state = parsed;
           saveState();
           renderAll();
-          showToast(tr("Backup restored!", "بیک اپ بحال ہو گیا!"));
+          showToast(tr("Backup restored successfully!", "بیک اپ کامیابی سے بحال ہو گیا!"));
+        } else {
+          showToast(tr("Invalid backup file!", "غلط بیک اپ فائل!"));
         }
-      } catch (e) {
-        showToast(tr("Invalid JSON file!", "غلط JSON فائل!"));
+      } catch (err) {
+        showToast(tr("Invalid backup file!", "غلط بیک اپ فائل!"));
       }
     };
     reader.readAsText(file);
@@ -4375,64 +4365,81 @@
 
   function exportCSV() {
     const locked = allowedBranch();
-    const selEl = document.getElementById("branchFilter");
-    const branchVal = locked || (selEl && selEl.value) || loadSavedBranchFilter() || "ALL";
-    const rows = state.entries.filter(e => branchVal === "ALL" || e.branch === branchVal);
-    const lines = ["Date,Branch,Type,Description,Party,Reference,Amount_SAR"];
-    rows.forEach(r => {
-      const vals = [r.date, r.branch, r.customName || r.type, r.desc || "", r.party || "", r.refNo || "", r.amount];
-      lines.push(vals.map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
-    });
-    const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const list = locked ? state.entries.filter(e => e.branch === locked) : state.entries;
+    const rows = [["Date", "Branch", "Type", "Custom Option", "Description", "Party", "Receipt/Cheque #", "Amount (SAR)"]];
+    list.forEach(e => rows.push([
+      formatDMY(e.date),
+      e.branch,
+      normalizeEntryType(e.type),
+      e.customName || "",
+      e.desc || "",
+      e.party || "",
+      e.refNo || "",
+      e.amount
+    ]));
+    const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+    downloadBlob(csv, `Jam_Muhammad_Murad_Trading_${todayStr()}.csv`, "text/csv;charset=utf-8;");
+    showToast(tr("CSV file downloaded!", "CSV فائل ڈاؤن لوڈ ہو گئی!"));
+  }
+
+  function exportJSON() {
+    downloadBlob(JSON.stringify(state, null, 2), `JMMT_Backup_${todayStr()}.json`, "application/json");
+    showToast(tr("JSON backup saved!", "JSON بیک اپ محفوظ ہو گیا!"));
+  }
+
+  function downloadBlob(content, filename, type) {
+    const blob = new Blob([content], { type });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `JMM_Trading_${branchVal.replace(/\s+/g, "_")}_${todayStr()}.csv`;
+    a.download = filename;
     a.click();
     URL.revokeObjectURL(url);
-    showToast(tr("CSV downloaded", "CSV ڈاؤن لوڈ ہو گئی"));
   }
 
-  (function applyPalmAppIcons() {
-    const icon192 = createPngIconDataUrl(192);
-    const icon512 = createPngIconDataUrl(512);
-    if (icon192) {
-      const appleLink = document.createElement("link");
-      appleLink.rel = "apple-touch-icon";
-      appleLink.href = icon192;
-      document.head.appendChild(appleLink);
+  function setupDynamicAppIcons() {
+    const png192 = createPngIconDataUrl(192);
+    const png512 = createPngIconDataUrl(512);
+    const svgIcon = `data:image/svg+xml;utf8,` + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">` +
+      `<rect width="180" height="180" rx="38" fill="#043927"/>` +
+      `<text x="90" y="114" font-size="96" text-anchor="middle">${PALM_EMOJI}</text>` +
+      `</svg>`
+    );
 
-      const favLink = document.createElement("link");
-      favLink.rel = "icon";
-      favLink.type = "image/png";
-      favLink.href = icon192;
-      document.head.appendChild(favLink);
-    }
-    try {
-      const manifestObj = {
-        name: "Jam Muhammad Murad Trading",
-        short_name: "JMM Trading",
-        start_url: ".",
-        display: "standalone",
-        background_color: "#043927",
-        theme_color: "#043927",
-        icons: [
-          ...(icon192 ? [{ src: icon192, sizes: "192x192", type: "image/png" }] : []),
-          ...(icon512 ? [{ src: icon512, sizes: "512x512", type: "image/png" }] : [])
-        ]
-      };
-      const mBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-      const mUrl = URL.createObjectURL(mBlob);
-      const mLink = document.createElement("link");
-      mLink.rel = "manifest";
-      mLink.href = mUrl;
-      document.head.appendChild(mLink);
-    } catch (e) {}
-  })();
+    const appleIcon = document.createElement("link");
+    appleIcon.rel = "apple-touch-icon";
+    appleIcon.href = png192 || svgIcon;
+    document.head.appendChild(appleIcon);
 
+    const tabIcon = document.createElement("link");
+    tabIcon.rel = "icon";
+    tabIcon.type = png192 ? "image/png" : "image/svg+xml";
+    tabIcon.href = png192 || svgIcon;
+    document.head.appendChild(tabIcon);
+
+    const manifestObj = {
+      name: "Jam Muhammad Murad Trading",
+      short_name: "JMM Trading",
+      start_url: window.location.href,
+      display: "standalone",
+      background_color: "#043927",
+      theme_color: "#043927",
+      icons: [
+        { src: png192 || svgIcon, sizes: "192x192", type: png192 ? "image/png" : "image/svg+xml", purpose: "any maskable" },
+        { src: png512 || svgIcon, sizes: "512x512", type: png512 ? "image/png" : "image/svg+xml", purpose: "any maskable" }
+      ]
+    };
+    const manifestLink = document.createElement("link");
+    manifestLink.rel = "manifest";
+    manifestLink.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifestObj));
+    document.head.appendChild(manifestLink);
+  }
+
+  setupDynamicAppIcons();
   setupBackExitGuard();
-  initAuthUI();
   initFirebase();
+  initAuthUI();
 })();
 </script>
 </body>
